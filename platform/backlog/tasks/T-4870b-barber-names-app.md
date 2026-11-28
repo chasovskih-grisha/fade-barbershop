@@ -1,6 +1,6 @@
 # T-4870b · Slice: names on the app barber card and screen
 
-- **Stage**: M5 (phase 30) · **Tags**: frontend, a11y · **Complexity**: junior · **Depends on**: T-4870, T-4866, T-4867
+- **Stage**: M5 (phase 30) · **Tags**: mobile, a11y · **Complexity**: junior · **Depends on**: T-4870, T-4866, T-4867
 - **StoryPoints**: 3
 
 ## What
@@ -19,9 +19,9 @@ A row of identical «Записатися» buttons does not say who.
 
 ## Done
 
-- [ ] The card name includes the person
-- [ ] Book and share names include the person
-- [ ] A test reads the names
+- [x] The card name includes the person
+- [x] Book and share names include the person
+- [x] A test reads the names
 
 ## Risks
 
@@ -30,3 +30,16 @@ A row of identical «Записатися» buttons does not say who.
 ## Out of scope
 
 - The website names (T-4870a)
+
+## Implementation plan
+
+Paths:
+- apps/mobile/src/components/BarberCard.tsx
+- apps/mobile/src/components/BarberCard.test.tsx
+- apps/mobile/src/app/(client)/barbers/[slug]/page.tsx
+- apps/mobile/src/app/(client)/barbers/[slug]/page.test.tsx
+
+Checks:
+- pnpm --filter mobile exec jest --testPathPattern apps/mobile/src/components/BarberCard.test.tsx
+- pnpm --filter mobile exec jest --testPathPattern "apps/mobile/src/app/\(client\)/barbers/\[slug\]/page\.test\.tsx"
+

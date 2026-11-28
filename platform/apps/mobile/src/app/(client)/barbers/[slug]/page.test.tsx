@@ -96,6 +96,18 @@ describe('BarberScreen', () => {
     expect(screen.queryByTestId('booking-step')).toBeNull();
   });
 
+  it('називає людину в кнопці поділитися (T-4870b)', async () => {
+    jest.spyOn(locationsApi, 'fetchLocations').mockResolvedValueOnce([locationFixture()]);
+    jest
+      .spyOn(barbersApi, 'fetchBarberById')
+      .mockResolvedValueOnce({ id: 'alex', name: 'Олександр' });
+
+    render(<BarberScreen />);
+
+    await waitFor(() => expect(screen.getByTestId('barber-name')).toBeTruthy());
+    expect(screen.getByLabelText('Поділитися профілем Олександр')).toBeTruthy();
+  });
+
   it('explains an inactive barber and offers no book control (T-4865b)', async () => {
     jest.spyOn(locationsApi, 'fetchLocations').mockResolvedValueOnce([locationFixture()]);
     jest.spyOn(barbersApi, 'fetchBarberById').mockResolvedValueOnce({
