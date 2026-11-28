@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { AppointmentPartyController } from './infrastructure/appointment-party.controller';
+import { ClientAppointmentPartyController } from './infrastructure/client-appointment-party.controller';
 import { PrismaService } from '../shared/prisma/prisma.service';
 import { PrismaAppointmentPartyRepository } from './infrastructure/prisma-appointment-party.repository';
 import { CreateAppointmentParty } from './application/create-appointment-party.use-case';
@@ -11,7 +12,7 @@ import { PrismaBarberServiceAssignmentRepository } from '../scheduling/infrastru
  */
 @Module({
   imports: [ServicesModule],
-  controllers: [AppointmentPartyController],
+  controllers: [AppointmentPartyController, ClientAppointmentPartyController],
   providers: [
     PrismaService,
     {

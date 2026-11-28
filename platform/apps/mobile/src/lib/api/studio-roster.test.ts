@@ -8,11 +8,20 @@ jest.mock('./barbers', () => {
 });
 jest.mock('./locations', () => ({ fetchLocations: jest.fn() }));
 
-const location = (id: string, name: string, active = true) =>
-  ({ id, code: id.toUpperCase(), name, active }) as never;
+// Рядки довідника будуються як справжні обʼєкти, а не `as never`: інакше
+// розширення рядка (`{ ...location(...), addressParts }`) не типізується.
+const location = (id: string, name: string, active = true) => ({
+  id,
+  code: id.toUpperCase(),
+  name,
+  active,
+});
 
-const barber = (id: string, name: string, extra: Record<string, unknown> = {}) =>
-  ({ id, name, ...extra }) as never;
+const barber = (id: string, name: string, extra: Record<string, unknown> = {}) => ({
+  id,
+  name,
+  ...extra,
+});
 
 describe('fetchBarbersByStudio (T-4852b)', () => {
   beforeEach(() => jest.clearAllMocks());

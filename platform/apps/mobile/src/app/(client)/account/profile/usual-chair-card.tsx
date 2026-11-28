@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Text, View } from 'react-native';
 import { updateProfileUsualChair, type UsualChair } from '@/lib/api/identity';
 import {
@@ -23,6 +23,18 @@ export function UsualChairCard({ initial }: { initial: UsualChair | null }) {
   const [draft, setDraft] = useState<UsualChairChoice>(normalizeChoice(initial));
   const [state, setState] = useState<'idle' | 'saving' | 'error'>('idle');
   const { locations, barbers, loading, clearBarbers } = useUsualChairCatalog(draft.locationId);
+  // Профіль застосунку віддає пару після першого рендера: доки клієнт нічого не
+  // обрав, пізня відповідь сервера стає і збереженим, і чернеткою.
+  const seenInitial = useRef(initial);
+  const touched = useRef(false);
+
+  useEffect(() => {
+    if (seenInitial.current === initial || touched.current) return;
+    seenInitial.current = initial;
+    const next = normalizeChoice(initial);
+    setSaved(next);
+    setDraft(next);
+  }, [initial]);
 
   const save = useCallback(async () => {
     setState('saving');
@@ -51,7 +63,10 @@ export function UsualChairCard({ initial }: { initial: UsualChair | null }) {
         selectedId={draft.locationId}
         unavailable={locationGone}
         // Барбер іншої студії не переїжджає разом з локацією.
-        onPick={(next) => setDraft({ locationId: next, barberId: null })}
+        onPick={(next) => {
+          touched.current = true;
+          setDraft({ locationId: next, barberId: null });
+        }}
       />
       <ChoiceRow
         groupLabel="Звичний барбер"
@@ -60,7 +75,10 @@ export function UsualChairCard({ initial }: { initial: UsualChair | null }) {
         selectedId={draft.barberId}
         noneDisabled={draft.locationId === null}
         unavailable={barberGone}
-        onPick={(next) => setDraft((current) => ({ ...current, barberId: next }))}
+        onPick={(next) => {
+          touched.current = true;
+          setDraft((current) => ({ ...current, barberId: next }));
+        }}
       />
 
       <UsualChairActions
@@ -70,6 +88,7 @@ export function UsualChairCard({ initial }: { initial: UsualChair | null }) {
         canClear={locationGone || barberGone}
         onSave={() => void save()}
         onClear={() => {
+          touched.current = true;
           setDraft(EMPTY_CHOICE);
           clearBarbers();
         }}

@@ -82,6 +82,21 @@ describe('UsualChairCard — звичне місце (T-4725c)', () => {
     await waitFor(() => expect(update).toHaveBeenCalledWith({ locationId: null, barberId: null }));
   });
 
+  it('пізня відповідь профілю стає вибором, поки клієнт не обрав нічого', async () => {
+    const { getByTestId, rerender } = render(<UsualChairCard initial={null} />);
+    await waitFor(() => expect(getByTestId(`usual-location-${PODIL}`)).toBeTruthy());
+    expect(getByTestId(`usual-location-${PODIL}`).props.accessibilityState?.selected).toBe(false);
+
+    rerender(<UsualChairCard initial={{ locationId: PODIL, barberId: BARBER_1 }} />);
+
+    await waitFor(() =>
+      expect(getByTestId(`usual-location-${PODIL}`).props.accessibilityState?.selected).toBe(true)
+    );
+    // Серверна пара — не зміна: зберігати нічого.
+    expect(getByTestId('usual-save').props.accessibilityState?.disabled).toBe(true);
+    expect(update).not.toHaveBeenCalled();
+  });
+
   it('зниклий id показує «Більше не доступно» і очищається', async () => {
     const { getByTestId } = render(
       <UsualChairCard initial={{ locationId: CLOSED, barberId: null }} />

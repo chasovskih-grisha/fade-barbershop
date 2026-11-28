@@ -1,4 +1,12 @@
 import { apiBase } from './api-base';
+import { updateProfileUsualChair, type UsualChair } from './usual-chair';
+
+/**
+ * Звична локація і барбер (T-4725c). Сам PATCH живе в usual-chair.ts, щоб цей
+ * файл лишався в межах max-lines; екрани профілю беруть його звідси, як і
+ * решту identity-клієнта.
+ */
+export { updateProfileUsualChair, type UsualChair };
 
 export interface Birthday {
   day: number;
@@ -14,6 +22,8 @@ export interface UserProfile {
   birthday: Birthday | null;
   /** Нотатка для майстра (T-4721); порожній масив — нотатки немає. */
   preferences?: string[];
+  /** Звична локація і барбер (T-4725); порожні поля — «Не обрано». */
+  usualChair?: UsualChair | null;
 }
 
 export async function getProfile(): Promise<UserProfile> {
