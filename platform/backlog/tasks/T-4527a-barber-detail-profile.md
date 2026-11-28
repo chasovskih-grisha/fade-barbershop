@@ -18,3 +18,23 @@ Information half: owner sees and can change barber settings. Without it, stats T
 - [ ] Header + schedule (read) + matrix (read) + deactivation with log
 - [ ] Planned-leave interval T-4447 correctly displayed
 - [ ] Transitions to editing; e2e; `pnpm docs:validate` green
+
+### Implemented increment at 2026-11-28
+
+Read-mode hub `apps/admin/src/app/barbers/[id]/page.tsx` → `BarberHub` → `BarberHubBody`:
+
+- **Header.** Name/phone (`barberTitle`), `Avatar` from the barber photo, status badge
+  (`barberStatusLabel`: Активний / Деактивований), «Самопогоджує графік» chip, location from the
+  first `/admin/locations/:id/staff` assignment that names this barber.
+- **Schedule (read).** `GET /admin/barbers/:id/availability/:locationId` grouped per weekday in
+  `scheduleLines`; a missing location renders «Графік не заповнено.» instead of invented hours.
+- **Matrix (read).** `locationServices` + `assignedServiceIds` (T-4521): an empty row set is the
+  «all services» fallback, so the block lists every location service; otherwise only assigned names.
+- **Deactivation.** The existing `POST /admin/barbers/:id/deactivate|activate` (MNG-ADM-05) toggles
+  the status and reloads; editing itself stays in `/barbers` (the link "Редагувати …" is the transition).
+- **States.** Skeleton while loading, `AlertBanner` + retry on failure, «Барбера не знайдено» + route
+  back to the list. Tests: `[id]/page.test.tsx` (header/schedule/matrix, deactivated without location).
+
+Still open: the deactivation **log** (no read endpoint — only POST), planned-leave intervals of T-4447
+(read mode needs a `GET` for `UnavailabilityDay`, only `POST …/unavailability` exists), and e2e.
+Entry point: the barber's name in `BarbersTable` now links to `/barbers/{id}` (next/link).

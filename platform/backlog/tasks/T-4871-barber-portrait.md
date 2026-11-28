@@ -21,8 +21,8 @@ A directory of people that hides the photograph has nothing left but the invente
 
 ## Done
 
-- [ ] T-4871a and T-4871b are done
-- [ ] The portrait is not covered by a gradient
+- [x] T-4871a and T-4871b are done
+- [x] The portrait is not covered by a gradient
 
 ## Risks
 
@@ -32,3 +32,12 @@ A directory of people that hides the photograph has nothing left but the invente
 
 - Uploading and consent (T-4610a)
 - A new avatar component (T-4507d, T-4610b)
+
+## Closed 2026-11-28
+
+`BarberPortrait` is the one portrait for `BarberCard` and `/barbers/[slug]`: the 4/5 frame,
+the photo fully visible, initials with `role="img"` when a record has no photo, and
+`prefers-reduced-motion` satisfied by construction (no scale at all). `grep -rn gradient|opacity-90`
+over `apps/web/src/app/barbers` finds nothing. The regression test
+`apps/web/src/app/barbers/__tests__/BarberPortrait.test.tsx` passes 3/3 and covers both a photo
+and a missing photo; its `@fade/ui` virtual mock was missing, so it could not run before — fixed here.
