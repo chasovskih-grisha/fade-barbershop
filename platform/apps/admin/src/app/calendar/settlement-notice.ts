@@ -6,11 +6,14 @@ export interface SettlementNotice {
   text: string;
   /** Повернення не пройшло: адмін має бачити це й мати чим повторити. */
   refundId?: string;
+  /** Статус повернення від провайдера, коли він не `succeeded`. */
+  refundStatus?: string;
 }
 
 interface SettlementResultView {
   outcome: string;
   refundId?: string;
+  refundStatus?: string;
   failureReason?: string;
 }
 
@@ -18,12 +21,10 @@ export function settlementNotice(body: unknown): SettlementNotice {
   const settlements = (body as { settlements?: SettlementResultView[] }).settlements ?? [];
   const failed = settlements.find((entry) => entry.outcome === 'refund_failed');
   if (failed) {
-    const hasRefundId = failed.refundId
-    const hasRefundStatus = failed.refundStatus
     return {
       text: 'Візит скасовано, але депозит не повернувся — повторіть повернення',
-      ...(hasRefundId ? { refundId: failed.refundId } : {}),
-      ...(hasRefundStatus && failed.refundStatus === 'failed' ? { refundStatus: failed.refundStatus } : {}),
+      ...(failed.refundId ? { refundId: failed.refundId } : {}),
+      ...(failed.refundStatus === 'failed' ? { refundStatus: failed.refundStatus } : {}),
     };
   }
   const refunded = settlements.some(
