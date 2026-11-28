@@ -43,3 +43,7 @@ Checks:
 - pnpm --filter mobile exec jest --testPathPattern apps/mobile/src/components/BarberCard.test.tsx
 - pnpm --filter mobile exec jest --testPathPattern "apps/mobile/src/app/\(client\)/barbers/\[slug\]/page\.test\.tsx"
 
+## QA
+
+- `pnpm --filter mobile exec jest --testPathPattern apps/mobile/src/components/BarberCard.test.tsx` exit 0
+- `pnpm --filter mobile exec jest --testPathPattern "apps/mobile/src/app/\(client\)/barbers/\[slug\]/page\.test\.tsx"` exit 0
