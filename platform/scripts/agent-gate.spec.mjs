@@ -457,3 +457,29 @@ test('next lists ready rows first and names what blocks the rest', async () => {
 
   await rm(root, { recursive: true, force: true });
 });
+
+test('a cited source reference does not block a claim', () => {
+  // T-4851 cites T-130 in its Sources section, but only declares T-030 in Depends on.
+  // T-130 is out of scope and should not block the claim if T-030 is done.
+  const taskText = `# T-4851\n\n- **Stage**: M5 · **Tags**: frontend, ux · **Depends on**: T-030\n- **StoryPoints**: 8\n\n## Sources\n\n- T-130 (live slots, out of scope)\n- apps/web/src/app/barbers/BarberCard.tsx\n\n## What\n\nSome description\n`;
+
+  const statusById = new Map([
+    ['T-030', 'done'],
+    ['T-4610b', 'todo'],
+    ['T-130', 'todo'],
+  ]);
+
+  // T-4851 should be claimable because its only dependency (T-030) is done,
+  // and citing T-130 in Sources should not block.
+  assert.strictEqual(
+    claimBlock(
+      { id: 'T-4851', href: 'tasks/T-4851-barber-card-facts.md', source: 'backlog/index/m0.md', tags: ['frontend'], status: 'todo', line: '' },
+      taskText,
+      statusById,
+      'frontend',
+      () => ''
+    ),
+    null,
+    'Expected T-4851 to be claimable despite T-130 citation in Sources'
+  );
+});
