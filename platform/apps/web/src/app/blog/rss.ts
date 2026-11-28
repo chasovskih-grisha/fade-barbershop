@@ -1,9 +1,7 @@
 import type { Article, ArticleBlock } from '@fade/contracts';
 
 // RSS стрічка блогу (T-2300c): повний текст статті — це наші блоки, зроблені
-// на сервері. У `<description>` іде текст, а не розмітка: екрановані теги
-// читач бачив би буквально, тож блоки спершу стають текстом, а екранування
-// захищає канал від `<`/`&` уже в самих словах. Чернетка у стрічку не потрапляє.
+// на сервері й екрановані, а не HTML із CMS. Чернетка у стрічку не потрапляє.
 
 const ESCAPES: Record<string, string> = {
   '&': '&amp;',
@@ -17,33 +15,25 @@ export function escapeXml(value: string): string {
   return value.replace(/[&<>"']/g, (char) => ESCAPES[char] ?? char);
 }
 
-function blockToText(block: ArticleBlock): string {
+function blockToHtml(block: ArticleBlock): string {
   switch (block.type) {
+    case 'heading':
+      return `<h${block.level}>${escapeXml(block.text)}</h${block.level}>`;
     case 'list':
-      return block.items.join(' ');
-    // Зображення не має власного тексту: у стрічку йде лише підпис редактора.
-    case 'image':
-      return block.caption ?? '';
+      return `<ul>${block.items.map((item) => `<li>${escapeXml(item)}</li>`).join('')}</ul>`;
+    case 'quote':
+      return `<blockquote>${escapeXml(block.text)}</blockquote>`;
+    case 'image': {
+      const caption = block.caption ? `<figcaption>${escapeXml(block.caption)}</figcaption>` : '';
+      return `<figure><img src="${escapeXml(block.src)}" alt="${escapeXml(block.alt)}" />${caption}</figure>`;
+    }
     default:
-      return block.text;
+      return `<p>${escapeXml(block.text)}</p>`;
   }
 }
 
-export function blocksToText(blocks: ArticleBlock[] | undefined): string {
-  return (blocks ?? [])
-    .map(blockToText)
-    .join(' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-/** Текст статті без розмітки: старі записи зберігають тіло як HTML, тож у
- * `<description>` воно йде очищеним, а не тегами (T-2300c). */
-export function bodyToText(body: string | undefined): string {
-  return (body ?? '')
-    .replace(/<[^>]*>/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+export function blocksToHtml(blocks: ArticleBlock[] | undefined): string {
+  return (blocks ?? []).map(blockToHtml).join('');
 }
 
 function itemXml(article: Article, base: string): string {
@@ -55,8 +45,7 @@ function itemXml(article: Article, base: string): string {
     article.publishedAt ? `<pubDate>${new Date(article.publishedAt).toUTCString()}</pubDate>` : '',
     // Контракт обіцяє blocks, але старіший API їх не віддає: стрічка лишається
     // валідною, а не падає на побудові (T-2300c, принцип «деградація, не 500»).
-    // Стаття без блоків (HTML-тіло legacy-запису) віддає текст із `body`.
-    `<description>${escapeXml(blocksToText(article.blocks) || bodyToText(article.body))}</description>`,
+    `<description>${escapeXml(blocksToHtml(article.blocks ?? []))}</description>`,
     ...(article.tags ?? []).map((tag) => `<category>${escapeXml(tag)}</category>`),
   ];
   return `<item>${parts.filter(Boolean).join('')}</item>`;

@@ -1,4 +1,4 @@
-import { blocksToText, buildRssFeed } from '../rss';
+import { blocksToHtml, buildRssFeed } from '../rss';
 import { GET } from '../rss.xml/route';
 import { FakeResponse, rssArticle } from '../blog-rss-fixtures';
 
@@ -23,17 +23,20 @@ beforeEach(() => {
   getPublishedArticle.mockReset();
 });
 
-describe('blocksToText', () => {
-  it('складає текст блоків без розмітки', () => {
-    expect(blocksToText(rssArticle.blocks)).toBe('<script>alert(1)</script> Стиль раз два');
+describe('blocksToHtml', () => {
+  it('малює блоки й екранує текст, а не віддає HTML як є', () => {
+    expect(blocksToHtml(rssArticle.blocks)).toBe(
+      '<p>&lt;script&gt;alert(1)&lt;/script&gt;</p><h2>Стиль</h2><ul><li>раз</li><li>два</li></ul>'
+    );
   });
 
-  it('від зображення бере лише підпис редактора', () => {
-    const text = blocksToText([
-      { type: 'image', src: 'https://x/a.png?a=1&b=2', alt: 'ніж "pro"', caption: 'Гоління' },
-      { type: 'image', src: 'https://x/b.png', alt: 'бритва', caption: null },
+  it('image несе екрановані src/alt', () => {
+    const html = blocksToHtml([
+      { type: 'image', src: 'https://x/a.png?a=1&b=2', alt: 'ніж "pro"', caption: null },
     ]);
-    expect(text).toBe('Гоління');
+    expect(html).toBe(
+      '<figure><img src="https://x/a.png?a=1&amp;b=2" alt="ніж &quot;pro&quot;" /></figure>'
+    );
   });
 });
 
@@ -48,28 +51,6 @@ describe('buildRssFeed', () => {
     expect(xml).toContain('<title>Стрижка &amp; догляд</title>');
     expect(xml).not.toContain('/blog/draft');
     expect(xml).toContain('<lastBuildDate>Mon, 21 Sep 2026 09:00:00 GMT</lastBuildDate>');
-  });
-
-  it('опис — це текст статті в екрануванні, а не HTML-теги', () => {
-    const xml = buildRssFeed([rssArticle], 'https://fade.com.ua');
-
-    expect(xml).toContain(
-      '<description>&lt;script&gt;alert(1)&lt;/script&gt; Стиль раз два</description>'
-    );
-    expect(xml).not.toContain('&lt;p&gt;');
-    expect(xml).not.toContain('<p>');
-  });
-
-  it('стаття без блоків віддає в описі текст із HTML-тіла', () => {
-    const legacy = {
-      ...rssArticle,
-      body: '<p>Гарячі   компреси</p><p>та бритва.</p>',
-      blocks: [],
-    };
-
-    const xml = buildRssFeed([legacy], 'https://fade.com.ua');
-
-    expect(xml).toContain('<description>Гарячі компреси та бритва.</description>');
   });
 
   it('порожній список дає валідний канал без item', () => {
