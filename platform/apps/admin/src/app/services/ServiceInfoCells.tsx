@@ -3,6 +3,7 @@
 // Комірки «послуга» і «тривалість»: назва/категорія/опис + послідовна й
 // паралельна тривалість. Інпут-стилі єдині з рештою адмінки, збереження —
 // по blur лише при зміні значення.
+import Link from 'next/link';
 import { TD } from '@fade/ui';
 import { ServiceDurationCell } from './ServiceDurationCell';
 import type { CatalogService } from './service-types';
@@ -49,6 +50,12 @@ export function ServiceInfoCells({
               void onUpdate(service, { description: e.target.value })
             }
           />
+          <Link
+            href={`/services/${service.id}`}
+            className="text-caption text-accent-blue underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue"
+          >
+            Картка послуги
+          </Link>
         </div>
       </TD>
       <ServiceDurationCell service={service} onUpdate={onUpdate} />
