@@ -8,6 +8,10 @@ import { getLocations, getLocationByCode } from '@/lib/api/locations';
 // `aria-label` не повторює заголовок, ім'я посилання на карту не залежить від стрілки,
 // порядок табу слідує візуальному порядку.
 
+// Сторінка не рендерить RSC-регіон майстрів: react-dom 18 під jsdom не
+// резолвить проміс-компонент. Сам регіон покритий `barbers.test.tsx`.
+jest.mock('../[code]/LocationBarbers', () => ({ LocationBarbers: () => null }));
+
 jest.mock('next/link', () => ({
   __esModule: true,
   default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) =>

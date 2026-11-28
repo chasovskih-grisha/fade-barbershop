@@ -9,10 +9,6 @@ import type { Barber } from '@/lib/api/staff';
 // кожен рядок веде на сторінку майстра, без фото лишаються ініціали, а
 // порожній список не малює заголовка.
 
-// Глобальний мок із jest.setup.js потрібен сторінкам (react-dom 18 не рендерить
-// async-компонент); тут тестуємо сам компонент — повертаємо справжній модуль.
-jest.unmock('../LocationBarbers');
-
 jest.mock('@/lib/api/location-staff', () => ({ getBarbersForLocation: jest.fn() }));
 
 jest.mock(

@@ -6,6 +6,10 @@ import { getLocationByCode } from '@/lib/api/locations';
 // Знак локації на детальній сторінці (T-4609): hero показує логотип із моделі,
 // а без нього — нічний мережевий знак; JSON-LD віддає `logo`/`image`.
 
+// Сторінка не рендерить RSC-регіон майстрів: react-dom 18 під jsdom не
+// резолвить проміс-компонент. Сам регіон покритий `barbers.test.tsx`.
+jest.mock('../LocationBarbers', () => ({ LocationBarbers: () => null }));
+
 jest.mock('next/link', () => ({
   __esModule: true,
   default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (

@@ -7,6 +7,10 @@ import { getLocationByCode, getLocations } from '@/lib/api/locations';
 // T-4842: список і сторінка студії користуються одним ланцюжком.
 // Список: Головна → Локації (поточна — текст). Студія додає назву.
 
+// Сторінка не рендерить RSC-регіон майстрів: react-dom 18 під jsdom не
+// резолвить проміс-компонент. Сам регіон покритий `barbers.test.tsx`.
+jest.mock('../[code]/LocationBarbers', () => ({ LocationBarbers: () => null }));
+
 jest.mock('next/link', () => ({
   __esModule: true,
   default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (

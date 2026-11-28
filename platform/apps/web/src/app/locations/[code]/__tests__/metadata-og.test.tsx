@@ -6,6 +6,10 @@ import { getLocationByCode } from '@/lib/api/locations';
 // не порожня; без фото `og:image` не вигадується. Логотип у Schema.org
 // лишається знаком (T-4609b), а не фотографією.
 
+// Сторінка не рендерить RSC-регіон майстрів: react-dom 18 під jsdom не
+// резолвить проміс-компонент. Сам регіон покритий `barbers.test.tsx`.
+jest.mock('../LocationBarbers', () => ({ LocationBarbers: () => null }));
+
 jest.mock('next/link', () => ({
   __esModule: true,
   default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (

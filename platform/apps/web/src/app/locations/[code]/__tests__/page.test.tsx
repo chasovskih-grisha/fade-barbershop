@@ -6,6 +6,10 @@ import { getLocationByCode } from '@/lib/api/locations';
 // Детальна сторінка локації (T-4513): невідомий код → 404, помилка API → жива
 // сторінка з retry, вимкнена → «не приймає записів» (не 404), активна → вміст.
 
+// Сторінка не рендерить RSC-регіон майстрів: react-dom 18 під jsdom не
+// резолвить проміс-компонент. Сам регіон покритий `barbers.test.tsx`.
+jest.mock('../LocationBarbers', () => ({ LocationBarbers: () => null }));
+
 jest.mock('next/link', () => ({
   __esModule: true,
   default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (

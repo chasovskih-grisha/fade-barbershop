@@ -6,6 +6,10 @@ import { getLocationByCode } from '@/lib/api/locations';
 // T-4821a: на сторінці студії місто на екрані й у JSON-LD — це
 // `addressParts.city`; без міста ключ `addressLocality` відсутній.
 
+// Сторінка не рендерить RSC-регіон майстрів: react-dom 18 під jsdom не
+// резолвить проміс-компонент. Сам регіон покритий `barbers.test.tsx`.
+jest.mock('../LocationBarbers', () => ({ LocationBarbers: () => null }));
+
 jest.mock('next/link', () => ({
   __esModule: true,
   default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
