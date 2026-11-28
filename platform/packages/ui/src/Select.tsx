@@ -1,4 +1,3 @@
-/* eslint-disable complexity, max-lines */
 import { useId, useState, useRef, useEffect, KeyboardEvent } from 'react';
 import { cn } from './cn';
 import { Field } from './Field';

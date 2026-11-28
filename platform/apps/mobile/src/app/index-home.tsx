@@ -5,7 +5,8 @@ import { styles } from './index.styles';
 import { LocationDto } from '../lib/api/locations';
 import { ServiceDto } from '../lib/api/catalog';
 import type { StartupSection } from '../lib/use-startup-data';
-import { LocationsSection, ServicesSection } from './home-sections';
+import { ServicesSection } from './home-sections';
+import { LocationSearchSection } from './location-search-section';
 
 // T-4846: у кожної секції три стани — скелет, порожній рядок, помилка з
 // повтором. Помилка локацій не ховає послуги, які завантажились, і навпаки:
@@ -61,7 +62,7 @@ export function IndexHome({
       ) : null}
 
       <Text style={styles.sectionTitle}>Локації</Text>
-      <LocationsSection section={locations} onRetry={onRetryLocations} />
+      <LocationSearchSection section={locations} onRetry={onRetryLocations} />
 
       <Text style={styles.sectionTitle}>Послуги</Text>
       <ServicesSection section={services} onRetry={onRetryServices} />

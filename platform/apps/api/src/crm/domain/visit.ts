@@ -9,6 +9,8 @@
 // зберігає його як є; ось «коли» події — `occurredAt`. Дата візиту живе на
 // Booking (scheduling) і до цієї проєкції не входить.
 
+import { applyReferenceChange, isReferenceChange } from './visit-reference';
+
 export type VisitStatus =
   'booked' | 'confirmed' | 'in_progress' | 'completed' | 'cancelled' | 'no_show';
 
@@ -23,6 +25,10 @@ export interface Visit {
   start: string | null;
   /** Час кінця слота `HH:mm` (як у події scheduling). */
   end: string | null;
+  /** Снепшот референсу зачіски з події `reference_changed` (T-043). */
+  referenceId: string | null;
+  /** Снепшот коментаря клієнта з події `reference_changed` (T-043). */
+  comment: string | null;
   /** Час останньої прикладеної події — захист від регресу при redelivery. */
   occurredAt: Date;
 }
@@ -48,7 +54,7 @@ const RESCHEDULED = 'scheduling.appointment.rescheduled';
 
 /** Типи, які проєкція взагалі читає (решта подій контексту їй байдужі). */
 export function isVisitEvent(type: string): boolean {
-  return type in RESULTING_STATUS || type === RESCHEDULED;
+  return type in RESULTING_STATUS || type === RESCHEDULED || isReferenceChange(type);
 }
 
 function text(payload: Record<string, unknown> | undefined, key: string): string | null {
@@ -73,6 +79,8 @@ export function applyVisitEvent(
 ): Visit | null {
   if (!isVisitEvent(event.type)) return null;
   if (current && event.occurredAt.getTime() < current.occurredAt.getTime()) return current;
+  // Референс не створює факт (візит ще невідомий) і не чіпає статус — лише снепшот.
+  if (isReferenceChange(event.type)) return current ? applyReferenceChange(current, event) : null;
 
   const payload = event.payload;
   const status = RESULTING_STATUS[event.type] ?? current?.status ?? 'booked';
@@ -84,6 +92,8 @@ export function applyVisitEvent(
     status,
     start: pick(text(payload, 'start'), current?.start, null),
     end: pick(text(payload, 'end'), current?.end, null),
+    referenceId: current?.referenceId ?? null,
+    comment: current?.comment ?? null,
     occurredAt: event.occurredAt,
   };
 }

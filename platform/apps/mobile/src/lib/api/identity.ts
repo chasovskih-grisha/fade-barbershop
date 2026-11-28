@@ -1,8 +1,4 @@
 import { apiBase } from './api-base';
-import type { UsualChair } from './usual-chair';
-// Звична локація і барбер (T-4725c) живуть окремим модулем; реекспорт
-// зберігає колишній путь імпорту для екранів профілю.
-export * from './usual-chair';
 
 export interface Birthday {
   day: number;
@@ -18,8 +14,6 @@ export interface UserProfile {
   birthday: Birthday | null;
   /** Нотатка для майстра (T-4721); порожній масив — нотатки немає. */
   preferences?: string[];
-  /** Звична локація і барбер (T-4725c); кожне поле порожнє незалежно. */
-  usualChair?: UsualChair | null;
 }
 
 export async function getProfile(): Promise<UserProfile> {

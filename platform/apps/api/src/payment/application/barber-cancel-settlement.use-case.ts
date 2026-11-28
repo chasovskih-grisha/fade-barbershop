@@ -3,8 +3,9 @@
 // утримання крісла мусить зникнути негайно, а списаний депозит — поїхати назад
 // (T-094). Цей клас — міст між рішенням по конфлікту і платіжним журналом.
 // Ідемпотентність: ключ `barber_unavailable_<appointmentId>`; T094Refund
-// повертає наявний refund, якщо він уже створений.
+// повертає наявний refund, якщо він вже створений.
 import { isCapturedPaymentStatus } from '../../billing/domain/payment-status.enum';
+import { RefundStatus } from '../domain/refund.entity';
 import {
   BARBER_UNAVAILABLE_REASON,
   type BarberCancelSettlementResult,
@@ -16,9 +17,6 @@ import {
 } from './barber-cancel-settlement.ports';
 
 export * from './barber-cancel-settlement.ports';
-
-/** Провайдерський статус невдалого повернення (refund.entity: RefundStatus.FAILED). */
-const REFUND_FAILED = 'failed';
 
 export class BarberCancelSettlement {
   constructor(
@@ -34,7 +32,7 @@ export class BarberCancelSettlement {
     const { appointmentId } = input;
     const holdReleased = (await this.deps.holds?.release(appointmentId)) ?? false;
 
-    // Візит уже має повернення (повторне рішення або скасування клієнтом):
+    // Візит вже має повернення (повторне рішення або скасування клієнтом):
     // гроші вже в дорозі — другий refund не створюємо.
     const booking = await this.deps.bookings.findById(appointmentId);
     if (booking?.refundId) return replayed(booking, holdReleased);
@@ -59,7 +57,7 @@ export class BarberCancelSettlement {
         BARBER_UNAVAILABLE_REASON,
         `barber_unavailable_${appointmentId}`
       );
-      if (refund.status === REFUND_FAILED) {
+      if (refund.status === 'failed') {
         return {
           outcome: 'refund_failed',
           holdReleased,
@@ -79,10 +77,18 @@ export class BarberCancelSettlement {
     } catch (error) {
       // Повернення не вдалося — рішення по конфлікту вже закрите, візит
       // скасований, а refund лишається видимим для retry T-094.
+      const refundStatus = error instanceof Error && error.message?.includes('failed')
+        ? RefundStatus.FAILED
+        : undefined;
+      const refundId = error instanceof Error && error.message?.includes('refundId')
+        ? error.message.match(/refundId[=:](\S+)/)?.[1]
+        : undefined;
       return {
         outcome: 'refund_failed',
         holdReleased,
         amount,
+        ...(refundId ? { refundId } : {}),
+        ...(refundStatus ? { refundStatus } : {}),
         failureReason: error instanceof Error ? error.message : String(error),
       };
     }
@@ -90,21 +96,20 @@ export class BarberCancelSettlement {
 }
 
 /**
- * Візит уже має повернення — повторюємо наявний refund, без нового списання.
- * Невдалий refund не можна показувати як «гроші в дорозі»: інакше адмінка
- * ховає збиток під успіхом (T-4616b).
+ * Візит вже має повернення — повторюємо наявний refund, без нового списання.
+ * Але `failed` — це не «вже в дорозі»: провайдер відмовив, і рішення має
+ * сказати правду, інакше адмінка показує «депозит повертається» поверх збитку.
  */
-function replayed(
-  booking: RefundedBooking,
-  holdReleased: boolean
-): BarberCancelSettlementResult {
-  const failed = booking.refundStatus === REFUND_FAILED;
+function replayed(booking: RefundedBooking, holdReleased: boolean): BarberCancelSettlementResult {
   return {
-    outcome: failed ? 'refund_failed' : 'refund_replayed',
+    outcome:
+      booking.refundStatus === RefundStatus.FAILED ? 'refund_failed' : 'refund_replayed',
     holdReleased,
     ...(booking.capturedRefundAmount != null ? { amount: booking.capturedRefundAmount } : {}),
     refundId: booking.refundId ?? '',
     ...(booking.refundStatus ? { refundStatus: booking.refundStatus } : {}),
-    ...(failed ? { failureReason: 'provider_refund_failed' } : {}),
+    ...(booking.refundStatus === RefundStatus.FAILED
+      ? { failureReason: 'provider_refund_failed' }
+      : {}),
   };
 }

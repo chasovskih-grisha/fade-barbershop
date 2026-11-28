@@ -8,7 +8,7 @@ import { Badge, Button, Card, Skeleton } from '@fade/ui';
 import Link from 'next/link';
 import { useNearestLocations } from '../../hooks/useNearestLocations';
 import GeoLocationBanner from '../../components/GeoLocationBanner';
-import type { LocationDto } from '../types';
+import type { LocationDto, NearestLocationsResponse } from '../types';
 import { BOOKING_OPENS_SOON_TEXT } from '@/lib/booking-availability';
 
 interface Props {
@@ -22,9 +22,11 @@ function formatDistance(km: number): string {
 
 export default function LocationStep({ onSelect }: Props) {
   const { data, loading, error, status, retryGeo, clearGeo, refresh } = useNearestLocations();
+  // Порожній каталог не пропонує вибір: замість заголовка — пояснення відкриття (T-4614e).
+  const hasLocations = (data?.locations.length ?? 0) > 0;
   return (
     <div className="flex flex-col gap-4">
-      <h2 className="font-display text-h4">Оберіть локацію</h2>
+      {hasLocations && <h2 className="font-display text-h4">Оберіть локацію</h2>}
       <GeoLocationBanner
         city={data?.city ?? null}
         sortedByDistance={data?.sortedByDistance ?? false}
@@ -32,16 +34,24 @@ export default function LocationStep({ onSelect }: Props) {
         onRetry={retryGeo}
         onClear={clearGeo}
       />
-      {renderContent(data, loading, error, onSelect, refresh)}
+      {renderContent({ data, loading, error, onSelect, refresh })}
     </div>
   );
 }
 
-function renderContent(
-  { data, loading, error }: { data?: { city?: string; sortedByDistance?: boolean }; loading: boolean; error: boolean },
-  onSelect: (loc: LocationDto) => void,
-  refresh: () => void,
-) {
+function renderContent({
+  data,
+  loading,
+  error,
+  onSelect,
+  refresh,
+}: {
+  data: NearestLocationsResponse | null;
+  loading: boolean;
+  error: boolean;
+  onSelect: (loc: LocationDto) => void;
+  refresh: () => void;
+}) {
   if (loading) {
     return <div className="flex flex-col gap-2" aria-busy={true}>
       <Skeleton className="h-20" /> <Skeleton className="h-20" />
@@ -72,7 +82,18 @@ function renderContent(
   }
   return <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
     {data.locations.map((loc) => (
-      <Card key={loc.id} interactive={true} role="button" tabIndex={0} data-testid={`location-card-${loc.id}`} className="p-4">
+      <Card
+        key={loc.id}
+        interactive={true}
+        data-testid={`location-card-${loc.id}`}
+        className="p-4"
+        onClick={() => onSelect(loc)}
+        onKeyDown={(event) => {
+          if (event.key !== 'Enter' && event.key !== ' ') return;
+          event.preventDefault();
+          onSelect(loc);
+        }}
+      >
         <div className="flex items-start justify-between gap-2">
           <h3 className="font-text text-h4 font-semibold">{loc.name}</h3>
           {loc.distanceKm !== null && <Badge tone="info">{formatDistance(loc.distanceKm)}</Badge>}

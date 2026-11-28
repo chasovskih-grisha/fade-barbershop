@@ -2,6 +2,10 @@
 // застосуванні домену. Сховище in-memory, доки в `prisma/schema.prisma` немає
 // моделей галереї — порт `PortfolioRepository` готовий під Prisma-адаптер.
 import { Module } from '@nestjs/common';
+import { PrismaService } from '../../shared/prisma/prisma.service';
+import { AdminSessionGuard } from '../../identity/infrastructure/admin-session.guard';
+import { PrismaUserRepository } from '../../identity/infrastructure/prisma-adapters';
+import { PrismaSessionRepository } from '../../identity/infrastructure/prisma-session-repository';
 import {
   AdminPortfolioController,
   BarberPortfolioController,
@@ -16,6 +20,13 @@ import {
 @Module({
   controllers: [PublicPortfolioController, BarberPortfolioController, AdminPortfolioController],
   providers: [
+    // Адмінські маршрути захищає shared AdminSessionGuard: Nest резолвить його
+    // в контексті цього модуля, тож його залежності реєструємо локально
+    // (спільного @Global PrismaModule немає — як у ProfileRoutingModule).
+    PrismaService,
+    PrismaSessionRepository,
+    PrismaUserRepository,
+    { provide: AdminSessionGuard, useClass: AdminSessionGuard },
     PortfolioService,
     {
       provide: PORTFOLIO_REPOSITORY,

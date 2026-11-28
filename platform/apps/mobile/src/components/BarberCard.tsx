@@ -11,11 +11,14 @@ import { BarberPortrait } from './BarberPortrait';
 
 export function BarberCard({ barber, onPress }: { barber: BarberDto; onPress: () => void }) {
   const specialties = barber.specialties ?? [];
+  const accessibleName = barber.locationName
+    ? `${barber.name}, ${barber.locationName}`
+    : barber.name;
 
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={barber.name}
+      accessibilityLabel={accessibleName}
       testID={`barber-card-${barber.id}`}
       style={styles.card}
       onPress={onPress}

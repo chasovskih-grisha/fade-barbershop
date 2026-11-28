@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import Image from 'next/image';
 import { Card } from '@fade/ui';
 import type { Location } from '@/lib/api/locations';
@@ -14,11 +15,17 @@ import { LocationBrandImpact } from './LocationBrandImpact';
 import { LocationShare } from './LocationShare';
 
 // T-4831: студія — один план візиту, а не колонка `max-w-3xl`. Порядок
-// регіонів фіксований: герой → дії → години → контакти → (майстри, ціни —
-// коли API їх віддасть) → як дійти → галерея. Герой бере перше фото галереї;
-// без фото жодного плейсхолдера. Кнопка запису тримається на екрані, поки
-// решта гортається, — лише до широкого брейкпойнта.
-export function LocationDetail({ location }: { location: Location }) {
+// регіонів фіксований: герой → дії → години → контакти → (майстри, ціни) →
+// як дійти → галерея. Герой бере перше фото галереї; без фото жодного
+// плейсхолдера. Кнопка запису тримається на екрані, поки решта гортається.
+export function LocationDetail({
+  location,
+  barbers = null,
+}: {
+  location: Location;
+  /** Регіон майстрів (T-4836a) — рендерить сторінка, щоб лишити цей компонент синхронним. */
+  barbers?: ReactNode;
+}) {
   const mapUrl = `https://www.openstreetmap.org/?mlat=${location.lat}&mlon=${location.lng}#map=17/${location.lat}/${location.lng}`;
   const cover = [...location.photos].sort((a, b) => a.sortOrder - b.sortOrder)[0];
   const city = location.addressParts?.city?.trim();
@@ -83,6 +90,8 @@ export function LocationDetail({ location }: { location: Location }) {
         </Card>
         <LocationChairLine chairs={location.chairs} />
       </div>
+
+      {barbers}
 
       <div data-section="directions">
         <LocationDirections address={location.address} lat={location.lat} lng={location.lng} />

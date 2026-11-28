@@ -44,7 +44,7 @@ export class ClientAppointmentsController {
     @Body() dto: ClientCommandDto,
     @Req() req: Request
   ): Promise<{ status: string }> {
-    return this.exec(async () => {
+    return this.run(async () => {
       const when = rescheduleWhen(dto);
       const actorId = await requireOwnAppointment(this.prisma, req, id);
       await this.rescheduleUseCase.handle({
@@ -53,7 +53,6 @@ export class ClientAppointmentsController {
         actorRole: 'client',
         ...when,
       });
-      return { status: 'ok' };
     });
   }
 
@@ -64,7 +63,7 @@ export class ClientAppointmentsController {
     @Body() dto: ClientCommandDto,
     @Req() req: Request
   ): Promise<{ status: string }> {
-    return this.exec(async () => {
+    return this.run(async () => {
       const actorId = await requireOwnAppointment(this.prisma, req, id);
       await this.referenceUseCase.handle({
         appointmentId: id,
@@ -73,16 +72,15 @@ export class ClientAppointmentsController {
         ...(dto.referenceId === undefined ? {} : { referenceId: dto.referenceId }),
         ...(dto.comment === undefined ? {} : { comment: dto.comment }),
       });
-      return { status: 'ok' };
     });
   }
 
-  private async exec<T>(action: () => Promise<T>): Promise<T> {
+  private async run(action: () => Promise<void>): Promise<{ status: string }> {
     try {
-      return await action();
+      await action();
+      return { status: 'ok' };
     } catch (error) {
       appointmentHttpError(error);
-      throw error;
     }
   }
 }

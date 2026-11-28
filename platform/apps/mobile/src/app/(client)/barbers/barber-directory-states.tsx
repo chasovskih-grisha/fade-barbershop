@@ -61,6 +61,15 @@ export function BarberDirectoryError({ onRetry }: { onRetry: () => void }) {
   );
 }
 
+/** T-4857b: промах пошуку за імʼям — не той самий стан, що порожня студія. */
+export function BarberDirectoryNoMatch({ query }: { query: string }) {
+  return (
+    <Text style={styles.cardMuted} testID="no-barber-match">
+      Нікого не знайдено за запитом «{query.trim()}»
+    </Text>
+  );
+}
+
 export function BarberDirectoryEmpty() {
   return (
     <Text style={styles.cardMuted} testID="no-barbers">

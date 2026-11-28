@@ -22,12 +22,19 @@ describe('FeedbackWindowService: вікно (T-150)', () => {
     service.open({ appointmentId: APPOINTMENT, clientId: CLIENT, completedAt: COMPLETED });
 
   it('відкриває вікно на 30 днів', async () => {
-    const { created, window } = await opened();
+    // `daysRemaining` рахується від поточного моменту, тож час фіксуємо на
+    // моменті завершення візиту — інакше тест гниє з кожним днем.
+    jest.useFakeTimers().setSystemTime(COMPLETED);
+    try {
+      const { created, window } = await opened();
 
-    expect(created).toBe(true);
-    expect(window.windowEndsAt).toBe(windowEndsAtFor(COMPLETED).toISOString());
-    expect(window.status).toBe('open');
-    expect(window.daysRemaining).toBe(30);
+      expect(created).toBe(true);
+      expect(window.windowEndsAt).toBe(windowEndsAtFor(COMPLETED).toISOString());
+      expect(window.status).toBe('open');
+      expect(window.daysRemaining).toBe(30);
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
   it('повторна доставка AppointmentCompleted не створює друге вікно', async () => {

@@ -72,12 +72,20 @@ describe('PaymentModule → AdminBarberUnavailabilityController (T-4616b)', () =
     const settled = refund.mock.calls.map(([bookingId]) => bookingId);
     expect(settled).toEqual(['booking-1', 'booking-2']);
     expect(settled).not.toContain('conflict-1');
+    const settlement = (bookingId: string) => ({
+      outcome: 'refund_initiated',
+      holdReleased: true,
+      amount: 300,
+      refundId: `refund_${bookingId}`,
+      refundStatus: 'completed',
+    });
     expect(response.outcomes).toEqual([
       {
         conflictId: 'conflict-1',
         status: 'resolved',
         changed: true,
         cancelledBookingIds: ['booking-1', 'booking-2'],
+        settlements: [settlement('booking-1'), settlement('booking-2')],
       },
     ]);
   });

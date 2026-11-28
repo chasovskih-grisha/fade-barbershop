@@ -1,6 +1,6 @@
 # T-043 · Haircut Reference + Appointment Comment
 
-- **Stage**: M1 (phase 4) · **Tags**: frontend · **Complexity**: middle · **Depends on**: T-041
+- **Stage**: M1 (phase 4) · **Tags**: frontend, backend · **Complexity**: middle · **Depends on**: T-041
 - **StoryPoints**: 5
 
 ## What
@@ -24,7 +24,7 @@ Source of trust and exact client expectations; phase 4 gate.
 - [x] Reference photo thumbnail in "My Visits" (REF-WEB-03) — closed 2026-10-02: read-model returns `referenceId` instead of empty `referenceUrl`, client fetches short-lived signed URL via separate request (`useReferencePhotoUrl`)
 - [x] Barber sees reference in visit card (REF-BARBER) — closed 2026-10-05: `GET admin/reference-photos/:id` + `BookingReferenceCard` in admin visit card (see "Current slice (2026-10-05)"). Day calendar remains with "has reference" marker without photo (REF-BARBER-03 partial), "processed" — out of v1.
 - [x] "My Visits" UI on mobile (REF-MOB-02) — closed 2026-10-09, see "Current slice (2026-10-09)"
-- [ ] Subscriber `scheduling.appointment.reference_changed` is idempotent (T-061 pattern)
+- [x] Subscriber `scheduling.appointment.reference_changed` is idempotent (T-061 pattern) — closed 2026-11-28: the `crm` visit projection folds the event into a reference snapshot (see "Current slice (2026-11-28)")
 
 ## Current slice (2026-09-26, backend)
 
@@ -95,6 +95,31 @@ Coverage: web **90/90** (21 suite), api unit **796/796**. Live: OTP via Mailpit 
 - **LOC/complexity (ADR 0019).** Card exceeded 100 lines → styles in `list-item-styles.ts`; form had complexity 16 → extracted `reference-edit-fields` (comment / photo / checkbox) and `reference-edit-actions` (buttons) with their own styles.
 - **Coverage.** mobile **38/38** (7 suite): API — `appointments-reference.test.ts` (5) and `uploadReferencePhoto` in `reference-photo.test.ts` (3); components — `reference-thumbnail.test.tsx` (7: availability and button lock, thumbnail via signed URL, fallback "Photo unavailable", empty block, form only for open visit), `reference-edit.test.tsx` (6: comment change/clear, 500 limit, photo removal, 409 display) and `page.test.tsx` (3: end-to-end from screen — save → refetch, `confirmed` → view only, 409 in card). Typecheck and eslint clean.
 - **Remaining open:** reschedule and cancel visit from mobile card (routes in API already exist) and idempotent event subscriber (T-061).
+
+## Current slice (2026-11-28, reference in visit history — the last Done item)
+
+`grep -rn reference_changed apps/api/src` found no subscriber: the event reached the admin
+change log (outbox read) and the live-refresh allowlist, but the `crm` visit projection
+(`T-061` pattern) dropped it, so a visit's history never carried the reference.
+
+- **Fold, not a new aggregate.** `crm/domain/visit-reference.ts` applies
+  `scheduling.appointment.reference_changed` to the existing `Visit` fact: status untouched,
+  `referenceId`/`comment` snapshotted, `occurredAt` advanced. A reference event with no fact
+  yet creates nothing — the visit appears with `booked`, not with a stray reference row.
+- **Explicit key = change, empty = clear.** `haircutReferenceId`/`comment` are read only when
+  the key is present in the payload (`''` clears the field, an absent key keeps the previous
+  value) — same contract the editing UI relies on (REF-WEB-04). Without this, clearing a
+  reference would leave the old snapshot in history.
+- **Idempotent by construction.** The projection keeps its `appointmentId` upsert plus the
+  `occurredAt` guard, so redelivery of the same event writes the same fact and an older
+  redelivery does not regress a newer one (ADR 0009).
+- **Persistence.** Nullable `Visit.referenceId`/`Visit.comment` (migration
+  `20261230000000_visit_reference` + `rollback.sql`); existing rows stay valid, no backfill.
+- **Coverage.** `visit-reference.spec.ts` (4: snapshot, clear/keep, redelivery, foreign type),
+  `visit.spec.ts` updated (reference is a projection event but never creates a fact),
+  `record-visit.spec.ts` +1 (redelivery keeps one fact with the snapshot).
+- **Still open elsewhere, not this task.** Wiring the projection to the outbox relay is
+  `T-061`'s "history collected from events"; this task owns the event's fold and idempotency.
 
 ## Risks
 

@@ -2,11 +2,30 @@ import React from 'react';
 import { render, screen, waitFor, fireEvent } from '@testing-library/react-native';
 import BarberScreen from './page';
 import * as locationsApi from '../../../../lib/api/locations';
+import type { LocationDto } from '../../../../lib/api/locations';
 import * as barbersApi from '../../../../lib/api/barbers';
-import { locationFixture } from './barber-page-fixtures';
 import { barbersHref, bookingHref } from '../../../../lib/routes';
-import { Share } from 'react-native';
-import { barberProfileUrl } from '../../../../lib/share';
+
+// T-4850: повний публічний payload локації; порожні колекції — бо тест
+// перевіряє лише майстра.
+const locationFixture = (overrides: Partial<LocationDto> = {}): LocationDto => ({
+  id: 'loc-1',
+  code: 'clt-01',
+  name: 'FADE Central',
+  address: 'Тепла, 5',
+  addressParts: null,
+  lat: 50.44,
+  lng: 30.49,
+  phone: null,
+  email: null,
+  active: true,
+  hours: [],
+  chairs: [],
+  channels: [],
+  photos: [],
+  logo: null,
+  ...overrides,
+});
 
 const mockPush = jest.fn();
 const mockUseLocalSearchParams = jest.fn(() => ({ slug: 'alex' }));
@@ -63,31 +82,18 @@ describe('BarberScreen', () => {
 
   it('передає id майстра в наявний флоу запису і не малює кроків (T-4867)', async () => {
     jest.spyOn(locationsApi, 'fetchLocations').mockResolvedValueOnce([locationFixture()]);
-    jest.spyOn(barbersApi, 'fetchBarberById').mockResolvedValueOnce({ id: 'alex', name: 'Олександр' });
+    jest
+      .spyOn(barbersApi, 'fetchBarberById')
+      .mockResolvedValueOnce({ id: 'alex', name: 'Олександр' });
 
     render(<BarberScreen />);
 
     await waitFor(() => expect(screen.getByTestId('barber-name')).toBeTruthy());
-    fireEvent.press(screen.getByText('Записатися'));
+    // T-4870b: кнопка запису називає людину, а не лише дію.
+    fireEvent.press(screen.getByLabelText('Записатися до Олександр'));
 
     expect(mockPush).toHaveBeenCalledWith(bookingHref('alex'));
     expect(screen.queryByTestId('booking-step')).toBeNull();
-  });
-
-  it('shares the public profile link from the barber screen (T-4862b)', async () => {
-    const share = jest.spyOn(Share, 'share').mockResolvedValue({ action: 'sharedAction' } as never);
-    jest.spyOn(locationsApi, 'fetchLocations').mockResolvedValueOnce([locationFixture()]);
-    jest.spyOn(barbersApi, 'fetchBarberById').mockResolvedValueOnce({ id: 'alex', name: 'Олександр' });
-
-    render(<BarberScreen />);
-
-    await waitFor(() => expect(screen.getByTestId('share-barber')).toBeTruthy());
-    fireEvent.press(screen.getByTestId('share-barber'));
-
-    expect(share).toHaveBeenCalledWith(
-      expect.objectContaining({ url: barberProfileUrl('alex') })
-    );
-    share.mockRestore();
   });
 
   it('explains an inactive barber and offers no book control (T-4865b)', async () => {

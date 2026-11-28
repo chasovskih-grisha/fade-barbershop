@@ -64,6 +64,37 @@ describe('проєкція історії візитів (T-061)', () => {
     expect([...visits.store.values()][0]?.status).toBe('confirmed');
   });
 
+  it('повторна доставка reference_changed не дублює факт і не регресує статус (T-043)', async () => {
+    const visits = new InMemoryVisits();
+    const handler = new RecordVisitHandler({
+      visits,
+      clients: { clientIdOf: async () => 'client-1' },
+    });
+    await handler.handle({
+      event: {
+        type: 'scheduling.appointment.booked',
+        occurredAt: at('2026-11-02T09:00:00Z'),
+        payload: { appointmentId: 'apt-1' },
+      },
+    });
+    const reference = {
+      type: 'scheduling.appointment.reference_changed',
+      occurredAt: at('2026-11-02T09:10:00Z'),
+      payload: { appointmentId: 'apt-1', haircutReferenceId: 'photo-1', comment: 'боки' },
+    };
+
+    await handler.handle({ event: reference });
+    const again = await handler.handle({ event: reference });
+
+    expect(again.recorded).toBe(true);
+    expect(visits.store.size).toBe(1);
+    expect(visits.store.get('apt-1')).toMatchObject({
+      status: 'booked',
+      referenceId: 'photo-1',
+      comment: 'боки',
+    });
+  });
+
   it('візит без профілю (анонімний walk-in) проєкцію не створює', async () => {
     const visits = new InMemoryVisits();
     const handler = new RecordVisitHandler({

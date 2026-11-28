@@ -42,3 +42,26 @@ describe('BarberCard (T-4851b)', () => {
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 });
+
+// T-4870b: імʼя картки називає людину, і студію, коли вона показана.
+describe('BarberCard accessible name (T-4870b)', () => {
+  it('names the person alone when no studio is shown', () => {
+    const { getByLabelText } = render(
+      <BarberCard barber={{ id: 'alex', name: 'Олександр' }} onPress={jest.fn()} />
+    );
+
+    expect(getByLabelText('Олександр')).toBeTruthy();
+  });
+
+  it('names the person and the studio when the studio is shown', () => {
+    const { getByLabelText, getByText } = render(
+      <BarberCard
+        barber={{ id: 'alex', name: 'Олександр', locationName: 'Fade Поділ' }}
+        onPress={jest.fn()}
+      />
+    );
+
+    expect(getByLabelText('Олександр, Fade Поділ')).toBeTruthy();
+    expect(getByText('Олександр')).toBeTruthy();
+  });
+});

@@ -6,6 +6,7 @@ import { styles } from '../../index.styles';
 import { barberHref, homeHref } from '../../../lib/routes';
 import { BarberDirectoryError, BarberDirectorySkeleton } from './barber-directory-states';
 import { BarberStudioGroups } from './barber-studio-groups';
+import { BarberNameField } from './barber-name-field';
 
 export default function BarbersDirectoryScreen() {
   const router = useRouter();
@@ -15,6 +16,8 @@ export default function BarbersDirectoryScreen() {
   // T-4868: повтор — це новий прогін того самого завантаження, а не вихід на
   // головну: збій мережі не має відбирати в гостя довідник.
   const [attempt, setAttempt] = useState(0);
+  // T-4857b: поле звужує картки, а не викидає гостя з довідника.
+  const [query, setQuery] = useState('');
 
   useEffect(() => {
     let mounted = true;
@@ -77,7 +80,12 @@ export default function BarbersDirectoryScreen() {
       </Text>
       <Text style={styles.heroSub}>Оберіть барбера для запису</Text>
 
-      <BarberStudioGroups studios={studios} onOpen={(id) => router.push(barberHref(id))} />
+      <BarberNameField value={query} onChange={setQuery} />
+      <BarberStudioGroups
+        studios={studios}
+        query={query}
+        onOpen={(id) => router.push(barberHref(id))}
+      />
     </ScrollView>
   );
 }

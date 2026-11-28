@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import { AlertBanner, Button, Field } from '@fade/ui';
 import type { ExtendedAppointment } from '@/lib/api/appointments';
-import { rescheduleSlot } from './visit-time';
+import { VisitPin } from './VisitPin';
+import { rescheduleSlot, shiftEnd } from './visit-time';
 
 const fieldClass =
   'h-11 rounded-input border border-border bg-surface-base px-3 font-text text-body text-fg focus:outline-none focus:ring-1 focus:ring-fg';
@@ -24,6 +25,11 @@ export function RescheduleForm({
   const [date, setDate] = useState(visit.date);
   const [start, setStart] = useState(visit.startTime);
   const [localError, setLocalError] = useState<string | null>(null);
+  const slot = visit.endTime ? rescheduleSlot(visit, date, start) : null;
+  const moved =
+    slot && (date !== visit.date || start !== visit.startTime)
+      ? { date, start, end: shiftEnd(visit.startTime, visit.endTime, start) }
+      : null;
 
   const submit = () => {
     if (!visit.endTime) {
@@ -40,10 +46,9 @@ export function RescheduleForm({
 
   return (
     <div className="flex flex-col gap-4">
+      <VisitPin visit={visit} newTime={moved} />
       <p className="text-body text-fg-secondary">
-        Оберіть новий час для послуги <strong className="text-fg">{visit.serviceName}</strong> у
-        майстра <strong className="text-fg">{visit.barberName}</strong>. Тривалість візиту
-        зберігається автоматично.
+        Оберіть новий час. Тривалість візиту зберігається автоматично.
       </p>
       <div className="flex flex-col gap-3">
         <Field id="reschedule-date" label="Дата">

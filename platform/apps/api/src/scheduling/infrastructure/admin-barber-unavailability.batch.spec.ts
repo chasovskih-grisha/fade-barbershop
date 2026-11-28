@@ -47,12 +47,20 @@ describe('AdminBarberUnavailabilityController: batch resolve (T-4616b)', () => {
       'booking-2',
     ]);
     expect(settle).not.toHaveBeenCalledWith({ appointmentId: 'conflict-1' });
+    const settlement = (appointmentId: string) => ({
+      outcome: 'refund_initiated',
+      holdReleased: true,
+      amount: 210,
+      refundId: `barber_unavailable_${appointmentId}`,
+      refundStatus: 'completed',
+    });
     expect(response.outcomes).toEqual([
       {
         conflictId: 'conflict-1',
         status: 'resolved',
         changed: true,
         cancelledBookingIds: ['booking-1', 'booking-2'],
+        settlements: [settlement('booking-1'), settlement('booking-2')],
       },
     ]);
   });

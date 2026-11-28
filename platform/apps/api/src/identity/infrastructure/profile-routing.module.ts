@@ -18,6 +18,7 @@ import { OtpSenderFactory } from './otp-sender.factory';
 import { SystemClock } from './system-clock';
 import { UuidIdGenerator } from './uuid-id-generator';
 import { AdminSessionGuard } from './admin-session.guard';
+import { ClientSessionGuard } from './client-session.guard';
 import { identityOtpProviders } from './identity-otp.providers';
 import { identityBarberProviders } from './identity-barber.providers';
 import { identityAccountProviders } from './identity-account.providers';
@@ -50,6 +51,7 @@ import { PrismaUnitOfWork } from '../../shared/prisma/prisma-context';
     ...identityAccountProviders,
     ...identitySessionProviders,
     { provide: AdminSessionGuard, useClass: AdminSessionGuard },
+    { provide: ClientSessionGuard, useClass: ClientSessionGuard },
     PrismaClientProfileRepository,
   ],
   exports: [PrismaService, PrismaClientProfileRepository, CrmClientProfilesAdapter],

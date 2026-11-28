@@ -41,6 +41,8 @@ export function rescheduleSlot(
   start: string
 ): { date: string; start: string; end: string } | null {
   const end = shiftEnd(current.startTime, current.endTime, start);
+  // Порожнє поле або кінець за північ — не слот, а не виняток у рендері.
+  if (!/^\d{2}:\d{2}$/.test(start) || minutes(end) >= 24 * 60) return null;
   const startUtc = kyivWallToUtc(date, start);
   const endUtc = kyivWallToUtc(date, end);
   if (startUtc.date !== endUtc.date) return null;

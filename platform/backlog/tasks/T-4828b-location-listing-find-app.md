@@ -18,9 +18,9 @@ The home list will grow past one city, and the rows are not searchable.
 
 ## Done
 
-- [ ] The filter narrows location cards and leaves the services block alone
-- [ ] No match is a sentence, not an empty screen
-- [ ] A test covers a hit, a miss, and a cleared query
+- [x] The filter narrows location cards and leaves the services block alone
+- [x] No match is a sentence, not an empty screen
+- [x] A test covers a hit, a miss, and a cleared query
 
 ## Risks
 

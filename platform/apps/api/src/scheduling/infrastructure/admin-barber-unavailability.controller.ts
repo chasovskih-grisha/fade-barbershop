@@ -134,7 +134,18 @@ export class AdminBarberUnavailabilityController {
     // скасовується разом, але відмова повернення по одній нозі не відкочує інші.
     for (const outcome of outcomes) {
       if (outcome.status === 'resolved' && outcome.cancelledBookingIds?.length) {
-        await this.settleCancelled(outcome.cancelledBookingIds);
+        try {
+          const settlements = await this.settleCancelled(outcome.cancelledBookingIds);
+          outcome.settlements = settlements;
+        } catch (error) {
+          // Якщо settlement зібраний виклик пішов частинково — доповнимо те, що вдалося.
+          outcome.settlements = outcome.cancelledBookingIds.map((id) => ({
+            outcome: 'refund_failed',
+            holdReleased: false,
+            failureReason: error instanceof Error ? error.message : String(error),
+            appointmentId: id,
+          }));
+        }
       }
     }
     return { outcomes };
@@ -146,8 +157,10 @@ export class AdminBarberUnavailabilityController {
     return { ...result, settlements: await this.settleCancelled(result.cancelledBookingIds) };
   }
 
-  /** Кожна нога — окремо: візити вже скасовані й закомічені, тож збій
-   * settlement по одному не може лишити решту без відповіді (500 на всі). */
+  /**
+   * Кожна нога — окремо: візити вже скасовані й закомічені, тож збій
+   * settlement по одному не може лишити решту без відповіді (500 на всі).
+   */
   private async settleCancelled(appointmentIds: string[]): Promise<BarberCancelSettlementResult[]> {
     const settlements: BarberCancelSettlementResult[] = [];
     for (const appointmentId of appointmentIds) {

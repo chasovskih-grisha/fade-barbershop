@@ -5,6 +5,7 @@ import { fetchLocations } from './locations';
 export interface StudioRoster {
   code: string;
   name: string;
+  city: string | null;
   barbers: BarberDto[];
 }
 
@@ -24,6 +25,7 @@ export async function fetchBarbersByStudio(): Promise<StudioRoster[]> {
     .map((location, index) => ({
       code: location.code,
       name: location.name,
+      city: location.addressParts?.city ?? null,
       barbers: listedBarbers(replies[index] ?? []).filter((barber) => {
         if (seen.has(barber.id)) return false;
         seen.add(barber.id);
@@ -31,4 +33,13 @@ export async function fetchBarbersByStudio(): Promise<StudioRoster[]> {
       }),
     }))
     .filter((roster) => roster.barbers.length > 0);
+}
+
+/**
+ * Студії, де працює майстер (T-4861b): призначення вже знає довідник, тож
+ * профіль фільтрує його, а не вигадує другу модель локацій.
+ */
+export async function fetchStudiosOfBarber(barberId: string): Promise<StudioRoster[]> {
+  const rosters = await fetchBarbersByStudio();
+  return rosters.filter((roster) => roster.barbers.some((barber) => barber.id === barberId));
 }

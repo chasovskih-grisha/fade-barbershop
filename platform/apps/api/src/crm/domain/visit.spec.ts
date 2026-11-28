@@ -83,14 +83,14 @@ describe('read-model візиту (Visit)', () => {
     expect(redelivered?.occurredAt).toEqual(at('2026-11-02T10:30:00Z'));
   });
 
-  it('подія без зміни статусу (референс) не створює факт', () => {
+  it('подія референсу не створює факт без візиту, але є подією проєкції', () => {
     const result = applyVisitEvent(
       null,
       event('scheduling.appointment.reference_changed', '2026-11-02T09:00:00Z'),
       'client-1'
     );
     expect(result).toBeNull();
-    expect(isVisitEvent('scheduling.appointment.reference_changed')).toBe(false);
+    expect(isVisitEvent('scheduling.appointment.reference_changed')).toBe(true);
     expect(isVisitEvent('scheduling.appointment.booked')).toBe(true);
   });
 });

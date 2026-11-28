@@ -11,6 +11,8 @@ export interface PrVisit {
   status: string;
   start: string | null;
   end: string | null;
+  referenceId: string | null;
+  comment: string | null;
   occurredAt: Date;
 }
 
@@ -23,6 +25,8 @@ export function toDomainVisit(row: PrVisit): Visit {
     status: row.status as VisitStatus,
     start: row.start,
     end: row.end,
+    referenceId: row.referenceId,
+    comment: row.comment,
     occurredAt: row.occurredAt,
   };
 }
@@ -36,6 +40,8 @@ export function toPrismaVisit(visit: Visit): Prisma.VisitUncheckedCreateInput {
     status: visit.status,
     start: visit.start,
     end: visit.end,
+    referenceId: visit.referenceId,
+    comment: visit.comment,
     occurredAt: visit.occurredAt,
   };
 }

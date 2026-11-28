@@ -7,6 +7,7 @@ import { AlertBanner, Button, Checkbox } from '@fade/ui';
 import type { ExtendedAppointment } from '@/lib/api/appointments';
 import { UploadReferencePanel } from '../../booking/steps/UploadReferencePanel';
 import { useReferenceEditor, COMMENT_MAX, type ReferenceEdit } from './useReferenceEditor';
+import { VisitPin } from './VisitPin';
 
 export function ReferenceEditForm({
   visit,
@@ -26,6 +27,7 @@ export function ReferenceEditForm({
 
   return (
     <div className="flex flex-col gap-4">
+      <VisitPin visit={visit} />
       <p className="text-body-s text-fg-secondary">
         Зміни можливі, поки майстер не підтвердив запис. Після підтвердження — лише перегляд.
       </p>

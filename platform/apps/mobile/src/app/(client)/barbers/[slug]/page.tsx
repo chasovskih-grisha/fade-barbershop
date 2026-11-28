@@ -1,57 +1,27 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { ScrollView, Text, View, Pressable } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { fetchLocations } from '../../../../lib/api/locations';
-import { fetchBarberById, BarberDto } from '../../../../lib/api/barbers';
 import { BarberPortrait } from '../../../../components/BarberPortrait';
-import { BarberInactiveState, BarberLoadingState, BarberNotFoundState } from './barber-screen-states';
+import {
+  BarberInactiveState,
+  BarberLoadingState,
+  BarberNotFoundState,
+} from './barber-screen-states';
+import { BarberStudios } from './barber-studios';
+import { useBarberScreen } from './use-barber-screen';
 import { styles } from '../../../index.styles';
-import { barbersHref, bookingHref } from '../../../../lib/routes';
+import { barbersHref, bookingHref, locationHref } from '../../../../lib/routes';
 import { shareBarberProfile } from '../../../../lib/share';
 
 export default function BarberScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
   const router = useRouter();
-  const [barber, setBarber] = useState<BarberDto | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-
-  useEffect(() => {
-    let mounted = true;
-    fetchLocations()
-      .then(async (locs) => {
-        if (!mounted) return;
-        const activeLoc = locs.find((l) => l.active) || locs[0];
-        if (!activeLoc) {
-          if (mounted) setError(true);
-          return;
-        }
-        const found = await fetchBarberById(activeLoc.id, slug || '');
-        if (!mounted) return;
-        if (found) {
-          setBarber(found);
-        } else {
-          setError(true);
-        }
-      })
-      .catch(() => {
-        if (!mounted) return;
-        setError(true);
-      })
-      .finally(() => {
-        if (mounted) setLoading(false);
-      });
-    return () => {
-      mounted = false;
-    };
-  }, [slug]);
+  const { barber, studios, loading, error } = useBarberScreen(slug || '');
 
   if (loading) return <BarberLoadingState />;
 
   if (error || !barber) {
-    return (
-      <BarberNotFoundState slug={slug || ''} onBack={() => router.push(barbersHref())} />
-    );
+    return <BarberNotFoundState slug={slug || ''} onBack={() => router.push(barbersHref())} />;
   }
 
   if (barber.active === false) {
@@ -81,13 +51,14 @@ export default function BarberScreen() {
         </Text>
       ) : null}
 
+      <BarberStudios studios={studios} onOpen={(code) => router.push(locationHref(code))} />
+
       <View style={{ marginTop: 24, gap: 12 }}>
         <Pressable
           accessibilityRole="button"
+          accessibilityLabel={`Записатися до ${barber.name}`}
           style={styles.cta}
-          onPress={() =>
-            router.push(bookingHref(barber.id))
-          }
+          onPress={() => router.push(bookingHref(barber.id))}
         >
           <Text style={styles.ctaLabel}>Записатися</Text>
         </Pressable>

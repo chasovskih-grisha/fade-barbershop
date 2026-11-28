@@ -53,6 +53,18 @@ describe('buildRssFeed', () => {
     expect(xml).toContain('<lastBuildDate>Mon, 21 Sep 2026 09:00:00 GMT</lastBuildDate>');
   });
 
+  it('стаття без блоків віддає в описі текст із HTML-тіла', () => {
+    const legacy = {
+      ...rssArticle,
+      body: '<p>Гарячі   компреси</p><p>та бритва.</p>',
+      blocks: [],
+    };
+
+    const xml = buildRssFeed([legacy], 'https://fade.com.ua');
+
+    expect(xml).toContain('<description>Гарячі компреси та бритва.</description>');
+  });
+
   it('порожній список дає валідний канал без item', () => {
     const xml = buildRssFeed([], 'https://fade.com.ua');
     expect(xml).toContain('<rss version="2.0">');

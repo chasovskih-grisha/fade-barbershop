@@ -36,6 +36,15 @@ export function blocksToHtml(blocks: ArticleBlock[] | undefined): string {
   return (blocks ?? []).map(blockToHtml).join('');
 }
 
+/** Текст статті без розмітки: старі записи зберігають тіло як HTML, тож у
+ * `<description>` воно йде очищеним, а не тегами (T-2300c). */
+export function bodyToText(body: string | undefined): string {
+  return (body ?? '')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 function itemXml(article: Article, base: string): string {
   const link = `${base}/blog/${article.slug}`;
   const parts = [
@@ -45,7 +54,8 @@ function itemXml(article: Article, base: string): string {
     article.publishedAt ? `<pubDate>${new Date(article.publishedAt).toUTCString()}</pubDate>` : '',
     // Контракт обіцяє blocks, але старіший API їх не віддає: стрічка лишається
     // валідною, а не падає на побудові (T-2300c, принцип «деградація, не 500»).
-    `<description>${escapeXml(blocksToHtml(article.blocks ?? []))}</description>`,
+    // Стаття без блоків (HTML-тіло legacy-запису) віддає текст із `body`.
+    `<description>${escapeXml(blocksToHtml(article.blocks ?? []) || bodyToText(article.body))}</description>`,
     ...(article.tags ?? []).map((tag) => `<category>${escapeXml(tag)}</category>`),
   ];
   return `<item>${parts.filter(Boolean).join('')}</item>`;

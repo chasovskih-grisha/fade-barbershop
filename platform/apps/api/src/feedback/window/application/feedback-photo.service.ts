@@ -19,7 +19,9 @@ import {
 } from '../domain/feedback-window';
 import { FEEDBACK_WINDOWS, type FeedbackWindowRepository } from './ports';
 import { FEEDBACK_PHOTOS, type FeedbackPhotoStorage } from './photo-port';
-import type { FeedbackWindowService } from './feedback-window.service';
+// Value-імпорт обов'язковий: клас інжектиться в конструктор і потрібен
+// emitDecoratorMetadata у рантаймі (import type стирав би посилання → DI undefined).
+import { FeedbackWindowService } from './feedback-window.service';
 
 export type AddPhotoInput = {
   appointmentId: string;

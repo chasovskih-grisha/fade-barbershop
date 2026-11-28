@@ -1,4 +1,4 @@
-import { fetchBarbersByStudio } from './studio-roster';
+import { fetchBarbersByStudio, fetchStudiosOfBarber } from './studio-roster';
 import { fetchBarbers } from './barbers';
 import { fetchLocations } from './locations';
 
@@ -62,5 +62,31 @@ describe('fetchBarbersByStudio (T-4852b)', () => {
 
     expect(fetchBarbers).toHaveBeenCalledTimes(1);
     expect(result.map((studio) => studio.name)).toEqual(['Fade Lviv']);
+  });
+});
+
+describe('fetchStudiosOfBarber (T-4861b)', () => {
+  beforeEach(() => jest.clearAllMocks());
+
+  it('returns only the studios whose roster holds the person', async () => {
+    (fetchLocations as jest.Mock).mockResolvedValueOnce([
+      { ...location('loc-kyiv', 'Fade Kyiv'), addressParts: { city: 'Київ' } },
+      location('loc-lviv', 'Fade Lviv'),
+    ]);
+    (fetchBarbers as jest.Mock)
+      .mockResolvedValueOnce([barber('b1', 'Тарас')])
+      .mockResolvedValueOnce([barber('b2', 'Іван')]);
+
+    const studios = await fetchStudiosOfBarber('b1');
+
+    expect(studios.map((studio) => studio.code)).toEqual(['LOC-KYIV']);
+    expect(studios[0]?.city).toBe('Київ');
+  });
+
+  it('returns nothing for a person with no assignment', async () => {
+    (fetchLocations as jest.Mock).mockResolvedValueOnce([location('loc-kyiv', 'Fade Kyiv')]);
+    (fetchBarbers as jest.Mock).mockResolvedValueOnce([barber('b1', 'Тарас')]);
+
+    expect(await fetchStudiosOfBarber('b9')).toEqual([]);
   });
 });

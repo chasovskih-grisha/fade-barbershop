@@ -34,6 +34,7 @@ import { VerifyOtpController } from './verify-otp.controller';
 import { LogoutController } from './logout.controller';
 import { AdminBarbersController } from './admin-barbers.controller';
 import { AdminSessionGuard } from './admin-session.guard';
+import { ClientSessionGuard } from './client-session.guard';
 import { identityOtpProviders } from './identity-otp.providers';
 import { identityBarberProviders } from './identity-barber.providers';
 import { identityAccountProviders } from './identity-account.providers';
@@ -88,6 +89,8 @@ import { CrmModule } from '../../crm/crm.module';
     ...identitySessionProviders,
     ...identityChangePhoneProviders,
     ...identityAdminOtpProviders,
+    // Гвардієм користуються контролери клієнтських сесій: резолвимо його тут.
+    { provide: ClientSessionGuard, useClass: ClientSessionGuard },
     { provide: APP_GUARD, useClass: AdminSessionGuard },
   ],
   exports: [

@@ -18,11 +18,11 @@ The website is the page whose description already mentions the barbers.
 
 ## Done
 
-- [ ] Only barbers returned for this `locationId` render
-- [ ] Each row links to `/barbers/{slug}`
-- [ ] A missing photo uses initials, not a broken image
-- [ ] An empty assignment list omits the heading
-- [ ] A test covers one barber, a missing photo, and an empty list
+- [x] Only barbers returned for this `locationId` render
+- [x] Each row links to `/barbers/{slug}`
+- [x] A missing photo uses initials, not a broken image
+- [x] An empty assignment list omits the heading
+- [x] A test covers one barber, a missing photo, and an empty list
 
 ## Risks
 

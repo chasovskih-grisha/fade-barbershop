@@ -4,6 +4,7 @@ import { getLocationByCode, type Location } from '@/lib/api/locations';
 import { pageMetadata } from '@/lib/metadata';
 import { ErrorState } from '@/app/components/states/ErrorState';
 import { LocationDetail } from './LocationDetail';
+import { LocationBarbers } from './LocationBarbers';
 import { LocationInactive } from './LocationInactive';
 
 // T-4821a: місто в structured data — це `addressParts.city`, а не «Київ» за
@@ -95,7 +96,7 @@ export default async function LocationDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <LocationDetail location={location} />
+      <LocationDetail location={location} barbers={<LocationBarbers locationId={location.id} />} />
     </>
   );
 }

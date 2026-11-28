@@ -3,6 +3,7 @@
 // слота/крісла, що й звичайний RescheduleAppointment (через нього ж), а cancel
 // іде через життєвий цикл Appointment. Конфлікт закривається в тій самій
 // транзакції, що й зміна візиту; повторний виклик для closed — no-op.
+import { BarberCancelSettlementResult } from "../../payment/application/barber-cancel-settlement.use-case";
 import { BARBER_UNAVAILABLE_CANCEL_REASON } from '@fade/contracts';
 import { barbersForService } from '../domain/barber-service-matrix';
 import { InvalidSlotError } from '../domain/slot-validator';
@@ -57,6 +58,7 @@ export interface ResolveShiftConflictResult {
    * живуть у домені календаря.
    */
   cancelledBookingIds?: string[];
+  settlements?: BarberCancelSettlementResult[];
 }
 
 export type ResolveManyOutcome =
@@ -66,6 +68,7 @@ export type ResolveManyOutcome =
       changed: boolean;
       /** T-4616b: візити, скасовані цим рішенням — за ними йде settlement. */
       cancelledBookingIds?: string[];
+  settlements?: BarberCancelSettlementResult[];
     }
   | { conflictId: string; status: 'failed'; error: string };
 

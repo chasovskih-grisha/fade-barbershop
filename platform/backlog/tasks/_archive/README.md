@@ -103,6 +103,26 @@
 | T-4727c · └ Slice: the same save sentences on the app (3 SP) | [T-4727c-profile-section-save-app.md](2026/11/T-4727c-profile-section-save-app.md) |
 | T-4731b · └ Slice: saved-note quote on the website (3 SP) | [T-4731b-profile-barber-note-web.md](2026/11/T-4731b-profile-barber-note-web.md) |
 | T-4731c · └ Slice: saved-note quote on the app (3 SP) | [T-4731c-profile-barber-note-app.md](2026/11/T-4731c-profile-barber-note-app.md) |
+| T-4490 · Класифікація даних і політика утримання | [T-4490-data-classification-retention.md](2026/11/T-4490-data-classification-retention.md) |
+| T-4742b · Bone selected state on service and barber | [T-4742b-booking-selected-cards-ui.md](2026/11/T-4742b-booking-selected-cards-ui.md) |
+| T-4834a · Slice: gallery dialog on the website | [T-4834a-location-gallery-web.md](2026/11/T-4834a-location-gallery-web.md) |
+| T-4834b · Slice: gallery on the app studio screen | [T-4834b-location-gallery-app.md](2026/11/T-4834b-location-gallery-app.md) |
+| T-4835a · Slice: a real map on the website studio page | [T-4835a-location-directions-web.md](2026/11/T-4835a-location-directions-web.md) |
+| T-4835b · Slice: a real map on the app studio screen | [T-4835b-location-directions-app.md](2026/11/T-4835b-location-directions-app.md) |
+| T-4846 · The app location list has a skeleton, an empty line, and an error | [T-4846-app-location-list-states.md](2026/11/T-4846-app-location-list-states.md) |
+| T-4849 · The app home does not show one price as every studio’s price | [T-4849-app-home-prices-not-universal.md](2026/11/T-4849-app-home-prices-not-universal.md) |
+| T-4856 · The barber listing has a skeleton that matches the cards | [T-4856-barber-listing-skeleton.md](2026/11/T-4856-barber-listing-skeleton.md) |
+| T-4858 · One barber fills the listing row | [T-4858-barber-listing-single.md](2026/11/T-4858-barber-listing-single.md) |
+| T-4432 · Chat: new message push + "read" status | [T-4432-chat-push-read-status.md](2026/11/T-4432-chat-push-read-status.md) |
+| T-4445 · Рекомендовані послуги на головній | [T-4445-recommended-services.md](2026/11/T-4445-recommended-services.md) |
+| T-4851a · Slice: barber card facts on the website | [T-4851a-barber-card-facts-web.md](2026/11/T-4851a-barber-card-facts-web.md) |
+| T-4851b · Slice: barber card facts in the app | [T-4851b-barber-card-facts-app.md](2026/11/T-4851b-barber-card-facts-app.md) |
+| T-4852a · Slice: the website directory groups barbers by studio | [T-4852a-barber-directory-web.md](2026/11/T-4852a-barber-directory-web.md) |
+| T-4854 · The barber listing hero does not invent network statistics | [T-4854-barber-listing-hero-facts.md](2026/11/T-4854-barber-listing-hero-facts.md) |
+| T-4861a · Slice: studios on the website barber profile | [T-4861a-barber-studios-web.md](2026/11/T-4861a-barber-studios-web.md) |
+| T-4863 · The barber listing and the profile share one breadcrumb | [T-4863-barber-breadcrumb.md](2026/11/T-4863-barber-breadcrumb.md) |
+| T-4864 · The barber profile skeleton and the barber error speak one language | [T-4864-barber-profile-skeleton-error.md](2026/11/T-4864-barber-profile-skeleton-error.md) |
+| T-4865a · Slice: an inactive barber on the website | [T-4865a-barber-inactive-web.md](2026/11/T-4865a-barber-inactive-web.md) |
 
 ## Старі скасовані задачі (без підтеки YYYY/MM)
 

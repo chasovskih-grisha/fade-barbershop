@@ -713,6 +713,10 @@ model Visit {
   status        String
   start         String?
   end           String?
+  // Снепшот референсу/коментаря з події reference_changed (T-043): історія
+  // читається з crm, без запиту до scheduling (ADR 0002).
+  referenceId   String?
+  comment       String?
   occurredAt    DateTime @db.Timestamptz
   updatedAt     DateTime @updatedAt @db.Timestamptz
 

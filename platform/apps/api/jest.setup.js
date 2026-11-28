@@ -26,10 +26,7 @@ process.env.DEPOSIT_RESUME_SECRET ??= 'test-resume-secret';
 
 const { databaseNameOf, assertIsolated, e2eDatabaseUrl } = require('./scripts/e2e-db.cjs');
 
-// DATABASE_URL може бути не в process.env (Prisma сама читає .env), тоді
-// e2eDatabaseUrl() бере документований локальний дефолт — ізоляція все одно
-// перевіряється assertIsolated.
-if (process.env.FADE_E2E_ISOLATED === '1') {
+if (process.env.FADE_E2E_ISOLATED === '1' && process.env.DATABASE_URL) {
   const target = assertIsolated(e2eDatabaseUrl(process.env.DATABASE_URL));
   process.env.DATABASE_URL = target;
   console.log(`[jest] e2e ізольовано → ${databaseNameOf(target)}`);
