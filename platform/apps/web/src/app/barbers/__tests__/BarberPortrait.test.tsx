@@ -25,6 +25,21 @@ jest.mock('next/image', () => ({
     }),
 }));
 
+// @fade/ui не резолвиться у web-jest (baseline), тому підміняємо віртуально,
+// як у BarberInactive.test.tsx.
+jest.mock(
+  '@fade/ui',
+  () => {
+    const React = jest.requireActual('react');
+    return {
+      cn: () => '',
+      Card: ({ children, className }: { children?: React.ReactNode; className?: string }) =>
+        React.createElement('div', { className }, children),
+    };
+  },
+  { virtual: true }
+);
+
 describe('BarberPortrait (T-4871a)', () => {
   it('renders the photo fully visible without a veil or hover scale', () => {
     const { container } = render(
