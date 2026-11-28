@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { Button, StatusPill, TD, TR } from '@fade/ui';
 
 export type Barber = {
@@ -22,7 +23,11 @@ export function BarberRow({
 }) {
   return (
     <TR data-selected={selected === barber.id}>
-      <TD className="font-medium">{barber.name ?? '—'}</TD>
+      <TD className="font-medium">
+        <Link href={`/barbers/${barber.id}`} className="text-accent-blue underline">
+          {barber.name ?? '—'}
+        </Link>
+      </TD>
       <TD className="tabular-nums text-fg-secondary">{barber.phone}</TD>
       <TD>
         <StatusPill
