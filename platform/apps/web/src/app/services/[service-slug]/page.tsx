@@ -7,8 +7,10 @@ import { ServiceOverview } from './service-overview';
 import { buildServiceFaqs, buildServiceReviews } from './service-content';
 import { buildServiceJsonLd } from './service-json-ld';
 
-// T-250 verified service seo page
+// T-4808: сторінка послуги з цінами — ISR на 300 с; зміна ціни приходить вебхуком /api/revalidate.
+export const revalidate = 300;
 
+// T-250 verified service seo page
 export async function generateMetadata({
   params,
 }: {
@@ -47,7 +49,7 @@ export default async function ServiceDetailPage({
   ]);
 
   const faqs = buildServiceFaqs(service);
-  const reviews = buildServiceReviews(service);
+  const { reviews } = buildServiceReviews(service);
   const jsonLd = buildServiceJsonLd({ service, serviceSlug, faqs, reviews });
 
   return (
