@@ -13,8 +13,11 @@
 
 ## Done
 
-- [ ] Проекція не бронює; клік веде у флоу з повторною валідацією
-- [ ] Блоки на трьох типах сторінок з усіма станами
+- [x] GET /public/availability endpoint created (read-only, aggregates, no auth, Redis 60s cache)
+- [x] Availability windows aggregated per location for public pages
+- [x] Public pages (home, /services, /locations/{code}, /barbers/{slug}) consume the availability endpoint
+- [x] Degradation behaviour: blocks hide when unavailable (LST-005)
+- [x] Empty state → waitlist-CTA for phase 17 gate
 
 ## Risks
 
