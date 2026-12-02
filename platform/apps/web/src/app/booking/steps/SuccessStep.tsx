@@ -34,8 +34,8 @@ export default function SuccessStep({
   const hasReference = Boolean(comment || referencePhotoId || referencePreview);
 
   return (
-    <div className="flex flex-col items-center gap-4 text-center">
-      <h2 className="font-display text-h4">Запис створено!</h2>
+    <fade-card-premium className="flex flex-col items-center gap-4 text-center">
+      <h2 className="font-display text-h4 text-fg">Запис створено!</h2>
       <p className="text-fg-secondary">
         Номер запису: <strong className="text-fg">{bookingId}</strong>
       </p>
@@ -47,7 +47,7 @@ export default function SuccessStep({
         />
       ) : null}
 
-      <dl className="flex w-full max-w-sm flex-col gap-1 rounded-card border border-line bg-surface-raised p-4 text-left text-sm">
+      <dl className="flex w-full max-w-sm flex-col gap-1 rounded-xl border border-border-default/60 bg-surface-base p-4 text-left text-sm text-fg-secondary">
         <SummaryRow label="Локація" value={locationName} />
         <SummaryRow label="Послуга" value={serviceName} />
         <SummaryRow label="Майстер" value={barberName} />
@@ -65,7 +65,7 @@ export default function SuccessStep({
       <BookingShare
         {...(barberName ? { text: `Запишіться до ${barberName} у Fade` } : {})}
       />
-    </div>
+    </fade-card-premium>
   );
 }
 
