@@ -35,7 +35,7 @@ export function HaircutReferenceStep(props: Props) {
   const upload = useReferenceUpload(setUploadedPhoto, setSelectedVariantObjectKey);
 
   return (
-    <fade-card-premium className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4">
       <Button variant="ghost" onClick={onBack}>
         Back
       </Button>
@@ -75,7 +75,7 @@ export function HaircutReferenceStep(props: Props) {
         >{`${comment.length}/500`}</p>
       </fade-card>
       <Button disabled={loading} onClick={onNext}>Далі →</Button>
-    </fade-card-premium>
+    </div>
   );
 }
 

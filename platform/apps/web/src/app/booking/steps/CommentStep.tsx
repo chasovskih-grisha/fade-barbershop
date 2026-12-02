@@ -35,7 +35,7 @@ export default function CommentStep({
   time,
 }: Props) {
   return (
-    <fade-card-premium className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4">
       <Button variant="ghost" onClick={onBack}>
         ← Повернутись
       </Button>
@@ -82,7 +82,7 @@ export default function CommentStep({
       <Button loading={submitting} onClick={onConfirm} className="w-full">
         Підтвердити запис
       </Button>
-    </fade-card-premium>
+    </div>
   );
 }
 

@@ -20,7 +20,7 @@ export function EmptySlotsState({
   onBack,
 }: EmptySlotsStateProps) {
   return (
-    <fade-card-premium className="flex flex-col items-center gap-2 rounded-xl bg-surface-base border border-border-default/60 p-6 text-center">
+    <div className="flex flex-col items-center gap-2 rounded-xl bg-surface-base border border-border-default/60 p-6 text-center">
       <p className="font-display text-bodyLg text-fg">На цю дату слотів немає</p>
       <p className="text-sm text-fg-secondary">Спробуйте іншу дату або іншого барбера.</p>
       {waitlist?.entryId && (
@@ -43,6 +43,6 @@ export function EmptySlotsState({
       <Button variant="secondary" onClick={onBack}>
         Обрати іншого барбера
       </Button>
-    </fade-card-premium>
+    </div>
   );
 }

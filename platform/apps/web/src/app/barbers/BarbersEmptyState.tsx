@@ -4,7 +4,7 @@ interface BarbersEmptyStateProps {
 
 export function BarbersEmptyState({ onReset }: BarbersEmptyStateProps) {
   return (
-    <fade-card-premium className="w-full max-w-md p-16 text-center">
+    <div className="w-full max-w-md p-16 text-center">
       <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center text-accent text-xl">
         🔍
       </div>
@@ -22,6 +22,6 @@ export function BarbersEmptyState({ onReset }: BarbersEmptyStateProps) {
       >
         Скинути фільтри
       </button>
-    </fade-card-premium>
+    </div>
   );
 }

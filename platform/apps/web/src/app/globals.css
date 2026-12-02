@@ -53,6 +53,15 @@
     0 0 0 1px rgba(255, 255, 255, 0.04);
 }
 
+/* fade-card-premium design system class */
+.fade-card-premium {
+  background: var(--fade-card-gradient, linear-gradient(180deg, rgba(21,22,25,0.95) 0%, rgba(14,14,16,0.98) 100%));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+  padding: 1.5rem;
+}
+
 /* Gold border accent */
 .gold-border {
   border-color: rgba(212, 175, 55, 0.3);

@@ -35,7 +35,7 @@ export default function ServiceStep({ services, loading = false, error, onBack, 
     );
   }
   return (
-    <fade-card-premium className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4">
       <Button variant="ghost" onClick={onBack}>
         ← Повернутись
       </Button>
@@ -94,6 +94,6 @@ export default function ServiceStep({ services, loading = false, error, onBack, 
       >
         Далі
       </Button>
-    </fade-card-premium>
+    </div>
   );
 }

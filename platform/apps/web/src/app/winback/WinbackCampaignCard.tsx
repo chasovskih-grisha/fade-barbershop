@@ -15,7 +15,7 @@ export function WinbackCampaignCard({
   onReactivate,
 }: WinbackCampaignCardProps) {
   return (
-    <fade-card-premium className="p-6 flex flex-col justify-between gap-6 md:col-span-2">
+    <div className="p-6 flex flex-col justify-between gap-6 md:col-span-2">
       <div className="flex flex-col gap-4">
         <div className="flex items-center justify-between border-b border-border-default/60 pb-4">
           <div>
@@ -64,6 +64,6 @@ export function WinbackCampaignCard({
           Позначити як реактивованого
         </Button>
       </div>
-    </fade-card-premium>
+    </div>
   );
 }

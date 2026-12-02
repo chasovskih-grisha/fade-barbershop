@@ -54,7 +54,7 @@ export function BarberCard({
   const footerId = `barber-card-profile-${slug}`;
 
   return (
-    <fade-card-premium className="group relative flex flex-col h-full overflow-hidden transition-colors hover:border-accent bg-surface">
+    <div className="group relative flex flex-col h-full overflow-hidden transition-colors hover:border-accent bg-surface">
       <Link
         href={`/barbers/${slug}`}
         aria-label={name}
@@ -92,6 +92,6 @@ export function BarberCard({
           </span>
         </div>
       </div>
-    </fade-card-premium>
+    </div>
   );
 }

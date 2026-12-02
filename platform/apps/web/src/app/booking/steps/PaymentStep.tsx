@@ -49,7 +49,7 @@ export default function PaymentStep({
 
   const paying = status === 'paying';
   return (
-    <fade-card-premium className="flex flex-col items-center gap-4 text-center">
+    <div className="flex flex-col items-center gap-4 text-center">
       <h2 className="font-display text-h4 text-fg">Сплатіть депозит</h2>
       <p className="text-fg-secondary">
         Крісло тримаємо ще{' '}
@@ -63,6 +63,6 @@ export default function PaymentStep({
         Сплатити депозит {amount} ₴
       </Button>
       <p className="text-sm text-fg-secondary">Кошти списуються лише після успішної оплати.</p>
-    </fade-card-premium>
+    </div>
   );
 }

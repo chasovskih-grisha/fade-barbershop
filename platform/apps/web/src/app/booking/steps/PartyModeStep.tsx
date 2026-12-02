@@ -55,7 +55,7 @@ export default function PartyModeStep({
   const blocked = chosen?.disabled ?? false;
 
   return (
-    <fade-card-premium className="flex flex-col gap-4" data-testid="party-mode-step">
+    <div className="flex flex-col gap-4" data-testid="party-mode-step">
       <Button variant="ghost" onClick={onBack}>
         ← Повернутись до послуг
       </Button>
@@ -76,6 +76,6 @@ export default function PartyModeStep({
       <Button disabled={selected === null || blocked} onClick={() => selected && onNext(selected)} className="w-full">
         Далі
       </Button>
-    </fade-card-premium>
+    </div>
   );
 }

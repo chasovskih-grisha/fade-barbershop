@@ -10,7 +10,7 @@ interface BarberSearchProps {
 /** T-4857a: labeled field that finds a barber by name; clearing restores the groups. */
 export function BarberSearch({ value, onChange }: BarberSearchProps) {
   return (
-    <fade-card-premium className="flex min-w-[260px] items-end gap-2">
+    <div className="flex min-w-[260px] items-end gap-2">
       <TextField
         label="Знайти майстра"
         type="search"
@@ -28,6 +28,6 @@ export function BarberSearch({ value, onChange }: BarberSearchProps) {
           Очистити
         </button>
       )}
-    </fade-card-premium>
+    </div>
   );
 }

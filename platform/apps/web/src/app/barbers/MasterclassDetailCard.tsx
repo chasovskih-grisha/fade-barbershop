@@ -13,7 +13,7 @@ export function MasterclassDetailCard({
   onBook,
 }: MasterclassDetailCardProps) {
   return (
-    <fade-card-premium className="p-8 rounded-xl bg-surface border border-border-default/60 shadow-lg flex flex-col lg:flex-row gap-8 items-start justify-between">
+    <div className="p-8 rounded-xl bg-surface border border-border-default/60 shadow-lg flex flex-col lg:flex-row gap-8 items-start justify-between">
       <div className="flex flex-col gap-5 flex-1">
         <div className="flex flex-wrap items-center gap-3">
           <span className="px-3 py-1 rounded bg-surface-base border border-border-default/40 text-accent text-caption font-semibold">
@@ -78,6 +78,6 @@ export function MasterclassDetailCard({
           Або перейдіть до звичайного запису &rarr;
         </Link>
       </div>
-    </fade-card-premium>
+    </div>
   );
 }

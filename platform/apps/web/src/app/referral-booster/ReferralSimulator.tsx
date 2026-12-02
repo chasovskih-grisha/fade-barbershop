@@ -7,7 +7,7 @@ interface ReferralSimulatorProps {
 
 export function ReferralSimulator({ referralCount, onChange }: ReferralSimulatorProps) {
   return (
-    <fade-card-premium className="p-6 flex flex-col gap-3">
+    <div className="p-6 flex flex-col gap-3">
       <h3 className="font-display text-h4 font-medium text-fg">Симулятор рефералів (для тестування)</h3>
       <p className="text-caption text-fg-secondary">
         Змініть кількість успішних запрошень друзів для перевірки розблокування рівнів:
@@ -27,6 +27,6 @@ export function ReferralSimulator({ referralCount, onChange }: ReferralSimulator
           + Збільшити
         </button>
       </div>
-    </fade-card-premium>
+    </div>
   );
 }

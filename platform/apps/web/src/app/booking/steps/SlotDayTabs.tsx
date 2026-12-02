@@ -8,7 +8,7 @@ interface SlotDayTabsProps {
 
 export function SlotDayTabs({ days, date, onDate }: SlotDayTabsProps) {
   return (
-    <fade-card-premium className="flex gap-2 overflow-x-auto pb-2 scrollbar-none [-webkit-overflow-scrolling:touch]" role="tablist" aria-label="Дата візиту">
+    <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-none [-webkit-overflow-scrolling:touch]" role="tablist" aria-label="Дата візиту">
       {days.map((day) => (
         <button
           key={day.date}
@@ -20,6 +20,6 @@ export function SlotDayTabs({ days, date, onDate }: SlotDayTabsProps) {
           {`${day.label} ${day.date.slice(8)}.${day.date.slice(5, 7)}`}
         </button>
       ))}
-    </fade-card-premium>
+    </div>
   );
 }
