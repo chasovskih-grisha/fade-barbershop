@@ -1,4 +1,4 @@
-import { useState, type KeyboardEvent } from 'react';
+import { useState, useEffect, type KeyboardEvent } from 'react';
 import { Card, Button, Skeleton } from '@fade/ui';
 import { ServiceDto } from '../types';
 
@@ -16,7 +16,26 @@ interface Props {
   retryServices?: () => void;
 }
 
-export default function ServiceStep({ services, loading = false, error, onBack, onSelect, retryServices, optimisticSetStep: _optimisticSetStep }: Props) {
+export default function ServiceStep({ services, loading = false, error, onBack, onSelect, retryServices, optimisticSetStep, setStep }: Props) {
+  // Form state persistence (T-4750)
+  const restoreSavedService = () => {
+    const saved = sessionStorage.getItem('fade-service-step');
+    if (saved && saved.step === 'services') {
+      const data = JSON.parse(saved);
+      const savedService = services.find((s) => s.id === data.selectedServiceId);
+      if (savedService) onSelect(savedService);
+    }
+  };
+  useEffect(() => {
+    restoreSavedService();
+    const cleanup = () => sessionStorage.removeItem('fade-service-step');
+    return cleanup;
+  }, []);
+
+  const onSelectHandler = (service: Service) => {
+    sessionStorage.setItem('fade-service-step', JSON.stringify({ step: 'services', selectedServiceId: service.id }));
+    onSelect(service);
+  };
   const [selected, setSelected] = useState('');
   if (loading) {
     return (
