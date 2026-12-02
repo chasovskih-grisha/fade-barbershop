@@ -35,3 +35,11 @@ Ensures the admin panel provides a polished, consistent, and efficient user expe
   index: missing skeletons (T-4513), no error announcements (T-4510a/T-4507), local
   controls instead of `packages/ui` (T-4507). No screen was opened in a browser and no
   fix was made — this slice is the audit, not the polish.
+
+## Implementation plan
+
+- `apps/admin/src/app/layout.tsx` — admin shell: navigation, empty/error states and a11y structure audited.
+- `apps/admin/src/app/clients/page.tsx` — clients screen audited against the design spec and error states.
+
+Checks:
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/clients/page.states.test.tsx`

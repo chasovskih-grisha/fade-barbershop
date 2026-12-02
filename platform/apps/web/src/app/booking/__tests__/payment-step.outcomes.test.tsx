@@ -29,6 +29,22 @@ beforeEach(() => {
   jest.mocked(fetchDepositStatus).mockReset();
 });
 
+const pendingStatus = {
+  bookingId: 'apt-1',
+  outcome: 'pending' as const,
+  paymentId: 'pay-1',
+  depositAmount: 180,
+  requiresBalance: false,
+  receiptId: null,
+  failureReason: null,
+};
+
+const alreadyPaidStatus = {
+  ...pendingStatus,
+  outcome: 'already_paid' as const,
+  receiptId: 'check-1',
+};
+
 describe('PaymentStep outcomes (T-4619b)', () => {
   it('рахує дедлайн за серверним годинником, а не за годинником клієнта', () => {
     const serverNow = new Date(Date.now() + 2 * 3_600_000).toISOString();
@@ -62,15 +78,7 @@ describe('PaymentStep outcomes (T-4619b)', () => {
 
   it('мережева помилка не стверджує ні списання, ні відмову', async () => {
     jest.mocked(payDeposit).mockRejectedValue(new Error('network down'));
-    jest.mocked(fetchDepositStatus).mockResolvedValue({
-      bookingId: 'apt-1',
-      outcome: 'pending',
-      paymentId: 'pay-1',
-      depositAmount: 180,
-      requiresBalance: false,
-      receiptId: null,
-      failureReason: null,
-    });
+    jest.mocked(fetchDepositStatus).mockResolvedValue(pendingStatus);
     renderStep();
 
     fireEvent.click(screen.getByRole('button', { name: 'Сплатити депозит 180 ₴' }));
@@ -84,15 +92,7 @@ describe('PaymentStep outcomes (T-4619b)', () => {
 
   it('після втраченої відповіді звіряє статус і не повторює POST', async () => {
     jest.mocked(payDeposit).mockRejectedValue(new Error('network down'));
-    jest.mocked(fetchDepositStatus).mockResolvedValue({
-      bookingId: 'apt-1',
-      outcome: 'already_paid',
-      paymentId: 'pay-1',
-      depositAmount: 180,
-      requiresBalance: false,
-      receiptId: 'check-1',
-      failureReason: null,
-    });
+    jest.mocked(fetchDepositStatus).mockResolvedValue(alreadyPaidStatus);
     const onCaptured = jest.fn();
     render(
       <PaymentStep bookingId="apt-1" amount={180} expiresAt={expiresAt()} onCaptured={onCaptured} />
@@ -107,15 +107,7 @@ describe('PaymentStep outcomes (T-4619b)', () => {
 
   it('кнопка перевірки статусу робить лише читання', async () => {
     jest.mocked(payDeposit).mockRejectedValue(new Error('network down'));
-    jest.mocked(fetchDepositStatus).mockResolvedValue({
-      bookingId: 'apt-1',
-      outcome: 'pending',
-      paymentId: 'pay-1',
-      depositAmount: 180,
-      requiresBalance: false,
-      receiptId: null,
-      failureReason: null,
-    });
+    jest.mocked(fetchDepositStatus).mockResolvedValue(pendingStatus);
     renderStep();
 
     fireEvent.click(screen.getByRole('button', { name: 'Сплатити депозит 180 ₴' }));

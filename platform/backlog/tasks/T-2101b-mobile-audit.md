@@ -1,6 +1,6 @@
 # T-2101b · Mobile Application Audit (6 SP)
 
-- **Stage**: M5 (phase 30) · **Tags**: frontend, ux, high-risk · **Complexity**: senior · **Depends on**: T-070
+- **Stage**: M5 (phase 30) · **Tags**: mobile, ux, high-risk · **Complexity**: senior · **Depends on**: T-070
 - **StoryPoints**: 6
 
 ## What
@@ -22,3 +22,11 @@ Mobile app is the primary channel for clients. Native UX is critical for retenti
 - [x] Audit completed — `docs/mobile-audit.md`
 - [x] Prioritized report — P0/P1/P2 з посиланням на файл і рядок
 - [x] Fix mockups — план ремедіації, 7 слайсів у `docs/mobile-audit.md`
+
+## Implementation plan
+
+- `apps/mobile/src/app/_layout.tsx` — shell and tabs: gesture, navigation and loading-state audit surface.
+- `apps/mobile/src/app/index-home.tsx` — home shell, offline list and account entry in the audit scope.
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/app/client-shell.test.tsx`

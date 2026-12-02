@@ -1,4 +1,4 @@
-/** Типи мапи залу, посадки клієнтів і зведення по залу (T-5029). */
+/** Multi-shop floor plan contracts (T-5029). */
 
 export type SeatStatus = 'free' | 'occupied' | 'cleaning';
 

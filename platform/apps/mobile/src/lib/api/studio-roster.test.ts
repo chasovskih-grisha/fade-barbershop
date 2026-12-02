@@ -1,27 +1,13 @@
-import { fetchBarbersByStudio, fetchStudiosOfBarber } from './studio-roster';
+import { fetchBarbersByStudio } from './studio-roster';
 import { fetchBarbers } from './barbers';
 import { fetchLocations } from './locations';
+import { barber, location } from './studio-roster.fixtures';
 
 jest.mock('./barbers', () => {
   const actual = jest.requireActual('./barbers');
   return { ...actual, fetchBarbers: jest.fn() };
 });
 jest.mock('./locations', () => ({ fetchLocations: jest.fn() }));
-
-// Рядки довідника будуються як справжні обʼєкти, а не `as never`: інакше
-// розширення рядка (`{ ...location(...), addressParts }`) не типізується.
-const location = (id: string, name: string, active = true) => ({
-  id,
-  code: id.toUpperCase(),
-  name,
-  active,
-});
-
-const barber = (id: string, name: string, extra: Record<string, unknown> = {}) => ({
-  id,
-  name,
-  ...extra,
-});
 
 describe('fetchBarbersByStudio (T-4852b)', () => {
   beforeEach(() => jest.clearAllMocks());
@@ -71,31 +57,5 @@ describe('fetchBarbersByStudio (T-4852b)', () => {
 
     expect(fetchBarbers).toHaveBeenCalledTimes(1);
     expect(result.map((studio) => studio.name)).toEqual(['Fade Lviv']);
-  });
-});
-
-describe('fetchStudiosOfBarber (T-4861b)', () => {
-  beforeEach(() => jest.clearAllMocks());
-
-  it('returns only the studios whose roster holds the person', async () => {
-    (fetchLocations as jest.Mock).mockResolvedValueOnce([
-      { ...location('loc-kyiv', 'Fade Kyiv'), addressParts: { city: 'Київ' } },
-      location('loc-lviv', 'Fade Lviv'),
-    ]);
-    (fetchBarbers as jest.Mock)
-      .mockResolvedValueOnce([barber('b1', 'Тарас')])
-      .mockResolvedValueOnce([barber('b2', 'Іван')]);
-
-    const studios = await fetchStudiosOfBarber('b1');
-
-    expect(studios.map((studio) => studio.code)).toEqual(['LOC-KYIV']);
-    expect(studios[0]?.city).toBe('Київ');
-  });
-
-  it('returns nothing for a person with no assignment', async () => {
-    (fetchLocations as jest.Mock).mockResolvedValueOnce([location('loc-kyiv', 'Fade Kyiv')]);
-    (fetchBarbers as jest.Mock).mockResolvedValueOnce([barber('b1', 'Тарас')]);
-
-    expect(await fetchStudiosOfBarber('b9')).toEqual([]);
   });
 });

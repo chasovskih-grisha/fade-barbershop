@@ -40,3 +40,11 @@ does not exist in this repository, so no executable `Checks:` command can be nam
 (`review: T-5010`) touched only `infra/chaos/README.md`, so the gate also finds no test file to prove
 the plan against. Blocking dependency: a staging cluster plus LitmusChaos and Grafana — an account and
 pipeline, not code in `platform/`.
+
+## Implementation plan
+
+- `infra/chaos/disaster-recovery-drill.sh` — the failover drill script the schedule runs.
+- `infra/chaos/testing-strategy.sh` — drill matrix and what each drill asserts.
+
+Checks:
+- `node --test infra/pitr/restore-drill.test.mjs`

@@ -1,29 +1,14 @@
-import { useId, useState, useRef, useEffect, KeyboardEvent } from 'react';
-import { cn } from './cn';
+import { useId, useState, useRef, type KeyboardEvent } from 'react';
 import { Field } from './Field';
 import { messageIds } from './fieldUtils';
+import { displayLabel } from './select-classes';
+import { handleSelectKeyDown } from './select-keyboard';
+import { SelectListbox } from './select-listbox';
+import { SelectTrigger } from './select-trigger';
+import { useCloseOnOutsideClick } from './use-close-on-outside-click';
+import type { SelectProps } from './select.types';
 
-export interface SelectOption {
-  value: string;
-  label: string;
-  disabled?: boolean;
-  group?: string;
-}
-
-export interface SelectProps {
-  id?: string;
-  label: string;
-  options: SelectOption[];
-  value?: string;
-  onChange?: (value: string) => void;
-  placeholder?: string;
-  help?: string;
-  error?: string;
-  disabled?: boolean;
-  loading?: boolean;
-  required?: boolean;
-  className?: string;
-}
+export type { SelectOption, SelectProps } from './select.types';
 
 export function Select({
   id,
@@ -45,65 +30,36 @@ export function Select({
   const { describedBy } = messageIds(selectId, help, error);
 
   const [isOpen, setIsOpen] = useState(false);
-  const [activeIndex, setActiveIndex] = useState<number>(-1);
+  const [activeIndex, setActiveIndex] = useState(-1);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const selectedOption = options.find((opt) => opt.value === value);
+  const selectedIndex = options.findIndex((option) => option.value === value);
+  const selectedOption = selectedIndex >= 0 ? options[selectedIndex] : undefined;
+  const blocked = Boolean(disabled || loading);
+  const showListbox = isOpen && !blocked;
 
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
-        setIsOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
+  useCloseOnOutsideClick(containerRef, () => setIsOpen(false));
 
-  const handleKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
-    if (disabled || loading) return;
+  const pick = (next: string) => {
+    onChange?.(next);
+    setIsOpen(false);
+  };
 
-    switch (e.key) {
-      case 'Enter':
-      case ' ':
-        e.preventDefault();
-        if (!isOpen) {
-          setIsOpen(true);
-          const currentIdx = options.findIndex((opt) => opt.value === value);
-          setActiveIndex(currentIdx >= 0 ? currentIdx : 0);
-        } else if (activeIndex >= 0 && options[activeIndex] && !options[activeIndex].disabled) {
-          onChange?.(options[activeIndex].value);
-          setIsOpen(false);
-        }
-        break;
-      case 'ArrowDown':
-        e.preventDefault();
-        if (!isOpen) {
-          setIsOpen(true);
-          setActiveIndex(0);
-        } else {
-          setActiveIndex((prev) => (prev < options.length - 1 ? prev + 1 : prev));
-        }
-        break;
-      case 'ArrowUp':
-        e.preventDefault();
-        if (isOpen) {
-          setActiveIndex((prev) => (prev > 0 ? prev - 1 : 0));
-        }
-        break;
-      case 'Escape':
-        e.preventDefault();
-        setIsOpen(false);
-        break;
-      case 'Home':
-        e.preventDefault();
-        if (isOpen) setActiveIndex(0);
-        break;
-      case 'End':
-        e.preventDefault();
-        if (isOpen) setActiveIndex(options.length - 1);
-        break;
-    }
+  const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+    if (blocked) return;
+    handleSelectKeyDown(event, {
+      options,
+      isOpen,
+      activeIndex,
+      selectedIndex,
+      open: (index) => {
+        setActiveIndex(index);
+        setIsOpen(true);
+      },
+      close: () => setIsOpen(false),
+      move: setActiveIndex,
+      select: pick,
+    });
   };
 
   return (
@@ -116,70 +72,31 @@ export function Select({
       className={className}
     >
       <div ref={containerRef} className="relative">
-        <button
-          id={selectId}
-          type="button"
-          aria-haspopup="listbox"
-          aria-expanded={isOpen}
-          aria-controls={isOpen ? listboxId : undefined}
-          aria-activedescendant={
-            isOpen && activeIndex >= 0 ? `${selectId}-option-${activeIndex}` : undefined
-          }
-          aria-invalid={error ? true : undefined}
-          aria-describedby={describedBy}
-          disabled={disabled || loading}
-          onClick={() => !disabled && !loading && setIsOpen(!isOpen)}
-          onKeyDown={handleKeyDown}
-          className={cn(
-            'flex h-11 w-full items-center justify-between rounded-input border bg-surface-sunken px-3 text-body text-fg transition-colors',
-            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue',
-            error ? 'border-semantic-danger' : 'border-line',
-            (disabled || loading) && 'cursor-not-allowed opacity-50'
-          )}
-        >
-          <span className={cn(!selectedOption && 'text-fg-muted')}>
-            {loading ? 'Завантаження...' : selectedOption ? selectedOption.label : placeholder}
-          </span>
-          <span className="pointer-events-none text-fg-muted">▼</span>
-        </button>
+        <SelectTrigger
+          selectId={selectId}
+          listboxId={listboxId}
+          describedBy={describedBy}
+          isOpen={isOpen}
+          showListbox={showListbox}
+          blocked={blocked}
+          activeIndex={activeIndex}
+          shownLabel={displayLabel(loading, selectedOption, placeholder)}
+          muted={!selectedOption}
+          error={error}
+          onToggle={() => setIsOpen(!isOpen)}
+          onKeyDown={onKeyDown}
+        />
 
-        {isOpen && !disabled && !loading && (
-          <ul
+        {showListbox && (
+          <SelectListbox
             id={listboxId}
-            role="listbox"
-            tabIndex={-1}
-            className="absolute z-50 mt-1 max-h-60 w-full overflow-auto rounded-input border border-line bg-surface-base shadow-lg"
-          >
-            {options.map((option, index) => {
-              const isSelected = option.value === value;
-              const isActive = index === activeIndex;
-              const optionId = `${selectId}-option-${index}`;
-              return (
-                <li
-                  key={option.value}
-                  id={optionId}
-                  role="option"
-                  aria-selected={isSelected}
-                  aria-disabled={option.disabled}
-                  onClick={() => {
-                    if (!option.disabled) {
-                      onChange?.(option.value);
-                      setIsOpen(false);
-                    }
-                  }}
-                  onMouseEnter={() => setActiveIndex(index)}
-                  className={cn(
-                    'cursor-pointer px-3 py-2 text-body text-fg transition-colors',
-                    isSelected && 'bg-accent/10 font-medium text-accent',
-                    isActive && 'bg-surface-sunken',
-                    option.disabled && 'cursor-not-allowed opacity-50'
-                  )}
-                >
-                  {option.label}
-                </li>
-              );
-            })}
-          </ul>
+            selectId={selectId}
+            options={options}
+            value={value}
+            activeIndex={activeIndex}
+            onSelect={pick}
+            onHover={setActiveIndex}
+          />
         )}
       </div>
     </Field>

@@ -75,7 +75,7 @@ describe('AccountPage notification switches', () => {
     fireEvent.click(saveButton);
 
     await waitFor(() => {
-      expect(screen.getByText('Збережено')).toBeInTheDocument();
+      expect(screen.getByText('Сповіщення збережено')).toBeInTheDocument();
     });
   });
 });

@@ -11,6 +11,10 @@ const VARIANTS = {
   secondary: 'border border-line bg-transparent text-fg hover:bg-interactive',
 } as const;
 
+/** Спільна форма кнопки-посилання, яку повторює трекінг-варіант. */
+export const ACTION_LINK_CLASS =
+  'inline-flex h-12 items-center justify-center rounded-input px-5 font-text text-bodyLg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue';
+
 export function ActionLink({
   href,
   children,
@@ -25,11 +29,7 @@ export function ActionLink({
   return (
     <Link
       href={href}
-      className={cn(
-        'inline-flex h-12 items-center justify-center rounded-input px-5 font-text text-bodyLg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue',
-        VARIANTS[variant],
-        className
-      )}
+      className={cn(ACTION_LINK_CLASS, VARIANTS[variant], className)}
     >
       {children}
     </Link>

@@ -19,3 +19,13 @@
 - [x] Аналіз завершений — `docs/code-analysis-2026-11.md`
 - [x] Список смолів створений (P1–P4, 13 пунктів)
 - [x] Пріоритети розставлені (таблиця «Order of work handed to the slices»)
+
+## Implementation plan
+
+- `apps/api/src/shared` — shared code base that receives the compiled smell list, rate-limit helpers and resilience patterns.
+- `apps/api/src/shared/rate-limit` — rate-limit utility used by public API handlers.
+- `apps/api/src/shared/resilience` — retry / circuit-breaker wrappers used across services.
+- `apps/api/src/shared/deposit-resume-token.spec.ts` — existing token-handling spec extended with a deposit-resume edge case.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/shared/deposit-resume-token.spec.ts`

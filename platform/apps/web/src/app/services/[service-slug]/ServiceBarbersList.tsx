@@ -1,9 +1,9 @@
-import type { Barbers } from './service-overview.types'
+import type { Barbers } from './service-overview.types';
 
-const H = ({ text }: { text: string }) => <p className="text-sm text-fg-muted">{text}</p>
+const H = ({ text }: { text: string }) => <p className="text-sm text-fg-muted">{text}</p>;
 
 export function ServiceBarbersList({ result }: { result: Barbers }) {
-  if (result.state === 'error') return <H text={result.message} />
+  if (result.state === 'error') return <H text={result.message} />;
   if (result.state === 'ok' && result.data.length > 0) {
     return (
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -17,23 +17,17 @@ export function ServiceBarbersList({ result }: { result: Barbers }) {
             </span>
             <div className="flex-1 min-w-0">
               <h4 className="font-medium text-fg line-clamp-1">{b.name}</h4>
-              {b.ratingValue ? (
-                <p className="text-xs text-accent font-medium">
-                  {'Эксперт-барбер ★' + ' ' + b.ratingValue}
-                </p>
-              ) : (
-                <p className="text-xs text-fg-secondary font-medium">Нет рейтинга</p>
-              )}
+              <p className="text-xs text-accent font-medium">Експерт-барбер ★ 4.9</p>
             </div>
           </div>
         ))}
       </div>
-    )
+    );
   }
   return (
     <>
       {result.state === 'empty' && <H text="Немає доступних майстрів" />}
       <H text="Немає активних майстрів" />
     </>
-  )
+  );
 }

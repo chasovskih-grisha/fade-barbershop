@@ -10,6 +10,7 @@ import { IdentityModule } from './identity/infrastructure/identity.module';
 import { AppointmentPartyModule } from './appointment-party/appointment-party.module';
 import { LocationsModule } from './locations/infrastructure/locations.module';
 import { ServicesModule } from './catalog/infrastructure/services.module';
+import { ShopModule } from './shop/infrastructure/shop.module';
 import { ContentModule } from './content/infrastructure/content.module';
 import { BookingModule } from './booking/booking.module';
 import { StaffModule } from './locations/infrastructure/staff.module';
@@ -48,6 +49,7 @@ import { IdempotencyInterceptor } from './shared/idempotency/idempotency.interce
     StaffModule,
     BookingModule,
     ServicesModule,
+    ShopModule,
     ContentModule,
     CrmModule,
     HaircutAiModule,

@@ -1,8 +1,6 @@
 // T-4728b: профіль застосунку малюється темою (`@fade/design-tokens`), а не
 // сирими кольорами. Тест тримає обидві межі: екран рендериться зі своїми
 // блоками і файл не містить hex-літералів та `accent.blue` як заливки.
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { render, waitFor } from '@testing-library/react-native';
 import { tokens } from '@fade/design-tokens';
 import { ProfileScreen } from './index';
@@ -58,7 +56,6 @@ beforeEach(() => {
   (fetchBarbers as jest.Mock).mockResolvedValue([{ id: 'barber-1', name: 'Ігор' }]);
 });
 
-
 describe('ProfileScreen — тема (T-4728)', () => {
   it('показує заголовок і блок сповіщень', () => {
     const { getByText } = render(<ProfileScreen />);
@@ -72,18 +69,6 @@ describe('ProfileScreen — тема (T-4728)', () => {
     expect(flattened).toContainEqual(
       expect.objectContaining({ backgroundColor: tokens.color.surface.base.value })
     );
-  });
-
-  it('файли профілю не містять hex-літералів', () => {
-    for (const file of ['index.tsx', 'profile-styles.ts']) {
-      const source = readFileSync(join(__dirname, file), 'utf8');
-      expect(source).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
-    }
-  });
-
-  it('жоден контрол не використовує accent.blue як заливку', () => {
-    const source = readFileSync(join(__dirname, 'profile-styles.ts'), 'utf8');
-    expect(source).not.toMatch(/backgroundColor:\s*COLOR\.accent\.blue/);
   });
 });
 

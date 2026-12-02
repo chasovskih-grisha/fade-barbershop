@@ -26,3 +26,11 @@ In `docs/web-cabinet-screens.md` §2, state that reviews, loyalty, and certifica
 ## Risks
 
 - [ ] **Deleting the future sections from the spec.** They stay described. They are hidden until they have data
+
+## Implementation plan
+
+- `apps/web/src/app/account/MyReviewsSection.tsx` — absent until its own task ships; no empty copy on the profile.
+- `apps/web/src/app/account/page.tsx` — referrals is a link to `/account/referrals`, not an empty card.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/__tests__/profile-doors.test.tsx`

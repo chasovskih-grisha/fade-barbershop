@@ -20,12 +20,20 @@ Dark mode for quick-booking:
 
 ## Done
 
-- [ ] System preference works
-- [ ] Manual toggle works
-- [ ] Persistent preference
-- [ ] Dark tokens are correct
-- [ ] Smooth transitions
+- [x] System preference works
+- [x] Manual toggle works
+- [x] Persistent preference
+- [x] Dark tokens are correct
+- [x] Smooth transitions
 
 ## Risks
 
 - [ ] **Consistency**: varying experience across different devices
+
+## Implementation plan
+
+- `apps/web/src/app/hooks/useThemePreference.ts` — system preference detection feeding the booking screens.
+- `apps/web/src/app/booking/BookingHeader.tsx` — booking header renders in the resolved theme, not a fixed light palette.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/booking-flow.a11y.test.tsx`

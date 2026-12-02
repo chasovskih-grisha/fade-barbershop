@@ -19,6 +19,18 @@ A directory that a keyboard and a screen reader cannot walk is a directory for o
 - `apps/web/src/app/locations/[code]/LocationDetail.tsx`
 - T-4510 (the harness). This task is the names on these routes, not the CI harness
 
+## Implementation plan
+
+Paths:
+
+- `apps/web/src/app/locations/LocationCard.tsx`
+- `apps/web/src/app/locations/[code]/LocationDetail.tsx`
+- `apps/web/src/app/locations/__tests__/location-names.test.tsx`
+
+Checks:
+
+- pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/locations/__tests__/location-names.test.tsx"
+
 ## Done
 
 - [ ] T-4848a and T-4848b are done

@@ -34,7 +34,7 @@ describe('AccountPage notification saving', () => {
     fireEvent.click(screen.getByText('Зберегти налаштування'));
 
     await waitFor(() => {
-      expect(screen.getByText(/Помилка збереження/)).toBeInTheDocument();
+      expect(screen.getByText('Не вдалося зберегти сповіщення')).toBeInTheDocument();
     });
     expect(smsToggle()).toBeChecked();
   });
@@ -55,7 +55,7 @@ describe('AccountPage notification saving', () => {
     expect(smsToggle()).toBeChecked();
 
     fireEvent.click(screen.getByText('Зберегти налаштування'));
-    await waitFor(() => expect(screen.getByText('Збережено')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText('Сповіщення збережено')).toBeInTheDocument());
 
     expect(lastPatchBody()).toMatchObject({ smsReminders: true, marketingOffers: true });
   });

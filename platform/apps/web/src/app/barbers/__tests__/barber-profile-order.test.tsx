@@ -43,7 +43,9 @@ async function renderPage(data: Barber) {
 }
 
 const regions = (root: HTMLElement): string[] =>
-  Array.from(root.querySelectorAll('[data-region]')).map((n) => n.getAttribute('data-region') ?? '');
+  Array.from(root.querySelectorAll('[data-region]')).map(
+    (n) => n.getAttribute('data-region') ?? ''
+  );
 
 describe('BarberDetailPage layout (T-4860)', () => {
   test('renders the regions in one column, portrait first and actions last', async () => {
@@ -81,7 +83,8 @@ describe('BarberDetailPage layout (T-4860)', () => {
     expect(sticky.className).toContain('bottom-0');
     expect(sticky.className).toContain('md:hidden');
     const link = Array.from(sticky.querySelectorAll('a')).find((n) =>
-      n.textContent?.includes('Записатися до майстра'));
+      n.textContent?.includes('Записатися до цього барбера')
+    );
     expect(link?.getAttribute('href')).toBe('/booking?barber=barber-1');
   });
 

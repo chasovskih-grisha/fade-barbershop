@@ -10,53 +10,25 @@ import {
   type DepositPayment,
 } from '@fade/contracts';
 import type { ServiceDto, BarberDto, AvailableSlotDto } from './types';
+import { ApiError, withRetry } from './booking-retry';
 import type { ConfirmedBooking } from './deposit-types';
 export type { DepositHoldStatus } from '@fade/contracts';
 
 export type { ConfirmedBooking, DepositPayment } from './deposit-types';
 
 async function json<T>(res: Response): Promise<T> {
-  if (!res.ok) throw new Error(`API error ${res.status}`);
+  if (!res.ok) throw new ApiError(res.status);
   return (await res.json()) as T;
 }
 
 export function listServices(locationId: string): Promise<ServiceDto[]> {
-  return withRetry(
-    fetch(`/booking/services/${locationId}`).then(json<ServiceDto[]>),
-    'listServices'
-  );
+  return withRetry(() => fetch(`/booking/services/${locationId}`).then(json<ServiceDto[]>));
 }
 
 /** Крок 2 (T-4521): `serviceId` лишає барберів, що виконують обрану послугу. */
 export function listBarbers(locationId: string, serviceId?: string): Promise<BarberDto[]> {
   const query = serviceId ? `?serviceId=${encodeURIComponent(serviceId)}` : '';
-  return withRetry(
-    fetch(`/booking/barbers/${locationId}${query}`).then(json<BarberDto[]>),
-    'listBarbers'
-  );
-}
-
-/** Змінна для ліміту повторних спроб */
-const RETRY_LIMIT = 3;
-
-/** Повторна спроба API запиту з exponential backoff (2s, 4s, 8s) */
-async function withRetry<T>(promise: Promise<T>, _operation: string): Promise<T> {
-  if (typeof process !== 'undefined' && process.env.NODE_ENV === 'test') {
-    return promise;
-  }
-  let lastError: any;
-  for (let attempt = 1; attempt <= RETRY_LIMIT; attempt++) {
-    try {
-      return await promise;
-    } catch (error) {
-      lastError = error;
-      if (attempt < RETRY_LIMIT) {
-        const delay = Math.pow(2, attempt) * 1000;
-        await new Promise((resolve) => setTimeout(resolve, delay));
-      }
-    }
-  }
-  throw lastError;
+  return withRetry(() => fetch(`/booking/barbers/${locationId}${query}`).then(json<BarberDto[]>));
 }
 
 /** Вільні слоти на дату: barbers: [] — слот зайнятий (disabled у стрічці). */
@@ -69,9 +41,8 @@ export function listSlots(input: {
   fulfillmentMode?: 'sequential' | 'parallel';
 }): Promise<AvailableSlotDto[]> {
   // prettier-ignore
-  return withRetry(
-    fetch('/booking/slots', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) }).then(json<AvailableSlotDto[]>),
-    'listSlots'
+  return withRetry(() =>
+    fetch('/booking/slots', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) }).then(json<AvailableSlotDto[]>)
   );
 }
 
@@ -127,12 +98,11 @@ export function confirmBooking(input: {
       ...(input.haircutReferenceId ? { haircutReferenceId: input.haircutReferenceId } : {}),
     },
   };
-  return withRetry(
-    fetch('/booking/bookings', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-    }).then(json<ConfirmedBooking>),
-    'confirmBooking'
-  );
+  // T-053g: створення запису не повторюємо — без ключа ідемпотентності
+  // повтор ризикує подвоїти запис.
+  return fetch('/booking/bookings', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  }).then(json<ConfirmedBooking>);
 }

@@ -37,16 +37,23 @@ describe('BarbersPage — довідник по студіях (T-4852a)', () =>
   it('renders one section per studio and one card for the shared barber', async () => {
     (directoryApi.getBarbersByStudio as jest.Mock).mockResolvedValueOnce({ state: 'ok', data: studios });
 
-    render(await BarbersPage());
+    render(await BarbersPage({ searchParams: Promise.resolve({}) }));
 
     expect(screen.getByRole('heading', { name: /Fade Kyiv/ })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /Fade Lviv/ })).toBeInTheDocument();
     expect(screen.getByText('Київ')).toBeInTheDocument();
     expect(screen.getByText('Львів')).toBeInTheDocument();
 
-    // Тарас — одна картка, і вона називає обидві студії.
+    // Тарас — одна картка, і вона називає обидві студії, кожну посиланням.
     expect(screen.getAllByRole('link', { name: 'Тарас' })).toHaveLength(1);
-    expect(screen.getByText('Fade Kyiv · Fade Lviv')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Fade Kyiv' })).toHaveAttribute(
+      'href',
+      '/locations/KYI-01'
+    );
+    expect(screen.getByRole('link', { name: 'Fade Lviv' })).toHaveAttribute(
+      'href',
+      '/locations/LVI-01'
+    );
 
     const lviv = screen.getByRole('region', { name: /Fade Lviv/ });
     expect(within(lviv).queryByRole('link', { name: 'Тарас' })).toBeNull();

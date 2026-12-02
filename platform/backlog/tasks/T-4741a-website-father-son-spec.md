@@ -32,3 +32,10 @@ Screen 1b is written as if the website has it. The website does not, and the onl
 ## Risks
 
 - [ ] **A new party design.** The section follows ADR 0011 and the use case T-044 shipped
+
+## Implementation plan
+
+- `apps/web/src/app/booking/steps/PartyModeStep.tsx` — opt-in party step: mode, son name, one or two barbers.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/booking-flow.test.tsx`

@@ -1,6 +1,6 @@
 # T-4840b · Slice: share the studio from the app
 
-- **Stage**: M5 (phase 30) · **Tags**: frontend, ux · **Complexity**: junior · **Depends on**: T-4840, T-4844
+- **Stage**: M5 (phase 30) · **Tags**: mobile, ux · **Complexity**: junior · **Depends on**: T-4840, T-4844
 - **StoryPoints**: 3
 
 ## What
@@ -29,3 +29,11 @@ The phone is where the share sheet already exists.
 ## Out of scope
 
 - The website copy control (T-4840a)
+
+## Implementation plan
+
+- `apps/mobile/src/app/(client)/locations/[code]/ShareStudioButton.tsx` — system share sheet with the studio name and `/locations/{code}`.
+- `apps/mobile/src/app/(client)/locations/[code]/page.tsx` — renders the button; cancelling the sheet keeps the screen.
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/app/(client)/locations/[code]/share.test.tsx`

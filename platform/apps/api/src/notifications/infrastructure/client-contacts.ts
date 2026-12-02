@@ -10,6 +10,10 @@ import { PrismaService } from '../../shared/prisma/prisma.service';
 export interface ClientContacts {
   /** Телефон клієнта запису (+380…); null — запис без клієнта. */
   findPhoneByAppointmentId(appointmentId: string): Promise<string | null>;
+  /** Email клієнта запису; null — запис без клієнта або без email. */
+  findEmailByAppointmentId(appointmentId: string): Promise<string | null>;
+  /** Ім'я клієнта запису; null — запис без клієнта. */
+  findNameByAppointmentId(appointmentId: string): Promise<string | null>;
   /** Телефон клієнта за id користувача; null — користувача немає. */
   findPhoneByClientId(clientId: string): Promise<string | null>;
   /** ID клієнта за ID запису або booking; null — без клієнта. */
@@ -33,6 +37,32 @@ export class PrismaClientContacts implements ClientContacts {
       select: { phone: true },
     });
     return user?.phone ?? null;
+  }
+
+  async findEmailByAppointmentId(appointmentId: string): Promise<string | null> {
+    const booking = await this.prisma.booking.findFirst({
+      where: { OR: [{ appointmentId }, { id: appointmentId }] },
+      select: { clientId: true },
+    });
+    if (!booking?.clientId) return null;
+    const user = await this.prisma.user.findUnique({
+      where: { id: booking.clientId },
+      select: { email: true },
+    });
+    return user?.email ?? null;
+  }
+
+  async findNameByAppointmentId(appointmentId: string): Promise<string | null> {
+    const booking = await this.prisma.booking.findFirst({
+      where: { OR: [{ appointmentId }, { id: appointmentId }] },
+      select: { clientId: true },
+    });
+    if (!booking?.clientId) return null;
+    const user = await this.prisma.user.findUnique({
+      where: { id: booking.clientId },
+      select: { name: true },
+    });
+    return user?.name ?? null;
   }
 
   async findPhoneByClientId(clientId: string): Promise<string | null> {

@@ -1,52 +1,35 @@
-import type { ReactNode } from 'react';
 import type { BarberFilter } from './barbers-filter';
+import { ALL_SPECIALTIES } from './barbers-filter';
 import { BarberSearch } from './BarberSearch';
-
-interface FilterPillProps {
-  active: boolean;
-  onClick: () => void;
-  children: ReactNode;
-}
-
-function FilterPill({ active, onClick, children }: FilterPillProps) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`inline-flex items-center rounded-pill px-4 py-2 text-caption font-semibold transition-all cursor-pointer ${
-        active
-          ? 'bg-accent text-accent-fg'
-          : 'bg-surface-sunken border border-line text-fg-secondary hover:text-fg'
-      }`}
-    >
-      {children}
-    </button>
-  );
-}
+import { BarberFilterPill } from './BarberFilterPill';
+import { BarberStudioFilter } from './BarberStudioFilter';
 
 interface BarbersHeaderProps {
   activeFilter: BarberFilter;
   onFilterChange: (filter: BarberFilter) => void;
+  /** «Усі» плюс спеціалізації завантажених майстрів (T-4853a). */
+  specialties?: string[];
   searchQuery: string;
   onSearchChange: (query: string) => void;
   barberCount: number;
   studioCount?: number;
+  /** Студії мережі: код для фільтра, назва для чипа. */
+  studios?: Array<{ code: string; name: string }>;
+  activeStudio?: string;
+  onStudioChange?: (code: string) => void;
 }
-
-const FILTERS: Array<{ value: BarberFilter; label: string }> = [
-  { value: 'all', label: 'Усі майстри' },
-  { value: 'top', label: '⭐ Топ-барбери' },
-  { value: 'beard', label: '🧔 Експерти бороди' },
-  { value: 'fade', label: '⚡ Фейд-спеціалісти' },
-];
 
 export function BarbersHeader({
   activeFilter,
   onFilterChange,
+  specialties = [ALL_SPECIALTIES],
   searchQuery,
   onSearchChange,
   barberCount,
   studioCount = 1,
+  studios = [],
+  activeStudio = 'all',
+  onStudioChange,
 }: BarbersHeaderProps) {
   // T-4852a: довідник більше не одна студія, тож і підпис не каже «у студії»,
   // коли студій кілька.
@@ -70,17 +53,27 @@ export function BarbersHeader({
       <div className="flex flex-col md:flex-row items-stretch md:items-center gap-4 pt-2">
         <BarberSearch value={searchQuery} onChange={onSearchChange} />
         <div className="flex flex-wrap items-center gap-2.5">
-          {FILTERS.map(({ value, label }) => (
-            <FilterPill
-              key={value}
-              active={activeFilter === value}
-              onClick={() => onFilterChange(value)}
+          {specialties.map((specialty) => (
+            <BarberFilterPill
+              key={specialty}
+              active={activeFilter === specialty}
+              onClick={() => onFilterChange(specialty)}
             >
-              {value === 'all' ? `${label} (${barberCount})` : label}
-            </FilterPill>
+              {specialty === ALL_SPECIALTIES ? `Усі (${barberCount})` : specialty}
+            </BarberFilterPill>
           ))}
         </div>
       </div>
+
+      {/* T-4852a продовжений: коли студій більше однієї, гість обирає свою
+          заголовком, а не скролом повз чужі міста. */}
+      {onStudioChange && (
+        <BarberStudioFilter
+          studios={studios}
+          activeStudio={activeStudio}
+          onChange={onStudioChange}
+        />
+      )}
     </header>
   );
 }

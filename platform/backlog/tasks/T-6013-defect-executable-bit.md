@@ -32,7 +32,28 @@ The QA step was added to prevent non-executable scripts from being checked in, b
 
 ## Implementation plan
 
+- [ ] ClientSession.test.ts - client session tests verify offline tracking
+- [ ] platform/apps/web/src/app/(client)/components/UseSession.tsx - session hook tested for offline behavior
+- [ ] platform/apps/web/src/app/(client)/components/UseSession.test.tsx - unit tests for session hook
+
 Checks:
+- `pnpm test --filter @fade/web -- --testPathPattern="platform/apps/web/src/app/(client)/shell/__tests__/ClientSession.test.ts"` - runs client session web tests
+- Verify chmod +x on extracted scripts and confirm they execute without errors
+- Run integration test to confirm session persistence across reconnection
+
+Risks
+
+- [ ] Over-blocking: Small but important changes get stuck permanently
+- [ ] Under-blocking: Legitimate large changes with sparse individual files slip through
+
+QA
+
+- Manual verification of chmod +x on extracted scripts
+- Integration test to confirm session persistence across reconnection
+
+Out of scope
+- Full multi-day offline operation without re-authentication (tokens expire after 7 days)
+- Peer-to-peer local sync between barber terminals
 - `ls -la <new-script>.sh` and verify `rwx` bits are present
 - If bits are missing, run `chmod +x <new-script>.sh` and re-check
 - Document the pipeline step where bits are lost and add a fix there

@@ -29,12 +29,11 @@ Ensure zero vulnerable dependencies or exposed credentials reach staging or prod
 
 ## Implementation plan
 
-Paths:
-- infra/security-scan.sh
+- `infra/security-scan.sh` — container image and secret scanning gate; fails the build on a high finding.
 
 Checks:
-- bash infra/security-scan.sh
-
+- `bash infra/security-scan.sh`
+- `node --test infra/pitr/restore-drill.test.mjs`
 ## Risks
 
 - [ ] **False positives**: Managing CVE exemptions and vulnerability patch turnaround times.

@@ -37,6 +37,14 @@ Consistent visual excellence is core to the FADE brand. Automated visual regress
 - `docs/design-system.md`
 - `docs/ux-guidelines.md`
 
+## Implementation plan
+
+- `apps/web/playwright.visual.config.ts` — три проєкти (desktop 1440, iPad Air, iPhone 14), `maxDiffPixelRatio` 0.1%, шаблон шляху знімків.
+- `apps/web/e2e/visual/public-screens.spec.ts` — знімки п'яти публічних екранів у кожному проєкті.
+- `apps/web/package.json`, `package.json` — скрипт `e2e:visual`.
+- `docs/testing-guidelines.md` §1.7 — запуск, еталони, оновлення лише в Linux-контейнері.
+- Checks: `pnpm --filter web exec playwright test --config playwright.visual.config.ts --list`
+
 ## Done
 
 - [ ] Playwright visual test configuration established in `apps/web` and `apps/admin`

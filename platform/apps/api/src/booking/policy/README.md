@@ -17,12 +17,16 @@
   задає глобальний дефолт. `PUT /admin/settings/online-booking-policy?locationId=…`
   (глобальний — без query). Охороняє `AdminSessionGuard` як інші `/admin/*`.
 - **Читання**: `GET /booking/policy?locationId=…` — ефективна політика для фронту.
-- **Перевірка**: `POST /booking/policy/evaluate` `{locationId, action: create|cancel|reschedule, start, barberId?, clientId?}`
-  → `{allowed, policy, blocks[{code, message}]}`; той самий `EvaluateOnlineBooking`
+- **Перевірка**: `POST /booking/policy/evaluate` `{locationId, action: create|cancel|reschedule, start, barberId?, clientId?, riskSignals?, depositConfirmed?}`
+  → `{allowed, policy, blocks[{code, message}], risk?}`; той самий `EvaluateOnlineBooking`
   викликає `ClientBookingsController` до резервації слота, відмова → 409
   `{code: 'BOOKING_BLOCKED', blocks}`.
 - **Дані для правил**: активні записи (`end >= now`, статус не cancelled/completed/
   no_show/expired), дублікат (той самий клієнт+барбер+start), no-show за вікно.
+- **Ризик (T-4623)**: для `create` з `riskSignals` оцінка `assessBookingRisk`
+  повертає `{score, tier, factors, requiresDepositHold, depositPercent}` у відповіді;
+  бал > 65 блокує запис кодом `risk_deposit_required`, доки шлюз не підтвердить
+  депозит (`depositConfirmed: true`). Без сигналів поведінка не змінюється.
 - **Runbook**: (1) `pnpm --filter api db:migrate` — таблиця нова;
   (2) задати глобальну політику `PUT …/online-booking-policy` без `locationId`;
   (3) перевірити `GET /booking/policy?locationId=…` і передполітну відмову

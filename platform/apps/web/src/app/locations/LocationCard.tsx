@@ -6,7 +6,7 @@ import { LocationLogo } from '@/app/components/shell/LocationLogo';
 import type { Location } from '@/lib/api/locations';
 
 import { LocationChairLine } from './LocationChairLine';
-import { openNow, todayHours } from './location-today';
+import { LocationOpenState } from './LocationOpenState';
 
 // Картка локації у списку (T-4822): фотографія студії + знак. Фото — перше
 // за sortOrder (як у галереї деталей), із підписом як доступною назвою; без
@@ -33,9 +33,9 @@ export function LocationCard({
   onShowOnMap?: ((code: string) => void) | undefined;
 }) {
   const photo = coverPhoto(location);
-  const now = new Date();
-  const today = todayHours(location.hours, now);
-  const open = openNow(location.hours, now);
+  // T-4820 продовжений: стан «сьогодні/відкрито» рахує клієнт у момент показу,
+  // а не серверний рендер, який замерзає в кеші сторінки.
+  const renderedAt = new Date().toISOString();
 
   return (
     <Card
@@ -70,12 +70,7 @@ export function LocationCard({
         </h2>
         <p className="text-body text-fg-secondary">{location.address}</p>
         <LocationChairLine chairs={location.chairs} />
-        {today && (
-          <p className="text-caption text-fg-secondary">
-            Сьогодні: {today}
-            {open !== null && ` · ${open ? 'Відкрито зараз' : 'Зачинено'}`}
-          </p>
-        )}
+        <LocationOpenState hours={location.hours} initialNow={renderedAt} />
         {location.phone && (
           <a
             href={`tel:${location.phone}`}

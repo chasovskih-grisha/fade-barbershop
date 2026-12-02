@@ -22,6 +22,7 @@
     "e2e": "pnpm --filter web exec playwright test",
     "e2e:a11y": "pnpm --filter web exec playwright test e2e/a11y.spec.ts",
     "e2e:admin": "pnpm --filter admin exec playwright test",
+    "e2e:visual": "pnpm --filter web exec playwright test --config playwright.visual.config.ts",
     "test:cov": "pnpm --filter \"./apps/**\" test:cov && pnpm --filter \"./packages/**\" test:cov",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -47,11 +48,15 @@
     "images:test": "node --test scripts/check-prod-images.test.mjs",
     "email:check": "node scripts/check-email-fonts.mjs",
     "email:test": "node --test scripts/check-email-fonts.test.mjs",
+    "analytics:pii:check": "node scripts/check-analytics-pii.mjs",
+    "analytics:pii:test": "node --test scripts/check-analytics-pii.test.mjs",
     "changelog": "node scripts/generate-changelog.mjs",
     "commitlint": "node scripts/validate-commit.mjs",
     "clean": "pnpm -r exec rm -rf node_modules dist .next coverage && rm -rf node_modules",
     "typecheck": "pnpm --filter \"./packages/**\" build && pnpm -r run typecheck",
-    "perf:audit": "node scripts/validate-docs.mjs"
+    "perf:audit": "node scripts/validate-docs.mjs",
+    "backlog:conflicts": "node scripts/check-task-conflicts.mjs",
+    "backlog:conflicts:test": "node --test scripts/check-task-conflicts.test.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",

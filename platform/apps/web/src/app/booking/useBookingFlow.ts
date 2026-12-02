@@ -35,7 +35,7 @@ export const STEPS = [
 export type { DayOption } from './dateStrip';
 export type { ReferenceSource };
 
-export function useBookingFlow() {
+export function useBookingFlow(input: { initialLocationId?: string } = {}) {
   const [step, setStep] = useState(0);
   const [location, setLocation] = useState<LocationDto | null>(null);
   const [service, setService] = useState<ServiceDto | null>(null);
@@ -84,6 +84,7 @@ export function useBookingFlow() {
     setLocation,
     setService,
     setStep,
+    ...(input.initialLocationId ? { initialLocationId: input.initialLocationId } : {}),
   });
   const actions = bookingActions(
     { location, service, slot, date, barberId, comment, referenceSource, selectedVariantObjectKey },

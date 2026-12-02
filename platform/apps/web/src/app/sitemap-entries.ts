@@ -3,7 +3,7 @@
 import type { MetadataRoute } from 'next';
 
 // prettier-ignore
-interface PublishedArticle { slug: string; publishedAt: string | null; }
+interface PublishedArticle { slug: string; publishedAt: string | null; updatedAt: string | null; }
 // prettier-ignore
 interface Location { id: string; code: string; }
 // prettier-ignore
@@ -66,8 +66,12 @@ export async function getArticleEntries(base: string): Promise<MetadataRoute.Sit
       url: `${base}/blog/${a.slug}`,
       changeFrequency: 'daily',
       priority: 0.8,
+      lastModified: a.updatedAt
+        ? new Date(a.updatedAt)
+        : a.publishedAt
+        ? new Date(a.publishedAt)
+        : undefined,
     };
-    if (a.publishedAt) article.lastModified = new Date(a.publishedAt);
     return article;
   });
 }

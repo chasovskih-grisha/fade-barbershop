@@ -7,7 +7,9 @@ import { AccountProfileCard } from './AccountProfileCard';
 import { AccountBirthdayCard } from './AccountBirthdayCard';
 import { AccountPreferencesCard, AccountReferralsLink } from './AccountPreferencesCard';
 import { AccountNotificationsCard } from './AccountNotificationsCard';
+import { AccountUsualChairCard } from './AccountUsualChairCard';
 import { NextVisitSection } from './NextVisitSection';
+import { MyReviewsSection } from './MyReviewsSection';
 import { useAccountName } from './useAccountName';
 import { useAccountPreferences } from './useAccountPreferences';
 import { useNotificationPreferences } from './useNotificationPreferences';
@@ -48,6 +50,7 @@ export default function AccountPage() {
         </Button>
       </header>
       <NextVisitSection summary={visits} />
+      <MyReviewsSection clientId={user.id} />
       <AccountProfileCard
         name={accountName.name}
         phone={user.phone}
@@ -70,6 +73,7 @@ export default function AccountPage() {
         onChange={preferences.setPreferences}
         onSave={preferences.save}
       />
+      <AccountUsualChairCard token={token} />
       <AccountNotificationsCard
         preferences={notifications.preferences}
         saving={notifications.saving}

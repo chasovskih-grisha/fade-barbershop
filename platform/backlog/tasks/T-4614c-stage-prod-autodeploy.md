@@ -28,3 +28,11 @@ Agents commit directly to `stage` (no feature branches and feature PR, ADR 0052)
 ## Risks
 
 - [ ] **Error in `main` immediately on prod** (ADR 0052): protection — don't merge Release PR until stage verified
+
+## Implementation plan
+
+- `infra/docker-compose.prod.yml` — the release PR deploy target on the VPS by SSH compose.
+- `infra/api.Dockerfile` — the image the release deploy replaces.
+
+Checks:
+- `node --test infra/pitr/restore-drill.test.mjs`

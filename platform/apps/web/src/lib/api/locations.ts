@@ -48,6 +48,8 @@ export interface LocationLogo {
   alt: string;
 }
 
+import type { WorkdayException } from '@/app/locations/open-status';
+
 /** Адреса частинами (T-4405): місто — джерело правди для екрана й JSON-LD. */
 export interface AddressParts {
   street: string;
@@ -69,6 +71,8 @@ export interface Location {
   email: string | null;
   active: boolean;
   hours: OpeningHour[];
+  timeZone?: string | null;
+  exceptions?: WorkdayException[] | null;
   chairs: Chair[];
   channels: Channel[];
   photos: Photo[];

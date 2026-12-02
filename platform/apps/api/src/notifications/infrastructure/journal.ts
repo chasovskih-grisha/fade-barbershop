@@ -4,18 +4,16 @@
 import { Injectable } from '@nestjs/common';
 import { uuidv7 } from '@fade/domain-shared';
 import { PrismaService } from '../../shared/prisma/prisma.service';
+import type {
+  NotificationJournal,
+  NotificationJournalEntry,
+} from '../application/notification-journal-ports';
 
-export interface NotificationJournalEntry {
-  eventId: string;
-  type: string;
-  channel: string;
-  recipient: string;
-  subject: string;
-}
-
-export interface NotificationJournal {
-  markSent(entry: NotificationJournalEntry): Promise<void>;
-}
+// Тип живе в application (T-2500c): адаптер його реалізує, а не оголошує.
+export type {
+  NotificationJournal,
+  NotificationJournalEntry,
+} from '../application/notification-journal-ports';
 
 @Injectable()
 export class PrismaJournal implements NotificationJournal {

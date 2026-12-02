@@ -19,6 +19,20 @@ A directory that jumps to “nearest” before the guest has asked is a differen
 - `apps/web/src/app/hooks/useGeolocation.ts`
 - `GET /locations/nearest`
 
+## Implementation plan
+
+Paths:
+- apps/web/src/app/locations/NearestStudioControl.tsx
+- apps/web/src/app/locations/LocationsExplorer.tsx
+- apps/web/src/app/locations/LocationFinder.tsx
+- apps/web/src/app/locations/LocationsMap.tsx
+- apps/web/src/app/locations/location-distance.ts
+- apps/web/src/app/hooks/useNearestLocations.ts
+- apps/web/src/app/locations/__tests__/nearest-studio-control.test.tsx
+
+Checks:
+- `npx jest --config apps/web/jest.config.js --runTestsByPath apps/web/src/app/locations/__tests__/nearest-studio-control.test.tsx`
+
 ## Done
 
 - [ ] First paint does not call the geolocation prompt

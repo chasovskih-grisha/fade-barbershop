@@ -6,9 +6,36 @@
   color-scheme: dark;
 }
 
-html,
+/* T-053v: світла тема флоу запису. Значення дзеркалять lightTheme (paper/ink)
+   з design-tokens; перемикаються через `data-theme` з useThemePreference. */
+[data-theme='light'] {
+  color-scheme: light;
+  --color-surface-base: #f4f1ea;
+  --color-surface-raised: #ffffff;
+  --color-surface-sunken: #eae6dd;
+  --color-border-default: #d8d3c8;
+  --color-border-strong: #b8b2a6;
+  --color-text-primary: #111111;
+  --color-text-secondary: #4a4a4a;
+  --color-text-muted: #5f5f5f;
+  --color-accent-solid: #111111;
+  --color-accent-onSolid: #f4f1ea;
+}
+
 body {
+  background-color: var(--color-surface-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-text);
   overflow-x: hidden;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
 }
 
 /* Custom Atmospheric & Fade Glow Effects */
@@ -54,7 +81,7 @@ body {
 }
 
 /* T-4510c: скорочений рух (WCAG 2.3.3). Одна декларативна політика на весь
-   застосування — переходи й анімації вимикаються, а не «пришвидшуються», бо
+   застосунок — переходи й анімації вимикаються, а не «пришвидшуються», бо
    vestibular-розлади реагують на сам рух, а не на його темп. */
 @media (prefers-reduced-motion: reduce) {
   *,

@@ -2,6 +2,7 @@
 
 import { Card, Field, Button } from '@fade/ui';
 import { ThisDeviceRow } from './ThisDeviceRow';
+import { saveSuccessText } from './section-save-message';
 import type { ThisDevice } from './useThisDevice';
 
 export function AccountProfileCard({
@@ -49,7 +50,7 @@ export function AccountProfileCard({
               {error}
             </p>
           )}
-          {saved && <p className="mt-1 text-body-s text-success">Збережено</p>}
+          {saved && <p className="mt-1 text-body-s text-success">{saveSuccessText('name')}</p>}
           {visitCount !== null && (
             <p className="mt-1 text-body-s text-fg-secondary">Візитів: {visitCount}</p>
           )}

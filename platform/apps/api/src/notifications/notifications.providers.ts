@@ -4,7 +4,7 @@
 // Збірка deps одним масивом (гейт max-params): фабрика дістає позиційно.
 import { PrismaService } from '../shared/prisma/prisma.service';
 import { EMAIL_SENDER } from '../shared/email/email.tokens';
-import { MailpitSmsSender } from './infrastructure/mailpit-sms-sender';
+import { SmsSenderFactory } from './infrastructure/sms-sender.factory';
 import { PrismaUserEmails } from './infrastructure/user-emails';
 import { PrismaDevicePushTokens } from './infrastructure/device-push-tokens';
 import { PushSenderFactory } from './infrastructure/push-sender.factory';
@@ -23,13 +23,18 @@ import type { LoyaltyNotificationDeps } from './application/loyalty-notification
 import { appointmentReminderProviders } from './appointment-reminder.providers';
 import { appointmentPushProviders } from './appointment-push.providers';
 import { relayProviders } from './relay.providers';
-import { PUSH_SENDER, SMS_SENDER } from './notifications.tokens';
+import {
+  DEVICE_PUSH_TOKENS,
+  NOTIFICATION_JOURNAL,
+  PUSH_SENDER,
+  SMS_SENDER,
+} from './notifications.tokens';
 import type { PushSender } from './application/push-ports';
 
-/** SMS у dev — Mailpit «SMS як email» (у prod — заміна на SMS-провайдера). */
+/** SMS-канал: dev — Mailpit «SMS як email», прод — Twilio (SMS_PROVIDER, T-5101). */
 export const SmsSenderProvider = {
   provide: SMS_SENDER,
-  useFactory: () => new MailpitSmsSender(process.env.MAILPIT_URL ?? 'http://localhost:19096'),
+  useFactory: () => new SmsSenderFactory().build(process.env),
 };
 
 /** Підтвердження запису (T-4608): email офісу запису + sms клієнту. */
@@ -106,7 +111,20 @@ const LoyaltyNotificationProvider = {
   ],
 };
 
+/** T-2500c: application залежить від портів, не від Prisma-адаптерів. */
+const DevicePushTokensProvider = {
+  provide: DEVICE_PUSH_TOKENS,
+  useExisting: PrismaDevicePushTokens,
+};
+
+const NotificationJournalProvider = {
+  provide: NOTIFICATION_JOURNAL,
+  useExisting: PrismaNotificationJournal,
+};
+
 export const notificationsProviders = [
+  DevicePushTokensProvider,
+  NotificationJournalProvider,
   PrismaService,
   PrismaNotificationJournal,
   PrismaLocationContacts,

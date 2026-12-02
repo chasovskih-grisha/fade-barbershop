@@ -59,7 +59,12 @@ export default function PhoneBookingPage() {
     return (
       <div className="mx-auto max-w-xl">
         <PageHeader title="Телефонний запис" subtitle="Крок 2 з 3 — дані візиту" />
-        <VisitForm phone={phone} clientId={clientId} onCreated={() => setStep('done')} />
+        <VisitForm
+          phone={phone}
+          clientId={clientId}
+          onCreated={() => setStep('done')}
+          onEditClient={() => setStep('otp')}
+        />
       </div>
     );
   }

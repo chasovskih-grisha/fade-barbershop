@@ -2,8 +2,8 @@ import React from 'react';
 import { render, screen, waitFor, fireEvent } from '@testing-library/react-native';
 import { Share } from 'react-native';
 import BarberScreen from './page';
-import * as locationsApi from '../../../../lib/api/locations';
-import * as barbersApi from '../../../../lib/api/barbers';
+import * as rosterApi from '../../../../lib/api/studio-roster';
+import * as catalogApi from '../../../../lib/api/catalog';
 import { barberProfileUrl } from '../../../../lib/share';
 
 const mockPush = jest.fn();
@@ -13,17 +13,15 @@ jest.mock('expo-router', () => ({
   useLocalSearchParams: () => ({ slug: 'alex' }),
 }));
 
-jest.mock('../../../../lib/api/locations');
-jest.mock('../../../../lib/api/barbers');
-
-const locationFixture = () =>
-  ({ id: 'loc-1', code: 'clt-01', name: 'FADE Central', active: true }) as never;
+jest.mock('../../../../lib/api/studio-roster');
+jest.mock('../../../../lib/api/catalog');
 
 function renderFoundBarber() {
-  jest.spyOn(locationsApi, 'fetchLocations').mockResolvedValueOnce([locationFixture()]);
-  jest
-    .spyOn(barbersApi, 'fetchBarberById')
-    .mockResolvedValueOnce({ id: 'alex', name: 'Олександр' });
+  (rosterApi.fetchBarberAcrossStudios as jest.Mock).mockResolvedValueOnce({
+    barber: { id: 'alex', name: 'Олександр' },
+    studios: [],
+  });
+  (catalogApi.fetchServices as jest.Mock).mockResolvedValueOnce([]);
   render(<BarberScreen />);
 }
 

@@ -1,11 +1,10 @@
 'use client';
 
-// Поля форми візиту (T-4409/T-4738): локація → послуга → барбер → дата → слот.
-// Логіка винесена: слоти — use-visit-slots, послуги локації — useLocationServices,
-// дати — date-options, селекти — visit-ref-fields, приховані поля — visit-hidden-fields.
-// Обрана послуга живе у VisitForm — вона вмикає кнопку «Створити візит» (T-4738).
+// Поля форми візиту (T-4409/T-4738, пін T-4713b): локація → послуга → барбер → дата → слот.
 import { useMemo, useState } from 'react';
 import { dateOptionsFrom } from './date-options';
+import { PhonePin } from './PhonePin';
+import { whenFact } from './phone-pin';
 import { SlotSection } from './slot-section';
 import { useLocationServices } from './useLocationServices';
 import { useVisitSlots } from './use-visit-slots';
@@ -14,6 +13,8 @@ import { VisitRefFields } from './visit-ref-fields';
 import type { BarberOption, LocationOption, RefsState } from './useVisitRefs';
 
 interface VisitFormFieldsProps {
+  phone: string;
+  onEditClient: () => void;
   locations: LocationOption[];
   barbers: BarberOption[];
   refsState: RefsState;
@@ -22,6 +23,8 @@ interface VisitFormFieldsProps {
 }
 
 export function VisitFormFields({
+  phone,
+  onEditClient,
   locations,
   barbers,
   refsState,
@@ -50,8 +53,26 @@ export function VisitFormFields({
     setPicked(null);
   };
 
+  // Будь-який новий вибір скидає обраний слот — і факт «коли» у піні разом із ним.
+  const choose =
+    (apply: (next: string) => void) =>
+    (next: string): void => {
+      apply(next);
+      setPicked(null);
+    };
+
+  const locationName = locations.find((item) => item.id === locationId)?.name;
+  const barberName = barbers.find((item) => item.id === barberId)?.name;
+
   return (
     <>
+      <PhonePin
+        phone={phone}
+        locationName={locationName}
+        barberName={barberName}
+        when={whenFact(date, picked) ?? undefined}
+        onChangeClient={onEditClient}
+      />
       <VisitRefFields
         locations={locations}
         services={services}
@@ -63,18 +84,9 @@ export function VisitFormFields({
         barberId={barberId}
         date={date}
         onLocation={chooseLocation}
-        onService={(next) => {
-          onServiceChange(next);
-          setPicked(null);
-        }}
-        onBarber={(next) => {
-          setBarberId(next);
-          setPicked(null);
-        }}
-        onDate={(next) => {
-          setDate(next);
-          setPicked(null);
-        }}
+        onService={choose(onServiceChange)}
+        onBarber={choose(setBarberId)}
+        onDate={choose(setDate)}
       />
 
       <SlotSection

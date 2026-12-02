@@ -11,7 +11,8 @@ export type BookingBlockCode =
   | 'max_active_bookings'
   | 'duplicate_booking'
   | 'no_show_block'
-  | 'guest_booking_disabled';
+  | 'guest_booking_disabled'
+  | 'risk_deposit_required';
 
 export interface BookingBlock {
   code: BookingBlockCode;

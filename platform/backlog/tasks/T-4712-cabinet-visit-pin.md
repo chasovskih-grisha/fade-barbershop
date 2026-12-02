@@ -38,3 +38,12 @@ Moving the wrong visit, or uploading a reference onto the wrong one, is worse th
 - The mobile app (T-4714)
 - Admin phone booking (T-4713)
 - Cancel and pay actions. They keep their own confirms
+
+
+## Implementation plan
+
+- `apps/web/src/app/account/appointments/RescheduleForm.tsx` — pinned visit facts stay visible above the form and the new time is labelled.
+- `apps/web/src/app/account/appointments/ReferenceEditForm.tsx` — the reference editor keeps the same pinned header.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/appointments/visit-pin.test.tsx`

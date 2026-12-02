@@ -12,7 +12,8 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",
-    "e2e:a11y": "playwright test e2e/a11y.spec.ts"
+    "e2e:a11y": "playwright test e2e/a11y.spec.ts",
+    "e2e:visual": "playwright test --config playwright.visual.config.ts"
   },
   "dependencies": {
     "@fade/brand-assets": "workspace:*",

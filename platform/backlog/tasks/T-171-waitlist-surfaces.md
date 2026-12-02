@@ -21,3 +21,11 @@
 - [ ] **Міграції**: зміна схеми ламає існуючі дані — migration з backfill-планом
 - [ ] **Події домену**: підписки ідемпотентні (патерн ADR 0009/0016)
 
+## Implementation plan
+
+- `apps/web/src/app/booking/steps/EmptySlotsState.tsx` — client screen component for the empty-slots state and the «notify me» call to action.
+- `apps/web/src/app/account/NextVisitCard.tsx` — card shown when a freed slot becomes available.
+- `apps/web/src/app/booking/__tests__/booking-flow.test.tsx` — booking-flow test extended with the empty-slots and notification path.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/booking-flow.test.tsx`

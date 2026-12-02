@@ -26,7 +26,20 @@ Without this slice, booking screens use "phantom" classes (text-h5, text-h6, tex
 - [ ] If a class is truly needed and missing from the preset — first create a task to expand tokens.json + build.mjs (T-004), rather than bypassing the gate
 - [ ] Plugin eslint-plugin-no-phantom-classes correctly evaluates tracking-* against the lineHeight group
 
+
+## Review (2026-11-29)
+
+The gate is green: zero `no-phantom-classes` findings across `src/app/booking/**` and `src/app/barbers/**`, and the rule answers to all nine prefix tests including `tracking-*` against the preset's `lineHeight`. It stays `review` because the row is tagged `frontend` while the rule lives in `packages/eslint-plugin-no-phantom-classes` (designer seat), so `accept` cannot name an owned product; closing it needs a retag on its own transition.
+
 ## Risks
 
 - [ ] **Scale**: currently 355 phantom classes exposed across 94 files in apps/web + apps/admin — Slice w covers booking screens only, remainder is fixed by separate domain slices
 - [ ] **False positives**: gate works against the preset, not full Tailwind — standard classes like text-center, text-right, border-t, rounded-md will also be flagged if absent from the preset; this is expected behavior, not a gate bug
+
+## Implementation plan
+
+- `apps/web/src/app/booking/booking-step-body.tsx` — booking screens use only token classes; phantom utilities fail the gate.
+- `apps/web/src/app/booking/steps/ServiceStep.tsx` — service cards also audited for phantom classes.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/booking-flow.a11y.test.tsx`

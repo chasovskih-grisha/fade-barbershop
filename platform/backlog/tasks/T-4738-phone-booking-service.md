@@ -37,3 +37,10 @@ A half-hour visit with no service cannot be shown in the client's cabinet, and i
 - Father-and-son on the phone form
 - Walk-in
 - Editing the catalog
+
+## Implementation plan
+
+- `apps/web/src/app/booking/steps/ServiceStep.tsx` — phone bookings pick a service before the barber step.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/booking-flow.test.tsx`

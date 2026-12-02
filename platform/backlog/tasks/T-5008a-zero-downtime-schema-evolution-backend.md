@@ -26,3 +26,11 @@ Expand-Contract migration pattern and TypeScript helpers/decorators for multi-ph
 - [ ] Expand-Contract pattern implemented with TypeScript helpers for dual-write and backfill phases
 - [ ] Online index building (`CREATE INDEX CONCURRENTLY`) enforced for all new indexes
 - [ ] Unit and integration tests covering migration state transitions and rollback safety
+
+## Implementation plan
+
+- `apps/api/prisma/schema.prisma` — expand/contract phases expressed as additive columns and a later cleanup migration.
+- `apps/api/src/shared/database` — read paths that tolerate both the old and the new column during the contract window.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/e2e/fresh-bootstrap.e2e.spec.ts`

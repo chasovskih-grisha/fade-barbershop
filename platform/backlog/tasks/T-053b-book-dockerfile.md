@@ -37,3 +37,11 @@ A second Next image would duplicate the same build and drift from the public sit
 
 - Reconciled 2026-11-25: the slice is already satisfied in the tree. The previous body
   described a separate `book` Dockerfile that ADR 0017 removed.
+
+## Implementation plan
+
+- `infra/web.Dockerfile` — the web image serves /booking; there is no separate book container.
+- `infra/docker-compose.prod.yml` — prod compose drops the removed book service.
+
+Checks:
+- `node --test infra/pitr/restore-drill.test.mjs`

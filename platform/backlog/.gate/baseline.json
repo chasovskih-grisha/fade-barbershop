@@ -1,0 +1,39 @@
+{
+  "node scripts/validate-docs.mjs": [
+    "✖ 5 errors (checked 1358 units):",
+    "- backlog/tasks/T-5203-clv-prediction.md: згадка «docs/analytics.md» — файлу не існує",
+    "- backlog/tasks/T-5204-gmb-performance.md: згадка «docs/seo.md» — файлу не існує",
+    "- backlog/tasks/T-6012-defect-review-drop-lines.md: файл без рядка в індексі",
+    "- backlog/tasks/T-6013-defect-executable-bit.md: файл без рядка в індексі",
+    "- backlog/tasks/T-6014-defect-already-done.md: файл без рядка в індексі"
+  ],
+  "pnpm --filter @fade/web run typecheck": [
+    "src/app/barbers/__tests__/barbers-url-state.test.tsx(2,25): error TS2305: Module '\"../BarbersClient\"' has no exported member 'directoryAnnouncement'.",
+    "src/app/barbers/__tests__/barbers-url-state.test.tsx(2,48): error TS2305: Module '\"../BarbersClient\"' has no exported member 'directoryUrl'.",
+    "src/app/barbers/BarbersMasterclassVIPShowcase.tsx(11,104): error TS2304: Cannot find name 'Masterclass'.",
+    "src/app/booking/page.tsx(14,31): error TS2379: Argument of type '{ initialLocationId: string | undefined; }' is not assignable to parameter of type '{ initialLocationId?: string; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+    "Types of property 'initialLocationId' are incompatible.",
+    "Type 'string | undefined' is not assignable to type 'string'.",
+    "Type 'undefined' is not assignable to type 'string'.",
+    "src/app/booking/useBookingFlow.ts(82,23): error TS2379: Argument of type '{ services: ServiceDto[]; setLocation: Dispatch<SetStateAction<LocationDto | null>>; setService: Dispatch<SetStateAction<ServiceDto | null>>; setStep: Dispatch<...>; initialLocationId: string | undefined; }' is not assignable to parameter of type '{ services: ServiceDto[]; setLocation: (location: LocationDto) => void; setService: (service: ServiceDto) => void; setStep: (step: number) => void; initialLocationId?: string; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+    "Types of property 'initialLocationId' are incompatible.",
+    "Type 'string | undefined' is not assignable to type 'string'.",
+    "Type 'undefined' is not assignable to type 'string'.",
+    "src/app/locations/[code]/__tests__/location-barbers-names.test.tsx(42,49): error TS2345: Argument of type '{ state: \"ok\"; data: { id: string; name: string; slug: string; photoUrl: null; }[]; }' is not assignable to parameter of type 'LoadableList<Barber> | Promise<LoadableList<Barber>>'.",
+    "Types of property 'data' are incompatible.",
+    "Type '{ id: string; name: string; slug: string; photoUrl: null; }[]' is not assignable to type 'Barber[]'.",
+    "Type '{ id: string; name: string; slug: string; photoUrl: null; }' is missing the following properties from type 'Barber': userId, role, active",
+    "Scope: all 14 workspace projects",
+    "✓ Lockfile passes supply-chain policies (verified 5d ago)",
+    "Lockfile is up to date, resolution step is skipped",
+    "Packages: +3",
+    "+++",
+    "Progress: resolved 3, reused 0, downloaded 0, added 3, done",
+    "Done in 1.2s using pnpm v12.1.0",
+    "$ tsc --noEmit",
+    "[ELIFECYCLE] Command failed with exit code 1.",
+    "Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL",
+    "× \"pnpm recursive run\" failed in /Users/grisha/Projects/barbershop/platform/",
+    "│ apps/web"
+  ]
+}

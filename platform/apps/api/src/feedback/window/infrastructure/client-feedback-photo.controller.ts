@@ -26,11 +26,11 @@ export class ClientFeedbackPhotoController {
     @Param('appointmentId') appointmentId: string,
     @Body() dto: AddFeedbackPhotoDto
   ) {
-    const session = clientSessionOf(req);
+    const session = clientSessionOf(req)!;
     try {
       return await this.photos.addPhoto({
         appointmentId,
-        userId: session!.userId,
+        userId: session.userId,
         contentType: String(dto?.contentType ?? ''),
         bytes: Buffer.from(String(dto?.base64 ?? ''), 'base64'),
       });
@@ -46,9 +46,9 @@ export class ClientFeedbackPhotoController {
     @Param('appointmentId') appointmentId: string,
     @Param('photoId') photoId: string
   ) {
-    const session = clientSessionOf(req);
+    const session = clientSessionOf(req)!;
     try {
-      return await this.photos.urlFor({ appointmentId, userId: session!.userId, photoId });
+      return await this.photos.urlFor({ appointmentId, userId: session.userId, photoId });
     } catch (error) {
       throw toFeedbackPhotoHttp(error);
     }
@@ -61,9 +61,9 @@ export class ClientFeedbackPhotoController {
     @Param('appointmentId') appointmentId: string,
     @Param('photoId') photoId: string
   ) {
-    const session = clientSessionOf(req);
+    const session = clientSessionOf(req)!;
     try {
-      return await this.removal.removePhoto({ appointmentId, userId: session!.userId, photoId });
+      return await this.removal.removePhoto({ appointmentId, userId: session.userId, photoId });
     } catch (error) {
       throw toFeedbackPhotoHttp(error);
     }
@@ -72,9 +72,9 @@ export class ClientFeedbackPhotoController {
   @Delete(':appointmentId/review')
   @UseGuards(ClientSessionGuard)
   async removeReview(@Req() req: Request, @Param('appointmentId') appointmentId: string) {
-    const session = clientSessionOf(req);
+    const session = clientSessionOf(req)!;
     try {
-      return await this.removal.removeReview({ appointmentId, userId: session!.userId });
+      return await this.removal.removeReview({ appointmentId, userId: session.userId });
     } catch (error) {
       throw toFeedbackPhotoHttp(error);
     }

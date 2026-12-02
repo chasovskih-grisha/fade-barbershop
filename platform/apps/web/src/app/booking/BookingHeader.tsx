@@ -9,6 +9,8 @@ export default function BookingHeader() {
           ✦
         </div>
         <div>
+          {/* T-053e: єдиний h1 сторінки — кроки починаються з h2, без пропуску рівня. */}
+          <h1 className="sr-only">Онлайн-запис у барбершоп Fade</h1>
           <div className="text-body font-semibold text-fg">Консьєрж-запис Fade</div>
           <div className="text-caption text-fg-secondary">
             Миттєве підтвердження • Без передплат • Напій у подарунок

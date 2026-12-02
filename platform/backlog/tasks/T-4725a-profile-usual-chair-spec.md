@@ -39,3 +39,12 @@ The spec is delivered: review commit `92199659` adds only `docs/` files, so `fil
 returns zero owned product files and `qaTask` (test required from the review diff) cannot accept it.
 Its three `Done` boxes are ticked. The code children are T-4725b (web) and T-4725c (app). Needs a
 `split` parent or a code child that carries the gate, not new work here.
+
+## Implementation plan
+
+- `apps/web/src/app/account/AccountUsualChairCard.tsx` — card for the usual location and barber fields.
+- `apps/web/src/app/account/use-usual-chair.ts` — hook that reads the stored usual chair and keeps empty as a real value.
+- `apps/web/src/app/account/usual-chair.test.tsx` — test extended with the empty default and the unavailable-id case.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/usual-chair.test.tsx`

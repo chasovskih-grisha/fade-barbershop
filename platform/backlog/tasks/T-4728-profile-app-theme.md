@@ -33,3 +33,11 @@ The profile is the account. A one-off blue and red screen reads as a different p
 
 - New profile sections (T-4719 through T-4727). They land on the theme this task establishes
 - The website profile
+
+## Implementation plan
+
+- `apps/mobile/src/app/(client)/account/profile/index.tsx` — profile screen paints from theme tokens instead of raw near-black/blue/red.
+- `apps/mobile/src/app/(client)/account/profile/profile-styles.ts` — style map the screen consumes; no literal hex.
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/app/(client)/account/profile/index.test.tsx`

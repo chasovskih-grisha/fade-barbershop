@@ -17,6 +17,14 @@ describe('depositTermsFor', () => {
     expect(depositTermsFor(334)?.amount).toBe(100); // 100.2 → 100
   });
 
+  // T-090c: та сама 10-гривнева арифметика, що й у депозитному флоу T-091 —
+  // сума, яку візит снепшотить, і є сума, яку стягують (снепшот, не перелік).
+  it('тримає 10-гривневий крок на цінах, не кратних десяти', () => {
+    expect(depositTermsFor(733)?.amount).toBe(220); // 219.9 → 220
+    expect(depositTermsFor(699)?.amount).toBe(210); // 209.7 → 210
+    expect(depositTermsFor(707)?.amount).toBe(210); // 212.1 → 210
+  });
+
   it('не стягує більше за ціну візиту', () => {
     expect(depositTermsFor(700, { ...DEFAULT_DEPOSIT_POLICY, percent: 100 })?.amount).toBe(700);
   });

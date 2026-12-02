@@ -53,3 +53,12 @@ A copied website spec misses the safe area, the back gesture, and the bottom but
 ## Risks
 
 - [ ] **Two contracts.** If a fact rule changes, it changes in T-4711a. This slice does not restate it in different words
+
+## Implementation plan
+
+- `apps/web/src/app/booking/steps/SlotStep.tsx` — slot step renders the pin under the progress indicator inside the safe area.
+- `apps/web/src/app/booking/steps/EmptySlotsState.tsx` — empty-slots state keeps the same pin above the screen title.
+- `apps/web/src/app/booking/__tests__/booking-flow.slots.test.tsx` — slots test extended with the pin layout and its single-line collapse.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/booking-flow.slots.test.tsx`

@@ -2,6 +2,7 @@
 import { ClientLoyaltyState } from '../domain/client-loyalty-state';
 import { ProcessAppointmentCompletedHandler } from './process-appointment-completed.use-case';
 import { ApplyFreeVisitHandler } from './apply-free-visit.use-case';
+import { ReleaseFreeVisitHandler } from './release-free-visit.use-case';
 import { AdjustLoyaltyCounterHandler } from './adjust-loyalty-counter.use-case';
 import type { ClientLoyaltyStateRepository, OutboxPublisher, Clock } from '../domain/ports';
 import { DomainEvent } from '../domain/domain-event';
@@ -39,6 +40,7 @@ describe('Loyalty Domain & Use Cases (T-141 / ADR 0009)', () => {
   let clock: TestClock;
   let processHandler: ProcessAppointmentCompletedHandler;
   let applyHandler: ApplyFreeVisitHandler;
+  let releaseHandler: ReleaseFreeVisitHandler;
   let adjustHandler: AdjustLoyaltyCounterHandler;
 
   beforeEach(() => {
@@ -48,6 +50,7 @@ describe('Loyalty Domain & Use Cases (T-141 / ADR 0009)', () => {
     const ctx = { states, outbox, clock, threshold: 3 }; // using threshold=3 for faster testing
     processHandler = new ProcessAppointmentCompletedHandler(ctx);
     applyHandler = new ApplyFreeVisitHandler(ctx);
+    releaseHandler = new ReleaseFreeVisitHandler(ctx);
     adjustHandler = new AdjustLoyaltyCounterHandler(ctx);
   });
 
@@ -140,6 +143,48 @@ describe('Loyalty Domain & Use Cases (T-141 / ADR 0009)', () => {
 
     const usedEvent = outbox.events.find((e) => e.type === 'loyalty.free_visit.used');
     expect(usedEvent).toBeDefined();
+  });
+
+  it('returns the free visit when the appointment that holds it is cancelled (LYL-005/006)', async () => {
+    const clientId = 'client-5';
+    await processHandler.handle({ clientId, appointmentId: 'apt-1', occurredAt: clock.now() });
+    await processHandler.handle({ clientId, appointmentId: 'apt-2', occurredAt: clock.now() });
+    await processHandler.handle({ clientId, appointmentId: 'apt-3', occurredAt: clock.now() });
+
+    expect(
+      (await applyHandler.handle({ clientId, appointmentId: 'apt-4', occurredAt: clock.now() }))
+        .applied
+    ).toBe(true);
+    expect((await states.findByClientId(clientId))?.hasFreeVisit).toBe(false);
+
+    // A cancel for another appointment must not restore the right.
+    const wrong = await releaseHandler.handle({
+      clientId,
+      appointmentId: 'apt-9',
+      occurredAt: clock.now(),
+    });
+    expect(wrong.released).toBe(false);
+    expect((await states.findByClientId(clientId))?.hasFreeVisit).toBe(false);
+
+    // Cancelling the holder restores it once; a redelivered cancel is a no-op.
+    const released = await releaseHandler.handle({
+      clientId,
+      appointmentId: 'apt-4',
+      occurredAt: clock.now(),
+    });
+    expect(released.released).toBe(true);
+    expect((await states.findByClientId(clientId))?.hasFreeVisit).toBe(true);
+    expect((await states.findByClientId(clientId))?.freeVisitAppointmentId).toBeNull();
+
+    const again = await releaseHandler.handle({
+      clientId,
+      appointmentId: 'apt-4',
+      occurredAt: clock.now(),
+    });
+    expect(again.released).toBe(false);
+
+    const releasedEvents = outbox.events.filter((e) => e.type === 'loyalty.free_visit.released');
+    expect(releasedEvents).toHaveLength(1);
   });
 
   it('allows manual counter adjustment with audit reason and event', async () => {

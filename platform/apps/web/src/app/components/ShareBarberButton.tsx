@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { trackEvent } from '@/lib/analytics/analytics-core';
 
 type ShareStatus = 'idle' | 'copied' | 'failed';
 
@@ -18,25 +19,42 @@ export function ShareBarberButton({
   barber: { id: string; name: string; slug?: string };
 }) {
   const [status, setStatus] = useState<ShareStatus>('idle');
+  // Кожне нове підтвердження — новий відлік: без лічильника повторне копіювання
+  // лишає той самий статус, ефект не перезапускається і підказка зникає раніше,
+  // ніж гість її прочитає.
+  const [round, setRound] = useState(0);
 
   useEffect(() => {
     if (status === 'idle') return;
     const timer = setTimeout(() => setStatus('idle'), 4000);
     return () => clearTimeout(timer);
-  }, [status]);
+  }, [status, round]);
+
+  function report(next: Exclude<ShareStatus, 'idle'>) {
+    setStatus(next);
+    setRound((count) => count + 1);
+  }
 
   async function share() {
     const url = new URL(`/barbers/${barber.slug || barber.id}`, window.location.origin).toString();
-    try {
-      if (navigator.share) {
+    if (navigator.share) {
+      try {
         await navigator.share({ title: barber.name, url });
+        trackEvent('barber_shared', { barber_id: barber.id, method: 'share_sheet' });
         return;
+      } catch (error) {
+        // Гість закрив системне вікно — це не помилка й не привід копіювати.
+        if (error instanceof Error && error.name === 'AbortError') return;
+        // Вікно є, але не спрацювало (немає фокусу, немає застосунку-цілі):
+        // нижче лишається копіювання, щоб посилання все одно можна було взяти.
       }
+    }
+    try {
       await navigator.clipboard.writeText(url);
-      setStatus('copied');
-    } catch (error) {
-      if (error instanceof Error && error.name === 'AbortError') return;
-      setStatus('failed');
+      trackEvent('barber_shared', { barber_id: barber.id, method: 'clipboard' });
+      report('copied');
+    } catch {
+      report('failed');
     }
   }
 

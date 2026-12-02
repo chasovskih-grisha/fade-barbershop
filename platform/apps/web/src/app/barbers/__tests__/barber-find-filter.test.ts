@@ -29,3 +29,22 @@ describe('filterBarbers — пошук майстра за ім’ям', () => {
     expect(names('')).toHaveLength(roster.length);
   });
 });
+
+describe('filterBarbers — чип спеціалізації (T-4853a)', () => {
+  it('keeps only the barbers with the chosen specialty', () => {
+    expect(filterBarbers(roster, 'Борода', '').map((barber) => barber.name)).toEqual(['Микола']);
+  });
+
+  it('«Усі» restores the whole roster', () => {
+    expect(filterBarbers(roster, 'all', '')).toHaveLength(roster.length);
+  });
+
+  it('a roster without specialties keeps everyone under «Усі»', () => {
+    const plain: Barber[] = [{ id: 'p1', slug: 'petro', name: 'Петро' }];
+    expect(filterBarbers(plain, 'all', '').map((barber) => barber.name)).toEqual(['Петро']);
+  });
+
+  it('a specialty nobody has leaves no cards', () => {
+    expect(filterBarbers(roster, 'Класика', '')).toEqual([]);
+  });
+});

@@ -28,7 +28,7 @@ export function MobileNav({ bookingOpen = true }: { bookingOpen?: boolean }) {
     <div className="md:hidden">
       <Button
         variant="ghost"
-        size="md"
+        size="lg"
         aria-expanded={open}
         aria-controls={panelId}
         aria-label={open ? 'Закрити меню' : 'Відкрити меню'}
@@ -51,7 +51,7 @@ export function MobileNav({ bookingOpen = true }: { bookingOpen?: boolean }) {
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="border-b border-line py-3 text-bodyLg text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue"
+                className="flex min-h-12 items-center border-b border-line py-3 text-bodyLg text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue"
               >
                 {item.label}
               </Link>
@@ -60,7 +60,7 @@ export function MobileNav({ bookingOpen = true }: { bookingOpen?: boolean }) {
               <Link
                 href={account.href}
                 onClick={() => setOpen(false)}
-                className="flex items-center gap-2 text-body text-fg-secondary"
+                className="flex min-h-12 items-center gap-2 text-body text-fg-secondary"
               >
                 {account.signedIn ? (
                   <Avatar {...(account.name ? { name: account.name } : {})} size="sm" aria-hidden />
@@ -73,7 +73,7 @@ export function MobileNav({ bookingOpen = true }: { bookingOpen?: boolean }) {
                 <Link
                   href={BOOKING_HREF}
                   onClick={() => setOpen(false)}
-                  className="flex items-center justify-center rounded-input bg-accent px-4 py-3 font-medium text-accent-fg"
+                  className="flex min-h-12 items-center justify-center rounded-input bg-accent px-4 py-3 font-medium text-accent-fg"
                 >
                   Записатися
                 </Link>

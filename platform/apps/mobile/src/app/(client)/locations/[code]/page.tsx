@@ -5,6 +5,12 @@ import { fetchLocations, LocationDto } from '../../../../lib/api/locations';
 import { LocationChairLine } from '../../../../components/LocationChairLine';
 import { LocationMapPin } from '../../../../components/LocationMapPin';
 import { LocationGallery } from '../../../../components/LocationGallery';
+import { LocationBarbers } from '../../../../components/LocationBarbers';
+import { LocationPrices } from '../../../../components/LocationPrices';
+import { LocationInactive } from '../../../../components/LocationInactive';
+import { LocationLoading, LocationNotFound } from './location-screen-states';
+import { ShareStudioButton } from './ShareStudioButton';
+import { barberHref } from '../../../../lib/routes';
 import { styles } from '../../../index.styles';
 
 export default function LocationScreen() {
@@ -38,32 +44,24 @@ export default function LocationScreen() {
     };
   }, [code]);
 
-  if (loading) {
-    return (
-      <View style={[styles.content, { justifyContent: 'center', alignItems: 'center' }]}>
-        <Text testID="loading-skeleton" style={styles.cardMuted}>
-          Завантаження...
-        </Text>
-      </View>
-    );
-  }
+  if (loading) return <LocationLoading />;
 
   if (error || !location) {
-    return (
-      <ScrollView contentContainerStyle={styles.content}>
-        <Text style={styles.hero}>Студію не знайдено</Text>
-        <Text style={styles.cardMuted}>Локацію з кодом {code} не знайдено в системі.</Text>
-        <Pressable accessibilityRole="button" style={styles.cta} onPress={() => router.push('/')}>
-          <Text style={styles.ctaLabel}>До списку локацій</Text>
-        </Pressable>
-      </ScrollView>
-    );
+    return <LocationNotFound code={code ?? ''} onBack={() => router.push('/')} />;
+  }
+
+  // T-4839b: вимкнена студія не пропонує запис, навіть якщо посилання на неї
+  // ще живе в пошті чи закладці.
+  if (!location.active) {
+    return <LocationInactive name={location.name} onBack={() => router.push('/')} />;
   }
 
   return (
     <ScrollView contentContainerStyle={styles.content}>
       <Pressable
         accessibilityRole="button"
+        accessibilityLabel={`Назад до списку студій, ${location.name}`}
+        testID="studio-back"
         style={{ marginBottom: 16 }}
         onPress={() => router.push('/')}
       >
@@ -76,13 +74,22 @@ export default function LocationScreen() {
       <Text style={styles.heroSub} testID="studio-address" selectable>
         {location.address}
       </Text>
+      {location.addressParts?.city ? (
+        <Text style={styles.heroSub} testID="studio-city">
+          {location.addressParts.city}
+        </Text>
+      ) : null}
       <LocationMapPin address={location.address} lat={location.lat} lng={location.lng} />
       <LocationChairLine chairs={location.chairs} />
       <LocationGallery photos={location.photos} />
+      <LocationBarbers locationId={location.id} onOpen={(id) => router.push(barberHref(id))} />
+      <LocationPrices locationId={location.id} />
 
-      <View style={{ marginTop: 24 }}>
+      <View style={{ marginTop: 24, gap: 12 }}>
         <Pressable
           accessibilityRole="button"
+          accessibilityLabel={`Записатися до студії ${location.name}`}
+          testID="studio-book"
           style={styles.cta}
           onPress={() =>
             router.push({ pathname: '/(client)/booking', params: { locationCode: location.code } })
@@ -90,6 +97,7 @@ export default function LocationScreen() {
         >
           <Text style={styles.ctaLabel}>Записатися</Text>
         </Pressable>
+        <ShareStudioButton name={location.name} code={location.code} />
       </View>
     </ScrollView>
   );

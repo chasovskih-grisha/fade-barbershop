@@ -28,7 +28,7 @@ export class MemoryWindows implements FeedbackWindowRepository {
   }
 
   async saveSubmission(id: string, input: SubmissionInput): Promise<FeedbackWindowRecord> {
-    const row = this.rows.get(id)!;
+    const row = this.rows.get(id);
     const next: FeedbackWindowRecord = {
       ...row,
       rating: input.rating,
@@ -42,14 +42,14 @@ export class MemoryWindows implements FeedbackWindowRepository {
   }
 
   async savePhotos(id: string, photos: FeedbackPhotoRef[]): Promise<FeedbackWindowRecord> {
-    const next = { ...this.rows.get(id)!, photos };
+    const next = { ...this.rows.get(id), photos };
     this.rows.set(id, next);
     return next;
   }
 
   async clearSubmission(id: string): Promise<FeedbackWindowRecord> {
     const next = {
-      ...this.rows.get(id)!,
+      ...this.rows.get(id),
       rating: null,
       text: null,
       photos: [],
@@ -61,7 +61,7 @@ export class MemoryWindows implements FeedbackWindowRepository {
   }
 
   async markReminded(id: string, at: Date): Promise<FeedbackWindowRecord | null> {
-    const row = this.rows.get(id)!;
+    const row = this.rows.get(id);
     if (row.remindedAt) return null;
     const next = { ...row, remindedAt: at };
     this.rows.set(id, next);

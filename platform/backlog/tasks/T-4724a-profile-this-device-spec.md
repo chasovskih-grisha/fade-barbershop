@@ -31,3 +31,11 @@ The devices screens exist. The profile spec does not mention them, so they stay 
 ## Risks
 
 - [ ] **A device manager in the spec.** The devices pages keep their own description
+
+## Implementation plan
+
+- `apps/web/src/app/account/ThisDeviceRow.tsx` — «Цей пристрій» row with the channel, the devices link and «Ще {N}» only when loaded and > 0.
+- `apps/web/src/app/account/useThisDevice.ts` — load failure keeps the link and drops the count; the row never revokes.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/this-device.test.tsx`

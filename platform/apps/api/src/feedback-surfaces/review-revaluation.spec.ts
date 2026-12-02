@@ -38,6 +38,7 @@ function state(overrides: Partial<ReviewRevaluation> = {}): ReviewRevaluation {
   return {
     ...openRevaluation({ reviewId: 'rev-1', rating: 2, text: 'Запізнилися на 20 хвилин', at: NOW }),
     ...overrides,
+    consentGiven: true,
   };
 }
 
@@ -54,11 +55,11 @@ describe('review revaluation policy (T-4463)', () => {
     expect(validateRatingInput(4, '   ')).toEqual(['Review text is required']);
     expect(validateRatingInput(4, 'а'.repeat(MAX_REVIEW_TEXT_LENGTH + 1))).toHaveLength(1);
 
-    const low = openRevaluation({ reviewId: 'r-low', rating: 2, text: 'ок', at: NOW });
+    const low = { ...openRevaluation({ reviewId: 'r-low', rating: 2, text: 'ок', at: NOW }), consentGiven: true };
     expect(low.originalRating).toBe(2);
     expect(low.showcase).toBe('not_requested');
 
-    const high = openRevaluation({ reviewId: 'r-high', rating: 5, text: GOOD_TEXT, at: NOW });
+    const high = { ...openRevaluation({ reviewId: 'r-high', rating: 5, text: GOOD_TEXT, at: NOW }), consentGiven: true };
     expect(high.showcase).toBe('pending');
     expect(high.history).toHaveLength(1);
   });
@@ -203,8 +204,8 @@ describe('ReviewRevaluationService (T-4463)', () => {
 
   it('exposes only moderated 4–5★ reviews on the public showcase', async () => {
     const { service } = revaluationService();
-    await service.track({ reviewId: 'rev-low', rating: 2, text: 'Запізнилися', at: NOW });
-    await service.track({ reviewId: 'rev-high', rating: 5, text: GOOD_TEXT, at: NOW });
+    await service.track({ reviewId: 'rev-low', rating: 2, text: 'Запізнилися', at: NOW, consentGiven: true });
+    await service.track({ reviewId: 'rev-high', rating: 5, text: GOOD_TEXT, at: NOW, consentGiven: true });
 
     expect(await service.showcase()).toEqual([]);
 
@@ -252,7 +253,7 @@ describe('FeedbackSurfacesController revaluation routes (T-4463)', () => {
       BadRequestException
     );
 
-    await api.rateReview('rev-high', { rating: 5, text: GOOD_TEXT });
+    await api.rateReview('rev-high', { rating: 5, text: GOOD_TEXT, consentGiven: true });
     await expect(
       api.moderateReviewShowcase('rev-high', {
         moderatorId: 'admin-1',

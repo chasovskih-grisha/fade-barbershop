@@ -32,7 +32,7 @@ export default function LocationStep({ onSelect }: Props) {
         <div className="inline-flex items-center gap-2 rounded-pill border border-line px-3 py-1.5 text-caption font-semibold uppercase text-fg-muted">
           Готуємось до відкриття
         </div>
-        <h1 className="font-display text-h3 font-bold text-fg">Запис ще не відкрито</h1>
+        <h2 className="font-display text-h3 font-bold text-fg">Запис ще не відкрито</h2>
         <p className="text-body text-fg-secondary">{BOOKING_OPENS_SOON_TEXT}</p>
         <div className="flex flex-wrap gap-3 pt-2">
           <Link
@@ -79,7 +79,7 @@ export default function LocationStep({ onSelect }: Props) {
       )}
 
       {!loading && !error && data && data.locations.length > 0 && (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {data.locations.map((loc) => (
             <Card
               key={loc.id}
@@ -87,7 +87,7 @@ export default function LocationStep({ onSelect }: Props) {
               role="button"
               tabIndex={0}
               data-testid={`location-card-${loc.id}`}
-              className="p-4"
+              className="min-h-11 p-4"
               onClick={() => onSelect({ id: loc.id, name: loc.name, address: loc.address })}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {

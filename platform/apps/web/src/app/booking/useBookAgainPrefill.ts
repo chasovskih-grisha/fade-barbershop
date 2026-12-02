@@ -33,14 +33,17 @@ export function useBookAgainPrefill(input: {
   setLocation: (location: LocationDto) => void;
   setService: (service: ServiceDto) => void;
   setStep: (step: number) => void;
+  /** T-4532: location resolved from the canonical /booking/{code} route. */
+  initialLocationId?: string;
 }) {
-  const { services, setLocation, setService, setStep } = input;
+  const { services, setLocation, setService, setStep, initialLocationId } = input;
   const [params] = useState(() => readBookAgainParams(currentSearch()));
   const [location, setResolvedLocation] = useState<LocationDto | null>(null);
   const stepped = useRef(false);
+  const locationId = params.location ?? initialLocationId ?? null;
 
   useEffect(() => {
-    const id = params.location;
+    const id = locationId;
     if (!id) return;
     let cancelled = false;
     void findLocation(id).then((found) => {
@@ -49,7 +52,7 @@ export function useBookAgainPrefill(input: {
     return () => {
       cancelled = true;
     };
-  }, [params.location]);
+  }, [locationId]);
 
   useEffect(() => {
     if (location) setLocation(location);
@@ -62,11 +65,11 @@ export function useBookAgainPrefill(input: {
 
   useEffect(() => {
     if (stepped.current) return;
-    const hasLocation = Boolean(params.location && location);
+    const hasLocation = Boolean(locationId && location);
     const hasService = Boolean(service);
     // Чекаємо, доки локацію вирішено: без неї послуги ще не завантажені.
-    if (params.location && !location && !service) return;
+    if (locationId && !location && !service) return;
     stepped.current = true;
     setStep(prefillStep(hasLocation, hasService));
-  }, [params.location, location, service, setStep]);
+  }, [locationId, location, service, setStep]);
 }

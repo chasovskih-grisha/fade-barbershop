@@ -64,8 +64,33 @@ describe('LocationCityGroups (T-4821b)', () => {
   });
 
   it('відкриває студію за кодом при натисканні (T-4843)', () => {
-    const { getByTestId } = render(<LocationCityGroups locations={[location('LVI-01', 'Львів')]} />);
+    const { getByTestId } = render(
+      <LocationCityGroups locations={[location('LVI-01', 'Львів')]} />
+    );
     fireEvent.press(getByTestId('location-card-LVI-01'));
     expect(mockPush).toHaveBeenCalledWith(locationHref('LVI-01'));
+  });
+
+  it('називає картку студією і містом, коли місто показане (T-4848b)', () => {
+    const { getByTestId } = render(<LocationCityGroups locations={[location('a', 'Київ')]} />);
+
+    expect(getByTestId('location-card-a').props.accessibilityLabel).toBe('Студія a, Київ');
+  });
+
+  it('лишає в назві картки саму студію, коли міста немає (T-4848b)', () => {
+    const { getByTestId } = render(<LocationCityGroups locations={[location('c', null)]} />);
+
+    expect(getByTestId('location-card-c').props.accessibilityLabel).toBe('Студія c');
+  });
+
+  it('не малює вимкнену студію карткою (T-4839b)', () => {
+    const { getByTestId, queryByTestId } = render(
+      <LocationCityGroups
+        locations={[location('KYI-01', 'Київ'), { ...location('LVI-01', 'Львів'), active: false }]}
+      />
+    );
+
+    expect(getByTestId('location-card-KYI-01')).toBeTruthy();
+    expect(queryByTestId('location-card-LVI-01')).toBeNull();
   });
 });

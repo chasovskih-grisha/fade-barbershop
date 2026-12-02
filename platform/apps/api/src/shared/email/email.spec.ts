@@ -3,6 +3,7 @@
 import { ConsoleEmailSender } from './console-email.sender';
 import { EmailSenderFactory } from './email-sender.factory';
 import { MailpitEmailSender } from './mailpit-email.sender';
+import { SendGridEmailSender } from './sendgrid-email.sender';
 import { SmtpEmailSender } from './smtp-email.sender';
 
 /** fetch-мок, що повертає ok з Mailpit-ID. */
@@ -14,12 +15,19 @@ describe('EmailSenderFactory', () => {
     ['дефолт — console', {}, ConsoleEmailSender],
     ['EMAIL_PROVIDER=mailpit → Mailpit (EMAIL_URL)', { EMAIL_PROVIDER: 'mailpit', EMAIL_URL: 'http://mp:8025' }, MailpitEmailSender],
     ['EMAIL_PROVIDER=smtp → Smtp з transporter', { EMAIL_PROVIDER: 'smtp', SMTP_URL: 'smtp://user:pass@host:587' }, SmtpEmailSender],
+    ['EMAIL_PROVIDER=sendgrid → SendGrid (T-5101)', { EMAIL_PROVIDER: 'sendgrid', SENDGRID_API_KEY: 'SG.key', SENDGRID_FROM: 'no-reply@fade.ua' }, SendGridEmailSender],
   ] as const)('%s', (_name, env, expected) => {
     expect(new EmailSenderFactory().build(env)).toBeInstanceOf(expected);
   });
 
   it('EMAIL_PROVIDER=smtp без SMTP_URL → помилка конфіга', () => {
     expect(() => new EmailSenderFactory().build({ EMAIL_PROVIDER: 'smtp' })).toThrow('SMTP_URL');
+  });
+
+  it('EMAIL_PROVIDER=sendgrid без ключа → помилка конфіга', () => {
+    expect(() => new EmailSenderFactory().build({ EMAIL_PROVIDER: 'sendgrid' })).toThrow(
+      'SENDGRID_API_KEY is required'
+    );
   });
 });
 

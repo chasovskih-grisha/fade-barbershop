@@ -38,3 +38,11 @@ Four dead cards tell the client the programs exist and then offer nothing. One o
 
 - The next-visit card (T-4716)
 - Referral program rules
+
+## Implementation plan
+
+- `apps/web/src/app/account/page.tsx` — profile body stops rendering the four empty cards.
+- `apps/web/src/app/account/MyReviewsSection.tsx` — reviews section renders only when it has data; referrals stay a link.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/__tests__/profile-placeholders.test.tsx`

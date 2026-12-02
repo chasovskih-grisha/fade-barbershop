@@ -17,10 +17,26 @@
 
 ## Done
 
-- [ ] Сповіщення на 4 події лояльності (канал конфігурується)
-- [ ] Дедуп і тихі години; «відписатися від лояльності» працює
-- [ ] Юніт-тест на ліми і тайм-аут згорання
+- [x] Сповіщення на 4 події лояльності (канал конфігурується) — `loyalty-notification-policy.ts` (`points_earned`/`tier_reached`/`points_spent`/`points_expiring`, `channels` config)
+- [x] Дедуп і тихі години; «відписатися від лояльності» працює — `planLoyaltyNotifications` (dedupe, quiet hours, daily limit) + `LoyaltyNotificationPreferences.isSubscribed` у `loyalty-notifications.ts`
+- [x] Юніт-тест на ліми і тайм-аут згорання — `loyalty-notifications.spec.ts` (daily limit/batch, 7-day expiry window)
+
+## Implementation notes
+
+Реконсиляція (2026-12-01): код уже в дереві й підключений до `loyalty.module.ts` та
+`loyalty.notification.controller.ts`; 15 юніт-тестів зелені. Раніше рядок індексу
+лишався `todo` попри готову реалізацію — статус приведено до `review`.
+
+- apps/api/src/loyalty/application/loyalty-notification-policy.ts
+- apps/api/src/loyalty/application/loyalty-notifications.ts
 
 ## Risks
 
-- [ ] **Спам**: 3 події за день → батч-пуш (правило макс. 1/день на клієнта)
+- [x] **Спам**: 3 події за день → батч-пуш (правило макс. 1/день на клієнта) — `maxPerDay` + `batched` digest у `planLoyaltyNotifications`
+
+## Implementation plan
+
+- `apps/api/src/loyalty/application/loyalty-notifications.ts` — loyalty events (free visit granted/used, tier change) mapped to client notifications.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/loyalty/application/loyalty-notifications.spec.ts`

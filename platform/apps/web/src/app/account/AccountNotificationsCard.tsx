@@ -2,6 +2,34 @@
 
 import { Card, Toggle, Button } from '@fade/ui';
 import type { NotificationPreferences } from './notification-preferences';
+import { saveErrorText, saveSuccessText } from './section-save-message';
+
+const CHANNELS: ReadonlyArray<{
+  key: keyof NotificationPreferences;
+  title: string;
+  hint: string;
+}> = [
+  {
+    key: 'smsReminders',
+    title: 'SMS-нагадування',
+    hint: 'Отримувати нагадування про візит за 2 години',
+  },
+  {
+    key: 'emailUpdates',
+    title: 'Email-підтвердження',
+    hint: 'Деталі запису, чеки та зміна статусу візиту',
+  },
+  {
+    key: 'pushNotifications',
+    title: 'Push-сповіщення',
+    hint: 'Сповіщення в браузері про статус запису та майстра',
+  },
+  {
+    key: 'marketingOffers',
+    title: 'Маркетингові пропозиції',
+    hint: 'Спеціальні знижки, подарункові акції та новинки',
+  },
+];
 
 export function AccountNotificationsCard({
   preferences,
@@ -32,74 +60,36 @@ export function AccountNotificationsCard({
       </div>
 
       <div className="flex flex-col gap-4">
-        <div className="flex items-center justify-between py-2 border-b border-line/40">
-          <div className="flex flex-col gap-0.5">
-            <span className="font-text text-body font-medium">SMS-нагадування</span>
-            <span className="text-body-s text-fg-secondary">
-              Отримувати нагадування про візит за 2 години
-            </span>
+        {CHANNELS.map((channel) => (
+          <div
+            key={channel.key}
+            className="flex items-center justify-between py-2 border-b border-line/40 last:border-b-0"
+          >
+            <div className="flex flex-col gap-0.5">
+              <span className="font-text text-body font-medium">{channel.title}</span>
+              <span className="text-body-s text-fg-secondary">{channel.hint}</span>
+            </div>
+            <Toggle
+              label={channel.title}
+              checked={preferences[channel.key]}
+              onChange={(e) => onChange(channel.key, e.target.checked)}
+              disabled={disabled}
+            />
           </div>
-          <Toggle
-            label="SMS-нагадування"
-            checked={preferences.smsReminders}
-            onChange={(e) => onChange('smsReminders', e.target.checked)}
-            disabled={disabled}
-          />
-        </div>
-
-        <div className="flex items-center justify-between py-2 border-b border-line/40">
-          <div className="flex flex-col gap-0.5">
-            <span className="font-text text-body font-medium">Email-підтвердження</span>
-            <span className="text-body-s text-fg-secondary">
-              Деталі запису, чеки та зміна статусу візиту
-            </span>
-          </div>
-          <Toggle
-            label="Email-підтвердження"
-            checked={preferences.emailUpdates}
-            onChange={(e) => onChange('emailUpdates', e.target.checked)}
-            disabled={disabled}
-          />
-        </div>
-
-        <div className="flex items-center justify-between py-2 border-b border-line/40">
-          <div className="flex flex-col gap-0.5">
-            <span className="font-text text-body font-medium">Push-сповіщення</span>
-            <span className="text-body-s text-fg-secondary">
-              Сповіщення в браузері про статус запису та майстра
-            </span>
-          </div>
-          <Toggle
-            label="Push-сповіщення"
-            checked={preferences.pushNotifications}
-            onChange={(e) => onChange('pushNotifications', e.target.checked)}
-            disabled={disabled}
-          />
-        </div>
-
-        <div className="flex items-center justify-between py-2">
-          <div className="flex flex-col gap-0.5">
-            <span className="font-text text-body font-medium">Маркетингові пропозиції</span>
-            <span className="text-body-s text-fg-secondary">
-              Спеціальні знижки, подарункові акції та новинки
-            </span>
-          </div>
-          <Toggle
-            label="Маркетингові пропозиції"
-            checked={preferences.marketingOffers}
-            onChange={(e) => onChange('marketingOffers', e.target.checked)}
-            disabled={disabled}
-          />
-        </div>
+        ))}
       </div>
 
       <div className="flex items-center gap-3">
         <Button size="md" onClick={onSave} disabled={!canSave || disabled} className="w-fit">
           {saving ? 'Збереження...' : 'Зберегти налаштування'}
         </Button>
-        {saveStatus === 'success' && <p className="text-body-s text-success">Збережено</p>}
+        {saveStatus === 'success' && (
+          <p className="text-body-s text-success">{saveSuccessText('notifications')}</p>
+        )}
         {saveStatus === 'error' && (
-          <p className="text-body-s text-danger">Помилка збереження. Спробуйте ще раз.</p>
+          <p role="alert" className="text-body-s text-danger">
+            {saveErrorText('notifications')}
+          </p>
         )}
       </div>
     </Card>

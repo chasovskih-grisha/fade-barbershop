@@ -30,3 +30,11 @@ Write the sign-out rule into `docs/web-cabinet-screens.md` §2 and point `docs/c
 ## Risks
 
 - [ ] **A different confirm on the app.** The words are the same on both surfaces
+
+## Implementation plan
+
+- `apps/web/src/app/account/components/AccountShell.tsx` — the only «Вийти» control in the cabinet, with the confirm dialog.
+- `apps/web/src/app/account/layout.tsx` — sign-out ends the local session only: switches and other sessions untouched.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/components/__tests__/AccountShell.test.tsx`

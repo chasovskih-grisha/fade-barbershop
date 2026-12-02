@@ -1,6 +1,6 @@
 # T-4848b · Slice: names on the app location card and studio screen
 
-- **Stage**: M5 (phase 30) · **Tags**: frontend, a11y · **Complexity**: junior · **Depends on**: T-4848, T-4843, T-4844
+- **Stage**: M5 (phase 30) · **Tags**: mobile, a11y · **Complexity**: junior · **Depends on**: T-4848, T-4843, T-4844
 - **StoryPoints**: 3
 
 ## What
@@ -30,3 +30,11 @@ A row of identical «Записатися» buttons in the tree does not say whi
 ## Out of scope
 
 - The website names (T-4848a)
+
+## Implementation plan
+
+- `apps/mobile/src/app/(client)/locations/[code]/page.tsx` — back, book and share controls carry the studio name when there is more than one action.
+- `apps/mobile/src/app/index-home.tsx` — home card name is studio name plus city when the city is shown.
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/app/(client)/locations/[code]/studio-control-names.test.tsx`

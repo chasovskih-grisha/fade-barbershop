@@ -39,3 +39,20 @@ The caller is on the line. If the operator has to scroll to remember who the vis
 - The public booking pin (T-4711)
 - The calendar visit card. This pin is only the create form
 - Walk-in creation
+
+### Re-verified at 5e49b324 (2026-11-30)
+
+The pin shipped in `4c545ed4`: `PhonePin.tsx` + `phone-pin.ts` render the verified client at once and
+location/barber/time only after a real choice; `VisitFormFields` clears the slot (and the when-fact)
+on any new selection; «Змінити клієнта» returns to the phone step; the region is `aria-label="Запис для
+клієнта"` with a `role="status"` message. `phone-pin.test.tsx` is 7/7 green. Row moved `todo` → `review`:
+the behaviour boxes hold, but box 1 needs slices a/b `done` and they are still `review` (b also wants a
+browser check that this workspace cannot run). Do not re-implement.
+
+## Implementation plan
+
+- `apps/admin/src/app/bookings/phone/PhonePin.tsx` — the read-back strip above the form: client, location, barber, time.
+- `apps/admin/src/app/bookings/phone/phone-pin.ts` — fact selection: each fact only when the form has a real value, «сьогодні»/«завтра» for the date.
+
+Checks:
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/bookings/phone/phone-pin.test.tsx`

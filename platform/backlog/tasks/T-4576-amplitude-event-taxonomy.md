@@ -1,6 +1,6 @@
 # T-4576 · Core Amplitude Event Taxonomy Definition
 
-- **Stage**: M2 (перед фазою 3) · **Tags**: analytics, design, documentation · **Complexity**: middle · **Depends on**: T-4575
+- **Stage**: M2 (перед фазою 3) · **Tags**: backend, analytics · **Complexity**: middle · **Depends on**: T-4575
 - **StoryPoints**: 3
 
 ## What
@@ -84,3 +84,20 @@ this task's deliverable is a taxonomy document. No seat owns `docs/` — `fronte
 diff can never satisfy `reviewGaps` (≥3 code lines in an owned product file plus a new `it(`) either.
 The plan is therefore a document review, not an executable check, and the row stays in `review` until
 a seat that owns documentation exists.
+
+## Implementation plan
+
+Paths:
+- `packages/contracts/src/analytics/events.ts` — shared Amplitude taxonomy types, naming rules, GA4→Amplitude table, envelope helper.
+- `packages/contracts/src/analytics/__tests__/events.test.ts` — CI gate: prefixes, snake_case, property ceiling, reserved properties, enum values, versioned names, envelope identity.
+- `packages/contracts/src/index.ts` — barrel export so web, mobile and api import the same list.
+- `docs/amplitude-event-taxonomy.md` — the human-readable document and migration table.
+
+Checks:
+- `pnpm --filter @fade/contracts exec jest packages/contracts/src/analytics/__tests__/events.test.ts`
+- `pnpm --filter @fade/contracts run typecheck`
+
+## QA
+
+- `pnpm --filter @fade/contracts exec jest packages/contracts/src/analytics/__tests__/events.test.ts` exit 0
+- `pnpm --filter @fade/contracts run typecheck` exit 0

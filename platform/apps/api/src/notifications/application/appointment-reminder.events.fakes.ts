@@ -5,7 +5,7 @@
 import { REMINDER_DUE_EVENT_TYPE, REMINDER_TRIGGER_BOOKED } from './appointment-reminder-ports';
 import type { ReminderDuePayload, ScheduleReminderDeps } from './appointment-reminder-ports';
 import type { NotificationEvent } from './booking-confirmation-ports';
-import type { SendAppointmentReminderDeps } from './send-appointment-reminder';
+
 import type { ReminderFakes } from './appointment-reminder.fakes';
 import { ScheduleAppointmentReminder } from './schedule-appointment-reminder';
 
@@ -21,16 +21,6 @@ export const plannerDeps = (fakes: ReminderFakes): ScheduleReminderDeps => ({
   schedule: fakes.schedule,
   settings: fakes.settings,
   now: () => NOW,
-});
-
-export const senderDeps = (fakes: ReminderFakes): SendAppointmentReminderDeps => ({
-  sms: fakes.sms,
-  journal: fakes.journal,
-  clients: fakes.clients,
-  locations: fakes.locations,
-  settings: fakes.settings,
-  preferences: fakes.preferences,
-  services: fakes.services,
 });
 
 /** Прогін планувальника на фейках: спільний вхід для спек нагадувань. */

@@ -5,22 +5,17 @@ import IndexPage from './index';
 let resolveLocations: (val: any) => void = () => {};
 let resolveServices: (val: any) => void = () => {};
 
+// Імʼя з префіксом mock: babel-jest-hoist дозволяє фабрикам jest.mock
+// посилатися лише на змінні з таким префіксом.
+const mockPending = (capture: (resolve: (val: any) => void) => void) =>
+  new Promise((res) => capture(res));
+
 jest.mock('../lib/api/locations', () => ({
-  fetchLocations: jest.fn(
-    () =>
-      new Promise((res) => {
-        resolveLocations = res;
-      })
-  ),
+  fetchLocations: jest.fn(() => mockPending((res) => (resolveLocations = res))),
 }));
 
 jest.mock('../lib/api/catalog', () => ({
-  fetchServices: jest.fn(
-    () =>
-      new Promise((res) => {
-        resolveServices = res;
-      })
-  ),
+  fetchServices: jest.fn(() => mockPending((res) => (resolveServices = res))),
 }));
 
 jest.mock('../lib/api/identity', () => ({

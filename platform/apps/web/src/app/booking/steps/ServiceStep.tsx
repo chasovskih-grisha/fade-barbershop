@@ -4,7 +4,7 @@ import { ServiceDto } from '../types';
 
 // Обрана картка повторює кістяну плитку SlotPicker; класи скопійовані, не імпортовані.
 const SELECTED_CARD =
-  'rounded-card border border-accent bg-accent p-4 font-medium text-accent-fg cursor-pointer transition-colors hover:bg-fg-secondary active:bg-fg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue';
+  'rounded-card border border-accent bg-accent min-h-11 p-4 font-medium text-accent-fg cursor-pointer transition-colors hover:bg-fg-secondary active:bg-fg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue';
 
 interface Props {
   services: ServiceDto[];
@@ -48,7 +48,7 @@ export default function ServiceStep({ services, loading = false, error, onBack, 
           </Button>
         </div>
       )}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {services.map((svc) => {
           const isSelected = selected === svc.id;
           const content = (
@@ -76,7 +76,7 @@ export default function ServiceStep({ services, loading = false, error, onBack, 
               {content}
             </div>
           ) : (
-            <Card key={svc.id} interactive={true} {...choiceProps} className="p-4">
+            <Card key={svc.id} interactive={true} {...choiceProps} className="min-h-11 p-4">
               {content}
             </Card>
           );

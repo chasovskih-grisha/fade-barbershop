@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import { Button, TextField } from '@fade/ui';
 import type { Location } from '@/lib/api/locations';
-import { LocationCityGroups } from './LocationCityGroups';
+import type { Point } from './location-distance';
+import { LocationFinderResults } from './LocationFinderResults';
 
 // T-4828a: пошук по вже завантажених картках `/locations`. Список короткий,
 // тому фільтр на клієнті: без нового запиту й без стану в URL.
@@ -19,15 +20,40 @@ function matches(location: Location, query: string): boolean {
 export function LocationFinder({
   locations,
   selectedCode = null,
+  nearestCode = null,
   onSelect,
 }: {
   locations: Location[];
   selectedCode?: string | null;
+  nearestCode?: string | null;
   onSelect?: ((code: string) => void) | undefined;
 }) {
   const [query, setQuery] = useState('');
+  // T-4822a: «Біля мене» — це порядок із координат запису й дозволу браузера,
+  // а не обіцянка «поруч». Без дозволу лишається звичайний список по містах.
+  const [origin, setOrigin] = useState<Point | null>(null);
+  const [geoMessage, setGeoMessage] = useState<string | null>(null);
   const searching = query.trim().length > 0;
   const visible = locations.filter((location) => matches(location, query));
+
+  const locate = () => {
+    if (origin) {
+      setOrigin(null);
+      setGeoMessage(null);
+      return;
+    }
+    if (typeof navigator === 'undefined' || !navigator.geolocation) {
+      setGeoMessage('Браузер не дає координат. Скористайтеся пошуком за назвою.');
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setOrigin({ lat: position.coords.latitude, lng: position.coords.longitude });
+        setGeoMessage(null);
+      },
+      () => setGeoMessage('Доступ до геолокації закрито. Скористайтеся пошуком за назвою.')
+    );
+  };
 
   return (
     <div className="flex flex-col gap-8">
@@ -43,21 +69,28 @@ export function LocationFinder({
           {searching
             ? `Знайдено студій: ${visible.length}`
             : `Студій у мережі: ${locations.length}`}
+          {origin ? ' · відсортовано за відстанню' : ''}
         </p>
+        <Button type="button" variant="secondary" aria-pressed={origin !== null} onClick={locate}>
+          {origin ? 'Показати за містами' : 'Біля мене'}
+        </Button>
+        {geoMessage && (
+          <p className="text-caption text-fg-muted" role="status" aria-live="polite">
+            {geoMessage}
+          </p>
+        )}
       </div>
 
-      {searching && visible.length === 0 ? (
-        <div className="flex flex-col items-center gap-3 rounded-card border border-line bg-surface p-8 text-center">
-          <p className="text-body text-fg-secondary">
-            За запитом «{query.trim()}» студій не знайдено.
-          </p>
-          <Button type="button" variant="secondary" onClick={() => setQuery('')}>
-            Показати всі студії
-          </Button>
-        </div>
-      ) : (
-        <LocationCityGroups locations={visible} selectedCode={selectedCode} onSelect={onSelect} />
-      )}
+      <LocationFinderResults
+        visible={visible}
+        searching={searching}
+        query={query}
+        origin={origin}
+        selectedCode={selectedCode}
+        nearestCode={nearestCode}
+        onSelect={onSelect}
+        onClear={() => setQuery('')}
+      />
     </div>
   );
 }

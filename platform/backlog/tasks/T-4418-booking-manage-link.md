@@ -21,18 +21,23 @@ CLT-01: client calls/confirms by phone call; confirmation via SMS link eliminate
 - [ ] After action, token is invalid; rate limit and audit on view
 - [ ] Confirm/cancel flow via token passes in e2e (T-043 flow tests)
 
+## Review (2026-11-29)
+
+Nothing of the flow is in the tree: no signed single-use token, no public action page, no rate limit on view. The whole SMS manage link is still to be built.
+
 ## Risks
 
 - [ ] **Token abuse**: brute-force → limits on `GET /manage/{token}` + very fuzzy "valid only for owner" text
 
-## Implementation plan
-
-Paths:
-- apps/api/src/booking/infrastructure/booking.controller.ts
-
-Checks:
-- pnpm --filter api test:unit
 
 ## Implementation notes
 
 - apps/api/src/booking/infrastructure/booking.controller.ts
+
+## Implementation plan
+
+- `apps/api/src/booking/domain/booking.domain.ts` — booking domain model gaining the signed single-use manage token and its invalidation.
+- `apps/api/src/booking/domain/booking.domain.spec.ts` — spec extended with token lifecycle: valid once, invalid after use, invalid after expiry.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/booking/domain/booking.domain.spec.ts`

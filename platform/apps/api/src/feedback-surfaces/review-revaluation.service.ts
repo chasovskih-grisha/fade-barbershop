@@ -11,9 +11,12 @@ import {
   closeLoop,
   moderateShowcase,
   openRevaluation,
+  publicAggregate,
   publicShowcaseEligibility,
   revaluationSummary,
   recordAdminReply,
+  type PublicAggregate,
+  type PublicAggregateConfig,
   type RevaluationPromptDecision,
   type ReviewRevaluation,
   type ShowcaseState,
@@ -61,11 +64,20 @@ export class ReviewRevaluationService {
     reviewId: string;
     rating: number;
     text: string;
+    consentGiven?: boolean;
     at?: Date;
   }): Promise<ReviewRevaluation> {
     const existing = await this.repository.find(input.reviewId);
     if (existing) return existing;
-    const state = openRevaluation(input);
+    const state = {
+      ...openRevaluation({
+        reviewId: input.reviewId,
+        rating: input.rating,
+        text: input.text,
+        at: input.at ?? undefined,
+      }),
+      consentGiven: input.consentGiven ?? false,
+    };
     await this.repository.save(state);
     return state;
   }
@@ -76,10 +88,18 @@ export class ReviewRevaluationService {
    */
   async rate(
     reviewId: string,
-    input: { rating: number; text: string; at?: Date }
+    input: { rating: number; text: string; consentGiven?: boolean; at?: Date }
   ): Promise<ReviewRevaluation> {
     const existing = await this.repository.find(reviewId);
-    const state = existing ?? openRevaluation({ reviewId, ...input });
+    const state = existing ?? {
+      ...openRevaluation({
+        reviewId,
+        rating: input.rating,
+        text: input.text,
+        at: input.at ?? undefined,
+      }),
+      consentGiven: input.consentGiven ?? false,
+    };
     if (!existing) {
       await this.repository.save(state);
       return state;
@@ -137,6 +157,15 @@ export class ReviewRevaluationService {
       }));
   }
 
+  /** Агрегат рейтингу для сайту: лише з публічно придатних відгуків (PUB-006). */
+  async aggregate(config: PublicAggregateConfig = {}): Promise<PublicAggregate> {
+    const states = await this.repository.list();
+    const ratings = states
+      .filter((state) => publicShowcaseEligibility(state).eligible)
+      .map((state) => state.currentRating);
+    return publicAggregate(ratings, config);
+  }
+
   async summary(reviewId: string): Promise<
     ReturnType<typeof revaluationSummary> & {
       showcaseState: ShowcaseState;
@@ -152,4 +181,4 @@ export class ReviewRevaluationService {
     return state;
   }
 }
-export { PrismaReviewRevaluationRepository } from "./infrastructure/prisma-review-revaluation.repository";
+export { PrismaReviewRevaluationRepository } from './infrastructure/prisma-review-revaluation.repository';

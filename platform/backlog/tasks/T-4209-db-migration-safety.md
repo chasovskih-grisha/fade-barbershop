@@ -16,3 +16,11 @@ Migrations must not cause downtime. Large tables require online tools. Rollback 
 
 ## dependencies
 > Slices are created at task start; individual subtask files are created then if needed.
+
+## Implementation plan
+
+- `apps/api/prisma/schema.prisma` — the schema the deploy gate checks for destructive migration steps.
+- `apps/api/prisma/migrations` — migration history the safety gate reads before a deploy.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/e2e/fresh-bootstrap.e2e.spec.ts`

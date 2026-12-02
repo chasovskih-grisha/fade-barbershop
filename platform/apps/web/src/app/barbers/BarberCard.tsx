@@ -1,19 +1,24 @@
 import Link from 'next/link';
 import { Card } from '@fade/ui';
+import { factsFrom, uniqueTexts } from '@/app/components/record-facts';
 import { BarberPortrait } from './BarberPortrait';
+import {
+  BarberPortfolioThumb,
+  BarberSpecialtyChips,
+  BarberStudioLinks,
+  type BarberStudio,
+} from './BarberCardDetails';
+
+export type { BarberStudio };
 
 // T-4851a: картка майстра каже лише те, що знає запис. Немає ні дефолтних
 // спеціалізацій, ні «6+ років досвіду», ні бейджів «Вільні вікна сьогодні» /
 // «Експерт Fade»: однакова обіцянка на кожній картці — не вибір. Картка з
 // самим лише ім'ям — валідна картка.
-
-const cleanText = (value: string | null | undefined): string => (value ?? '').trim();
-
-// Одна спеціалізація — один чип: пробіли й дублі в записі не мають виглядати
-// як друга навичка, а порожній рядок — як факт.
-const uniqueTexts = (values: Array<string | null | undefined>): string[] => [
-  ...new Set(values.map(cleanText).filter(Boolean)),
-];
+//
+// T-4852a продовжений: студії людини — посилання на сторінки цих студій, а не
+// текст. Тому картка більше не обгорнута в одне посилання: накладка на всю
+// площу веде в профіль (як у LocationCard), а студії лежать шаром вище.
 
 interface BarberCardProps {
   id: string;
@@ -25,7 +30,9 @@ interface BarberCardProps {
   experience?: string | null | undefined;
   portfolioThumbUrl?: string | null | undefined;
   /** Студії людини (T-4852a). Одна студія — заголовок групи вже її називає. */
-  studios?: string[] | undefined;
+  studios?: BarberStudio[] | undefined;
+  /** Кількість вільних слотів сьогодні (T-4860). Якщо >0 — бейдж «Вільно сьогодні». */
+  availableToday?: number | undefined;
 }
 
 export function BarberCard({
@@ -38,69 +45,53 @@ export function BarberCard({
   experience,
   portfolioThumbUrl,
   studios,
+  availableToday,
 }: BarberCardProps) {
-  const facts = uniqueTexts([role, experience]);
+  const facts = factsFrom(role, experience);
   const chips = uniqueTexts(specialties ?? []);
   // T-4859: доступна назва — ім'я людини, а рядок підвалу стає описом
   // посилання, тож екранний читач чує, куди картка веде.
   const footerId = `barber-card-profile-${slug}`;
 
   return (
-    <Link
-      href={`/barbers/${slug}`}
-      aria-label={name}
-      aria-describedby={footerId}
-      className="group block"
-    >
-      <Card className="flex flex-col h-full overflow-hidden transition-colors group-hover:border-accent border-line bg-surface">
-        <BarberPortrait name={name} photoUrl={photoUrl} />
+    <Card className="group relative flex flex-col h-full overflow-hidden transition-colors hover:border-accent border-line bg-surface">
+      <Link
+        href={`/barbers/${slug}`}
+        aria-label={name}
+        aria-describedby={footerId}
+        className="absolute inset-0 z-10 rounded-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      />
 
-        <div className="p-7 flex flex-col flex-1 justify-between gap-6">
-          <div className="space-y-3">
-            <h2 className="font-display text-h4 font-bold text-fg group-hover:text-accent transition-colors">
-              {name}
-            </h2>
+      <BarberPortrait name={name} photoUrl={photoUrl} />
 
-            {facts.length > 0 && (
-              <p className="text-body font-medium text-fg-secondary">{facts.join(' • ')}</p>
-            )}
+      <div className="p-7 flex flex-col flex-1 justify-between gap-6">
+        <div className="space-y-3">
+          <h2 className="font-display text-h4 font-bold text-fg group-hover:text-accent transition-colors">
+            {name}
+          </h2>
 
-            {(studios?.length ?? 0) > 1 && (
-              <p className="text-caption text-fg-secondary">{studios?.join(' · ')}</p>
-            )}
-
-            {chips.length > 0 && (
-              <div className="flex flex-wrap gap-1.5 pt-2">
-                {chips.map((specialty) => (
-                  <span
-                    key={specialty}
-                    className="rounded-md bg-surface-sunken border border-line px-2.5 py-1 text-caption text-fg-secondary font-medium"
-                  >
-                    {specialty}
-                  </span>
-                ))}
-              </div>
-            )}
-
-            {portfolioThumbUrl && (
-              <div className="pt-2">
-                <img
-                  src={portfolioThumbUrl}
-                  alt="Portfolio thumbnail"
-                  className="w-16 h-16 rounded-md object-cover mx-auto"
-                />
-              </div>
-            )}
-          </div>
-
-          {/* T-4859: картка веде в одне місце, тож і підпис один — профіль. */}
-          <div id={footerId} className="pt-4 border-t border-line text-body">
-            <span className="text-accent font-semibold group-hover:translate-x-1.5 transition-transform">
-              Профіль майстра &rarr;
+          {availableToday != null && availableToday > 0 && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-accent/10 px-2 py-0.5 text-xs font-medium text-accent">
+              {availableToday} вільно сьогодні
             </span>
-          </div>
+          )}
+
+          {facts.length > 0 && (
+            <p className="text-body font-medium text-fg-secondary">{facts.join(' • ')}</p>
+          )}
+
+          <BarberStudioLinks studios={studios ?? []} />
+          <BarberSpecialtyChips chips={chips} />
+          {portfolioThumbUrl && <BarberPortfolioThumb url={portfolioThumbUrl} name={name} />}
         </div>
-      </Card>
-    </Link>
+
+        {/* T-4859: картка веде в одне місце, тож і підпис один — профіль. */}
+        <div id={footerId} className="pt-4 border-t border-line text-body">
+          <span className="text-accent font-semibold group-hover:translate-x-1.5 transition-transform">
+            Профіль майстра &rarr;
+          </span>
+        </div>
+      </div>
+    </Card>
   );
 }

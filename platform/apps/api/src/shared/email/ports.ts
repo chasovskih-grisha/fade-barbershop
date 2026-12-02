@@ -12,4 +12,4 @@ export interface EmailSender {
   send(input: EmailInput): Promise<void>;
 }
 
-export type EmailProviderName = 'console' | 'mailpit' | 'smtp';
+export type EmailProviderName = 'console' | 'mailpit' | 'smtp' | 'sendgrid';

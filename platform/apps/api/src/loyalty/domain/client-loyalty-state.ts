@@ -3,6 +3,7 @@ export interface ClientLoyaltyStateProps {
   clientId: string;
   counter: number; // 0 to threshold - 1 (e.g. 0..6)
   hasFreeVisit: boolean;
+  freeVisitAppointmentId?: string | null;
   tier?: string;
   pointsBalance?: number;
   cashbackBalance?: number;
@@ -42,6 +43,10 @@ export class ClientLoyaltyState {
 
   get hasFreeVisit(): boolean {
     return this.props.hasFreeVisit;
+  }
+
+  get freeVisitAppointmentId(): string | null {
+    return this.props.freeVisitAppointmentId ?? null;
   }
 
   get tier(): string {
@@ -95,6 +100,7 @@ export class ClientLoyaltyState {
     if (wasFreeVisit || this.props.hasFreeVisit) {
       // Free visit was consumed
       this.props.hasFreeVisit = false;
+      this.props.freeVisitAppointmentId = null;
       this.props.counter = 0;
       return { granted: false, used: true, incremented: false };
     }
@@ -117,6 +123,22 @@ export class ClientLoyaltyState {
       return false;
     }
     this.props.hasFreeVisit = false;
+    this.props.freeVisitAppointmentId = appointmentId;
+    this.props.updatedAt = now;
+    return true;
+  }
+
+  /**
+   * LYL-005/006: cancelling the appointment that holds the free visit returns the
+   * right instead of burning it. A cancellation for any other appointment is a no-op,
+   * so a duplicate or out-of-order cancel cannot restore a visit twice.
+   */
+  releaseFreeVisit(appointmentId: string, now: Date): boolean {
+    if (this.props.freeVisitAppointmentId !== appointmentId) {
+      return false;
+    }
+    this.props.freeVisitAppointmentId = null;
+    this.props.hasFreeVisit = true;
     this.props.updatedAt = now;
     return true;
   }

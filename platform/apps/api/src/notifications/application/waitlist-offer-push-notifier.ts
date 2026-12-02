@@ -2,11 +2,11 @@
 // Сповіщає клієнта, коли йому пропонується слот у черзі, і про прострочення.
 // Реалізує WaitlistOfferNotifier, використовує той самий канал, що іAppointmentPushNotification.
 
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import type { WaitlistOfferNotifier } from '../../scheduling/application/waitlist-offer.use-case';
-import { ExpoPushSender } from '../infrastructure/expo-push-sender';
-import { PrismaDevicePushTokens } from '../infrastructure/device-push-tokens';
-import { PrismaJournal } from '../infrastructure/journal';
+import type { DevicePushTokens, PushSender } from './push-ports';
+import type { NotificationJournal } from './notification-journal-ports';
+import { DEVICE_PUSH_TOKENS, NOTIFICATION_JOURNAL, PUSH_SENDER } from '../notifications.tokens';
 
 const PUSH_TITLE = 'Ваше місце у черзі';
 const PUSH_BODY_OFFER =
@@ -17,9 +17,9 @@ const PUSH_BODY_EXPIRED =
 @Injectable()
 export class WaitlistOfferPushNotifier implements WaitlistOfferNotifier {
   constructor(
-    private readonly pushSender: ExpoPushSender,
-    private readonly deviceTokens: PrismaDevicePushTokens,
-    private readonly journal: PrismaJournal
+    @Inject(PUSH_SENDER) private readonly pushSender: PushSender,
+    @Inject(DEVICE_PUSH_TOKENS) private readonly deviceTokens: DevicePushTokens,
+    @Inject(NOTIFICATION_JOURNAL) private readonly journal: NotificationJournal
   ) {}
 
   async sendOffer(input: {

@@ -6,6 +6,7 @@ owns:
   - apps/api/src/app.module.ts
   - apps/api/src/shared
   - apps/api/src/analytics
+  - apps/api/src/assistants
   - apps/api/src/haircut-ai
   - apps/api/src/onboarding
   - apps/api/src/realtime
@@ -22,4 +23,5 @@ owns:
   - packages/migration-framework
 ---
 
-Shared API kernel, analytics, haircut AI, onboarding, realtime, seeds, contracts, domain-shared, and migrations. Seed specs sit with the seed files.
+Shared API kernel, analytics, haircut AI, onboarding, realtime, assistants (ADR 0020,
+experimental), seeds, contracts, domain-shared, and migrations. Seed specs sit with the seed files.

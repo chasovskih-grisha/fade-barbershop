@@ -44,6 +44,13 @@ export interface LocationLogoDto {
   alt: string;
 }
 
+export interface WorkdayExceptionDto {
+  date: string;
+  closed?: boolean;
+  from?: string | null;
+  to?: string | null;
+}
+
 export interface LocationDto {
   id: string;
   code: string;
@@ -60,6 +67,10 @@ export interface LocationDto {
   channels: ChannelDto[];
   photos: LocationPhotoDto[];
   logo: LocationLogoDto | null;
+  /** Часовий пояс студії (IANA, наприклад "Europe/Kyiv"). */
+  timeZone?: string | null;
+  /** Датові винятки (одної дати) — перекривають тижневий графік для конкретної дати. */
+  exceptions?: WorkdayExceptionDto[] | null;
 }
 
 export async function fetchLocations(): Promise<LocationDto[]> {

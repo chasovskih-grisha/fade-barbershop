@@ -38,12 +38,10 @@ describe('Порядок фокуса в довіднику (T-4870a)', () => {
     expect(document.activeElement).toBe(screen.getByRole('searchbox', { name: 'Знайти майстра' }));
 
     await user.tab();
-    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Усі майстри (1)' }));
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Усі (1)' }));
 
-    // Після першого чипа лишаються ще три, а далі — перша картка.
-    for (let chip = 0; chip < 4; chip += 1) {
-      await user.tab();
-    }
+    // Майстер без спеціалізацій дає лише чип «Усі», далі — перша картка.
+    await user.tab();
     expect(document.activeElement).toBe(screen.getByRole('link', { name: 'Олександр' }));
   });
 

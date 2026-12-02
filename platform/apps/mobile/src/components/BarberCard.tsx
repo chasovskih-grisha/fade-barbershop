@@ -9,11 +9,22 @@ import { BarberPortrait } from './BarberPortrait';
 // Жодних «Вільні вікна», рангів чи дефолтних років; картка з самим імʼям
 // лишається валідною.
 
-export function BarberCard({ barber, onPress }: { barber: BarberDto; onPress: () => void }) {
+export function BarberCard({
+  barber,
+  onPress,
+  studioCode,
+  onOpenStudio,
+}: {
+  barber: BarberDto;
+  onPress: () => void;
+  /** Код студії, у групі якої довідник показує картку (T-4852b). */
+  studioCode?: string;
+  /** Назва студії на картці — окреме посилання, а не частина натиску на картку. */
+  onOpenStudio?: (code: string) => void;
+}) {
   const specialties = barber.specialties ?? [];
-  const accessibleName = barber.locationName
-    ? `${barber.name}, ${barber.locationName}`
-    : barber.name;
+  const studioName = barber.locationName;
+  const accessibleName = studioName ? `${barber.name}, ${studioName}` : barber.name;
 
   return (
     <Pressable
@@ -27,7 +38,21 @@ export function BarberCard({ barber, onPress }: { barber: BarberDto; onPress: ()
       <View style={styles.body}>
         <Text style={styles.name}>{barber.name}</Text>
         {barber.experience ? <Text style={styles.muted}>{barber.experience}</Text> : null}
-        {barber.locationName ? <Text style={styles.muted}>{barber.locationName}</Text> : null}
+        {studioName ? (
+          studioCode && onOpenStudio ? (
+            <Pressable
+              accessibilityRole="link"
+              accessibilityLabel={`Студія ${studioName}`}
+              testID={`barber-studio-${studioCode}`}
+              hitSlop={8}
+              onPress={() => onOpenStudio(studioCode)}
+            >
+              <Text style={[styles.muted, styles.studioLink]}>{studioName}</Text>
+            </Pressable>
+          ) : (
+            <Text style={styles.muted}>{studioName}</Text>
+          )
+        ) : null}
         {specialties.length > 0 ? (
           <View style={styles.chips}>
             {specialties.map((specialty) => (
@@ -60,6 +85,10 @@ const styles = StyleSheet.create({
   muted: {
     color: tokens.color.text.muted.value,
     fontSize: tokens.typography.fontSize.caption.value,
+  },
+  studioLink: {
+    color: tokens.color.accent.blue.value,
+    textDecorationLine: 'underline',
   },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 4 },
   chip: {

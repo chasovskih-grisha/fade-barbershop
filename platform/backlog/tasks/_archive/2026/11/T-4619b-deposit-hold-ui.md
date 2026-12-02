@@ -26,12 +26,6 @@ A silent failure looks like a stolen slot or a stolen payment. The screen has to
 ## Done
 
 - [x] The countdown is visible on the payment step
-- **T-4619a**: [true]
-- **T-4619b-deposit-hold-ui**: [true]
-- [x] Expiry replaces pay with a release message and a way back to booking
-- [x] Confirmed payment removes the countdown
-- [x] Site and app share the states
-- [x] A test covers success, expiry, and a retry that starts a new hold
 - [x] Expiry replaces pay with a release message and a way back to booking
 - [x] Confirmed payment removes the countdown
 - [x] Site and app share the states

@@ -40,17 +40,17 @@ export class MessagingController {
   @Get('conversations')
   @UseGuards(ClientSessionGuard)
   async conversations(@Req() req: Request) {
-    const session = clientSessionOf(req);
-    return this.messagingService.listMine(session!.userId);
+    const session = clientSessionOf(req)!;
+    return this.messagingService.listMine(session.userId);
   }
 
   /** Історія чату візиту; читає лише клієнт візиту або його барбер. */
   @Get('visits/:visitId/messages')
   @UseGuards(ClientSessionGuard)
   async history(@Req() req: Request, @Param('visitId') visitId: string) {
-    const session = clientSessionOf(req);
+    const session = clientSessionOf(req)!;
     try {
-      const history = await this.listMessages.execute({ visitId, userId: session!.userId });
+      const history = await this.listMessages.execute({ visitId, userId: session.userId });
       return { ...history, messages: history.messages.map(toDto) };
     } catch (error) {
       throw toChatHttp(error);
@@ -66,11 +66,11 @@ export class MessagingController {
     @Param('visitId') visitId: string,
     @Body() dto: SendChatMessageDto
   ): Promise<{ conversationId: string; duplicate: boolean; message: ChatMessageDto }> {
-    const session = clientSessionOf(req);
+    const session = clientSessionOf(req)!;
     try {
       const result = await this.sendMessage.execute({
         visitId,
-        senderId: session!.userId,
+        senderId: session.userId,
         body: String(dto?.body ?? ''),
         clientMessageId: typeof dto?.clientMessageId === 'string' ? dto.clientMessageId : null,
       });

@@ -9,6 +9,9 @@ import { ArticleBookCta } from './ArticleBookCta';
 import { ArticleViewTracker } from './ArticleViewTracker';
 import { buildArticleJsonLd } from './articleJsonLd';
 
+// T-4808: стаття блогу — контент, ISR на 300 с; оновлення ціни/тексту приходить вебхуком /api/revalidate.
+export const revalidate = 300;
+
 // Сторінка статті — /blog/{slug} (web-screens §3, SEO: стаття має бути в
 // пошуку). Чернетка для гостя = 404 (API такий slug не віддає), помилка API —
 // жива сторінка з повтором, не мертва 404.

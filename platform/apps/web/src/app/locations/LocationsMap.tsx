@@ -11,15 +11,22 @@ import { MAP_TILE_FILTER, useLocationsMap } from './use-locations-map';
 export function LocationsMap({
   locations,
   selectedCode,
+  nearestCode = null,
   onSelect,
 }: {
   locations: Location[];
   selectedCode: string | null;
+  nearestCode?: string | null;
   onSelect: (code: string) => void;
 }) {
   const [failed, setFailed] = useState(false);
   const fail = useCallback(() => setFailed(true), []);
-  const containerRef = useLocationsMap(locations, { selectedCode, onSelect, onFail: fail });
+  const containerRef = useLocationsMap(locations, {
+    selectedCode,
+    nearestCode,
+    onSelect,
+    onFail: fail,
+  });
 
   return (
     <section

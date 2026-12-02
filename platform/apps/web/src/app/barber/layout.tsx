@@ -1,27 +1,16 @@
-'use client';
+import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
+import { BarberAuthGate } from './barber-auth-gate';
 
-import { useAuth } from '@/app/components/auth/AuthProvider';
-import { redirect } from 'next/navigation';
+// T-2600b: кабінет барбера — приватний сегмент, тому noindex. Метадані живуть
+// у серверному layout, авторизація — у клієнтському BarberAuthGate.
+export const metadata: Metadata = pageMetadata({
+  title: 'Кабінет барбера — Fade',
+  description: 'Розклад, візити й клієнти барбера в мережі барбершопів Fade.',
+  path: '/barber',
+  noIndex: true,
+});
 
 export default function BarberLayout({ children }: { children: React.ReactNode }) {
-  const { user, isLoading } = useAuth();
-
-  // Навіть під час завантаження сесії не показуємо пусту сторінку барбера —
-  // це розбіжність з адмінкою, де /admin/auth/me окремий ендпоінт.
-  // Динамічний редирект тут — найпростіша збіжність із існуючим флоу клієнта.
-  if (isLoading) {
-    return null;
-  }
-
-  if (!user) {
-    redirect('/login?next=/barber');
-  }
-
-  if (user.role !== 'barber') {
-    // Барбер-сторінка — лише для ролі barber. Клієнт/адмін не мають сенсу
-    // тут; redsirected на профіль, а не на адмінку (адмін має свій хост/шлях).
-    redirect('/account');
-  }
-
-  return <>{children}</>;
+  return <BarberAuthGate>{children}</BarberAuthGate>;
 }

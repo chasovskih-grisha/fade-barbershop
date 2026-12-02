@@ -30,3 +30,10 @@ A count without the zero rule gets hidden for new clients, and a count without t
 ## Risks
 
 - [ ] **Counting upcoming visits.** N is past visits only
+
+## Implementation plan
+
+- `apps/web/src/app/account/AccountProfileCard.tsx` — «Візитів: N» from past visits; zero stays visible, load failure hides the line.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/visit-count.test.tsx`

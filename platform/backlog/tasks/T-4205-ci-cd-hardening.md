@@ -16,3 +16,11 @@
 
 ## dependencies
 > Слайси виділяються при старті задачі; окремі файли підзадач створюються тоді ж за потреби.
+
+## Implementation plan
+
+- `.github/workflows/ci.yml` — build/SBOM, the test matrix, SAST/DAST/dependency/container/secret/license scans.
+- `.github/workflows/deploy.yml` — canary and blue-green stages, preview environments, SLO rollback and the manual prod gate.
+
+Checks:
+- `node --test infra/pitr/restore-drill.test.mjs`

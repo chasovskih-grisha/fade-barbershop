@@ -19,9 +19,9 @@ export class ClientFeedbackWindowController {
   @Get(':appointmentId')
   @UseGuards(ClientSessionGuard)
   async view(@Req() req: Request, @Param('appointmentId') appointmentId: string) {
-    const session = clientSessionOf(req);
+    const session = clientSessionOf(req)!;
     try {
-      return await this.windows.viewFor(appointmentId, session!.userId);
+      return await this.windows.viewFor(appointmentId, session.userId);
     } catch (error) {
       throw toFeedbackWindowHttp(error);
     }
@@ -34,11 +34,11 @@ export class ClientFeedbackWindowController {
     @Param('appointmentId') appointmentId: string,
     @Body() dto: SubmitFeedbackDto
   ): Promise<FeedbackWindowView> {
-    const session = clientSessionOf(req);
+    const session = clientSessionOf(req)!;
     try {
       return await this.windows.submit({
         appointmentId,
-        userId: session!.userId,
+        userId: session.userId,
         rating: Number(dto?.rating),
         text: String(dto?.text ?? ''),
         photoIds: Array.isArray(dto?.photoIds) ? (dto.photoIds as string[]) : [],

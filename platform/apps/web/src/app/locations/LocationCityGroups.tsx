@@ -1,5 +1,6 @@
 import type { Location } from '@/lib/api/locations';
 import { LocationCard } from './LocationCard';
+import { StudioGrid } from './location-grid';
 
 // T-4821a: список групується за `addressParts.city`, у порядку відповіді API.
 // Локації без міста — один хвіст без вигаданого підпису: місто не підставляємо
@@ -43,7 +44,7 @@ export function LocationCityGroups({
       {groupByCity(locations).map((group) => (
         <section key={group.city ?? 'unknown'} className="flex flex-col gap-8">
           {group.city && <h2 className="font-display text-h3 font-bold text-fg">{group.city}</h2>}
-          <ul className="grid grid-cols-1 gap-8 list-none p-0 m-0">
+          <StudioGrid count={group.locations.length}>
             {group.locations.map((location) => (
               <li key={location.id} className="flex">
                 <LocationCard
@@ -53,7 +54,7 @@ export function LocationCityGroups({
                 />
               </li>
             ))}
-          </ul>
+          </StudioGrid>
         </section>
       ))}
     </div>

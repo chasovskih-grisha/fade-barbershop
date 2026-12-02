@@ -6,9 +6,11 @@ The gate `scripts/validate-docs/check-rename-map.mjs` rejects a contradiction he
 (a name still ending in a banned suffix, a doubled suffix word, or a `Response`/`Payload`
 pair for the same body).
 
-Inventory measured 2026-11-18: **48** names in `apps/api`, **10** in `apps/web`,
-**31** in `packages/contracts`. The 2026-09-28 count in T-4605 (29 / 9 / 14)
-predates later modules; the table below is the complete current inventory.
+Inventory measured 2026-12-02: **67** names in `apps/api`, **11** in `apps/web`,
+**31** in `packages/contracts`. The 2026-11-18 count (48 / 10 / 31) and the
+2026-09-28 count in T-4605 (29 / 9 / 14) both predate later modules; the table
+below is the complete current inventory, and `check-rename-map.mjs` fails when a
+`*Dto` declared in the code has no row here.
 
 `*Payload` candidates are not renamed here — they are new types from T-3102, T-3100,
 T-092/T-093, T-050 and T-2001 (ADR 0055, question 6). Existing `Payload` names keep
@@ -83,6 +85,26 @@ ambiguous export.
 | `CreateTicketDto` | `apps/api/src/support/infrastructure/support.controller.ts` | `CreateTicketRequest` | Request | HTTP body that creates a support ticket. |
 | `ResolveTicketDto` | `apps/api/src/support/infrastructure/support.controller.ts` | `ResolveTicketRequest` | Request | HTTP body that resolves a support ticket. |
 
+| `CartLineDto` | `apps/api/src/shop/infrastructure/shop-ordering.dto.ts` | `CartLineRequest` | Request | One line of the order body: variant, quantity, price. |
+| `PlaceOrderDto` | `apps/api/src/shop/infrastructure/shop-ordering.dto.ts` | `PlaceOrderRequest` | Request | HTTP body that places a shop order. |
+| `ReserveDto` | `apps/api/src/shop/infrastructure/shop-ordering.dto.ts` | `ReserveRequest` | Request | HTTP body that reserves stock for a cart. |
+| `BundleItemDto` | `apps/api/src/shop/infrastructure/admin-shop-bundles.dto.ts` | `BundleItemRequest` | Request | Nested item inside the bundle body. |
+| `CreateBundleDto` | `apps/api/src/shop/infrastructure/admin-shop-bundles.dto.ts` | `CreateBundleRequest` | Request | HTTP body that creates a bundle. |
+| `ProductDetailsDto` | `apps/api/src/shop/infrastructure/admin-shop-products.dto.ts` | `ProductDetailsRequest` | Request | Shared details block of the product create body. |
+| `CreateProductDto` | `apps/api/src/shop/infrastructure/admin-shop-products.dto.ts` | `CreateProductRequest` | Request | HTTP body that creates a product. |
+| `VariantDto` | `apps/api/src/shop/infrastructure/admin-shop-products.dto.ts` | `VariantRequest` | Request | Nested variant of the product create body. |
+| `VariantChangesDto` | `apps/api/src/shop/infrastructure/admin-shop-products.dto.ts` | `VariantChangesRequest` | Request | Nested variant patch in the product update body. |
+| `StockDto` | `apps/api/src/shop/infrastructure/admin-shop-products.dto.ts` | `StockRequest` | Request | Nested stock line of the product body. |
+| `AddFeedbackPhotoDto` | `apps/api/src/feedback/window/infrastructure/client-feedback-photo.controller.ts` | `AddFeedbackPhotoRequest` | Request | HTTP body that uploads a feedback photo. |
+| `SubmitFeedbackDto` | `apps/api/src/feedback/window/infrastructure/client-feedback-window.controller.ts` | `SubmitFeedbackRequest` | Request | HTTP body that submits window feedback. |
+| `OpenFeedbackWindowDto` | `apps/api/src/feedback/window/infrastructure/admin-feedback-window.controller.ts` | `OpenFeedbackWindowRequest` | Request | HTTP body that opens a feedback window for a completed visit. |
+| `RecommendationEventDto` | `apps/api/src/catalog/infrastructure/public-recommended-services.controller.ts` | `RecommendationEventRequest` | Request | HTTP body for a recommendation event from the client. |
+| `SaveRecommendedConfigDto` | `apps/api/src/catalog/infrastructure/admin-recommended-services.controller.ts` | `SaveRecommendedConfigRequest` | Request | HTTP body that saves the recommendation config. |
+| `PreviewArticleDto` | `apps/api/src/content/infrastructure/admin-article-preview.controller.ts` | `PreviewArticleRequest` | Request | HTTP body that asks for an article preview. |
+| `PatchProfileUsualChairInputDto` | `apps/api/src/identity/infrastructure/profile-dto.input.ts` | `PatchProfileUsualChairRequest` | Request | HTTP body that patches the usual chair. |
+| `SendChatMessageDto` | `apps/api/src/messaging/infrastructure/messaging.dto.ts` | `SendChatMessageRequest` | Request | HTTP body that sends a chat message. |
+| `ChatMessageDto` | `apps/api/src/messaging/infrastructure/messaging.dto.ts` | `ChatMessageResponse` | Response | A chat message leaving the API. |
+
 ### apps/web
 
 | Old name | File | New name | Category | Rationale |
@@ -97,6 +119,8 @@ ambiguous export.
 | `NearestLocationDto` | `apps/web/src/app/booking/types.ts` | `NearestLocationResponse` | Response | Client-side copy of the nearest-location element. |
 | `PhotoDto` | `apps/web/src/app/booking/types.ts` | `PhotoResponse` | Response | Client-side copy of a photo element. |
 | `ServiceDto` | `apps/web/src/app/booking/types.ts` | `ServiceResponse` | Response | Client-side copy of the service response. |
+
+| `ServicePriceDto` | `apps/web/src/lib/api/location-prices.ts` | `ServicePriceResponse` | Response | Client-side price row returned by GET /public/services/active. |
 
 ### packages/contracts
 

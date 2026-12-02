@@ -31,3 +31,11 @@ The two screen docs already mention an editable name. They do not say that a sav
 ## Risks
 
 - [ ] **Two contracts.** A later change to the name rule lands in §2. §5 only points at it
+
+## Implementation plan
+
+- `apps/web/src/app/account/useAccountName.ts` — one name for site and app, trimmed on save, empty-after-trim refused with «Вкажіть ім'я».
+- `apps/web/src/app/account/AccountProfileCard.tsx` — shows the stored name after a successful save, including the cabinet heading.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/useAccountName.test.ts`

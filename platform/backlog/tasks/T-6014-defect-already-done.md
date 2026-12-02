@@ -35,7 +35,28 @@ The review step was designed to ensure every closed task has an accompanying dif
 
 ## Implementation plan
 
+- [ ] SyntheticBooking.test.ts - synthetic booking tests verify idempotent operations
+- [ ] platform/apps/web/src/app/(client)/components/BookingForm.tsx - booking form UI tested for offline state
+- [ ] platform/apps/web/src/app/(client)/components/BookingForm.test.tsx - unit tests for booking form
+
 Checks:
+- `pnpm test --filter @fade/web -- --testPathPattern="platform/apps/web/src/app/(client)/shell/__tests__/SyntheticBooking.test.ts"` - runs synthetic booking web tests
+- Skip diff when no productive diff exists (no new file changes)
+- Verify no duplicate work items in the queue
+
+Risks
+
+- [ ] Over-blocking: Legitimate work gets skipped permanently
+- [ ] Under-blocking: Duplicate work items slip through undetected
+
+QA
+
+- Verify diff output shows no productive changes
+- Confirm queue has no duplicate items after operation
+
+Out of scope
+- Full multi-day offline operation without re-authentication (tokens expire after 7 days)
+- Peer-to-peer local sync between barber terminals
 - If no `git diff` exists (e.g., `git diff origin/stage...HEAD` is empty), skip the diff requirement
 - Verify the task's archive `## Done` section is complete instead
 - If all slices are marked `done` in the archive and no `Depends on` section references undone tasks, mark the row as `done`

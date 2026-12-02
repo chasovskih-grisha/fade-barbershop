@@ -1,4 +1,10 @@
-import { buildIcs, escapeIcsText, formatIcsDate, type IcsBooking } from './calendar-ics';
+import {
+  buildIcs,
+  escapeIcsText,
+  formatIcsDate,
+  REMINDER_TRIGGER,
+  type IcsBooking,
+} from './calendar-ics';
 import { kyivStamp } from '../application/kyiv-stamp';
 
 const LOCATION = { name: 'FADE Сіті', address: 'вул. Хрещатик, 1' };
@@ -70,6 +76,17 @@ describe('calendar ICS export (T-4446a)', () => {
     expect(ics).toContain('SEQUENCE:4');
     expect(ics).toContain('UID:fade-booking-booking-1@fade.barber');
     expect(buildIcs(booking(), LOCATION)).toContain('STATUS:CONFIRMED');
+  });
+
+  it('carries a two-hour reminder, and a cancelled visit carries none', () => {
+    const confirmed = buildIcs(booking(), LOCATION);
+
+    expect(confirmed).toContain('BEGIN:VALARM');
+    expect(confirmed).toContain(`TRIGGER:${REMINDER_TRIGGER}`);
+    expect(confirmed.indexOf('BEGIN:VALARM')).toBeGreaterThan(confirmed.indexOf('BEGIN:VEVENT'));
+    expect(confirmed.indexOf('END:VALARM')).toBeLessThan(confirmed.indexOf('END:VEVENT'));
+
+    expect(buildIcs(booking({ status: 'cancelled' }), LOCATION)).not.toContain('VALARM');
   });
 
   it('escapes separators so every field stays a single line', () => {

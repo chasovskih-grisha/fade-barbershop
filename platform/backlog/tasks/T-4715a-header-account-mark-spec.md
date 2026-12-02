@@ -48,3 +48,11 @@ The header is a server component and the session arrives on the client. Without 
 ## Risks
 
 - [ ] **Restoring the missing screen spec.** `web-screens.md` says its body is absent. This slice adds one section. It does not rewrite §0
+
+## Implementation plan
+
+- `apps/web/src/app/components/shell/HeaderAccountLink.tsx` — signed-out person icon named «Увійти», `?next=` only for public content pages, omitted on `/booking` and `/account`.
+- `apps/web/src/app/components/shell/SiteHeader.tsx` — renders the control in the header without building a `next` the helper would drop.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/components/shell/__tests__/HeaderAccountLink.test.tsx`

@@ -11,50 +11,46 @@ export interface Barber {
   studios?: { code: string; name: string }[] | null;
 }
 
-export type BarberFilter = 'all' | 'top' | 'beard' | 'fade';
+/** `'all'` або рядок спеціалізації. Ранг («топ») більше не категорія (T-4853a). */
+export type BarberFilter = string;
 
-function matchesTop(barber: Barber): boolean {
-  const role = barber.role?.toLowerCase() ?? '';
-  if (role.includes('топ') || role.includes('старший')) return true;
-  return Boolean(barber.experience && parseInt(barber.experience, 10) >= 5);
+export const ALL_SPECIALTIES = 'all';
+
+/** Питання з адреси (`?filter=Борода`) приймається як непорожній рядок. */
+export const isBarberFilter = (value: unknown): value is BarberFilter =>
+  typeof value === 'string' && value.trim().length > 0;
+
+/** «Усі» плюс різні спеціалізації завантажених майстрів (T-4853a). */
+export function specialtyOptions(barbers: Barber[]): string[] {
+  const seen = new Set<string>();
+  for (const barber of barbers) {
+    for (const specialty of barber.specialties ?? []) {
+      const label = specialty.trim();
+      if (label) seen.add(label);
+    }
+  }
+  return [ALL_SPECIALTIES, ...[...seen].sort((left, right) => left.localeCompare(right))];
 }
 
-function matchesBeard(barber: Barber): boolean {
-  return Boolean(
-    barber.specialties?.some(
-      (s) => s.toLowerCase().includes('бород') || s.toLowerCase().includes('beard')
-    )
-  );
+// Студія звужує довідник до одного заголовка; «all» лишає всю мережу.
+// Фільтр не змінює дані — він лише вибирає, які групи показувати.
+export function filterStudiosByCode<T extends { code: string }>(studios: T[], code: string): T[] {
+  return code === 'all' ? studios : studios.filter((studio) => studio.code === code);
 }
-
-function matchesFade(barber: Barber): boolean {
-  return Boolean(
-    barber.specialties?.some(
-      (s) =>
-        s.toLowerCase().includes('fade') ||
-        s.toLowerCase().includes('фейд') ||
-        s.toLowerCase().includes('класич')
-    )
-  );
-}
-
-const CATEGORY: Record<BarberFilter, (barber: Barber) => boolean> = {
-  all: () => true,
-  top: matchesTop,
-  beard: matchesBeard,
-  fade: matchesFade,
-};
 
 // T-4857a: пошук звужує картки за ім'ям майстра без урахування регістру, а
-// категорія — за спеціалізацією; порожній запит (самі пробіли) не звужує.
+// чип — за точною спеціалізацією; порожній запит (самі пробіли) не звужує.
 export function filterBarbers(
   barbers: Barber[],
   activeFilter: BarberFilter,
   searchQuery: string
 ): Barber[] {
   const needle = searchQuery.trim().toLowerCase();
-  const category = CATEGORY[activeFilter];
+  const specialty = activeFilter.trim().toLowerCase();
   return barbers.filter(
-    (barber) => (!needle || barber.name.toLowerCase().includes(needle)) && category(barber)
+    (barber) =>
+      (!needle || barber.name.toLowerCase().includes(needle)) &&
+      (specialty === ALL_SPECIALTIES ||
+        (barber.specialties ?? []).some((value) => value.trim().toLowerCase() === specialty))
   );
 }

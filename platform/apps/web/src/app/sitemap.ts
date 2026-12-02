@@ -11,7 +11,7 @@ import {
 
 export const revalidate = 300;
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://fade.com.ua';
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://fade.com.ua').replace(/\/+$/, '');
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl;

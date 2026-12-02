@@ -15,6 +15,32 @@ export function BarberLoadingState() {
   );
 }
 
+// Мережевий збій і відсутній майстер — різні стани: гість має отримати
+// повтор, а не повідомлення, що людини немає в системі.
+export function BarberLoadErrorState({ onRetry, onBack }: { onRetry: () => void; onBack: () => void }) {
+  return (
+    <ScrollView contentContainerStyle={styles.content}>
+      <Text style={styles.hero} testID="barber-error">
+        Не вдалося завантажити профіль
+      </Text>
+      <Text style={styles.cardMuted}>
+        Перевірте з’єднання й спробуйте ще раз — майстер не зник.
+      </Text>
+      <Pressable
+        accessibilityRole="button"
+        style={styles.cta}
+        testID="barber-retry"
+        onPress={onRetry}
+      >
+        <Text style={styles.ctaLabel}>Спробувати ще раз</Text>
+      </Pressable>
+      <Pressable accessibilityRole="button" onPress={onBack}>
+        <Text style={styles.cardMuted}>До каталогу майстрів</Text>
+      </Pressable>
+    </ScrollView>
+  );
+}
+
 export function BarberNotFoundState({ slug, onBack }: { slug: string; onBack: () => void }) {
   return (
     <ScrollView contentContainerStyle={styles.content}>

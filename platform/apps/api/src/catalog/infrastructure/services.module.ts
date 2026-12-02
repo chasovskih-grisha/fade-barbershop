@@ -3,8 +3,6 @@ import { PrismaService } from '../../shared/prisma/prisma.service';
 import { PrismaServiceRepository } from './prisma-service.repository';
 import { AdminServicesController, ADMIN_SERVICES_IO } from './admin-services.controller';
 import { AdminServicesPricesController } from './admin-services-prices.controller';
-import { AdminProductsController } from './admin-products.controller';
-import { PrismaProductRepository } from './prisma-product.repository';
 import { CreateServiceHandler } from '../application/create-service';
 import { UpdateServiceHandler } from '../application/update-service';
 import { SetServiceActiveHandler } from '../application/set-service-active';
@@ -43,7 +41,6 @@ const adminServicesIO = {
   controllers: [
     AdminServicesController,
     AdminServicesPricesController,
-    AdminProductsController,
     ClientServiceBookingsController,
     RevenueOptimizationController,
     PublicRecommendedServicesController,
@@ -52,7 +49,6 @@ const adminServicesIO = {
   providers: [
     PrismaService,
     PrismaServiceRepository,
-    PrismaProductRepository,
     PrismaCatalogAuditRepository,
     ServicesReader,
     adminServicesIO,
@@ -80,7 +76,6 @@ const adminServicesIO = {
   ],
   exports: [
     PrismaServiceRepository,
-    PrismaProductRepository,
     ServicesReader,
     ...RECOMMENDED_PROVIDERS,
   ],

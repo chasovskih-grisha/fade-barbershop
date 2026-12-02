@@ -25,3 +25,13 @@ Separate production images for api, web, admin. Dev recipe and `pnpm dev` remain
 ## Risks
 
 - [ ] **Single Dockerfile for two modes**: production target must be an explicit stage or separate file, otherwise Compose on the VPS will take the dev recipe
+
+## Implementation plan
+
+- `infra/api.Dockerfile` — production image for the API service, builds with `nest build` from a clean checkout.
+- `infra/web.Dockerfile` — production image for web serving the Next.js production build.
+- `infra/admin.Dockerfile` — production image for admin serving the admin build.
+- `infra/docker-compose.prod.yml` — production Compose stack that starts api/web/admin without source mounts.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/e2e/fresh-bootstrap.e2e.spec.ts`

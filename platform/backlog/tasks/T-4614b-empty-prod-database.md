@@ -27,3 +27,11 @@ Stage і prod: лише `prisma migrate deploy` і обліковий запис
 ## Risks
 
 - [ ] **Адмін без сіду**: `seed:admin` зараз стоїть у тому ж ланцюгу, що й демо-дані. Винести його окремо, не викинувши разом із довідниками
+
+## Implementation plan
+
+- `infra/docker-compose.prod.yml` — prod/start path runs `prisma migrate deploy` and no seed command.
+- `infra/api.Dockerfile` — the image entrypoint that applies migrations before boot.
+
+Checks:
+- `node --test infra/pitr/restore-drill.test.mjs`

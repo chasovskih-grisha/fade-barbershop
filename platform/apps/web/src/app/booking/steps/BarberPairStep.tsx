@@ -1,32 +1,31 @@
 'use client';
 
-// Крок 2 у режимі parallel (T-4521c, PARTY-WEB-03): «Будь-які два вільні» або
-// рівно два різні барбери. Барбер поза матрицею послуги — disabled із
-// посиланням на матрицю: пара з ним має нульовий перетин (PARTY-004).
-
 import Link from 'next/link';
 import { Button } from '@fade/ui';
 import { MATRIX_HREF } from '../party-flow';
 import type { PairCandidate, PairProblem } from '../party-flow';
 
+/** Обрана пара — та сама кістяна плитка, що в обраного слота й обраної картки барбера. */
+const tone = (on: boolean) =>
+  on ? 'border-accent bg-accent text-accent-fg font-medium' : 'border-line bg-surface-sunken';
+const label = (on: boolean) => `font-semibold ${on ? 'text-accent-fg' : 'text-fg'}`;
 const PROBLEM_TEXT: Record<PairProblem, string> = {
   'choose-two': 'Оберіть рівно двох різних барберів.',
   'same-barber': 'Той самий барбер на обидві ноги не підходить — оберіть другого.',
   'not-in-matrix': 'Один із барберів не виконує цю послугу — оберіть іншого.',
 };
 
-function CandidateOption({
-  candidate,
-  selected,
-  onToggle,
-}: {
+interface CandidateOptionProps {
   candidate: PairCandidate;
   selected: boolean;
   onToggle: (id: string) => void;
-}) {
-  const tone = selected ? 'border-accent bg-surface-raised' : 'border-line bg-surface-sunken';
+}
+
+function CandidateOption({ candidate, selected, onToggle }: CandidateOptionProps) {
   return (
-    <div className={`rounded-card border p-4 ${tone} ${candidate.eligible ? '' : 'opacity-60'}`}>
+    <div
+      className={`rounded-card border p-4 ${tone(selected)} ${candidate.eligible ? '' : 'opacity-60'}`}
+    >
       <button
         type="button"
         aria-pressed={selected}
@@ -35,7 +34,7 @@ function CandidateOption({
         onClick={() => onToggle(candidate.id)}
         className="flex w-full flex-col items-start gap-1 text-left disabled:cursor-not-allowed"
       >
-        <span className="font-semibold text-fg">{candidate.name}</span>
+        <span className={label(selected)}>{candidate.name}</span>
       </button>
       {candidate.reason ? (
         <p className="mt-1 text-body-s text-fg-secondary">
@@ -77,12 +76,14 @@ export default function BarberPairStep({
         aria-pressed={selected.length === 0}
         data-testid="party-pair-any"
         onClick={onAny}
-        className={`flex flex-col items-start gap-1 rounded-card border p-4 text-left ${
-          selected.length === 0 ? 'border-accent bg-surface-raised' : 'border-line bg-surface-sunken'
-        }`}
+        className={`flex flex-col items-start gap-1 rounded-card border p-4 text-left ${tone(
+          selected.length === 0
+        )}`}
       >
-        <span className="font-semibold text-fg">Будь-які два вільні</span>
-        <span className="text-body-s text-fg-secondary">Перші два вільні крісла на обраний час</span>
+        <span className={label(selected.length === 0)}>Будь-які два вільні</span>
+        <span className="text-body-s text-fg-secondary">
+          Перші два вільні крісла на обраний час
+        </span>
       </button>
       {candidates.map((candidate) => (
         <CandidateOption

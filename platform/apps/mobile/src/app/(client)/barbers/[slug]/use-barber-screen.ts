@@ -1,46 +1,42 @@
-import { useEffect, useState } from 'react';
-import { fetchLocations } from '../../../../lib/api/locations';
-import { fetchBarberById, type BarberDto } from '../../../../lib/api/barbers';
-import { fetchStudiosOfBarber, type StudioRoster } from '../../../../lib/api/studio-roster';
+import { useCallback, useEffect, useState } from 'react';
+import { fetchBarberAcrossStudios, type StudioRoster } from '../../../../lib/api/studio-roster';
+import type { BarberDto } from '../../../../lib/api/barbers';
 
 export interface BarberScreenData {
   barber: BarberDto | null;
   studios: StudioRoster[];
   loading: boolean;
+  /** Помилка запиту, а не відсутній майстер — екран пропонує повтор. */
   error: boolean;
+  retry: () => void;
 }
 
 /**
- * Дані екрану майстра (T-4867) і студії, де він працює (T-4861b). Збій
- * довідника студій не забирає профіль: секція просто не показується.
+ * Дані екрану майстра (T-4867) і студії, де він працює (T-4861b). Пошук іде
+ * по всіх студіях, як на сайті: перша локація не вирішує, чи існує людина.
  */
 export function useBarberScreen(slug: string): BarberScreenData {
   const [barber, setBarber] = useState<BarberDto | null>(null);
   const [studios, setStudios] = useState<StudioRoster[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let mounted = true;
-    const studiosOf = (id: string) => fetchStudiosOfBarber(id).catch(() => [] as StudioRoster[]);
+    setLoading(true);
+    setError(false);
 
-    fetchLocations()
-      .then(async (locations) => {
-        if (!mounted) return;
-        const activeLocation = locations.find((location) => location.active) || locations[0];
-        if (!activeLocation) {
-          setError(true);
-          return;
-        }
-        const found = await fetchBarberById(activeLocation.id, slug || '');
+    fetchBarberAcrossStudios(slug || '')
+      .then((found) => {
         if (!mounted) return;
         if (!found) {
-          setError(true);
+          setBarber(null);
+          setStudios([]);
           return;
         }
-        setBarber(found);
-        const assignments = await studiosOf(found.id);
-        if (mounted) setStudios(assignments);
+        setBarber(found.barber);
+        setStudios(found.studios);
       })
       .catch(() => {
         if (mounted) setError(true);
@@ -52,7 +48,9 @@ export function useBarberScreen(slug: string): BarberScreenData {
     return () => {
       mounted = false;
     };
-  }, [slug]);
+  }, [slug, attempt]);
 
-  return { barber, studios, loading, error };
+  const retry = useCallback(() => setAttempt((value) => value + 1), []);
+
+  return { barber, studios, loading, error, retry };
 }

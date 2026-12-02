@@ -10,6 +10,10 @@
 // start − leadMinutes), а релей згодом надсилає її клієнту в SMS. Канал і
 // час у допуску — GET/PUT /admin/settings/appointment-reminder; маршрут
 // «тип події → споживачі» тримає infrastructure/outbox-routing.ts.
+//
+// Транспорти — за env: SMS_PROVIDER=mailpit|twilio (T-5101),
+// EMAIL_PROVIDER=console|mailpit|smtp|sendgrid. Автоматичне нагадування
+// (SendReminder) — провайдер appointment-reminder.providers.ts.
 import { Module } from '@nestjs/common';
 import { EmailModule } from '../shared/email/email.module';
 import { AdminBookingConfirmationController } from './infrastructure/admin-booking-confirmation.controller';
@@ -17,6 +21,8 @@ import { AdminAppointmentReminderController } from './infrastructure/admin-appoi
 import { ClientPreferencesController } from './infrastructure/client-preferences.controller';
 import { AdminNotificationReadController } from './infrastructure/admin-notifications-read';
 import { SendBookingConfirmation } from './application/send-booking-confirmation';
+import { SendReminder } from './application/send-reminder.use-case';
+import { SendVisitReminder } from './application/send-visit-reminder';
 import { notificationsProviders } from './notifications.providers';
 
 @Module({
@@ -28,6 +34,6 @@ import { notificationsProviders } from './notifications.providers';
     AdminNotificationReadController,
   ],
   providers: [...notificationsProviders],
-  exports: [SendBookingConfirmation],
+  exports: [SendBookingConfirmation, SendReminder, SendVisitReminder],
 })
 export class NotificationsModule {}

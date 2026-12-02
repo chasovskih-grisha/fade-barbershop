@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from 'react';
 import type { User } from '@/lib/api/identity';
+import { saveErrorText } from './section-save-message';
 
 /** Ukrainian sentence the client reads when the name is empty (T-4719). */
 export const NAME_REQUIRED = 'Вкажіть ім’я';
@@ -56,6 +57,8 @@ export function useAccountName(
       setTimeout(() => setSaved(false), 2000);
       return true;
     } catch {
+      // T-4727b: збій мережі — своє речення секції, а не тихий провал.
+      setError(saveErrorText('name'));
       return false;
     } finally {
       setSaving(false);

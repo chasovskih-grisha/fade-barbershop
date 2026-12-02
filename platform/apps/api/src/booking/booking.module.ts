@@ -1,6 +1,7 @@
 /* eslint-disable max-lines -- cohesive module (102 lines vs 100 limit after formatting reflow); decomposition deferred to T-2500f */
 import { Module } from '@nestjs/common';
 import { BookingController } from './infrastructure/booking.controller';
+import { PublicAvailabilityController } from './infrastructure/public-availability.controller';
 import { BookingReader } from './infrastructure/booking.reader';
 import { availableSlotsProvider } from './infrastructure/available-slots.provider';
 import { ServicesModule } from '../catalog/infrastructure/services.module';
@@ -81,6 +82,11 @@ const bookingReader = {
     bookingReader,
     availableSlotsProvider,
   ],
-  controllers: [BookingController, ClientBookingsController, ClientAppointmentCalendarController],
+  controllers: [
+    BookingController,
+    PublicAvailabilityController,
+    ClientBookingsController,
+    ClientAppointmentCalendarController,
+  ],
 })
 export class BookingModule {}

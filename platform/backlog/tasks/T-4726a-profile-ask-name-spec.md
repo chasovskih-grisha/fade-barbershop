@@ -30,3 +30,11 @@ Add the prompt to `docs/web-cabinet-screens.md` §2 and point `docs/client-scree
 ## Risks
 
 - [ ] **A required-name change to OTP.** Sign-in stays phone plus code. The ask happens on the profile
+
+## Implementation plan
+
+- `apps/web/src/app/account/AccountProfileCard.tsx` — «Як до вас звертатись?» shown only when the stored name is empty, as a section and not a modal.
+- `apps/web/src/app/account/useAccountName.ts` — the «Клієнт» heading fallback stays display-only and is never saved.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/useAccountName.test.ts`

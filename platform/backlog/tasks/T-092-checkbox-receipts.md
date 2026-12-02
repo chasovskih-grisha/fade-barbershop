@@ -36,3 +36,19 @@ in-memory map (`private receipts = new Map(...)`, `setShiftOpenedAt`), not a Che
 `https://api.checkbox.ua`, no token, no polling. Its spec (4 cases) therefore proves the fake, not
 PAY-001…002 against the provider. Closing needs sandbox credentials and a real client; both are
 user-side.
+
+## Implementation plan
+
+Paths:
+- `apps/api/src/billing/infrastructure/checkbox-api.client.ts` — real Checkbox HTTP client: sell receipt, status polling, shift window, goods/payment sum rule, token from env.
+- `apps/api/src/billing/infrastructure/checkbox-fiscal.gateway.ts` — delegates to the client when `CHECKBOX_API_TOKEN` is set; in-memory stub only when it is not.
+- `apps/api/src/billing/infrastructure/checkbox-fiscal.gateway.http.spec.ts` — provider-facing cases: POST sell + poll to DONE, zero payment never sent, closed/over-long shift, sum mismatch, HTTP error, unreachable, CREATED on polling timeout.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/billing/infrastructure/checkbox-fiscal.gateway.http.spec.ts`
+- `pnpm --filter @fade/api exec jest apps/api/src/billing/infrastructure/checkbox-fiscal.gateway.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/billing/infrastructure/checkbox-fiscal.gateway.http.spec.ts` exit 0
+- `pnpm --filter @fade/api exec jest apps/api/src/billing/infrastructure/checkbox-fiscal.gateway.spec.ts` exit 0

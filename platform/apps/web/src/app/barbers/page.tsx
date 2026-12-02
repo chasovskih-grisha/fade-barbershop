@@ -1,64 +1,27 @@
-import { EmptyState } from '@fade/ui';
 import type { Metadata } from 'next';
 import { getBarbersByStudio } from '@/lib/api/studio-directory';
 import { pageMetadata } from '@/lib/metadata';
-import { ErrorState } from '@/app/components/states/ErrorState';
-import { ActionLink } from '@/app/components/ActionLink';
-import { BOOKING_OPENS_SOON_TEXT } from '@/lib/booking-availability';
-import { barbersJsonLd } from './barbers-json-ld';
-import { BarbersClient } from './BarbersClient';
+import { BarbersPageBody } from './BarbersPageBody';
 
 // T-4854: опис маршруту обіцяв портфоліо, ціни та вільні вікна, яких немає в
 // даних. Лишається те, що сторінка справді показує — команда студії та профілі.
 export const metadata: Metadata = pageMetadata({
   title: 'Майстри — Fade Atelier',
-  description: 'Майстри Fade: команда студії та профілі майстрів.',
+  description:
+    'Майстри Fade: команда студії, імена, досвід і спеціалізації барберів у кожній студії.',
   path: '/barbers',
 });
 
-export default async function BarbersPage() {
+export default async function BarbersPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ filter?: string; q?: string; studio?: string }>;
+}) {
+  // T-4857a продовжений: фільтр, пошук і студія приходять з адреси, тож
+  // добірка має посилання і переживає оновлення сторінки.
+  const params = (await searchParams) ?? {};
   // T-4852a: спершу кожна активна студія, потім її люди — довідник більше не
   // показує ростер першої локації під назвою мережі.
   const result = await getBarbersByStudio();
-  // Пошук і фільтри живе в BarbersClient: це клієнтський компонент, а серверний
-  // компонент не може тримати стан (T-4857a).
-  const everyone = result.state === 'ok' ? result.data.flatMap((studio) => studio.barbers) : [];
-
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://fade.com.ua';
-  // T-4851: структуровані дані картки будуються з самого запису, тож майстер
-  // без ролі не отримує вигаданої посади.
-  const jsonLd = result.state === 'ok' ? barbersJsonLd(everyone, siteUrl) : null;
-
-  return (
-    <>
-      {jsonLd && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      )}
-
-      {result.state === 'error' && (
-        <div className="mx-auto flex max-w-container flex-col gap-14 px-4 py-16 md:py-24">
-          <ErrorState message={result.message} />
-        </div>
-      )}
-
-      {result.state === 'empty' && (
-        <div className="mx-auto flex max-w-container flex-col gap-14 px-4 py-16 md:py-24">
-          <EmptyState
-            title="Команда ще формується"
-            description={BOOKING_OPENS_SOON_TEXT}
-            action={
-              <ActionLink href="/" variant="secondary" className="mt-2">
-                На головну
-              </ActionLink>
-            }
-          />
-        </div>
-      )}
-
-      {result.state === 'ok' && <BarbersClient studios={result.data} />}
-    </>
-  );
+  return <BarbersPageBody result={result} params={params} />;
 }

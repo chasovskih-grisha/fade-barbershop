@@ -7,7 +7,7 @@ import type { OutboxConsumers } from './infrastructure/outbox-routing';
 import { SendBookingConfirmation } from './application/send-booking-confirmation';
 import { NewDeviceAlert } from './application/security-alert';
 import { ScheduleAppointmentReminder } from './application/schedule-appointment-reminder';
-import { SendAppointmentReminder } from './application/send-appointment-reminder';
+import { SendVisitReminder } from './application/send-visit-reminder';
 import { LoyaltyNotificationHandler } from './application/loyalty-notification';
 import { AppointmentPushNotification } from './application/appointment-push';
 import { ChatPushNotification } from './application/chat-push';
@@ -22,7 +22,7 @@ export const OutboxConsumersProvider = {
       SendBookingConfirmation,
       NewDeviceAlert,
       ScheduleAppointmentReminder,
-      SendAppointmentReminder,
+      SendVisitReminder,
       LoyaltyNotificationHandler,
       AppointmentPushNotification,
       ChatPushNotification,
@@ -42,7 +42,7 @@ export const OutboxConsumersProvider = {
     SendBookingConfirmation,
     NewDeviceAlert,
     ScheduleAppointmentReminder,
-    SendAppointmentReminder,
+    SendVisitReminder,
     LoyaltyNotificationHandler,
     AppointmentPushNotification,
     ChatPushNotification,

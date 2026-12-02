@@ -43,6 +43,14 @@ describe('useAccountName (T-4719b)', () => {
     expect(result.current.name).toBe('   ');
   });
 
+  it('shows the section failure sentence when the request itself fails', async () => {
+    global.fetch = jest.fn().mockRejectedValue(new Error('network down'));
+    const { result } = setup();
+    act(() => result.current.setName('Олексій'));
+    await act(() => result.current.save());
+    expect(result.current.error).toBe('Не вдалося зберегти ім’я');
+  });
+
   it('shows the Ukrainian sentence when the route answers 400', async () => {
     global.fetch = jest.fn().mockResolvedValue({
       ok: false,

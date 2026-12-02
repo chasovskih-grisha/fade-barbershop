@@ -26,3 +26,11 @@ Add a short list under `docs/client-screens.md` §5 for the app profile: «Мо�
 ## Risks
 
 - [ ] **Replacing the tab table.** The navigation table at the top of the client screens stays
+
+## Implementation plan
+
+- `apps/mobile/src/app/(client)/account/profile/profile-doors.tsx` — «Мої візити» and «Пристрої» listed, referrals not listed.
+- `apps/mobile/src/app/(client)/account/profile/index.tsx` — profile body does not repeat the doors list.
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/app/(client)/account/profile/profile-doors.test.tsx`

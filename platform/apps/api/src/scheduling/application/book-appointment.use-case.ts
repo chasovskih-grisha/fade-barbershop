@@ -13,6 +13,7 @@ import { withSpan, TRACING } from '../../shared/tracing/tracing';
 import type { DepositPolicy } from '../domain/deposit-terms';
 import type { ApplyDiscountResult } from '../../discounts/application/apply-discount.use-case';
 import type { BookAppointmentDeps } from './book-appointment.types';
+import { resolveAgreedDuration } from '../domain/agreed-duration';
 
 export type { BookAppointmentDeps };
 
@@ -123,7 +124,7 @@ export class BookAppointment {
   }
 
   private serviceDuration(): number {
-    return this.deps.serviceSnapshot?.agreedDuration ?? this.deps.serviceDuration;
+    return resolveAgreedDuration(this.deps.serviceSnapshot?.agreedDuration, this.deps.serviceDuration);
   }
 
   /** T-4616a: чи перекриває візит позначену недоступність барбера. */

@@ -35,6 +35,15 @@ describe('robots (T-2600a)', () => {
   it('посилається на sitemap на канонічному хості', () => {
     expect(robots().sitemap).toBe('https://fade.com.ua/sitemap.xml');
   });
+
+  it('нормалізує хост зі завершальним слешем', () => {
+    process.env.NEXT_PUBLIC_SITE_URL = 'https://fade.com.ua/';
+    jest.isolateModules(() => {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const fresh = require('../robots').default as typeof robots;
+      expect(fresh().sitemap).toBe('https://fade.com.ua/sitemap.xml');
+    });
+  });
 });
 
 describe('sitemap (T-2600a)', () => {
@@ -45,6 +54,17 @@ describe('sitemap (T-2600a)', () => {
       expect(urls).toContain(`https://fade.com.ua${required}`);
     }
     expect(urls.some((url) => url.includes('com.ua//'))).toBe(false);
+  });
+
+  it('не дублює слеш, коли хост заданий зі завершальним слешем', async () => {
+    process.env.NEXT_PUBLIC_SITE_URL = 'https://fade.com.ua/';
+    await jest.isolateModulesAsync(async () => {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const fresh = require('../sitemap').default as typeof sitemap;
+      const urls = (await fresh()).map((entry) => entry.url);
+      expect(urls).toContain('https://fade.com.ua/services');
+      expect(urls.some((url) => url.includes('com.ua//'))).toBe(false);
+    });
   });
 
   it('тримає статичні сторінки, коли каталог порожній (fail-open)', async () => {

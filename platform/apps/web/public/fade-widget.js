@@ -8,9 +8,11 @@
       const iframe = document.createElement('iframe');
       const params = new URLSearchParams({
         theme: config.theme || 'light',
-        color: config.color || '#111827',
         serviceId: config.serviceId || '',
       });
+      // Без явного кольору iframe бере токен дизайн-системи у /widget
+      // (design-system.md: hex у коді екранів заборонений).
+      if (config.color) params.set('color', config.color);
 
       iframe.src = (config.baseUrl || 'https://book.fade.com.ua') + '/widget?' + params.toString();
       iframe.style.width = config.width || '100%';

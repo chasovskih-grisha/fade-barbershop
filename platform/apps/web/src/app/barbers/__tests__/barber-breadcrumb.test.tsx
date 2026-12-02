@@ -35,7 +35,7 @@ describe('Barber breadcrumb (T-4863)', () => {
     (directoryApi.getBarbersByStudio as jest.Mock).mockResolvedValueOnce(
       ok([{ code: 'KYI-01', name: 'Fade Kyiv', city: 'Київ', barbers: [barber] }])
     );
-    render(await BarbersPage());
+    render(await BarbersPage({ searchParams: Promise.resolve({}) }));
 
     const nav = screen.getByRole('navigation', { name: 'Навігаційний ланцюжок' });
     expect(within(nav).getByRole('link', { name: 'Головна' }).getAttribute('href')).toBe('/');

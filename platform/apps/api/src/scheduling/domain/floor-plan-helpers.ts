@@ -1,4 +1,3 @@
-/** Спільні операції над місцями мапи залу (T-5029). */
 import type { FloorPlanState, FloorSeat, SeatStatus } from './floor-plan.types';
 
 export function findSeat(state: FloorPlanState, seatId: string): FloorSeat | undefined {

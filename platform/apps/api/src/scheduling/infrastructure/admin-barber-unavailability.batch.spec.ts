@@ -1,30 +1,6 @@
 // T-4616b: партія повертає гроші за скасованими візитами (booking ids), а не за
 // id конфлікту — інакше settlement шукав би візит за чужим ключем.
-import type { Request } from 'express';
-import { AdminBarberUnavailabilityController } from './admin-barber-unavailability.controller';
-import type { ResolveShiftConflict } from '../application/resolve-shift-conflict.use-case';
-import type { BarberCancelSettlementResult } from '../../payment/application/barber-cancel-settlement.use-case';
-
-const request = { adminUserId: 'founder-1' } as unknown as Request;
-
-function controllerWithBatch(outcomes: Awaited<ReturnType<ResolveShiftConflict['executeMany']>>) {
-  const settle = jest.fn(
-    async (input: { appointmentId: string }): Promise<BarberCancelSettlementResult> => ({
-      outcome: 'refund_initiated',
-      holdReleased: true,
-      amount: 210,
-      refundId: `barber_unavailable_${input.appointmentId}`,
-      refundStatus: 'completed',
-    })
-  );
-  const controller = new AdminBarberUnavailabilityController(
-    { execute: jest.fn() } as never,
-    { execute: jest.fn() } as never,
-    { execute: jest.fn(), executeMany: jest.fn(async () => outcomes) } as never,
-    { settle } as never
-  );
-  return { controller, settle };
-}
+import { controllerWithBatch, request } from './admin-barber-unavailability.batch.fixtures';
 
 describe('AdminBarberUnavailabilityController: batch resolve (T-4616b)', () => {
   it('batch cancel проводить по одному settlement на скасований візит', async () => {

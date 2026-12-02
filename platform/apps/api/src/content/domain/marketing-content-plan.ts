@@ -1,63 +1,27 @@
 /** Social marketing content selection, caption checks and scheduling (T-5034). */
 
-export type MarketingChannel = 'instagram' | 'tiktok';
+import type {
+  CaptionDraft,
+  ContentPlan,
+  MarketingChannel,
+  MarketingPost,
+  PortfolioPhotoMeta,
+  RejectedPhoto,
+} from './marketing-content-plan.types';
+import { validateCaption } from './caption-validation';
 
-export interface PortfolioPhotoMeta {
-  readonly id: string;
-  readonly serviceName: string;
-  readonly ratingAvg: number;
-  readonly width: number;
-  readonly height: number;
-  readonly consentGranted: boolean;
-  readonly takenAt: Date;
-}
-
-export type PhotoRejectionReason =
-  | 'no_consent'
-  | 'low_rating'
-  | 'low_resolution'
-  | 'duplicate_service'
-  | 'missing_caption';
-
-export interface RejectedPhoto {
-  readonly photoId: string;
-  readonly reason: PhotoRejectionReason;
-}
-
-export interface CaptionDraft {
-  readonly photoId: string;
-  readonly hook: string;
-  readonly body: string;
-  readonly hashtags: readonly string[];
-  readonly callToAction: string;
-}
-
-export interface MarketingPost {
-  readonly photoId: string;
-  readonly channel: MarketingChannel;
-  readonly caption: string;
-  readonly hashtags: readonly string[];
-  readonly callToAction: string;
-  readonly scheduledAt: Date;
-  readonly requiresApproval: true;
-}
-
-export interface ContentPlan {
-  readonly posts: readonly MarketingPost[];
-  readonly rejected: readonly RejectedPhoto[];
-  readonly approvalRequired: true;
-}
+export type {
+  CaptionDraft,
+  ContentPlan,
+  MarketingChannel,
+  MarketingPost,
+  PhotoRejectionReason,
+  PortfolioPhotoMeta,
+  RejectedPhoto,
+} from './marketing-content-plan.types';
 
 export const MIN_MARKETING_RATING = 4.5;
 export const MIN_MARKETING_EDGE_PX = 1_080;
-
-const CAPTION_BODY_LIMITS: Record<MarketingChannel, number> = {
-  instagram: 2_200,
-  tiktok: 300,
-};
-
-const MIN_HASHTAGS = 3;
-const MAX_HASHTAGS = 10;
 
 function shortEdge(photo: PortfolioPhotoMeta): number {
   return Math.min(photo.width, photo.height);
@@ -108,21 +72,7 @@ export function selectMarketingPhotos(
   return { selected, rejected };
 }
 
-/** Validates an LLM-produced caption before it can be scheduled. */
-export function validateCaption(draft: CaptionDraft, channel: MarketingChannel): string[] {
-  const issues: string[] = [];
-  const hook = draft.hook.trim();
-  if (hook.length === 0) issues.push('hook_required');
-  if (hook.length > 80) issues.push('hook_too_long');
-  if (draft.body.trim().length > CAPTION_BODY_LIMITS[channel]) issues.push('body_too_long');
-  if (draft.callToAction.trim().length === 0) issues.push('call_to_action_required');
-  if (draft.hashtags.length < MIN_HASHTAGS) issues.push('too_few_hashtags');
-  if (draft.hashtags.length > MAX_HASHTAGS) issues.push('too_many_hashtags');
-  if (draft.hashtags.some((tag) => !/^#[A-Za-z0-9_]+$/.test(tag))) {
-    issues.push('invalid_hashtag');
-  }
-  return issues;
-}
+export { validateCaption };
 
 /**
  * Builds a multi-post plan from selected photos and generated captions.

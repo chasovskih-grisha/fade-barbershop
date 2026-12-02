@@ -66,3 +66,11 @@ The public booking spec does not mention a verified client or a form with no ser
 ## Risks
 
 - [ ] **The pin becomes a second form.** It reflects the fields. It does not store its own location or slot
+
+## Implementation plan
+
+- `apps/admin/src/app/bookings/phone/PhonePin.tsx` — the component the §6.2 facts table describes, one fact per cell.
+- `apps/admin/src/app/bookings/phone/phone-pin.ts` — the omission rules the spec fixes: no empty option, no unverified client.
+
+Checks:
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/bookings/phone/phone-pin.test.tsx`

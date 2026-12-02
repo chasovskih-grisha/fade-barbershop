@@ -40,17 +40,20 @@ export function groupByCity(locations: LocationDto[]): CityGroup[] {
 
 export function LocationCityGroups({ locations }: { locations: LocationDto[] }) {
   const router = useRouter();
+  // T-4839b: вимкнена студія не стає карткою на головній; відсутній `active`
+  // у старому payload означає «показувати», як і в довіднику майстрів.
+  const listed = locations.filter((location) => location.active !== false);
 
   return (
     <>
-      {groupByCity(locations).map((group) => (
+      {groupByCity(listed).map((group) => (
         <View key={group.city ?? 'unknown'} testID={`city-group-${group.city ?? 'unknown'}`}>
           {group.city ? <Text style={styles.cityTitle}>{group.city}</Text> : null}
           {group.locations.map((loc) => (
             <Pressable
               key={loc.id}
               accessibilityRole="button"
-              accessibilityLabel={loc.name}
+              accessibilityLabel={group.city ? `${loc.name}, ${group.city}` : loc.name}
               testID={`location-card-${loc.code}`}
               style={styles.row}
               onPress={() => router.push(locationHref(loc.code))}

@@ -1,4 +1,4 @@
-import { Controller, Get, Header, Query, Res } from '@nestjs/common';
+import { Controller, Get, Header, Logger, Query, Res } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import type { Response } from 'express';
 
@@ -8,6 +8,7 @@ import { PrismaService } from '../../shared/prisma/prisma.service';
 @ApiTags('export')
 @Controller('export')
 export class ExportController {
+  private readonly logger = new Logger(ExportController.name);
   constructor(private readonly prisma: PrismaService) {}
 
   @Get('clients-settings.csv')
@@ -77,7 +78,7 @@ export class ExportController {
       res.set('Content-Disposition', 'attachment; filename="clients-settings-export.csv"');
       res.send(lines.join('\r\n'));
     } catch (error) {
-      console.error('CSV export error:', error);
+      this.logger.error('CSV export error:', error);
       res.status(500).send('Internal server error');
     }
   }

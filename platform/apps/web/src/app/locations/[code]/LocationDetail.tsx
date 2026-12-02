@@ -21,10 +21,13 @@ import { LocationShare } from './LocationShare';
 export function LocationDetail({
   location,
   barbers = null,
+  prices = null,
 }: {
   location: Location;
   /** Регіон майстрів (T-4836a) — рендерить сторінка, щоб лишити цей компонент синхронним. */
   barbers?: ReactNode;
+  /** Регіон цін (T-4837a) — так само рендерить сторінка. */
+  prices?: ReactNode;
 }) {
   const mapUrl = `https://www.openstreetmap.org/?mlat=${location.lat}&mlon=${location.lng}#map=17/${location.lat}/${location.lng}`;
   const cover = [...location.photos].sort((a, b) => a.sortOrder - b.sortOrder)[0];
@@ -92,6 +95,8 @@ export function LocationDetail({
       </div>
 
       {barbers}
+
+      {prices}
 
       <div data-section="directions">
         <LocationDirections address={location.address} lat={location.lat} lng={location.lng} />

@@ -899,6 +899,8 @@ model Product {
   brand       String?
   category    String?
   photoUrl    String? // media.fade.com.ua CDN URL
+  kind        String   @default("physical") // physical | digital | certificate | subscription (T-3402)
+  season      String   @default("all_year") // all_year | spring | summer | autumn | winter (T-3402)
   active      Boolean  @default(true)
   createdAt   DateTime @default(now()) @db.Timestamptz
   updatedAt   DateTime @updatedAt @db.Timestamptz
@@ -913,11 +915,14 @@ model ProductVariant {
   name      String // volume/color
   sku       String   @unique
   price     Int // in kopecks
+  barcode   String?  @unique // EAN-13 or Code128 for POS scanning (T-3402)
+  cost      Int? // cost of goods in kopecks; margin = price - cost (T-3402)
   active    Boolean  @default(true)
   createdAt DateTime @default(now()) @db.Timestamptz
   updatedAt DateTime @updatedAt @db.Timestamptz
 
-  stockItems StockItem[]
+  stockItems  StockItem[]
+  bundleItems ShopBundleItem[]
 
   @@index([productId])
 }
@@ -935,6 +940,107 @@ model StockItem {
   @@unique([variantId, locationId])
   @@index([locationId])
   @@index([variantId])
+}
+
+// Бандл (T-3402): комплект товарів або набір для візиту з власною ціною.
+// Ціна позиції фіксується на момент складання набору, як у кошику.
+model ShopBundle {
+  id        String           @id @db.Uuid
+  name      String
+  kind      String           @default("set") // set | visit_set
+  price     Int // in kopecks, not above the sum of the parts
+  active    Boolean          @default(true)
+  createdAt DateTime         @default(now()) @db.Timestamptz
+  updatedAt DateTime         @updatedAt @db.Timestamptz
+  items     ShopBundleItem[]
+}
+
+model ShopBundleItem {
+  id        String         @id @db.Uuid
+  bundleId  String         @db.Uuid
+  bundle    ShopBundle     @relation(fields: [bundleId], references: [id], onDelete: Cascade)
+  variantId String         @db.Uuid
+  variant   ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  quantity  Int
+  unitPrice Int // variant price in kopecks at the moment of bundling
+  createdAt DateTime       @default(now()) @db.Timestamptz
+
+  @@unique([bundleId, variantId])
+  @@index([variantId])
+}
+
+// Резерв «до каси» (T-271, SHOP-010…013): товар відкладено на локації, сток
+// списано; прострочений резерв повертає сток. expiresAt — 48 год за замовч.
+model ShopReservation {
+  id         String    @id @db.Uuid
+  clientId   String    @db.Uuid
+  variantId  String    @db.Uuid
+  locationId String    @db.Uuid
+  quantity   Int
+  status     String // active | picked_up | cancelled | expired
+  createdAt  DateTime  @default(now()) @db.Timestamptz
+  expiresAt  DateTime  @db.Timestamptz
+  closedAt   DateTime? @db.Timestamptz
+
+  @@index([status, expiresAt])
+  @@index([clientId, status])
+  @@index([variantId])
+}
+
+// Кошик (T-274): один на клієнта, позиції з ціною на момент додавання.
+model ShopCart {
+  clientId  String         @id @db.Uuid
+  updatedAt DateTime       @updatedAt @db.Timestamptz
+  lines     ShopCartLine[]
+}
+
+model ShopCartLine {
+  id         String   @id @db.Uuid
+  clientId   String   @db.Uuid
+  cart       ShopCart @relation(fields: [clientId], references: [clientId], onDelete: Cascade)
+  variantId  String   @db.Uuid
+  locationId String   @db.Uuid
+  quantity   Int
+  unitPrice  Int
+  name       String
+  sku        String
+  createdAt  DateTime @default(now()) @db.Timestamptz
+
+  @@unique([clientId, variantId, locationId])
+}
+
+// Замовлення (T-274, SHOP-020…025): створюється в `new` без оплати.
+model ShopOrder {
+  id           String          @id @db.Uuid
+  number       String          @unique
+  clientId     String          @db.Uuid
+  status       String
+  deliveryKind String // pickup | nova_poshta
+  locationId   String?         @db.Uuid
+  city         String?
+  warehouse    String?
+  deliveryCost Int             @default(0)
+  total        Int
+  trackNumber  String?
+  createdAt    DateTime        @default(now()) @db.Timestamptz
+  updatedAt    DateTime        @updatedAt @db.Timestamptz
+  lines        ShopOrderLine[]
+
+  @@index([clientId, createdAt])
+}
+
+model ShopOrderLine {
+  id         String    @id @db.Uuid
+  orderId    String    @db.Uuid
+  order      ShopOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  variantId  String    @db.Uuid
+  locationId String    @db.Uuid
+  name       String
+  sku        String
+  quantity   Int
+  unitPrice  Int
+
+  @@index([orderId])
 }
 
 // SavedClientFilter (T-4461) — збережений CRM-фільтр клієнта.
@@ -1121,9 +1227,9 @@ model DepositHold {
 // ledger. Booking payment fields live in BookingPaymentState so Booking keeps
 // its existing columns (zero-downtime, additive migration).
 model Payment {
-  id             String   @id
+  id             String   @id @db.Uuid
   appointmentId  String?  @db.Uuid
-  orderId        String?
+  orderId        String?  @db.Uuid
   clientId       String?  @db.Uuid
   amount         Int
   form           String

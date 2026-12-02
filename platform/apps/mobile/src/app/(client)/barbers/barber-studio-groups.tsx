@@ -10,14 +10,22 @@ import { filterRostersByNames } from './filter-rosters-by-name';
 export function BarberStudioGroups({
   studios,
   query = '',
+  studioCode = 'all',
   onOpen,
+  onOpenStudio,
 }: {
   studios: StudioRoster[];
   query?: string;
+  /** Код обраної студії або «all» для всієї мережі. */
+  studioCode?: string;
   onOpen: (id: string) => void;
+  onOpenStudio: (code: string) => void;
 }) {
   if (studios.length === 0) return <BarberDirectoryEmpty />;
-  const filtered = filterRostersByNames(studios, query);
+  const inStudio =
+    studioCode === 'all' ? studios : studios.filter((studio) => studio.code === studioCode);
+  if (inStudio.length === 0) return <BarberDirectoryEmpty />;
+  const filtered = filterRostersByNames(inStudio, query);
   // T-4857b: промах за імʼям — речення, а не порожній екран і не «майстрів немає».
   if (filtered.length === 0) return <BarberDirectoryNoMatch query={query} />;
 
@@ -29,7 +37,13 @@ export function BarberStudioGroups({
             {studio.name}
           </Text>
           {studio.barbers.map((barber) => (
-            <BarberCard key={barber.id} barber={barber} onPress={() => onOpen(barber.id)} />
+            <BarberCard
+              key={barber.id}
+              barber={barber}
+              studioCode={studio.code}
+              onOpenStudio={onOpenStudio}
+              onPress={() => onOpen(barber.id)}
+            />
           ))}
         </View>
       ))}

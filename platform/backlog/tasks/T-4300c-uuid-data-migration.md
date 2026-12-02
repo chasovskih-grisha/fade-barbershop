@@ -19,10 +19,11 @@
 ## Implementation plan
 
 Paths:
-- docs/uuid-data-migration.md
+- `apps/api/prisma/schema.prisma` — UUID columns alongside the legacy int keys during expansion.
+- `apps/api/prisma/migrations` — additive migration, backfill mapping, dual-write window, later contract migration.
 
 Checks:
-- npm run docs:validate
+- `pnpm --filter @fade/api exec jest apps/api/src/e2e/fresh-bootstrap.e2e.spec.ts`
 
 ## Done
 

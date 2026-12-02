@@ -24,7 +24,7 @@ describe('BarbersPage — шапка без вигаданих цифр (T-4854)
       state: 'ok',
       data: [{ code: 'KYI-01', name: 'Fade Kyiv', city: 'Київ', barbers: [barber] }],
     });
-    const { container } = render(await BarbersPage());
+    const { container } = render(await BarbersPage({ searchParams: Promise.resolve({}) }));
 
     expect(screen.getByText('Архітектори вашого стилю')).toBeInTheDocument();
     const text = container.textContent ?? '';

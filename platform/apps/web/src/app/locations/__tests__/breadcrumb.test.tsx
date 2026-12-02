@@ -10,6 +10,7 @@ import { getLocationByCode, getLocations } from '@/lib/api/locations';
 // Сторінка не рендерить RSC-регіон майстрів: react-dom 18 під jsdom не
 // резолвить проміс-компонент. Сам регіон покритий `barbers.test.tsx`.
 jest.mock('../[code]/LocationBarbers', () => ({ LocationBarbers: () => null }));
+jest.mock('../[code]/LocationPrices', () => ({ LocationPrices: () => null }));
 
 jest.mock('next/link', () => ({
   __esModule: true,

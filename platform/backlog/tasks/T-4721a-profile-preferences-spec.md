@@ -32,3 +32,12 @@ The route enforces the limit and the screen docs do not mention it, so the app h
 ## Risks
 
 - [x] **Changing the storage.** The note remains the current string array. This slice does not add a new column — `apps/web/src/app/api/account/preferences/route.ts` validates `preferences: string[]` with `.max(20)`, each `.max(100)`, then `.trim()`
+
+## Implementation plan
+
+- `apps/web/src/app/account/AccountPreferencesCard.tsx` — preferences card that renders and edits the shared note.
+- `apps/web/src/app/account/preferences.ts` — preferences handler that stores and reads the note.
+- `apps/web/src/app/account/preferences-limit.test.tsx` — unit test extended with the 20-line / 100-character limit and the empty-note reset.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/preferences-limit.test.tsx`

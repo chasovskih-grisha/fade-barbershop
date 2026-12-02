@@ -12,8 +12,10 @@ interface VisitFormProps {
   /** Client.id з верифікованого OTP — пишемо в origin.clientId (T-046). */
   clientId: string;
   onCreated: () => void;
+  /** «Змінити клієнта» з піна: повертає на OTP-крок і відкидає слот (T-4713b). */
+  onEditClient?: (() => void) | undefined;
 }
-export default function VisitForm({ phone, clientId, onCreated }: VisitFormProps) {
+export default function VisitForm({ phone, clientId, onCreated, onEditClient }: VisitFormProps) {
   const { locations, barbers, refsState, refsError, loadRefs } = useVisitRefs();
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -85,6 +87,8 @@ export default function VisitForm({ phone, clientId, onCreated }: VisitFormProps
         </AlertBanner>
       )}
       <VisitFormFields
+        phone={phone}
+        onEditClient={onEditClient ?? (() => undefined)}
         locations={locations}
         barbers={barbers}
         refsState={refsState}

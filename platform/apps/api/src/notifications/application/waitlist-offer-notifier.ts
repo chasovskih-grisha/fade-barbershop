@@ -1,16 +1,15 @@
-/* eslint-disable max-params -- 1 signature whose 6-param contract is fixed by existing call sites (worst: an existing definition, limit 3); API redesign tracked in T-2500f */
+/* eslint-disable max-params -- 1 signature whose 5-param contract is fixed by existing call sites (worst: an existing definition, limit 3); API redesign tracked in T-2500f */
 // SMS-адаптер пропозицій черги (T-4453): домен вирішує, кому запропонувати,
 // а канал лише доставляє текст. Використовує наявні сендери
 // (SendWaitlistOfferSms зі своїм sendExpired), тож окремих шаблонів не плодимо.
 // Тепер також відправляє push-повіщення клієнтам, що мають зареєстровані пристрої.
 
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable, Optional } from '@nestjs/common';
 import type { WaitlistOfferNotifier } from '../../scheduling/application/waitlist-offer.use-case';
 import { SendWaitlistOfferSms } from './send-sms.use-case';
-import { ExpoPushSender } from '../infrastructure/expo-push-sender';
-import { PrismaService } from '../../shared/prisma/prisma.service';
-import { PrismaDevicePushTokens } from '../infrastructure/device-push-tokens';
-import { PrismaJournal } from '../infrastructure/journal';
+import type { DevicePushTokens, PushSender } from './push-ports';
+import type { NotificationJournal } from './notification-journal-ports';
+import { DEVICE_PUSH_TOKENS, NOTIFICATION_JOURNAL, PUSH_SENDER } from '../notifications.tokens';
 
 /** Порт довідника телефонів клієнта (реалізація — CRM/identity). */
 export interface WaitlistClientPhones {
@@ -29,10 +28,9 @@ export class SmsWaitlistOfferNotifier implements WaitlistOfferNotifier {
   constructor(
     private readonly sms: SendWaitlistOfferSms,
     private readonly phones: WaitlistClientPhones,
-    private readonly prisma?: PrismaService,
-    private readonly pushSender?: ExpoPushSender,
-    private readonly deviceTokens?: PrismaDevicePushTokens,
-    private readonly journal?: PrismaJournal
+    @Optional() @Inject(PUSH_SENDER) private readonly pushSender?: PushSender,
+    @Optional() @Inject(DEVICE_PUSH_TOKENS) private readonly deviceTokens?: DevicePushTokens,
+    @Optional() @Inject(NOTIFICATION_JOURNAL) private readonly journal?: NotificationJournal
   ) {}
 
   /** Push доступний лише коли всі залежності каналу налаштовані. */

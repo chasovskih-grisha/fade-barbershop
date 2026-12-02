@@ -18,9 +18,9 @@ Add the three result sentences to `docs/web-cabinet-screens.md` §2 and point `d
 
 ## Done
 
-- [ ] §2 lists the three success sentences and the three failures
-- [ ] §5 points at §2
-- [ ] `pnpm docs:validate` reports no new error from these files
+- [x] §2 lists the three success sentences and the three failures
+- [x] §5 points at §2
+- [x] `pnpm docs:validate` reports no new error from these files (7 pre-existing errors unchanged)
 
 ## Risks
 

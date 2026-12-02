@@ -1,16 +1,18 @@
 // Jest-заглушка ESM-пакета next-intl. Сторінки рендеряться напряму в тестах,
 // без кореневого layout і NextIntlClientProvider, тому useTranslations reading
 // бере текст із uk-каталогу (мова за замовчуванням згідно з src/i18n.ts).
-const fs = require('fs');
-const path = require('path');
+import fs from 'fs';
+import path from 'path';
+import rootCatalog from '../messages/uk.json';
 
 // src/i18n.ts збирає повідомлення з кореневого каталогу + доменних файлів
 // (uk/states.json тощо) — заглушка повторює цю саму форму messages.
 const messagesDir = path.join(__dirname, '../messages/uk');
-const uk = require('../messages/uk.json');
+const uk = { ...rootCatalog };
 for (const file of fs.readdirSync(messagesDir)) {
   if (!file.endsWith('.json')) continue;
-  uk[path.basename(file, '.json')] = require(path.join(messagesDir, file));
+  const raw = fs.readFileSync(path.join(messagesDir, file), 'utf8');
+  uk[path.basename(file, '.json')] = JSON.parse(raw);
 }
 
 function lookup(namespace, key) {
@@ -24,11 +26,19 @@ function interpolate(template, values) {
   );
 }
 
-module.exports = {
-  useTranslations: (namespace) => (key, values) => {
+export function useTranslations(namespace) {
+  return (key, values) => {
     const template = lookup(namespace, key);
     return typeof template === 'string' ? interpolate(template, values) : key;
-  },
-  useLocale: () => 'uk',
-  NextIntlClientProvider: ({ children }) => children,
-};
+  };
+}
+
+export function useLocale() {
+  return 'uk';
+}
+
+export function NextIntlClientProvider({ children }) {
+  return children;
+}
+
+export default { useTranslations, useLocale, NextIntlClientProvider };

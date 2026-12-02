@@ -62,8 +62,8 @@ function priceTextOf(booking: IcsBooking): string {
 }
 
 function locationTextOf(location: IcsLocation | null): string {
-  const parts = [location?.name, location?.address].filter(
-    (part): part is string => Boolean(part && part.trim())
+  const parts = [location?.name, location?.address].filter((part): part is string =>
+    Boolean(part && part.trim())
   );
   return parts.join(', ');
 }
@@ -81,6 +81,19 @@ function descriptionOf(booking: IcsBooking, location: IcsLocation | null): strin
     'FADE Barbershop — book at fade.barber',
   ];
   return parts.join('\n');
+}
+
+/** RFC 5545 §3.8.6.3: нагадування за 2 години до початку — у кожній копії події. */
+export const REMINDER_TRIGGER = '-PT2H';
+
+function alarmLines(): string[] {
+  return [
+    'BEGIN:VALARM',
+    'ACTION:DISPLAY',
+    `DESCRIPTION:${escapeIcsText('FADE appointment reminder')}`,
+    `TRIGGER:${REMINDER_TRIGGER}`,
+    'END:VALARM',
+  ];
 }
 
 /**
@@ -109,6 +122,7 @@ export function buildIcs(booking: IcsBooking, location: IcsLocation | null): str
     )}`,
     `LOCATION:${escapeIcsText(locationTextOf(location))}`,
     `DESCRIPTION:${escapeIcsText(descriptionOf(booking, location))}`,
+    ...(booking.status === 'cancelled' ? [] : alarmLines()),
     'END:VEVENT',
     'END:VCALENDAR',
   ].join('\r\n');

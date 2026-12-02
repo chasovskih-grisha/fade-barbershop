@@ -109,20 +109,108 @@
 | T-4834b · Slice: gallery on the app studio screen | [T-4834b-location-gallery-app.md](2026/11/T-4834b-location-gallery-app.md) |
 | T-4835a · Slice: a real map on the website studio page | [T-4835a-location-directions-web.md](2026/11/T-4835a-location-directions-web.md) |
 | T-4835b · Slice: a real map on the app studio screen | [T-4835b-location-directions-app.md](2026/11/T-4835b-location-directions-app.md) |
+| T-4837 · The studio page lists this studio’s prices | [T-4837-location-prices-on-studio.md](2026/11/T-4837-location-prices-on-studio.md) |
+| T-4837a · Slice: this studio’s prices on the website | [T-4837a-location-prices-web.md](2026/11/T-4837a-location-prices-web.md) |
+| T-4837b · Slice: this studio’s prices on the app studio screen | [T-4837b-location-prices-app.md](2026/11/T-4837b-location-prices-app.md) |
+| T-4839 · An inactive studio does not offer a booking that looks local | [T-4839-location-inactive-book.md](2026/11/T-4839-location-inactive-book.md) |
+| T-4839a · Slice: the inactive studio page on the website | [T-4839a-location-inactive-web.md](2026/11/T-4839a-location-inactive-web.md) |
+| T-4839b · Slice: an inactive studio in the app | [T-4839b-location-inactive-app.md](2026/11/T-4839b-location-inactive-app.md) |
 | T-4846 · The app location list has a skeleton, an empty line, and an error | [T-4846-app-location-list-states.md](2026/11/T-4846-app-location-list-states.md) |
 | T-4849 · The app home does not show one price as every studio’s price | [T-4849-app-home-prices-not-universal.md](2026/11/T-4849-app-home-prices-not-universal.md) |
 | T-4856 · The barber listing has a skeleton that matches the cards | [T-4856-barber-listing-skeleton.md](2026/11/T-4856-barber-listing-skeleton.md) |
 | T-4858 · One barber fills the listing row | [T-4858-barber-listing-single.md](2026/11/T-4858-barber-listing-single.md) |
+| T-4857 · Find a barber by name | [T-4857-barber-listing-find.md](2026/11/T-4857-barber-listing-find.md) |
+| T-4857a · Slice: find a barber on the website | [T-4857a-barber-listing-find-web.md](2026/11/T-4857a-barber-listing-find-web.md) |
+| T-4857b · Slice: find a barber in the app | [T-4857b-barber-listing-find-app.md](2026/11/T-4857b-barber-listing-find-app.md) |
 | T-4432 · Chat: new message push + "read" status | [T-4432-chat-push-read-status.md](2026/11/T-4432-chat-push-read-status.md) |
 | T-4445 · Рекомендовані послуги на головній | [T-4445-recommended-services.md](2026/11/T-4445-recommended-services.md) |
 | T-4851a · Slice: barber card facts on the website | [T-4851a-barber-card-facts-web.md](2026/11/T-4851a-barber-card-facts-web.md) |
 | T-4851b · Slice: barber card facts in the app | [T-4851b-barber-card-facts-app.md](2026/11/T-4851b-barber-card-facts-app.md) |
 | T-4852a · Slice: the website directory groups barbers by studio | [T-4852a-barber-directory-web.md](2026/11/T-4852a-barber-directory-web.md) |
 | T-4854 · The barber listing hero does not invent network statistics | [T-4854-barber-listing-hero-facts.md](2026/11/T-4854-barber-listing-hero-facts.md) |
+| T-4861 · The profile names the studios where this barber works | [T-4861-barber-studios.md](2026/11/T-4861-barber-studios.md) |
 | T-4861a · Slice: studios on the website barber profile | [T-4861a-barber-studios-web.md](2026/11/T-4861a-barber-studios-web.md) |
+| T-4861b · Slice: studios on the app barber screen | [T-4861b-barber-studios-app.md](2026/11/T-4861b-barber-studios-app.md) |
 | T-4863 · The barber listing and the profile share one breadcrumb | [T-4863-barber-breadcrumb.md](2026/11/T-4863-barber-breadcrumb.md) |
 | T-4864 · The barber profile skeleton and the barber error speak one language | [T-4864-barber-profile-skeleton-error.md](2026/11/T-4864-barber-profile-skeleton-error.md) |
 | T-4865a · Slice: an inactive barber on the website | [T-4865a-barber-inactive-web.md](2026/11/T-4865a-barber-inactive-web.md) |
+| T-4871a · └ Slice: one portrait on the website card and profile (5 SP) | [T-4871a-barber-portrait-web.md](2026/11/T-4871a-barber-portrait-web.md) |
+| T-4871b · └ Slice: the portrait on the app barber card and screen (3 SP) | [T-4871b-barber-portrait-app.md](2026/11/T-4871b-barber-portrait-app.md) |
+| T-4855 · The barber pages use the night system | [T-4855-barber-pages-monochrome.md](2026/11/T-4855-barber-pages-monochrome.md) |
+| T-4860 · The barber profile is a single column of regions | [T-4860-barber-profile-layout.md](2026/11/T-4860-barber-profile-layout.md) |
+| T-4865b · └ Slice: an inactive barber in the app (3 SP) | [T-4865b-barber-inactive-app.md](2026/11/T-4865b-barber-inactive-app.md) |
+| T-4868 · The app barber directory has a skeleton, an empty line, and an error | [T-4868-app-barber-list-states.md](2026/11/T-4868-app-barber-list-states.md) |
+| T-4870a · └ Slice: names and focus on the website barber pages (3 SP) | [T-4870a-barber-names-web.md](2026/11/T-4870a-barber-names-web.md) |
+| T-4859 · The barber card has one destination and says so | [T-4859-barber-card-footer.md](2026/11/T-4859-barber-card-footer.md) |
+| T-4871 · The portrait shows the person | [T-4871-barber-portrait.md](2026/11/T-4871-barber-portrait.md) |
+| T-2500c · └ Слайс: SOLID рефакторинг (8 SP) | [T-2500c-solid-refactoring.md](2026/11/T-2500c-solid-refactoring.md) |
+| T-2600b · └ Слайс: on-page SEO (8 SP) | [T-2600b-on-page-seo.md](2026/11/T-2600b-on-page-seo.md) |
+| T-4870 · The barber directory and the profile name their controls | [T-4870-barber-names-focus.md](2026/11/T-4870-barber-names-focus.md) |
+| T-4870b · └ Slice: names on the app barber card and screen (3 SP) | [T-4870b-barber-names-app.md](2026/11/T-4870b-barber-names-app.md) |
+| T-6008a-local-restore-drill · └ Drill відновлення Postgres на локальному стеку (RTO/RPO) | [T-6008a-local-restore-drill.md](2026/11/T-6008a-local-restore-drill.md) |
+| T-4734b · └ Slice: visit count on the website profile (3 SP) | [T-4734b-profile-visit-count-web.md](2026/11/T-4734b-profile-visit-count-web.md) |
+| T-4609a · └ Слайс: конвеєр асетів бренду, модель логотипа і адмін-UI (5 SP, пріоритет) | [T-4609a-brand-assets-logo-admin.md](2026/11/T-4609a-brand-assets-logo-admin.md) |
+| T-4609b · └ Слайс: мережевий знак і логотип локації на сайті (3 SP, пріоритет) | [T-4609b-logo-public-use.md](2026/11/T-4609b-logo-public-use.md) |
+| T-4618a · └ Slice: agreed duration on the visit (8 SP) | [T-4618a-duration-snapshot.md](2026/11/T-4618a-duration-snapshot.md) |
+| T-4716a · └ Slice: specify the next-visit card on the profile (2 SP) | [T-4716a-cabinet-next-visit-spec.md](2026/11/T-4716a-cabinet-next-visit-spec.md) |
+| T-4717a · └ Slice: specify the app account control (2 SP) | [T-4717a-app-account-entry-spec.md](2026/11/T-4717a-app-account-entry-spec.md) |
+| T-4719c · └ Слайс: name field on the app profile (5 SP) | [T-4719c-profile-name-session-app.md](2026/11/T-4719c-profile-name-session-app.md) |
+| T-4506 · Іконки дизайн-системи: компонент `Icon` + набір (один набір, stroke 1.5–2, сітка 24px) | [T-4506-icon-set.md](2026/11/T-4506-icon-set.md) |
+| T-4610a · └ Слайс: модель фото, consent і завантаження в адмінці (5 SP) | [T-4610a-barber-photo-model-admin.md](2026/11/T-4610a-barber-photo-model-admin.md) |
+| T-4867 · The app has a barber screen | [T-4867-app-barber-screen.md](2026/11/T-4867-app-barber-screen.md) |
+| T-4869 · The app reads the public barber the website already reads | [T-4869-app-barber-payload.md](2026/11/T-4869-app-barber-payload.md) |
+| T-053g · └ Слайс: обробка помилок `book` (3 SP) | [T-053g-book-error-handling.md](2026/11/T-053g-book-error-handling.md) |
+| T-053i · └ Слайс: responsive-дизайн `book` (3 SP) | [T-053i-book-responsive-design.md](2026/11/T-053i-book-responsive-design.md) |
+| T-090a · └ Слайс: снепшот ціни, ядро (4 SP) | [T-090a-agreed-price-core.md](2026/11/T-090a-agreed-price-core.md) |
+| T-2300h · └ Слайс: перегляд статті і клік у запис (3 SP) | [T-2300h-blog-analytics.md](2026/11/T-2300h-blog-analytics.md) |
+| T-4426 · Біометричний вхід (mobile) | [T-4426-mobile-biometrics-login.md](2026/11/T-4426-mobile-biometrics-login.md) |
+| T-4439 · Дашборд запуску / перші 7 днів | [T-4439-launch-dashboard.md](2026/11/T-4439-launch-dashboard.md) |
+| T-4443 · Мінімальний crash-моніторинг мобільних | [T-4443-mobile-crash-monitoring.md](2026/11/T-4443-mobile-crash-monitoring.md) |
+| T-4617a · └ Слайс: намір повторного запису (5 SP) | [T-4617a-book-again-intent.md](2026/11/T-4617a-book-again-intent.md) |
+| T-4617b · └ Слайс: кнопка на сайті і в застосунку (5 SP) | [T-4617b-book-again-surfaces.md](2026/11/T-4617b-book-again-surfaces.md) |
+| T-4513 · Web: Public Page States (loading/empty/error/offline) | [T-4513-web-screen-states.md](2026/11/T-4513-web-screen-states.md) |
+| T-4611b · Email Layout Primitives (5/11) | [T-4611b-email-layout-primitives.md](2026/11/T-4611b-email-layout-primitives.md) |
+| T-4617 · Записатися знову з завершеного візиту | [T-4617-book-again.md](2026/11/T-4617-book-again.md) |
+| T-4618b · Duration edit warns about existing visits | [T-4618b-duration-warning.md](2026/11/T-4618b-duration-warning.md) |
+| T-4711b · Sticky summary on the web booking flow | [T-4711b-booking-summary-web.md](2026/11/T-4711b-booking-summary-web.md) |
+| T-4712b · Cabinet visit pin on the website | [T-4712b-cabinet-visit-pin-web.md](2026/11/T-4712b-cabinet-visit-pin-web.md) |
+| T-4715b · Header account mark on the website | [T-4715b-header-account-mark-ui.md](2026/11/T-4715b-header-account-mark-ui.md) |
+| T-4716b · Next-visit card on the profile | [T-4716b-cabinet-next-visit-ui.md](2026/11/T-4716b-cabinet-next-visit-ui.md) |
+| T-4717b · Account control on the app home | [T-4717b-app-account-entry-ui.md](2026/11/T-4717b-app-account-entry-ui.md) |
+| T-4719b · Refresh the session after the name saves | [T-4719b-profile-name-session-web.md](2026/11/T-4719b-profile-name-session-web.md) |
+| T-4720b · Phone change from the website account card | [T-4720b-profile-phone-entry-web.md](2026/11/T-4720b-profile-phone-entry-web.md) |
+| T-4720c · Phone change from the app profile | [T-4720c-profile-phone-entry-app.md](2026/11/T-4720c-profile-phone-entry-app.md) |
+| T-4721b · Show the preference limit before save | [T-4721b-profile-preferences-web.md](2026/11/T-4721b-profile-preferences-web.md) |
+| T-4721c · Preference note on the app profile | [T-4721c-profile-preferences-app.md](2026/11/T-4721c-profile-preferences-app.md) |
+| T-4722b · Persist the website notification switches | [T-4722b-profile-notifications-web.md](2026/11/T-4722b-profile-notifications-web.md) |
+| T-4722c · The same switches on the app profile | [T-4722c-profile-notifications-app.md](2026/11/T-4722c-profile-notifications-app.md) |
+| T-4723c · Sign out on the app profile | [T-4723c-profile-sign-out-app.md](2026/11/T-4723c-profile-sign-out-app.md) |
+| T-4724b · Device row on the website profile | [T-4724b-profile-this-device-web.md](2026/11/T-4724b-profile-this-device-web.md) |
+| T-4724c · Device row on the app profile | [T-4724c-profile-this-device-app.md](2026/11/T-4724c-profile-this-device-app.md) |
+| T-4725b · Usual chair on the website profile | [T-4725b-profile-usual-chair-web.md](2026/11/T-4725b-profile-usual-chair-web.md) |
+
+| T-4431 · Viber/Telegram Notification Channels | [T-4431-viber-telegram-channels.md](2026/11/T-4431-viber-telegram-channels.md) |
+| T-4836b · Slice: barbers on the app studio screen | [T-4836b-location-barbers-app.md](2026/11/T-4836b-location-barbers-app.md) |
+| T-093a · └ Слайс: оплата на місці — API і чек (3 SP) | [T-093a-onsite-payment-api.md](2026/11/T-093a-onsite-payment-api.md) |
+| T-093b · └ Слайс: картка оплати на місці в адмінці (2 SP) | [T-093b-onsite-payment-admin-card.md](2026/11/T-093b-onsite-payment-admin-card.md) |
+| T-071a · Mobile booking calls the booking API and shows deposit states | [T-071a-mobile-booking-api.md](2026/11/T-071a-mobile-booking-api.md) |
+| T-4717 · The app stops offering login once the client is in | [T-4717-app-account-entry.md](2026/11/T-4717-app-account-entry.md) |
+| T-150a · Фото відгуку: окремий бакет і життєвий цикл | [T-150a-feedback-photo-storage.md](2026/11/T-150a-feedback-photo-storage.md) |
+| T-4726b · Missing-name prompt on the website | [T-4726b-profile-ask-name-web.md](2026/11/T-4726b-profile-ask-name-web.md) |
+| T-4726c · Missing-name prompt on the app | [T-4726c-profile-ask-name-app.md](2026/11/T-4726c-profile-ask-name-app.md) |
+| T-4729b · Replace the website placeholder cards | [T-4729b-profile-placeholders-web.md](2026/11/T-4729b-profile-placeholders-web.md) |
+| T-4732b · Keep a single cabinet menu on the website | [T-4732b-profile-doors-web.md](2026/11/T-4732b-profile-doors-web.md) |
+| T-4732c · Visits and devices from the app profile | [T-4732c-profile-doors-app.md](2026/11/T-4732c-profile-doors-app.md) |
+| T-4733a · Specify the unsaved-edit prompt | [T-4733a-profile-unsaved-spec.md](2026/11/T-4733a-profile-unsaved-spec.md) |
+| T-4733b · Unsaved-edit prompt on the website | [T-4733b-profile-unsaved-web.md](2026/11/T-4733b-profile-unsaved-web.md) |
+| T-4733c · Unsaved-edit prompt on the app | [T-4733c-profile-unsaved-app.md](2026/11/T-4733c-profile-unsaved-app.md) |
+| T-4734c · Visit count on the app profile | [T-4734c-profile-visit-count-app.md](2026/11/T-4734c-profile-visit-count-app.md) |
+| T-081d · Чат: стрім нових повідомлень (SSE) для клієнтів | [T-081d-chat-realtime-stream.md](2026/11/T-081d-chat-realtime-stream.md) |
+| T-4820 · A location card states only what that studio record knows | [T-4820-location-card-facts.md](2026/11/T-4820-location-card-facts.md) |
+| T-4821a · Slice: city on the website listing and the studio page | [T-4821a-location-city-web.md](2026/11/T-4821a-location-city-web.md) |
+| T-4821b · Slice: city groups on the app location list | [T-4821b-location-city-app.md](2026/11/T-4821b-location-city-app.md) |
+| T-4822 · The listing card shows the studio, and the logo stays a mark | [T-4822-location-card-photo.md](2026/11/T-4822-location-card-photo.md) |
+| T-4824 · The location listing uses the night system, not a blue poster | [T-4824-location-listing-monochrome.md](2026/11/T-4824-location-listing-monochrome.md) |
 
 ## Старі скасовані задачі (без підтеки YYYY/MM)
 

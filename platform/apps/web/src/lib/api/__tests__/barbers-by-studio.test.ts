@@ -26,14 +26,15 @@ const location = (fields: {
     active: true,
   }) as unknown as Location;
 
-const kyiv = location({ id: 'loc-kyiv', code: 'KYI-01', name: 'Fade Kyiv', city: 'Київ' });
-const lviv = location({ id: 'loc-lviv', code: 'LVI-01', name: 'Fade Lviv', city: 'Львів' });
 
 const barberDto = (id: string, name: string, extra: Record<string, unknown> = {}) => ({
   id,
   name,
   ...extra,
 });
+
+const kyiv = location({ id: 'loc-kyiv', code: 'KYI-01', name: 'Fade Kyiv', city: 'Київ' });
+const lviv = location({ id: 'loc-lviv', code: 'LVI-01', name: 'Fade Lviv', city: 'Львів' });
 
 describe('getBarbersByStudio (T-4852a)', () => {
   beforeEach(() => jest.clearAllMocks());
@@ -80,18 +81,41 @@ describe('getBarbersByStudio (T-4852a)', () => {
     expect(result.data[0]?.name).toBe('Fade Lviv');
   });
 
-  it('is empty when no location responds with people, and an error when one request fails', async () => {
+  it('is empty when no location responds with people', async () => {
     (getLocations as jest.Mock).mockResolvedValueOnce(ok([kyiv]));
     (loadList as jest.Mock).mockResolvedValueOnce(empty());
-    expect((await getBarbersByStudio()).state).toBe('empty');
+    const result = await getBarbersByStudio();
+    expect(result.state).toBe('empty');
+  });
 
+  it('shows successful studios when one studio fails, without blanking others (T-4860)', async () => {
     (getLocations as jest.Mock).mockResolvedValueOnce(ok([kyiv, lviv]));
     (loadList as jest.Mock)
       .mockResolvedValueOnce(ok([barberDto('b1', 'Тарас')]))
       .mockResolvedValueOnce(failed('API 503'));
-    const broken = await getBarbersByStudio();
-    expect(broken.state).toBe('error');
-    if (broken.state !== 'error') return;
-    expect(broken.message).toBe('API 503');
+
+    const result = await getBarbersByStudio();
+
+    expect(result.state).toBe('ok');
+    if (result.state !== 'ok') return;
+    expect(result.data).toHaveLength(2);
+    const kyivStudio = result.data.find((s) => s.code === 'KYI-01');
+    const lvivStudio = result.data.find((s) => s.code === 'LVI-01');
+    expect(kyivStudio?.barbers.map((b) => b.name)).toEqual(['Тарас']);
+    expect(lvivStudio?.error).toBe('API 503');
+    expect(lvivStudio?.barbers.length).toBe(0);
+  });
+
+  it('returns error only when every studio fails (T-4860)', async () => {
+    (getLocations as jest.Mock).mockResolvedValueOnce(ok([kyiv, lviv]));
+    (loadList as jest.Mock)
+      .mockResolvedValueOnce(failed('API 503'))
+      .mockResolvedValueOnce(failed('API 503'));
+
+    const result = await getBarbersByStudio();
+
+    expect(result.state).toBe('error');
+    if (result.state !== 'error') return;
+    expect(result.message).toBe('API 503');
   });
 });

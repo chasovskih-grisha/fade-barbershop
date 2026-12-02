@@ -2,8 +2,7 @@ import type { LoadableList } from '@/lib/api/loadable';
 
 export const FIXED_DATE = '2026-10-02';
 
-export type Barbers = LoadableList<{ id: string; name: string; slug: string; ratingValue?: string }>;
-
+export type Barbers = LoadableList<{ id: string; name: string; slug: string }>;
 export type Slots = LoadableList<{ start: string; end: string; barbers: string[] }>;
 
 export interface ServiceFaq {
@@ -16,11 +15,6 @@ export interface ServiceReview {
   datePublished: string;
   reviewRating: { ratingValue: string; bestRating: string };
   reviewBody: string;
-}
-
-export interface ServiceReviews {
-  reviews: ServiceReview[];
-  aggregateRating: { average: number; count: number };
 }
 
 export type BookingHref = (slot?: { start: string; end: string }) => string;

@@ -4,7 +4,7 @@ import type { BarberDto } from '../types';
 
 // Обрана картка повторює кістяну плитку SlotPicker; класи скопійовані, не імпортовані.
 const SELECTED_CARD =
-  'rounded-card border border-accent bg-accent p-4 font-medium text-accent-fg cursor-pointer transition-colors hover:bg-fg-secondary active:bg-fg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue';
+  'rounded-card border border-accent bg-accent min-h-11 p-4 font-medium text-accent-fg cursor-pointer transition-colors hover:bg-fg-secondary active:bg-fg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue';
 
 /** Картка барбера екрану 2: «Будь-який барбер», фото (опційно), ім'я, чип локації. */
 export function BarberCard({
@@ -65,7 +65,7 @@ export function BarberCard({
       {content}
     </div>
   ) : (
-    <Card interactive={true} {...choiceProps} className="p-4 flex items-center gap-4">
+    <Card interactive={true} {...choiceProps} className="min-h-11 p-4 flex items-center gap-4">
       {content}
     </Card>
   );

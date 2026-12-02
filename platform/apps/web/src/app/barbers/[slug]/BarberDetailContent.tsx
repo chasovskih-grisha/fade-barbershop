@@ -1,6 +1,7 @@
 import Link from 'next/link';
-import { ActionLink } from '@/app/components/ActionLink';
+import { BarberBookLink } from '@/app/components/BarberBookLink';
 import { ShareBarberButton } from '@/app/components/ShareBarberButton';
+import { BarberProfileAnalytics } from './BarberProfileAnalytics';
 import { BarberPortrait } from '../BarberPortrait';
 import { BarberProfileFacts } from './BarberProfileFacts';
 import { BarberServices } from './BarberServices';
@@ -29,6 +30,10 @@ export function BarberDetailContent({
   return (
     <div className="mx-auto flex w-full max-w-container flex-col gap-8 px-4 py-10 pb-28 md:pb-10">
       <BarberStructuredData barber={barber} />
+      <BarberProfileAnalytics
+        barberId={barber.id}
+        studioCount={barber.studios?.length ?? 0}
+      />
 
       <BarberBreadcrumb current={barber.name} />
 
@@ -51,7 +56,11 @@ export function BarberDetailContent({
       </div>
 
       {barber.studios && barber.studios.length > 0 && (
-        <section data-region="studios" aria-labelledby="barber-studios" className="flex flex-col gap-3">
+        <section
+          data-region="studios"
+          aria-labelledby="barber-studios"
+          className="flex flex-col gap-3"
+        >
           <h2 id="barber-studios" className="font-display text-h3">
             Студії, де працює {barber.name}
           </h2>
@@ -83,9 +92,9 @@ export function BarberDetailContent({
       </div>
 
       <div data-region="actions" className="hidden flex-col gap-4 pt-2 md:flex md:flex-row">
-        <ActionLink href={bookHref} className="w-full md:w-auto">
-          Записатися до майстра
-        </ActionLink>
+        <BarberBookLink href={bookHref} barberId={barber.id} className="w-full md:w-auto">
+          Записатися до цього барбера
+        </BarberBookLink>
         <ShareBarberButton barber={barber} />
         <Link
           href="/services"
@@ -99,9 +108,9 @@ export function BarberDetailContent({
         data-region="book-mobile"
         className="fixed inset-x-0 bottom-0 border-t border-line bg-surface px-4 py-3 md:hidden"
       >
-        <ActionLink href={bookHref} className="w-full">
-          Записатися до майстра
-        </ActionLink>
+        <BarberBookLink href={bookHref} barberId={barber.id} className="w-full">
+          Записатися до цього барбера
+        </BarberBookLink>
       </div>
     </div>
   );

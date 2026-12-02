@@ -6,7 +6,6 @@ import { UnprocessableEntityException } from '@nestjs/common';
 import { CreateAppointmentParty } from './create-appointment-party.use-case';
 import {
   InMemoryAppointmentPartyRepository,
-  baseInput,
   parallelInput,
   sequentialInput,
 } from './create-appointment-party-test.fakes';
@@ -29,10 +28,12 @@ describe('CreateAppointmentParty: матриця «барбер × послуг�
   it('parallel: обидва барбери виконують послугу → партія створена', async () => {
     const repo = new InMemoryAppointmentPartyRepository();
     const useCase = new CreateAppointmentParty(repo, {
-      matrix: matrixPort(matrix([
-        ['barber-1', ['father-son']],
-        ['barber-2', ['father-son']],
-      ]) as never),
+      matrix: matrixPort(
+        matrix([
+          ['barber-1', ['father-son']],
+          ['barber-2', ['father-son']],
+        ]) as never
+      ),
     });
 
     const result = await useCase.execute(parallelInput());
@@ -43,10 +44,12 @@ describe('CreateAppointmentParty: матриця «барбер × послуг�
   it('parallel: барбер сина послугу не виконує → відмова, нічого не збережено', async () => {
     const repo = new InMemoryAppointmentPartyRepository();
     const useCase = new CreateAppointmentParty(repo, {
-      matrix: matrixPort(matrix([
-        ['barber-1', ['father-son']],
-        ['barber-2', ['haircut']],
-      ]) as never),
+      matrix: matrixPort(
+        matrix([
+          ['barber-1', ['father-son']],
+          ['barber-2', ['haircut']],
+        ]) as never
+      ),
     });
 
     await expect(useCase.execute(parallelInput())).rejects.toThrow(
@@ -58,10 +61,12 @@ describe('CreateAppointmentParty: матриця «барбер × послуг�
   it('sequential: єдиний барбер послугу не виконує → відмова', async () => {
     const repo = new InMemoryAppointmentPartyRepository();
     const useCase = new CreateAppointmentParty(repo, {
-      matrix: matrixPort(matrix([
-        ['barber-1', ['haircut']],
-        ['barber-2', ['father-son']],
-      ]) as never),
+      matrix: matrixPort(
+        matrix([
+          ['barber-1', ['haircut']],
+          ['barber-2', ['father-son']],
+        ]) as never
+      ),
     });
 
     await expect(useCase.execute(sequentialInput())).rejects.toThrow(/does not perform/);
@@ -87,8 +92,8 @@ describe('CreateAppointmentParty: матриця «барбер × послуг�
   });
 
   it('контролер віддає 422 на відмову матриці', () => {
-    expect(() => toPartyHttpError(new Error('Barber does not perform this service (T-4521): b'))).toThrow(
-      UnprocessableEntityException
-    );
+    expect(() =>
+      toPartyHttpError(new Error('Barber does not perform this service (T-4521): b'))
+    ).toThrow(UnprocessableEntityException);
   });
 });

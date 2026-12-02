@@ -24,3 +24,10 @@
 ## Risks
 
 - [ ] **Ціна карти**: зчитування з read-моделі (T-061), не з join-ом на кожен перегляд
+
+## Implementation plan
+
+- `apps/api/src/crm/application/client-activity.query.ts` — «Остання активність» derived from the client activity provider, not from a stored column.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/crm/application/evaluate-churn.spec.ts`

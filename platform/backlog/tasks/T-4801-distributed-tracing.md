@@ -22,12 +22,6 @@ As the platform scales to multiple locations and high booking concurrency, debug
 - `platform/infra/docker-compose.yml`, `platform/infra/tempo/`
 - `platform/docs/architecture.md`
 
-## Implementation plan
-
-Checks:
-- `node scripts/check-otel-wiring.mjs`
-- `node --test scripts/check-otel-wiring.test.mjs`
-- `node scripts/validate-docs.mjs`
 
 ## Done
 
@@ -43,7 +37,19 @@ Checks:
 > collector without an `otlp/tempo` exporter, datasource port ≠ Tempo's
 > internal port.
 
+## Review (2026-11-29)
+
+Four of five criteria hold; the open one is `apps/web/instrumentation.ts`, which does not exist. The row is tagged `backend`, so the missing frontend file cannot be its planned product.
+
 ## Risks
 
 - [ ] **Performance overhead**: Tracing payload size and CPU overhead under high request throughput.
 - [ ] **Context loss**: Dropping trace context across asynchronous outbox event handlers.
+
+## Implementation plan
+
+- `apps/api/src/otel.ts` — OpenTelemetry bootstrap: exporter, resource attributes, sampling.
+- `apps/api/src/shared/tracing/tracing.ts` — span helpers used by the handlers that cross service boundaries.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/shared/tracing/tracing.spec.ts`

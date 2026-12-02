@@ -25,8 +25,8 @@ export class MessagingReceiptController {
   @Get('unread')
   @UseGuards(ClientSessionGuard)
   async unread(@Req() req: Request): Promise<{ unreadCount: number }> {
-    const session = clientSessionOf(req);
-    return this.messaging.unreadTotal(session!.userId);
+    const session = clientSessionOf(req)!;
+    return this.messaging.unreadTotal(session.userId);
   }
 
   /** Клієнт або барбер візиту: усі вхідні розмови прочитано. */
@@ -37,9 +37,9 @@ export class MessagingReceiptController {
     @Req() req: Request,
     @Param('visitId') visitId: string
   ): Promise<MarkConversationReadResult> {
-    const session = clientSessionOf(req);
+    const session = clientSessionOf(req)!;
     try {
-      return await this.markRead.execute({ visitId, userId: session!.userId });
+      return await this.markRead.execute({ visitId, userId: session.userId });
     } catch (error) {
       throw toChatHttp(error);
     }

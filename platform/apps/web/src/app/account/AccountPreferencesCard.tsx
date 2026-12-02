@@ -8,6 +8,7 @@ import {
   savedNoteQuote,
   splitPreferenceLines,
 } from './preferences';
+import { saveErrorText, saveSuccessText } from './section-save-message';
 
 export function AccountPreferencesCard({
   preferences,
@@ -59,9 +60,13 @@ export function AccountPreferencesCard({
         <Button size="md" onClick={onSave} disabled={!canSave} className="w-fit">
           {saving ? 'Збереження...' : 'Зберегти вподобання'}
         </Button>
-        {saveStatus === 'success' && <p className="text-body-s text-success">Збережено</p>}
+        {saveStatus === 'success' && (
+          <p className="text-body-s text-success">{saveSuccessText('preferences')}</p>
+        )}
         {saveStatus === 'error' && (
-          <p className="text-body-s text-danger">Помилка збереження. Спробуйте ще раз.</p>
+          <p role="alert" className="text-body-s text-danger">
+            {saveErrorText('preferences')}
+          </p>
         )}
       </div>
     </Card>

@@ -7,7 +7,7 @@ import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../shared/prisma/prisma.service';
 import { kyivStamp } from './kyiv-stamp';
 import { loadNames, type AppointmentNames } from './client-appointment-names';
-import { toClientDeposit } from './client-appointment-deposit';
+import { extraFields, nameOf } from './client-appointment-extras';
 import {
   CABINET_STATUS,
   type BookingRow,
@@ -77,22 +77,13 @@ function toView(input: {
     // ISO-моменти для календарних посилань (T-4446): кабінет не рахує їх сам.
     startsAt: row.start.toISOString(),
     endsAt: row.end.toISOString(),
-    serviceName: names.service.get(row.serviceId ?? '') ?? '',
-    barberName: names.barber.get(row.barberId) ?? '',
-    locationName: names.location.get(row.locationId) ?? '',
+    serviceName: nameOf(names.service, row.serviceId ?? ''),
+    barberName: nameOf(names.barber, row.barberId),
+    locationName: nameOf(names.location, row.locationId),
     price: row.agreedPrice ?? 0,
     status: CABINET_STATUS[domainStatus] ?? 'upcoming',
     source: bookingSourceOf(row),
-    // Тільки ID: фото лежить у приватному бакеті (ADR 0008 §2), підписаний
-    // URL клієнт отримує з GET /booking/reference-photos/:id (REF-WEB-03).
-    referenceId: row.haircutReferenceId,
-    referenceComment: row.appointmentComment ?? '',
-    canEditReference: domainStatus === 'booked',
-    canBookAgain: row.partyId === null,
-    // T-4616a: причина скасування приходить із рядка візиту, а не з UI.
-    cancelReason: row.cancelReason ?? null,
-    // Депозит із снепшота візиту (PAY-ADM-09); діалог скасування читає лише його.
-    deposit: toClientDeposit(row, hold, refund),
+    ...extraFields(row, domainStatus, { hold, refund }),
   };
 }
 

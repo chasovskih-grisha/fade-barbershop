@@ -10,15 +10,21 @@ import { ADMIN_CLIENTS_HANDLERS, type AdminClientsHandlers } from './admin-clien
 import { toClientDto, type ClientProfileDto } from './client-profile.dto';
 import { AdminClientList } from '../application/admin-client-list';
 import type { ClientListResult } from '../application/admin-client-list.view';
+import type { ClientActivity } from '../domain/client-activity';
+import { GetClientActivityHandler } from '../application/client-activity.query';
 
 export { ADMIN_CLIENTS_HANDLERS, type AdminClientsHandlers } from './admin-clients-handlers';
+
+/** DI-токен хендлера блоку «Остання активність» (T-4425). */
+export const CLIENT_ACTIVITY_HANDLER = Symbol('CLIENT_ACTIVITY_HANDLER');
 
 @Controller('admin/clients')
 @UseFilters(CrmExceptionFilter)
 export class AdminClientsController {
   constructor(
     @Inject(ADMIN_CLIENTS_HANDLERS) private readonly handlers: AdminClientsHandlers,
-    private readonly clientList: AdminClientList
+    private readonly clientList: AdminClientList,
+    @Inject(CLIENT_ACTIVITY_HANDLER) private readonly clientActivity: GetClientActivityHandler
   ) {}
 
   /**
@@ -46,6 +52,15 @@ export class AdminClientsController {
   @Get(':clientId')
   async get(@Param('clientId') clientId: string): Promise<ClientProfileDto> {
     return toClientDto((await this.handlers.getProfile.handle({ clientId })).client);
+  }
+
+  /**
+   * Блок «Остання активність» (T-4425): останній візит/запис/скасування/
+   * повідомлення/no-show, джерело й причина останнього статусу — з read-моделей.
+   */
+  @Get(':clientId/activity')
+  async activity(@Param('clientId') clientId: string): Promise<ClientActivity> {
+    return this.clientActivity.handle({ clientId });
   }
 
   @Patch(':clientId')

@@ -15,6 +15,14 @@ The website is the main acquisition channel. UX issues directly impact conversio
 - Lighthouse/PageSpeed
 
 ## Done
-- [ ] Audit completed
-- [ ] Priority report
-- [ ] Remediation mockups
+- [x] Audit completed
+- [x] Priority report
+- [x] Remediation mockups
+
+## Implementation plan
+
+- `apps/web/src/app/components/shell/PublicShell.tsx` — public shell: hierarchy, navigation and CTA wiring audited.
+- `apps/web/src/app/components/shell/SiteHeader.tsx` — header nav, account link and mobile menu in the audit scope.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/components/shell/__tests__/PublicShell.test.tsx`

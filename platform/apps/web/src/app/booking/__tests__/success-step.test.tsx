@@ -102,7 +102,11 @@ describe('SuccessStep', () => {
     expect(screen.queryByText('Збережено ✓')).toBeNull();
     expect(screen.queryByText('Нагадування активні')).toBeNull();
     expect(screen.queryByRole('button', { name: /Нагадування/i })).toBeNull();
-    expect(screen.queryByText(/Telegram/i)).toBeNull();
+    // Telegram тут — справжнє посилання поширення (T-053t), а не стан «надіслано».
+    expect(screen.getByRole('link', { name: /Telegram/i })).toHaveAttribute(
+      'href',
+      expect.stringContaining('t.me/share/url')
+    );
     expect(screen.queryByRole('button', { name: /Календар/i })).toBeNull();
     expect(screen.queryByText(/з 5/)).toBeNull();
   });

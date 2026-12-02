@@ -48,6 +48,8 @@ export interface ReviewRevaluation {
   moderatedBy?: string;
   moderatedAt?: Date;
   moderationNote?: string;
+  /** Чи клієнт дав згоду на публікацію відгуку (FDB-006 / T-240). */
+  consentGiven?: boolean;
 }
 
 export interface ClientRatingInput {
@@ -252,6 +254,9 @@ export function publicShowcaseEligibility(state: ReviewRevaluation): {
   if (state.currentRating < SHOWCASE_MIN_RATING) {
     return { eligible: false, reason: 'Rating is below the public threshold' };
   }
+  if (!state.consentGiven) {
+    return { eligible: false, reason: 'Client consent required for public publication' };
+  }
   if (state.showcase === 'approved') {
     return isShowcaseQualityText(state.text)
       ? { eligible: true, reason: 'Approved by moderation' }
@@ -261,6 +266,56 @@ export function publicShowcaseEligibility(state: ReviewRevaluation): {
     return { eligible: false, reason: 'Rejected by moderation' };
   }
   return { eligible: false, reason: 'Awaiting moderation' };
+}
+
+/** Мінімум опублікованих відгуків для показу агрегату (PUB-006, PUB-ADM-03). */
+export const PUBLIC_AGGREGATE_MIN_DEFAULT = 5;
+
+export interface PublicAggregateConfig {
+  /** Глобальний перемикач публічних відгуків (PUB-001, PUB-ADM-03). */
+  enabled?: boolean;
+  /** Налаштовуваний поріг; за замовчуванням `PUBLIC_AGGREGATE_MIN_DEFAULT`. */
+  threshold?: number;
+}
+
+export interface PublicAggregate {
+  visible: boolean;
+  average: number | null;
+  count: number;
+  reason: string;
+}
+
+/**
+ * Агрегат рейтингу для сайту (PUB-006): середня й кількість показуються лише
+ * коли публічних відгуків не менше порогу й увімкнено перемикач. Інакше —
+ * «3★ з одного відгуку» не спотворює картину: блок ховається.
+ */
+export function publicAggregate(
+  ratings: number[],
+  config: PublicAggregateConfig = {}
+): PublicAggregate {
+  const threshold = config.threshold ?? PUBLIC_AGGREGATE_MIN_DEFAULT;
+  const count = ratings.length;
+
+  if (config.enabled === false) {
+    return { visible: false, average: null, count, reason: 'Public reviews are switched off' };
+  }
+  if (count < threshold) {
+    return {
+      visible: false,
+      average: null,
+      count,
+      reason: `Need at least ${threshold} published reviews`,
+    };
+  }
+
+  const sum = ratings.reduce((acc, rating) => acc + rating, 0);
+  return {
+    visible: true,
+    average: Math.round((sum / count) * 10) / 10,
+    count,
+    reason: 'Aggregate meets the publication threshold',
+  };
 }
 
 /** Рядок для адмін-звіту «було → стало». */

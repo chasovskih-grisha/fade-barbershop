@@ -70,4 +70,22 @@ describe('PublicShell — мобільне меню', () => {
       screen.getByRole('button', { name: 'Відкрити меню' }).getAttribute('aria-expanded')
     ).toBe('false');
   });
+
+  // T-2102a: на дотикових екранах цілі ≥48px. h-12/min-h-12 — крок сітки токенів (3rem).
+  it('усе інтерактивне в мобільному меню має ціль ≥48px', () => {
+    render(
+      <PublicShell>
+        <p />
+      </PublicShell>
+    );
+
+    const toggle = screen.getByRole('button', { name: 'Відкрити меню' });
+    expect(toggle.className).toContain('h-12');
+
+    fireEvent.click(toggle);
+    const nav = screen.getByRole('navigation', { name: 'Мобільна навігація' });
+    for (const link of within(nav).getAllByRole('link')) {
+      expect(link.className).toContain('min-h-12');
+    }
+  });
 });

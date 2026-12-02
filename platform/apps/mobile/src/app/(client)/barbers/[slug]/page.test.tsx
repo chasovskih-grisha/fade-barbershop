@@ -1,58 +1,39 @@
 import React from 'react';
 import { render, screen, waitFor, fireEvent } from '@testing-library/react-native';
 import BarberScreen from './page';
-import * as locationsApi from '../../../../lib/api/locations';
-import type { LocationDto } from '../../../../lib/api/locations';
-import * as barbersApi from '../../../../lib/api/barbers';
+import * as rosterApi from '../../../../lib/api/studio-roster';
+import * as catalogApi from '../../../../lib/api/catalog';
 import { barbersHref, bookingHref } from '../../../../lib/routes';
-
-// T-4850: повний публічний payload локації; порожні колекції — бо тест
-// перевіряє лише майстра.
-const locationFixture = (overrides: Partial<LocationDto> = {}): LocationDto => ({
-  id: 'loc-1',
-  code: 'clt-01',
-  name: 'FADE Central',
-  address: 'Тепла, 5',
-  addressParts: null,
-  lat: 50.44,
-  lng: 30.49,
-  phone: null,
-  email: null,
-  active: true,
-  hours: [],
-  chairs: [],
-  channels: [],
-  photos: [],
-  logo: null,
-  ...overrides,
-});
 
 const mockPush = jest.fn();
 const mockUseLocalSearchParams = jest.fn(() => ({ slug: 'alex' }));
 
 jest.mock('expo-router', () => ({
-  useRouter: () => ({
-    push: mockPush,
-  }),
+  useRouter: () => ({ push: mockPush }),
   useLocalSearchParams: () => mockUseLocalSearchParams(),
 }));
 
-jest.mock('../../../../lib/api/locations');
-jest.mock('../../../../lib/api/barbers');
+jest.mock('../../../../lib/api/studio-roster');
+jest.mock('../../../../lib/api/catalog');
+
+const studios = [{ code: 'clt-01', name: 'FADE Central', city: null, barbers: [] }];
+
+const found = (barber: Record<string, unknown> = {}) => ({
+  barber: { id: 'alex', name: 'Олександр', locationName: 'FADE Central', ...barber },
+  studios,
+});
+
+const service = { id: 's1', name: 'Стрижка', price: 250, durationMinutes: 60, active: true };
 
 describe('BarberScreen', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     mockUseLocalSearchParams.mockReturnValue({ slug: 'alex' });
+    (catalogApi.fetchServices as jest.Mock).mockResolvedValue([]);
   });
 
   it('renders barber name when found', async () => {
-    jest.spyOn(locationsApi, 'fetchLocations').mockResolvedValueOnce([locationFixture()]);
-    jest.spyOn(barbersApi, 'fetchBarberById').mockResolvedValueOnce({
-      id: 'alex',
-      name: 'Олександр',
-      locationName: 'FADE Central',
-    });
+    (rosterApi.fetchBarberAcrossStudios as jest.Mock).mockResolvedValueOnce(found());
 
     render(<BarberScreen />);
 
@@ -67,10 +48,9 @@ describe('BarberScreen', () => {
     expect(mockPush).toHaveBeenCalledWith(barbersHref());
   });
 
-  it('handles unknown slug gracefully and offers directory', async () => {
+  it('handles an unknown slug and offers the directory', async () => {
     mockUseLocalSearchParams.mockReturnValue({ slug: 'unknown' });
-    jest.spyOn(locationsApi, 'fetchLocations').mockResolvedValueOnce([locationFixture()]);
-    jest.spyOn(barbersApi, 'fetchBarberById').mockResolvedValueOnce(null);
+    (rosterApi.fetchBarberAcrossStudios as jest.Mock).mockResolvedValueOnce(null);
 
     render(<BarberScreen />);
 
@@ -80,27 +60,36 @@ describe('BarberScreen', () => {
     });
   });
 
-  it('передає id майстра в наявний флоу запису і не малює кроків (T-4867)', async () => {
-    jest.spyOn(locationsApi, 'fetchLocations').mockResolvedValueOnce([locationFixture()]);
-    jest
-      .spyOn(barbersApi, 'fetchBarberById')
-      .mockResolvedValueOnce({ id: 'alex', name: 'Олександр' });
+  it('offers a retry when the network fails instead of denying the person exists', async () => {
+    (rosterApi.fetchBarberAcrossStudios as jest.Mock)
+      .mockRejectedValueOnce(new Error('offline'))
+      .mockResolvedValueOnce(found());
+
+    render(<BarberScreen />);
+
+    await waitFor(() => expect(screen.getByTestId('barber-error')).toBeTruthy());
+    expect(screen.queryByText('Майстра не знайдено')).toBeNull();
+
+    fireEvent.press(screen.getByTestId('barber-retry'));
+
+    await waitFor(() => expect(screen.getByTestId('barber-name')).toBeTruthy());
+    expect(rosterApi.fetchBarberAcrossStudios).toHaveBeenCalledTimes(2);
+  });
+
+  it('hands the barber id to the booking flow and does not render steps (T-4867)', async () => {
+    (rosterApi.fetchBarberAcrossStudios as jest.Mock).mockResolvedValueOnce(found());
 
     render(<BarberScreen />);
 
     await waitFor(() => expect(screen.getByTestId('barber-name')).toBeTruthy());
-    // T-4870b: кнопка запису називає людину, а не лише дію.
     fireEvent.press(screen.getByLabelText('Записатися до Олександр'));
 
     expect(mockPush).toHaveBeenCalledWith(bookingHref('alex'));
     expect(screen.queryByTestId('booking-step')).toBeNull();
   });
 
-  it('називає людину в кнопці поділитися (T-4870b)', async () => {
-    jest.spyOn(locationsApi, 'fetchLocations').mockResolvedValueOnce([locationFixture()]);
-    jest
-      .spyOn(barbersApi, 'fetchBarberById')
-      .mockResolvedValueOnce({ id: 'alex', name: 'Олександр' });
+  it('names the person in the share control (T-4870b)', async () => {
+    (rosterApi.fetchBarberAcrossStudios as jest.Mock).mockResolvedValueOnce(found());
 
     render(<BarberScreen />);
 
@@ -108,13 +97,25 @@ describe('BarberScreen', () => {
     expect(screen.getByLabelText('Поділитися профілем Олександр')).toBeTruthy();
   });
 
+  it('shows the facts and services the record actually has', async () => {
+    (rosterApi.fetchBarberAcrossStudios as jest.Mock).mockResolvedValueOnce(
+      found({ experience: '7 років', specialties: ['Fade', 'Борода'] })
+    );
+    (catalogApi.fetchServices as jest.Mock).mockResolvedValueOnce([service]);
+
+    render(<BarberScreen />);
+
+    await waitFor(() => expect(screen.getByTestId('barber-experience')).toBeTruthy());
+    expect(screen.getByText('7 років')).toBeTruthy();
+    expect(screen.getByText('Fade')).toBeTruthy();
+    expect(screen.getByText('Стрижка')).toBeTruthy();
+    expect(screen.getByText('250 ₴')).toBeTruthy();
+  });
+
   it('explains an inactive barber and offers no book control (T-4865b)', async () => {
-    jest.spyOn(locationsApi, 'fetchLocations').mockResolvedValueOnce([locationFixture()]);
-    jest.spyOn(barbersApi, 'fetchBarberById').mockResolvedValueOnce({
-      id: 'petro',
-      name: 'Петро',
-      active: false,
-    });
+    (rosterApi.fetchBarberAcrossStudios as jest.Mock).mockResolvedValueOnce(
+      found({ id: 'petro', name: 'Петро', active: false })
+    );
 
     render(<BarberScreen />);
 

@@ -38,3 +38,11 @@ describe('LoginsTable — сортування', () => {
     expect(rows()[0]).toContain('owner');
   });
 });
+
+describe('LoginsTable — десктопна ширина', () => {
+  it('таблиця лежить у горизонтальному скрол-контейнері', () => {
+    render(<LoginsTable entries={entries} />);
+    const table = screen.getByRole('table', { name: 'Журнал входів' });
+    expect(table.parentElement).toHaveClass('overflow-x-auto');
+  });
+});

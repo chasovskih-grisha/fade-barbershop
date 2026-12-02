@@ -20,3 +20,15 @@
 - [ ] **Міграції**: зміна схеми ламає існуючі дані — migration з backfill-планом
 - [ ] **Події домену**: підписки ідемпотентні (патерн ADR 0009/0016)
 
+
+## Implementation plan
+
+- `apps/web/src/gift/` — gift card components and UI for surface presentation.
+- `apps/web/src/gift/__tests__/gift-card.spec.tsx` — gift card purchase and redemption tests.
+- `apps/web/src/lib/gift/` — gift card business logic used by the public page and the cabinet.
+
+The surface primitives stay in `apps/web/src/gift/`: `packages/ui` belongs to the
+designer seat and this row's seat does not own it.
+
+Checks:
+- `pnpm --filter @fade/web exec jest /Users/grisha/Projects/barbershop/platform/apps/web/src/gift/__tests__/gift-card.spec.tsx`

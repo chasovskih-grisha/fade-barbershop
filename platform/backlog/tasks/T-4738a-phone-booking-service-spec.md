@@ -24,3 +24,11 @@ In `docs/admin-screens.md` §6.2, on the «Записати» action, state that
 ## Risks
 
 - [ ] **A second booking flow.** The paragraph describes the phone form that already exists
+
+## Implementation plan
+
+- `apps/web/src/app/booking/steps/ServiceStep.tsx` — the service step the spec describes, one card per service.
+- `apps/web/src/app/booking/booking-step-body.tsx` — step body that keeps the chosen service across re-entry.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/booking-flow.validation.test.tsx`

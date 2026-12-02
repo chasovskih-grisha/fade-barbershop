@@ -28,7 +28,7 @@ describe('BarbersPage', () => {
       ],
     });
 
-    const jsx = await BarbersPage();
+    const jsx = await BarbersPage({ searchParams: Promise.resolve({}) });
     const { container } = render(jsx);
 
     expect(screen.getByText('Архітектори вашого стилю')).toBeInTheDocument();
@@ -48,11 +48,54 @@ describe('BarbersPage', () => {
       state: 'empty',
     });
 
-    const jsx = await BarbersPage();
+    const jsx = await BarbersPage({ searchParams: Promise.resolve({}) });
     render(jsx);
 
     expect(screen.getByText('Команда ще формується')).toBeInTheDocument();
     // T-4614e: без активної локації порожній каталог не веде на /booking.
     expect(screen.queryByRole('link', { name: 'Записатися' })).toBeNull();
+  });
+});
+
+describe('BarbersPage — вид довідника з адреси', () => {
+  it('applies the category filter from the query string', async () => {
+    jest.spyOn(directoryApi, 'getBarbersByStudio').mockResolvedValueOnce({
+      state: 'ok',
+      data: [
+        {
+          code: 'KYI-01',
+          name: 'Fade Kyiv',
+          city: 'Київ',
+          barbers: [
+            {
+              id: 'barber-1',
+              userId: 'user-1',
+              slug: 'alex',
+              name: 'Олександр',
+              role: 'barber',
+              active: true,
+              photoUrl: null,
+              specialties: ['Борода'],
+            },
+            {
+              id: 'barber-2',
+              userId: 'user-2',
+              slug: 'ivan',
+              name: 'Іван',
+              role: 'barber',
+              active: true,
+              photoUrl: null,
+              specialties: ['Fade'],
+            },
+          ],
+        },
+      ],
+    });
+
+    const jsx = await BarbersPage({ searchParams: Promise.resolve({ filter: 'Борода' }) });
+    render(jsx);
+
+    expect(screen.getByText('Олександр')).toBeInTheDocument();
+    expect(screen.queryByText('Іван')).toBeNull();
   });
 });

@@ -4,6 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { emailContrastPairs } from './email-contrast.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const tokens = JSON.parse(readFileSync(join(root, 'tokens.json'), 'utf8'));
@@ -39,21 +40,10 @@ const pairs = [
   ),
 ];
 
-// Email-шар (T-4611a): світла тема Paper/Ink. Текст ≥ 4.5:1, межі ≥ 3:1 —
-// гейт у CI разом з рештою пар, бо контраст «на око» в листах не ловиться.
-const e = tokens.email;
-const emailPairs = [
-  P('email.text.primary / email.bg', e.text.primary.value, e.bg.value, TEXT_MIN),
-  P('email.text.secondary / email.bg', e.text.secondary.value, e.bg.value, TEXT_MIN),
-  P('email.border / email.bg', e.border.value, e.bg.value, BORDER_MIN),
-  P(
-    'email.accent.onSolid / email.accent.solid (CTA)',
-    e.accent.onSolid.value,
-    e.accent.solid.value,
-    TEXT_MIN
-  ),
-];
-pairs.push(...emailPairs);
+// Email-шар (T-4611a): пари живуть у `email-contrast.mjs`, щоб гейт і тест
+// міряли одне й те саме. Текст ≥ 4.5:1 на `email.bg` і на білій картці
+// `email.surface`, межі ≥ 3:1, CTA — текст на суцільному акценті.
+pairs.push(...emailContrastPairs(tokens));
 
 // Звіт (не гейт): семантика і фони-контейнери для StatusPill/Button.
 const report = [

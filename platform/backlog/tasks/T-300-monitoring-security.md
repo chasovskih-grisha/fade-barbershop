@@ -28,3 +28,20 @@ in this repository, so there is no runnable check to put in a plan, and `qaTask`
 `infra/OPTIMIZATION_REPORT_devops.md`, so `filesCoveringReview` finds no product file and no test file
 either. Blocking dependency: a staging cluster (backups, secret store, alerting) — not code in
 `platform/`.
+
+## Implementation plan
+
+- `infra/prometheus/prometheus.yml` — scrape configs for api/web/admin plus retention, so all three surfaces are observable.
+- `infra/prometheus/alerts.yml` — alert rules for error rate, availability and payment/booking failures; routing in `infra/alertmanager/alertmanager.yml`.
+- `infra/prometheus/check-alerts.sh` — rules/config validation in CI (`promtool check rules`).
+- `infra/pitr/restore-drill.test.mjs` — backup/restore drill; extended with a single-table restore and the retention assertions.
+- `infra/pitr/retention-policy.mjs` — daily/weekly/monthly rotation plus the 12-month AI-photo retention from ADR 0008/0015, validated in the drill suite.
+
+Checks:
+- `node --test infra/pitr/restore-drill.test.mjs`
+- `bash infra/prometheus/check-alerts.sh`
+
+## QA
+
+- `node --test infra/pitr/restore-drill.test.mjs` exit 0
+- `bash infra/prometheus/check-alerts.sh` exit 0

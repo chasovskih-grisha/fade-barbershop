@@ -6,6 +6,9 @@ import { pageMetadata } from '@/lib/metadata';
 import { BarberDetailContent } from './BarberDetailContent';
 import { BarberInactive } from './BarberInactive';
 
+// T-4808: профіль майстра — контент, ISR на 300 с; оновлення приходить вебхуком /api/revalidate.
+export const revalidate = 300;
+
 export async function generateMetadata({
   params,
 }: {
@@ -25,6 +28,9 @@ export async function generateMetadata({
     title: `${result.data.name} — майстер барбершопу Fade`,
     description: `Майстер ${result.data.name}: досвід, послуги, ціни та вільні вікна на запис.`,
     path: `/barbers/${slug}`,
+    // T-4862a: посилання ділиться профілем, тож прев'ю бере портрет людини,
+    // а не загальну картинку сайту; без фото лишається типовий OG-стан.
+    ...(result.data.photoUrl ? { image: result.data.photoUrl } : {}),
   });
 }
 

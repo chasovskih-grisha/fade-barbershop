@@ -32,3 +32,11 @@ In `docs/web-cabinet-screens.md` §2, replace the support hint with the profile 
 ## Risks
 
 - [ ] **Rewriting T-4620b.** This slice only places that flow on the profile. It does not change the success rule
+
+## Implementation plan
+
+- `apps/web/src/app/account/PhoneChangeDialog.tsx` — the profile entry for «Змінити номер»: read-only phone opens the existing otp flow.
+- `apps/web/src/app/account/usePhoneChange.ts` — new number → code → collision without naming the other person → success returns to sign-in.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/phone-change.test.tsx`

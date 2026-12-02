@@ -1,4 +1,5 @@
 import { getStoredUtmParams, resetFunnelInstanceId, trackEvent } from './analytics-core';
+import { withUtmDefaults } from './utm-defaults';
 
 export const bookingAnalytics = {
   started: (entryPoint: string = 'web_direct') => {
@@ -6,7 +7,7 @@ export const bookingAnalytics = {
     trackEvent('booking_started', {
       funnel_instance_id: fid,
       entry_point: entryPoint,
-      ...getStoredUtmParams(),
+      ...withUtmDefaults(getStoredUtmParams()),
     });
     return fid;
   },

@@ -211,6 +211,7 @@ export class FeedbackSurfacesController {
       const review = await this.reviewRevaluation.rate(reviewId, {
         rating: body.rating,
         text: body.text,
+        consentGiven: body.consentGiven,
       });
       return { success: true, data: review };
     } catch (error) {
@@ -270,8 +271,11 @@ export class FeedbackSurfacesController {
   @HttpCode(HttpStatus.OK)
   @Header('Cache-Control', 'public, max-age=60')
   async publicShowcase() {
-    const reviews = await this.reviewRevaluation.showcase();
-    return { success: true, data: { total: reviews.length, reviews } };
+    const [reviews, aggregate] = await Promise.all([
+      this.reviewRevaluation.showcase(),
+      this.reviewRevaluation.aggregate(),
+    ]);
+    return { success: true, data: { total: reviews.length, reviews, aggregate } };
   }
 
   /** Зведення циклу для адмін-звіту «було → стало». */

@@ -4,6 +4,7 @@
  */
 
 export * from './analytics/analytics-core';
+export * from './analytics/utm-defaults';
 export * from './analytics/analytics-booking';
 export * from './analytics/analytics-auth';
 export * from './analytics/analytics-public';

@@ -11,6 +11,7 @@ import { buildServiceJsonLd } from './service-json-ld';
 export const revalidate = 300;
 
 // T-250 verified service seo page
+
 export async function generateMetadata({
   params,
 }: {
@@ -49,7 +50,7 @@ export default async function ServiceDetailPage({
   ]);
 
   const faqs = buildServiceFaqs(service);
-  const { reviews } = buildServiceReviews(service);
+  const reviews = buildServiceReviews(service);
   const jsonLd = buildServiceJsonLd({ service, serviceSlug, faqs, reviews });
 
   return (

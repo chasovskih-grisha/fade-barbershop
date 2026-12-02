@@ -31,6 +31,7 @@ import {
   ListClientsHandler,
 } from './application/crm-handlers';
 import { PrismaSavedClientFilterRepository } from './infrastructure/prisma-saved-client-filter.repository';
+import { CLIENT_ACTIVITY_PROVIDERS } from './infrastructure/client-activity.provider';
 
 // Команди отримують спільний CrmCommandContext (bundle), запити — лише порт;
 // набір хендлерів контролера збирається однією фабрикою (гейт max-params).
@@ -86,6 +87,8 @@ const ADMIN_CLIENTS_HANDLERS_PROVIDER = {
     // Проєкція історії візитів (T-061): подія scheduling → факт Visit.
     PrismaVisitRepository,
     PrismaVisitClientLookup,
+    // Блок «Остання активність» (T-4425): читає Visit/Booking/чат, не outbox.
+    ...CLIENT_ACTIVITY_PROVIDERS,
     {
       provide: RecordVisitHandler,
       useFactory: (visits: PrismaVisitRepository, clients: PrismaVisitClientLookup) =>

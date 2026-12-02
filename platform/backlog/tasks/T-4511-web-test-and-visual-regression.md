@@ -27,3 +27,11 @@ In `apps/web` now `pnpm --filter web test` fails: jest picks up Playwright `e2e/
 ## Risks
 
 - [ ] Screenshot tests sensitive in CI without stable container — use existing Playwright setup (not new)
+
+## Implementation plan
+
+- `apps/web/playwright.config.ts` — visual-regression project for the key pages (web f3, admin f2 shell) with a diff threshold for CI.
+- `apps/web/jest.config.js` — already ignores `/e2e/`; the unit run stays separate from Playwright.
+
+Checks:
+- `pnpm --filter @fade/web exec playwright test apps/web/e2e/booking-location.spec.ts`

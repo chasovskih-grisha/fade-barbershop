@@ -2,7 +2,12 @@
 // подвоєне суфіксне слово і пара Response/Payload на одне тіло.
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkRenameMap, doubledSuffix } from '../check-rename-map.mjs';
+import {
+  checkRenameMap,
+  declaredDtoNames,
+  doubledSuffix,
+  unmappedDtoNames,
+} from '../check-rename-map.mjs';
 import { withFixture, messages } from './fixtures.mjs';
 
 const header = [
@@ -63,5 +68,47 @@ describe('checkRenameMap', () => {
   it('reports an empty map', () => {
     const { msgs } = run('# map\n\nnothing here');
     assert.match(msgs.join('\n'), /жодного рядка/);
+  });
+});
+
+describe('declaredDtoNames', () => {
+  const source = (name) =>
+    withFixture({ 'apps/api/src/x.dto.ts': `export type ${name} = { id: string };\n` }, () =>
+      declaredDtoNames()
+    );
+
+  it('finds a Dto declared in the sources', () => {
+    assert.deepEqual(source('CreateThingDto'), ['CreateThingDto']);
+  });
+
+  it('returns nothing when there is no source tree to scan', () => {
+    assert.deepEqual(withFixture({}, () => declaredDtoNames()), []);
+  });
+});
+
+describe('map coverage of the code', () => {
+  const rows = [{ old: 'CreateLocationDto' }];
+
+  it('names a Dto the map has no row for', () => {
+    assert.deepEqual(unmappedDtoNames(['CreateLocationDto', 'StockDto'], rows), ['StockDto']);
+  });
+
+  it('fails the gate when the code declares an unmapped Dto', () => {
+    const { msgs } = withFixture(
+      {
+        'docs/dto-rename-map.md': map(row('CreateLocationDto', 'CreateLocationRequest', 'Request')),
+        'apps/api/src/stock.dto.ts': 'export type StockDto = { quantity: number };\n',
+      },
+      () => {
+        let threw = false;
+        try {
+          checkRenameMap();
+        } catch {
+          threw = true;
+        }
+        return { threw, msgs: messages() };
+      }
+    );
+    assert.match(msgs.join('\n'), /StockDto.*відсутній у карті/);
   });
 });

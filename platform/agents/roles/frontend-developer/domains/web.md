@@ -7,6 +7,7 @@ owns:
 except:
   - apps/web/src/lib/seo
   - apps/web/src/app/sitemap.ts
+  - apps/web/src/app/sitemap-entries.ts
   - apps/web/src/app/robots.ts
 ---
 

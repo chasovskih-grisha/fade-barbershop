@@ -3,10 +3,12 @@ import { ScrollView, Text, Pressable } from 'react-native';
 import { useRouter } from 'expo-router';
 import { fetchBarbersByStudio, type StudioRoster } from '../../../lib/api/studio-roster';
 import { styles } from '../../index.styles';
-import { barberHref, homeHref } from '../../../lib/routes';
+import { barberHref, homeHref, locationHref } from '../../../lib/routes';
 import { BarberDirectoryError, BarberDirectorySkeleton } from './barber-directory-states';
 import { BarberStudioGroups } from './barber-studio-groups';
 import { BarberNameField } from './barber-name-field';
+import { BarberStudioFilter } from './barber-studio-filter';
+import { trackBarberEvent } from '../../../lib/analytics';
 
 export default function BarbersDirectoryScreen() {
   const router = useRouter();
@@ -18,6 +20,8 @@ export default function BarbersDirectoryScreen() {
   const [attempt, setAttempt] = useState(0);
   // T-4857b: поле звужує картки, а не викидає гостя з довідника.
   const [query, setQuery] = useState('');
+  // Студія звужує довідник до одного заголовка; «all» — уся мережа.
+  const [studioCode, setStudioCode] = useState('all');
 
   useEffect(() => {
     let mounted = true;
@@ -40,6 +44,11 @@ export default function BarbersDirectoryScreen() {
   }, [attempt]);
 
   const retry = useCallback(() => setAttempt((value) => value + 1), []);
+
+  useEffect(() => {
+    if (loading || error) return;
+    trackBarberEvent('barber_directory_viewed', { studio_count: studios.length });
+  }, [loading, error, studios.length]);
 
   if (loading) {
     return (
@@ -81,10 +90,13 @@ export default function BarbersDirectoryScreen() {
       <Text style={styles.heroSub}>Оберіть барбера для запису</Text>
 
       <BarberNameField value={query} onChange={setQuery} />
+      <BarberStudioFilter studios={studios} value={studioCode} onChange={setStudioCode} />
       <BarberStudioGroups
         studios={studios}
         query={query}
+        studioCode={studioCode}
         onOpen={(id) => router.push(barberHref(id))}
+        onOpenStudio={(code) => router.push(locationHref(code))}
       />
     </ScrollView>
   );

@@ -33,3 +33,11 @@ UTM analytics integration для quick-booking:
 ## Risks
 
 - [ ] **Data accuracy**: cross-domain tracking може бути неточним
+
+## Implementation plan
+
+- `apps/web/src/lib/analytics.ts` — UTM parameters are parsed once and emitted on the booking events.
+- `apps/web/src/app/booking/BookingHeader.tsx` — the entry surface that carries the UTM context into the flow.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/booking-utm.test.tsx`

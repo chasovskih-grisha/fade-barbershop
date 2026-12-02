@@ -32,3 +32,12 @@ In `docs/web-cabinet-screens.md` §1, the success line already allows `?next=`. 
 ## Risks
 
 - [ ] **Two redirect stories.** The visits bullet and the guard rule must name the same helper
+
+## Implementation plan
+
+- `apps/web/src/app/login/page.tsx` — the login page reads `next` through `safeNextPath` and falls back to `/account/appointments`.
+- `apps/web/src/app/login/useLoginActions.ts` — the success handler sends the client to the sanitised `next`, never to `/login`.
+- `apps/web/src/app/components/shell/HeaderAccountLink.tsx` — the shell builds `?next=` only for the four cabinet paths, and never a value `safeNextPath` would drop.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/login/__tests__/login.a11y.test.tsx`

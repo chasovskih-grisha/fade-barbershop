@@ -7,7 +7,6 @@
 import { isCapturedPaymentStatus } from '../../billing/domain/payment-status.enum';
 import { RefundStatus } from '../domain/refund.entity';
 import {
-  BARBER_UNAVAILABLE_REASON,
   type BarberCancelSettlementResult,
   type CancelSettlementBookings,
   type CancelSettlementHolds,
@@ -15,6 +14,7 @@ import {
   type CancelSettlementRefunds,
   type RefundedBooking,
 } from './barber-cancel-settlement.ports';
+import { refundCaptured } from './barber-cancel-settlement.refund';
 
 export * from './barber-cancel-settlement.ports';
 
@@ -49,49 +49,7 @@ export class BarberCancelSettlement {
     captured: Array<{ amount: number }>,
     holdReleased: boolean
   ): Promise<BarberCancelSettlementResult> {
-    const amount = captured.reduce((sum, payment) => sum + payment.amount, 0);
-    try {
-      const { refund, isDuplicate } = await this.deps.refunds.initiateRefund(
-        appointmentId,
-        amount,
-        BARBER_UNAVAILABLE_REASON,
-        `barber_unavailable_${appointmentId}`
-      );
-      if (refund.status === 'failed') {
-        return {
-          outcome: 'refund_failed',
-          holdReleased,
-          amount: refund.amount,
-          refundId: refund.refundId,
-          refundStatus: refund.status,
-          failureReason: refund.adminNote ?? 'acquiring_or_receipt_failed',
-        };
-      }
-      return {
-        outcome: isDuplicate ? 'refund_replayed' : 'refund_initiated',
-        holdReleased,
-        amount: refund.amount,
-        refundId: refund.refundId,
-        refundStatus: refund.status,
-      };
-    } catch (error) {
-      // Повернення не вдалося — рішення по конфлікту вже закрите, візит
-      // скасований, а refund лишається видимим для retry T-094.
-      const refundStatus = error instanceof Error && error.message?.includes('failed')
-        ? RefundStatus.FAILED
-        : undefined;
-      const refundId = error instanceof Error && error.message?.includes('refundId')
-        ? error.message.match(/refundId[=:](\S+)/)?.[1]
-        : undefined;
-      return {
-        outcome: 'refund_failed',
-        holdReleased,
-        amount,
-        ...(refundId ? { refundId } : {}),
-        ...(refundStatus ? { refundStatus } : {}),
-        failureReason: error instanceof Error ? error.message : String(error),
-      };
-    }
+    return refundCaptured(this.deps.refunds, { appointmentId, captured, holdReleased });
   }
 }
 
@@ -102,8 +60,7 @@ export class BarberCancelSettlement {
  */
 function replayed(booking: RefundedBooking, holdReleased: boolean): BarberCancelSettlementResult {
   return {
-    outcome:
-      booking.refundStatus === RefundStatus.FAILED ? 'refund_failed' : 'refund_replayed',
+    outcome: booking.refundStatus === RefundStatus.FAILED ? 'refund_failed' : 'refund_replayed',
     holdReleased,
     ...(booking.capturedRefundAmount != null ? { amount: booking.capturedRefundAmount } : {}),
     refundId: booking.refundId ?? '',

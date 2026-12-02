@@ -2,8 +2,9 @@
 // T-4619d: цілісність беклогу — індекс, файли, статуси й задачі, що
 // перетинають місця (backend+frontend тощо). Structural errors fail the run;
 // cross-seat findings are warnings so the backlog can be triaged, not blocked.
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { dependencyIds, parsePlan, sectionBody } from './agent-gate.mjs';
 
 const STATUSES = new Set(['todo', 'in_progress', 'review', 'qa', 'done', 'split']);
 const CRAFT = new Set(['backend', 'frontend', 'mobile', 'design', 'seo', 'devops']);
@@ -38,11 +39,19 @@ export function tagsFromTask(text) {
     : [];
 }
 
+/** Why a task's plan cannot support a claim, or null when it can parse. */
+export function planGap(text) {
+  if (!sectionBody(text, 'Implementation plan').trim()) return 'no Implementation plan';
+  return parsePlan(text).commands.length === 0 ? 'Implementation plan has no check command' : null;
+}
+
 export function diagnose({ rows, taskFiles, taskText = () => '' }) {
   const errors = [];
   const warnings = [];
   const seenIds = new Map();
   const seenSlugs = new Map();
+  const statusById = new Map(rows.map((row) => [row.id, row.status]));
+  const planless = { todo: 0, review: 0, claimable: 0 };
   for (const row of rows) {
     if (seenIds.has(row.id)) errors.push(`duplicate id ${row.id} (${row.file})`);
     seenIds.set(row.id, row);
@@ -69,10 +78,43 @@ export function diagnose({ rows, taskFiles, taskText = () => '' }) {
     if (crafts.length > 1) {
       warnings.push(`${row.id} ${row.status}: cross-seat (${crafts.join(', ')}) — split it`);
     }
+    if (row.status === 'todo' || row.status === 'review') {
+      const text = taskText(row.slug) ?? '';
+      const gap = planGap(text);
+      if (gap) {
+        planless[row.status] += 1;
+        warnings.push(`${row.id} ${row.status}: ${gap} — cannot be claimed or QA'd`);
+        const blockedDep = dependencyIds(text).some((dep) => {
+          if (dep === row.id) return false;
+          const status = statusById.get(dep);
+          return status != null && status !== 'done' && status !== 'split';
+        });
+        // Claim also needs exactly one craft tag and finished dependencies;
+        // a plan is the remaining gate, so these rows become claimable.
+        if (row.status === 'todo' && crafts.length === 1 && !blockedDep) planless.claimable += 1;
+      }
+    }
   }
+  // T-4860: aging alerts — tasks stuck in_progress/review beyond threshold.
+  const AGING_THRESHOLD_MS = 3 * 24 * 60 * 60 * 1000; // 3 days
+  const now = Date.now();
+  for (const row of rows) {
+    if (row.status !== 'in_progress' && row.status !== 'review') continue;
+    try {
+      const stat = statSync(`backlog/tasks/${row.slug}.md`);
+      const age = now - stat.mtimeMs;
+      if (age > AGING_THRESHOLD_MS) {
+        const days = Math.round(age / (24 * 60 * 60 * 1000));
+        warnings.push(`${row.id} ${row.status}: aging — ${days} days without movement`);
+      }
+    } catch {
+      // file missing — already reported as error
+    }
+  }
+
   const byStatus = {};
   for (const row of rows) byStatus[row.status] = (byStatus[row.status] ?? 0) + 1;
-  return { errors, warnings, stats: { rows: rows.length, files: taskFiles.length, byStatus } };
+  return { errors, warnings, stats: { rows: rows.length, files: taskFiles.length, byStatus, planless } };
 }
 
 export function readRepository(root = process.cwd()) {
@@ -100,6 +142,14 @@ if (process.argv[1]?.endsWith('backlog-doctor.mjs')) {
         .map(([status, count]) => `${status}=${count}`)
         .join(', ')
   );
+  const { planless } = stats;
+  if (planless.todo || planless.review) {
+    console.log(
+      `plan gap: ${planless.todo + planless.review} rows lack a claimable plan ` +
+        `(todo ${planless.todo}, review ${planless.review}) — ` +
+        `${planless.claimable} would pass every other claim gate with one`
+    );
+  }
   for (const warning of result.warnings.slice(0, 20)) console.warn(`⚠ ${warning}`);
   if (result.warnings.length > 20) console.warn(`… ${result.warnings.length - 20} more warnings`);
   for (const error of result.errors) console.error(`✖ ${error}`);

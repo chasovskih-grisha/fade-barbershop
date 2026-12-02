@@ -8,6 +8,7 @@
 import React from 'react';
 import { Button } from '@fade/ui';
 import { ReferenceThumbnail } from './ReferenceThumbnail';
+import { BookingShare } from '../share/BookingShare';
 
 interface Props {
   bookingId: string;
@@ -60,6 +61,10 @@ export default function SuccessStep({
           На головну
         </Button>
       </div>
+
+      <BookingShare
+        {...(barberName ? { text: `Запишіться до ${barberName} у Fade` } : {})}
+      />
     </div>
   );
 }

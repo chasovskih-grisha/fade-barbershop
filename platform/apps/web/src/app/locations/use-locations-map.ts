@@ -14,12 +14,13 @@ export const MAP_TILE_FILTER = [
 
 export interface LocationsMapOptions {
   selectedCode: string | null;
+  nearestCode?: string | null;
   onSelect: (code: string) => void;
   onFail: () => void;
 }
 
 export function useLocationsMap(locations: Location[], options: LocationsMapOptions) {
-  const { selectedCode, onSelect, onFail } = options;
+  const { selectedCode, nearestCode = null, onSelect, onFail } = options;
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<import('leaflet').Map | null>(null);
   const pinsRef = useRef(new Map<string, import('leaflet').CircleMarker>());
@@ -72,6 +73,15 @@ export function useLocationsMap(locations: Location[], options: LocationsMapOpti
     if (!pin || !map) return;
     map.setView(pin.getLatLng(), Math.max(map.getZoom(), 14));
   }, [selectedCode]);
+
+  // T-4827: найближча студія — більший пін, не другий пін і не новий шар.
+  useEffect(() => {
+    for (const [code, pin] of pinsRef.current) {
+      const nearest = code === nearestCode;
+      pin.setRadius(nearest ? 13 : 9);
+      pin.setStyle({ weight: nearest ? 4 : 2 });
+    }
+  }, [nearestCode]);
 
   return containerRef;
 }

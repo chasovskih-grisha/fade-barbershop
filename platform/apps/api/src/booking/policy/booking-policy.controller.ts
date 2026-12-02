@@ -5,24 +5,18 @@
 // /admin/* охороняє глобальний AdminSessionGuard, як і решта адмін-налаштувань.
 import { Body, Controller, Get, HttpCode, HttpStatus, Post, Put, Query } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
-import {
-  EvaluateOnlineBooking,
-  OnlineBookingBlockedError,
-  type BookingAction,
-} from './evaluate-online-booking';
+import { EvaluateOnlineBooking, OnlineBookingBlockedError } from './evaluate-online-booking';
 import { isValidPolicy, mergePolicy, type OnlineBookingPolicy } from './online-booking-policy';
 import { ONLINE_BOOKING_STORE } from './booking-policy.ports';
 import type { OnlineBookingStore } from './booking-policy.ports';
 import { Inject } from '@nestjs/common';
 import { HttpException } from '@nestjs/common';
-
-interface EvaluateBody {
-  locationId?: string;
-  action?: BookingAction;
-  start?: string;
-  barberId?: string;
-  clientId?: string;
-}
+import {
+  evaluateCheck,
+  toCheckResponse,
+  type CheckResponse,
+  type EvaluateBody,
+} from './booking-policy.check';
 
 @ApiTags('booking')
 @Controller('booking/policy')
@@ -42,11 +36,7 @@ export class BookingPolicyController {
   @Post('evaluate')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Чи можна виконати дію онлайн: причини блокування для UI' })
-  async check(@Body() body: EvaluateBody): Promise<{
-    allowed: boolean;
-    policy: OnlineBookingPolicy;
-    blocks: { code: string; message: string }[];
-  }> {
+  async check(@Body() body: EvaluateBody): Promise<CheckResponse> {
     if (!body.locationId || !body.start) {
       throw new HttpException('locationId and start are required', HttpStatus.BAD_REQUEST);
     }
@@ -54,14 +44,14 @@ export class BookingPolicyController {
     if (!Number.isFinite(start.getTime()))
       throw new HttpException('Invalid start', HttpStatus.BAD_REQUEST);
     try {
-      const result = await this.evaluate.execute({
-        locationId: body.locationId,
-        action: body.action ?? 'create',
-        start,
-        ...(body.clientId ? { clientId: body.clientId } : {}),
-        ...(body.barberId ? { barberId: body.barberId } : {}),
-      });
-      return { allowed: result.allowed, policy: result.policy, blocks: result.blocks };
+      return toCheckResponse(
+        await evaluateCheck({
+          evaluate: this.evaluate,
+          body,
+          locationId: body.locationId,
+          start,
+        })
+      );
     } catch (error) {
       if (error instanceof OnlineBookingBlockedError) {
         throw new HttpException(

@@ -28,12 +28,6 @@ The invariant has to hold when the process restarts and when the client asks for
 ## Done
 
 - [x] A visit waiting for payment blocks the chair
-- **T-4619a**: [true]
-- **T-4619b-deposit-hold-ui**: [true]
-- [x] After 15 minutes without capture, slot search no longer returns that interval as taken
-- [x] A second expiry pass changes nothing
-- [x] Capture before expiry confirms; capture after expiry does not
-- [x] Tests cover the race between a late webhook and the sweeper
 - [x] After 15 minutes without capture, slot search no longer returns that interval as taken
 - [x] A second expiry pass changes nothing
 - [x] Capture before expiry confirms; capture after expiry does not

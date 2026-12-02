@@ -30,3 +30,11 @@ The hint promises the barber will see the text. The spec never shows which text.
 ## Risks
 
 - [ ] **A preview of the draft.** The spec says saved lines only
+
+## Implementation plan
+
+- `apps/web/src/app/account/AccountPreferencesCard.tsx` — the saved-note quote «Цей текст побачить ваш майстер перед візитом» on both surfaces.
+- `apps/web/src/app/account/preferences.ts` — the note limit the quote sits under: 20 lines, 100 characters.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/saved-note-quote.test.tsx`

@@ -28,6 +28,15 @@
 - **Локатор помилок** — `section[aria-label="Верифікація номера"] p[role="alert"]`, а не `getByRole('alert')`: на сторінці завжди є порожній alert-вузол-обгортка, тож роль-локатор збігається навіть коли помилки немає. Так само логін перевіряється позитивно («Вийти»), бо «Увійти» зникає й під час завантаження.
 - **Не в CI.** `ci.yml` не має Playwright-job (ні для web, ні для admin) — сценарий потребує живого стеку; це команда рівня `pnpm e2e`, а не гейт.
 
+### 1.7 Візуальна регресія публічних сторінок (T-4624)
+
+`apps/web/playwright.visual.config.ts` + `apps/web/e2e/visual/public-screens.spec.ts` — знімки п'яти публічних екранів (`/`, `/booking`, `/services`, `/barbers`, `/locations`) у трьох проєктах: desktop 1440×900, iPad Air, iPhone 14. Поріг `maxDiffPixelRatio` — 0.1%.
+
+- **Запуск:** `pnpm e2e:visual` з кореня; стек той самий, що для `pnpm e2e` — живі web `:3001` і API `:13000`.
+- **Еталони** лежать у `apps/web/e2e/visual/__screenshots__/` і комітяться разом зі зміною UI.
+- **Оновлення — лише в Linux-контейнері, що збігається з CI:** `pnpm --filter web exec playwright test --config playwright.visual.config.ts --update-snapshots`. Локальний macOS рендерить шрифти інакше, тому знімки з нього не приймаються.
+- **Не в CI:** як і решта Playwright-сценаріїв, потребує живого стеку — це команда рівня `pnpm e2e:visual`, а не PR-гейт.
+
 ### 1.2 Ізоляція БД для e2e (обовʼязково)
 
 П'ять сюїт використовують **реальний** `PrismaService` (решта підміняє його фейком): `appointment-lifecycle`, `appointment-party-race`, `booking-flow-gwt`, `client-booking-confirm`, `admin-bookings`. Вони пишуть реальні рядки — і раніше писали їх у **спільну dev-БД**. Наслідок був неочевидним: фікстури («LC Barber») зʼявлялися в адмінських dropdown'ах, займали крісла й слоти, аж поки чистий сід переставав бути чистим.

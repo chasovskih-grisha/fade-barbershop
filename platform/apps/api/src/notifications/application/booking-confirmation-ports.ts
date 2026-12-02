@@ -54,6 +54,8 @@ export interface ServiceCatalog {
 /** Телефон клієнта запису; null — SMS нема кому слати. */
 export interface ClientContacts {
   findPhoneByAppointmentId(appointmentId: string): Promise<string | null>;
+  findEmailByAppointmentId(appointmentId: string): Promise<string | null>;
+  findNameByAppointmentId(appointmentId: string): Promise<string | null>;
   findClientIdByAppointmentId(appointmentId: string): Promise<string | null>;
 }
 

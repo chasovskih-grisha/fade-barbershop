@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import BarberDetailPage from '../[slug]/page';
+import BarberDetailPage, { generateMetadata } from '../[slug]/page';
 import * as staffApi from '@/lib/api/staff';
 
 jest.mock('@/lib/api/staff', () => ({
@@ -42,8 +42,21 @@ describe('BarberDetailPage', () => {
 
     const scriptTag = container.querySelector('script[type="application/ld+json"]');
     expect(scriptTag).toBeInTheDocument();
-    expect(scriptTag!.textContent).toContain('Person');
-    expect(scriptTag!.textContent).toContain('HairSalon');
+    expect(scriptTag?.textContent ?? "").toContain('Person');
+    expect(scriptTag?.textContent ?? "").toContain('HairSalon');
+  });
+
+  test('uses the portrait as the link preview image', async () => {
+    (staffApi.getBarberBySlug as jest.Mock).mockResolvedValueOnce({
+      state: 'ok',
+      data: mockBarber,
+    });
+
+    const meta = await generateMetadata({
+      params: Promise.resolve({ slug: 'taras-shevchenko' }),
+    });
+
+    expect(JSON.stringify(meta.openGraph)).toContain('/images/barbers/taras.jpg');
   });
 
   test('does not invent a rating or reviews before public reviews exist', async () => {
@@ -56,8 +69,8 @@ describe('BarberDetailPage', () => {
     const { container } = render(ui);
 
     const scriptTag = container.querySelector('script[type="application/ld+json"]');
-    expect(scriptTag!.textContent).not.toContain('AggregateRating');
-    expect(scriptTag!.textContent).not.toContain('"Review"');
+    expect(scriptTag?.textContent ?? "").not.toContain('AggregateRating');
+    expect(scriptTag?.textContent ?? "").not.toContain('"Review"');
     expect(screen.getByText(/Відгуків ще немає/)).toBeInTheDocument();
   });
 

@@ -35,3 +35,12 @@ The client can leave the service step unsure which card will be booked. The slot
 
 - The pin (T-4711)
 - Prices on the card. The price line stays
+
+## Re-verified at 2026-12-02
+
+Service and barber cards already used the slot's bone fill (`bg-accent text-accent-fg`), and
+`docs/booking-flow.md` (§78, §150) carries the T-4742a sentence. The remaining gap was the
+parallel pair screen: `BarberPairStep` marked a chosen pair with `border-accent bg-surface-raised`,
+so the choice read differently from the slot. It now uses the same bone fill and night text
+(`tone`/`label`/`hint`), covered by `barber-pair-step.selected.test.tsx` and the existing
+`party-flow.test.tsx`. Slice b is folded into this task — the index has no separate row.

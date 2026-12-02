@@ -18,7 +18,6 @@ export async function LocationBarbers({ locationId }: { locationId: string }) {
           <li key={barber.id}>
             <Link
               href={`/barbers/${barber.slug}`}
-              aria-label={barber.name}
               className="group block h-full"
             >
               <Card className="flex h-full flex-col overflow-hidden border-line bg-surface transition-colors group-hover:border-accent">

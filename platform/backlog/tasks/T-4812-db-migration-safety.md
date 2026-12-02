@@ -28,3 +28,11 @@ Prevent catastrophic production outages caused by incompatible database migratio
 ## Risks
 
 - [ ] **Prisma limitations**: Handling complex data type alterations that require multi-step migration phases.
+
+## Implementation plan
+
+- `apps/api/prisma/migrations` — migrations validated for a rollback path before they reach CI.
+- `apps/api/prisma/schema.prisma` — schema drift check run in CI.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/e2e/fresh-bootstrap.e2e.spec.ts`

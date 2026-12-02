@@ -1,7 +1,7 @@
 import { createElement as mockCreateElement } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { LocationFinder } from '../LocationFinder';
-import type { Location } from '@/lib/api/locations';
+import { locations } from '../__fixtures__/location-finder.fixtures';
 
 // T-4828a: пошук по назві або адресі на `/locations`. Тест звіряє три стани
 // поля: порожнє (усі студії), збіг (лише потрібні) і без збігу (речення +
@@ -41,28 +41,6 @@ jest.mock(
   { virtual: true }
 );
 
-const studio = (over: Partial<Location>): Location => ({
-  id: 'loc-1',
-  code: 'CODE',
-  name: 'Fade',
-  address: 'вул. Тестова, 1',
-  lat: 50.44,
-  lng: 30.49,
-  phone: null,
-  email: null,
-  active: true,
-  hours: [],
-  chairs: [],
-  channels: [],
-  photos: [],
-  logo: null,
-  ...over,
-});
-
-const locations = [
-  studio({ id: 'b1', name: 'Fade на Баумана', address: 'вул. Баумана, 1' }),
-  studio({ id: 'k1', name: 'Fade Хрещатик', address: 'вул. Хрещатик, 22' }),
-];
 const findField = () => screen.getByLabelText('Знайти студію') as HTMLInputElement;
 
 describe('LocationFinder (T-4828a)', () => {

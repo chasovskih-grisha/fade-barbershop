@@ -78,36 +78,38 @@ export default function LoginsTable({
         />
         <p className="text-body text-fg-secondary">Показано: {rows.length}</p>
       </div>
-      <table className="w-full border-collapse text-body" aria-label="Журнал входів">
-        <thead>
-          <tr className="border-b border-line text-left text-fg-secondary">
-            <SortableTh column="ts" label="Час" sort={sort} onSort={onSort} />
-            <SortableTh column="username" label="Логін" sort={sort} onSort={onSort} />
-            {showAdmin && <SortableTh column="admin" label="Адмін" sort={sort} onSort={onSort} />}
-            <SortableTh column="result" label="Результат" sort={sort} onSort={onSort} />
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((entry, index) => (
-            <tr key={`${entry.ts}-${index}`} className="border-b border-line">
-              <td className="py-2 pr-3">{formatTimestamp(entry.ts)}</td>
-              <td className="py-2 pr-3">{entry.username}</td>
-              {showAdmin && entry.userId !== undefined && (
-                <td className="py-2 pr-3 font-mono text-caption" title={entry.userId}>
-                  {shortUserId(entry.userId)}
-                </td>
-              )}
-              <td className="py-2">
-                {entry.ok ? (
-                  <Badge tone="success">Успішно</Badge>
-                ) : (
-                  <Badge tone="danger">Невдача</Badge>
-                )}
-              </td>
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse text-body" aria-label="Журнал входів">
+          <thead>
+            <tr className="border-b border-line text-left text-fg-secondary">
+              <SortableTh column="ts" label="Час" sort={sort} onSort={onSort} />
+              <SortableTh column="username" label="Логін" sort={sort} onSort={onSort} />
+              {showAdmin && <SortableTh column="admin" label="Адмін" sort={sort} onSort={onSort} />}
+              <SortableTh column="result" label="Результат" sort={sort} onSort={onSort} />
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {rows.map((entry, index) => (
+              <tr key={`${entry.ts}-${index}`} className="border-b border-line">
+                <td className="py-2 pr-3">{formatTimestamp(entry.ts)}</td>
+                <td className="py-2 pr-3">{entry.username}</td>
+                {showAdmin && entry.userId !== undefined && (
+                  <td className="py-2 pr-3 font-mono text-caption" title={entry.userId}>
+                    {shortUserId(entry.userId)}
+                  </td>
+                )}
+                <td className="py-2">
+                  {entry.ok ? (
+                    <Badge tone="success">Успішно</Badge>
+                  ) : (
+                    <Badge tone="danger">Невдача</Badge>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

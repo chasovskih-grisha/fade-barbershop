@@ -25,3 +25,11 @@ The slot rule is written for slots. The other two steps were left to a ring.
 ## Risks
 
 - [ ] **A second token.** The sentence names the slot style. It does not introduce a color
+
+## Implementation plan
+
+- `apps/web/src/app/booking/steps/BarberCard.tsx` — chosen card uses the slot fill/night text and carries aria-pressed only when chosen.
+- `apps/web/src/app/booking/steps/ServiceStep.tsx` — service cards follow the same chosen state.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/booking-flow.test.tsx`

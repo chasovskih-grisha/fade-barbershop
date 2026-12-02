@@ -21,6 +21,16 @@ export class FreeVisitApplied extends DomainEvent {
   }
 }
 
+export class FreeVisitReleased extends DomainEvent {
+  readonly type = 'loyalty.free_visit.released';
+  readonly payload: { clientId: string; appointmentId: string };
+
+  constructor(params: { clientId: string; appointmentId: string; occurredAt: Date }) {
+    super({ occurredAt: params.occurredAt, aggregateId: params.clientId });
+    this.payload = { clientId: params.clientId, appointmentId: params.appointmentId };
+  }
+}
+
 export class FreeVisitUsed extends DomainEvent {
   readonly type = 'loyalty.free_visit.used';
   readonly payload: { clientId: string; appointmentId: string };

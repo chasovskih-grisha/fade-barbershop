@@ -43,6 +43,41 @@ describe('BarberCard (T-4851b)', () => {
   });
 });
 
+// T-4852b: студія на картці — посилання на сторінку студії, а не частина
+// натиску на профіль.
+describe('BarberCard studio link', () => {
+  it('opens the studio when its name is pressed', () => {
+    const onPress = jest.fn();
+    const onOpenStudio = jest.fn();
+    const { getByTestId, getByText } = render(
+      <BarberCard
+        barber={{ id: 'alex', name: 'Олександр', locationName: 'Fade Поділ' }}
+        studioCode="POD-01"
+        onOpenStudio={onOpenStudio}
+        onPress={onPress}
+      />
+    );
+
+    expect(getByText('Fade Поділ')).toBeTruthy();
+    fireEvent.press(getByTestId('barber-studio-POD-01'));
+
+    expect(onOpenStudio).toHaveBeenCalledWith('POD-01');
+    expect(onPress).not.toHaveBeenCalled();
+  });
+
+  it('keeps the studio name plain when no studio code is known', () => {
+    const { getByText, queryByTestId } = render(
+      <BarberCard
+        barber={{ id: 'alex', name: 'Олександр', locationName: 'Fade Поділ' }}
+        onPress={jest.fn()}
+      />
+    );
+
+    expect(getByText('Fade Поділ')).toBeTruthy();
+    expect(queryByTestId(/^barber-studio-/)).toBeNull();
+  });
+});
+
 // T-4870b: імʼя картки називає людину, і студію, коли вона показана.
 describe('BarberCard accessible name (T-4870b)', () => {
   it('names the person alone when no studio is shown', () => {

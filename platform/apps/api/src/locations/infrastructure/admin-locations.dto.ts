@@ -57,6 +57,7 @@ export function toLocationLogoDto(logo: LocationLogo, media: PublicMediaStorage)
   };
 }
 
+/** Публічний DTO локації — включає часовий пояс та датових винятків. */
 export interface LocationDto {
   id: string;
   code: string;
@@ -74,11 +75,17 @@ export interface LocationDto {
   hours: { dayOfWeek: number; open: string | null; close: string | null; closed: boolean }[];
   /** Логотип локації; null — локація без знака (споживач бере мережевий фолбек). */
   logo: LocationLogoDto | null;
+  /** Часовий пояс студії (IANA, наприклад "Europe/Kyiv") — використовується для розрахунку "відчинено зараз" в зónі студії. */
+  timeZone?: string | null;
+  /** Датові винятки (одної дати) — перекривають тижневий графік для конкретної дати. */
+  exceptions?: readonly { date: string; closed?: boolean; from?: string | null; to?: string | null }[] | null;
 }
 
+/** Конвертує домен Location у LocationDto з урахуванням timeZone та exceptions. */
 export function toLocationDto(
   location: Location,
-  logo: LocationLogoDto | null = null
+  logo: LocationLogoDto | null = null,
+  slotPolicy?: { timeZone: string | null; exceptions?: readonly { date: string; closed?: boolean; from?: string | null; to?: string | null }[] | null }
 ): LocationDto {
   return {
     logo,
@@ -119,5 +126,7 @@ export function toLocationDto(
       close: h.close,
       closed: h.closed,
     })),
+    timeZone: slotPolicy?.timeZone ?? null,
+    exceptions: slotPolicy?.exceptions ?? null,
   };
 }
