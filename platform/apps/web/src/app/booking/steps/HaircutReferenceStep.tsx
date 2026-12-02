@@ -40,7 +40,7 @@ export function HaircutReferenceStep(props: Props) {
         Back
       </Button>
       <h2 className="font-display text-h4 text-fg">Haircut and comment</h2>
-      <fade-card className="p-4">
+      <div className="p-4">
         <h3 className="font-semibold text-bodyLg mb-3">Reference</h3>
         <ReferenceSourcePicker
           referenceSource={referenceSource}
@@ -55,8 +55,8 @@ export function HaircutReferenceStep(props: Props) {
           onFileUpload={upload.handleFileUpload}
           onVariantSelected={setSelectedVariantObjectKey}
         />
-      </fade-card>
-      <fade-card className="p-4">
+      </div>
+      <div className="p-4">
         <label htmlFor="haircut-comment" className="font-semibold text-bodyLg mb-3 block">
           Comment
         </label>
@@ -73,7 +73,7 @@ export function HaircutReferenceStep(props: Props) {
           id="haircut-comment-counter"
           className="text-fg-secondary mt-2 text-right"
         >{`${comment.length}/500`}</p>
-      </fade-card>
+      </div>
       <Button disabled={loading} onClick={onNext}>Далі →</Button>
     </div>
   );
