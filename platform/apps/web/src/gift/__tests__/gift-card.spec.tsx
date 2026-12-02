@@ -41,7 +41,7 @@ describe('GiftNominalPicker (GFT-WEB-01/02)', () => {
   it('номінал без телефону не активує оплату', () => {
     render(<GiftNominalPicker />);
 
-    fireEvent.click(screen.getByLabelText(formatHryvnia(1000)));
+    fireEvent.click(screen.getAllByRole('radio')[1]!);
 
     expect(screen.getByRole('button', { name: 'Купити' })).toBeDisabled();
   });

@@ -27,14 +27,9 @@ const studios: StudioRoster[] = [
   { code: 'LVI-01', name: 'Fade Lviv', city: 'Львів', barbers: [barber('ivan', 'Іван', ['Борода'])] },
 ];
 
-/** The last URL the component pushed into history. */
-const lastUrl = () => {
-  const calls = mockPush.mock.calls;
-  return calls.length ? (calls[calls.length - 1]?.[0] as string) : undefined;
-};
-
-const paramsOf = (url: string | undefined): URLSearchParams =>
-  new URL(url ?? '/barbers', 'http://localhost').searchParams;
+/** Current URL search params after the component updates them. */
+const currentParams = (): URLSearchParams =>
+  new URL(window.location.href).searchParams;
 
 describe('BarbersClient — filters in the address', () => {
   beforeEach(() => {
@@ -57,7 +52,7 @@ describe('BarbersClient — filters in the address', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Борода' }));
     settle();
 
-    expect(paramsOf(lastUrl()).get('filter')).toBe('Борода');
+    expect(currentParams().get('filter')).toBe('Борода');
   });
 
   it('writes the search term to the URL', () => {
@@ -68,7 +63,7 @@ describe('BarbersClient — filters in the address', () => {
     });
     settle();
 
-    expect(paramsOf(lastUrl()).get('q')).toBe('Іван');
+    expect(currentParams().get('q')).toBe('Іван');
   });
 
   it('writes the chosen studio to the URL', () => {
@@ -77,7 +72,7 @@ describe('BarbersClient — filters in the address', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Fade Lviv' }));
     settle();
 
-    expect(paramsOf(lastUrl()).get('studio')).toBe('LVI-01');
+    expect(currentParams().get('studio')).toBe('LVI-01');
   });
 
   it('adopts filters passed in the address on first paint without adding an entry', () => {

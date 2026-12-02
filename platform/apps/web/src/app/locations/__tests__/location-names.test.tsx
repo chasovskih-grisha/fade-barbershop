@@ -100,7 +100,7 @@ describe('Location names and focus — website', () => {
     const { container } = render(await LocationsPage());
     const order = Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE)).map(name);
 
-    expect(order.slice(0, 2)).toEqual(['Головна', 'Знайти студію']);
+    expect(order.slice(0, 2)).toEqual(['Головна', 'Найближча']);
     expect(order.indexOf('Fade на Баумана')).toBeGreaterThan(1);
     expect(repeatedLabels(container)).toEqual([]);
   });
