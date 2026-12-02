@@ -6,6 +6,8 @@ import { ErrorState } from '@/app/components/states/ErrorState';
 import { ActionLink } from '@/app/components/ActionLink';
 import { BOOKING_OPENS_SOON_TEXT } from '@/lib/booking-availability';
 import { ServiceCard } from './ServiceCard';
+import { ServicesStyleAdvisor } from './ServicesStyleAdvisor';
+import { ServicesPricingCalculator } from './ServicesPricingCalculator';
 import { ServicesPageHeader } from './ServicesPageHeader';
 import { buildServicesJsonLd } from './services-json-ld';
 
@@ -28,28 +30,25 @@ export default async function ServicesPage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       )}
+      {result.state !== 'empty' && <ServicesPageHeader />}
 
-      {/* Hero Section */}
-      <section className="pt-24 md:pt-32">
-        <div className="mx-auto max-w-2xl text-center">
-          <h1 className="font-display text-4xl font-bold leading-tight text-fg md:text-5xl">
-            Вибір, який триває
-          </h1>
-          <p className="mt-4 max-w-xl mx-auto text-bodyLg text-fg-secondary">
-            Мий сеанс — це не просто стрижка, це ритуал приватності, тепла та ідеальної
-            геометрії. Оберіть послугу, яка підійде саме вам.
+      {result.state === 'empty' && (
+        <header className="flex flex-col gap-4 border-b border-line pb-8">
+          <h1 className="font-display text-h1 font-bold text-fg">Послуги</h1>
+          <p className="max-w-3xl text-bodyLg text-fg-secondary">
+            Меню послуг і ціни зʼявляться разом із першою студією.
           </p>
-        </div>
-      </section>
+        </header>
+      )}
 
       {result.state === 'error' && <ErrorState message={result.message} />}
 
       {result.state === 'empty' && (
         <EmptyState
-          title="Послуги ще немає"
+          title="Послуг ще немає"
           description={BOOKING_OPENS_SOON_TEXT}
           action={
-            <ActionLink href="/booking" variant="secondary" className="mt-2">
+            <ActionLink href="/" variant="secondary" className="mt-2">
               На головну
             </ActionLink>
           }
@@ -58,8 +57,9 @@ export default async function ServicesPage() {
 
       {result.state === 'ok' && (
         <>
-          <ServicesPageHeader />
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <ServicesStyleAdvisor services={result.data} />
+          <ServicesPricingCalculator services={result.data} />
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
             {result.data.map((service) => (
               <ServiceCard key={service.id} service={service} />
             ))}
