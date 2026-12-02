@@ -17,7 +17,7 @@ export function BarberGridSkeleton({ items = 6 }: { items?: number }) {
         <div
           key={index}
           data-testid="barbers-skeleton-card"
-          className="flex flex-col overflow-hidden rounded-card border border-line bg-surface shadow-md"
+          className="fade-card-premium flex flex-col overflow-hidden rounded-xl shadow-md"
         >
           <Skeleton variant="rect" className="aspect-[3/4] w-full" />
           <div className="flex flex-col gap-4 p-6">

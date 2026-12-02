@@ -35,15 +35,15 @@ export default function CommentStep({
   time,
 }: Props) {
   return (
-    <div className="flex flex-col gap-4">
+    <fade-card-premium className="flex flex-col gap-4">
       <Button variant="ghost" onClick={onBack}>
         ← Повернутись
       </Button>
-      <h2 className="font-display text-h4">Додайте коментар (необов’язково)</h2>
+      <h2 className="font-display text-h4 text-fg">Додайте коментар (необов’язково)</h2>
 
       <dl
         aria-label="Ваш візит"
-        className="flex flex-col gap-1 rounded-card border border-line bg-surface-raised p-4 text-sm"
+        className="flex flex-col gap-1 rounded-xl border border-border-default/60 bg-surface-base p-4 text-sm text-fg-secondary"
       >
         <FactRow label="Локація" value={locationName} />
         <FactRow
@@ -63,13 +63,13 @@ export default function CommentStep({
       </dl>
 
       {/* Підпис і лічильник зв'язані з полем (T-053av): placeholder — не ім'я. */}
-      <label htmlFor="booking-comment" className="text-sm font-medium">
+      <label htmlFor="booking-comment" className="text-sm font-medium text-fg">
         Коментар до зачіски (необов’язково)
       </label>
       <textarea
         id="booking-comment"
         aria-describedby="booking-comment-counter"
-        className="h-32 w-full rounded border p-2"
+        className="fade-card p-2 rounded-xl w-full h-32 text-fg"
         maxLength={500}
         placeholder="Коментар до зачіски…"
         value={comment}
@@ -77,12 +77,12 @@ export default function CommentStep({
       />
       <p
         id="booking-comment-counter"
-        className="text-sm text-fg-secondary"
+        className="text-fg-secondary"
       >{`${comment.length}/500`}</p>
-      <Button loading={submitting} onClick={onConfirm}>
+      <Button loading={submitting} onClick={onConfirm} className="w-full">
         Підтвердити запис
       </Button>
-    </div>
+    </fade-card-premium>
   );
 }
 

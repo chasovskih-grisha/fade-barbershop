@@ -10,24 +10,24 @@ interface BarberSearchProps {
 /** T-4857a: labeled field that finds a barber by name; clearing restores the groups. */
 export function BarberSearch({ value, onChange }: BarberSearchProps) {
   return (
-    <div className="flex min-w-[260px] items-end gap-2">
+    <fade-card-premium className="flex min-w-[260px] items-end gap-2">
       <TextField
         label="Знайти майстра"
         type="search"
         placeholder="Ім'я майстра"
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="w-full"
+        className="w-full rounded-input border-border-default/40 bg-surface-base px-3 py-2 text-body text-fg"
       />
       {value && (
         <button
           type="button"
           onClick={() => onChange('')}
-          className="h-11 rounded-input border border-line px-3 text-caption font-semibold text-fg-secondary transition-colors hover:text-fg cursor-pointer"
+          className="h-11 rounded-input border-border-default/40 px-3 text-caption font-semibold text-fg-secondary transition-colors hover:text-fg cursor-pointer"
         >
           Очистити
         </button>
       )}
-    </div>
+    </fade-card-premium>
   );
 }
