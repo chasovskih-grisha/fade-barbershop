@@ -1,4 +1,7 @@
 import { Module } from '@nestjs/common';
+import { AdminSessionGuard } from '../identity/infrastructure/admin-session.guard';
+import { PrismaUserRepository } from '../identity/infrastructure/prisma-adapters';
+import { PrismaSessionRepository } from '../identity/infrastructure/prisma-session-repository';
 import { PrismaService } from '../shared/prisma/prisma.service';
 import { PrismaUnitOfWork } from '../shared/prisma/prisma-context';
 import { PrismaClientProfileRepository } from './infrastructure/prisma-client-profile.repository';
@@ -95,6 +98,10 @@ const ADMIN_CLIENTS_HANDLERS_PROVIDER = {
         new RecordVisitHandler({ visits, clients }),
       inject: [PrismaVisitRepository, PrismaVisitClientLookup],
     },
+    PrismaSessionRepository,
+    PrismaUserRepository,
+    // AdminSessionGuard реєструється як APP_GUARD для захисту /admin/* маршрутів
+    { provide: AdminSessionGuard, useClass: AdminSessionGuard },
   ],
   // Токен експортуємо: ClientProfileController збирається в IdentityModule
   // (включа modul'на мережа), тож без export'а він не резолвиться.

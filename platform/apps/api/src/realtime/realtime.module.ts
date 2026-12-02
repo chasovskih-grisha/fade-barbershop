@@ -5,6 +5,9 @@
 // Релей — фабрика (як relay.providers.ts): третій параметр — го́динник, його
 // Nest не інжектить, тож клас не можна віддавати як class-provider.
 import { Module } from '@nestjs/common';
+import { AdminSessionGuard } from '../identity/infrastructure/admin-session.guard';
+import { PrismaUserRepository } from '../identity/infrastructure/prisma-adapters';
+import { PrismaSessionRepository } from '../identity/infrastructure/prisma-session-repository';
 import { PrismaService } from '../shared/prisma/prisma.service';
 import { AdminLiveController } from './admin-live.controller';
 import { AdminLiveFeed } from './admin-live-feed';
@@ -19,7 +22,12 @@ const OutboxLiveWatcherProvider = {
 
 @Module({
   controllers: [AdminLiveController],
-  providers: [PrismaService, AdminLiveFeed, OutboxLiveWatcherProvider],
+  providers: [PrismaService, AdminLiveFeed, OutboxLiveWatcherProvider,
+    PrismaSessionRepository,
+    PrismaUserRepository,
+    // AdminSessionGuard реєструється як APP_GUARD для захисту /admin/* маршрутів
+    { provide: AdminSessionGuard, useClass: AdminSessionGuard },
+  ],
   exports: [AdminLiveFeed],
 })
 export class RealtimeModule {}

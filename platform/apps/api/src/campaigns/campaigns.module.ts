@@ -2,6 +2,9 @@
 // in-memory до появи Prisma-таблиць надсилань; порти дозволяють заміну без
 // зміни застосункового шару.
 import { Module } from '@nestjs/common';
+import { AdminSessionGuard } from '../identity/infrastructure/admin-session.guard';
+import { PrismaUserRepository } from '../identity/infrastructure/prisma-adapters';
+import { PrismaSessionRepository } from '../identity/infrastructure/prisma-session-repository';
 import {
   BIRTHDAY_CAMPAIGN_CLIENTS,
   BIRTHDAY_CAMPAIGN_CLOCK,
@@ -23,6 +26,10 @@ import { AdminBirthdayCampaignController } from './infrastructure/birthday-campa
     { provide: BIRTHDAY_CAMPAIGN_GATEWAY, useClass: RecordingBirthdayCampaignGateway },
     { provide: BIRTHDAY_CAMPAIGN_LOG, useClass: InMemoryBirthdayCampaignLog },
     { provide: BIRTHDAY_CAMPAIGN_CLOCK, useFactory: () => ({ now: () => new Date() }) },
+    PrismaSessionRepository,
+    PrismaUserRepository,
+    // AdminSessionGuard реєструється як APP_GUARD для захисту /admin/* маршрутів
+    { provide: AdminSessionGuard, useClass: AdminSessionGuard },
   ],
   exports: [BirthdayCampaignService, BIRTHDAY_CAMPAIGN_CLIENTS],
 })

@@ -15,6 +15,9 @@
 // EMAIL_PROVIDER=console|mailpit|smtp|sendgrid. Автоматичне нагадування
 // (SendReminder) — провайдер appointment-reminder.providers.ts.
 import { Module } from '@nestjs/common';
+import { AdminSessionGuard } from '../identity/infrastructure/admin-session.guard';
+import { PrismaUserRepository } from '../identity/infrastructure/prisma-adapters';
+import { PrismaSessionRepository } from '../identity/infrastructure/prisma-session-repository';
 import { EmailModule } from '../shared/email/email.module';
 import { AdminBookingConfirmationController } from './infrastructure/admin-booking-confirmation.controller';
 import { AdminAppointmentReminderController } from './infrastructure/admin-appointment-reminder.controller';
@@ -33,7 +36,9 @@ import { notificationsProviders } from './notifications.providers';
     ClientPreferencesController,
     AdminNotificationReadController,
   ],
-  providers: [...notificationsProviders],
+  providers: [PrismaSessionRepository, PrismaUserRepository, // AdminSessionGuard реєструється як APP_GUARD для захисту /admin/* маршрутів
+    { provide: AdminSessionGuard, useClass: AdminSessionGuard },
+    ...notificationsProviders],
   exports: [SendBookingConfirmation, SendReminder, SendVisitReminder],
 })
 export class NotificationsModule {}

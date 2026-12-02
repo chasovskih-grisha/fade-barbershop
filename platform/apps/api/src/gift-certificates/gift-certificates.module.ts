@@ -2,6 +2,9 @@
 // in-memory до появи Prisma-таблиць; outbox лише фіксує подію
 // `gift-certificate.redeemed`, доки немає черги.
 import { Module } from '@nestjs/common';
+import { AdminSessionGuard } from '../identity/infrastructure/admin-session.guard';
+import { PrismaUserRepository } from '../identity/infrastructure/prisma-adapters';
+import { PrismaSessionRepository } from '../identity/infrastructure/prisma-session-repository';
 import {
   BarberCertificateRedemptionService,
   CERTIFICATE_REDEMPTION_CLOCK,
@@ -35,6 +38,10 @@ class RecordingCertificateOutbox implements GiftCertificateOutbox {
     { provide: 'GIFT_CERTIFICATE_OUTBOX', useClass: RecordingCertificateOutbox },
     { provide: CERTIFICATE_REDEMPTION_LEDGER, useClass: InMemoryCertificateRedemptionLedger },
     { provide: CERTIFICATE_REDEMPTION_CLOCK, useFactory: () => ({ now: () => new Date() }) },
+    PrismaSessionRepository,
+    PrismaUserRepository,
+    // AdminSessionGuard реєструється як APP_GUARD для захисту /admin/* маршрутів
+    { provide: AdminSessionGuard, useClass: AdminSessionGuard },
   ],
   exports: [BarberCertificateRedemptionService],
 })

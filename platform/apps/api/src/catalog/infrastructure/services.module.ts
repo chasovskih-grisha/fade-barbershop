@@ -1,4 +1,7 @@
 import { Module } from '@nestjs/common';
+import { AdminSessionGuard } from '../../identity/infrastructure/admin-session.guard';
+import { PrismaUserRepository } from '../../identity/infrastructure/prisma-adapters';
+import { PrismaSessionRepository } from '../../identity/infrastructure/prisma-session-repository';
 import { PrismaService } from '../../shared/prisma/prisma.service';
 import { PrismaServiceRepository } from './prisma-service.repository';
 import { AdminServicesController, ADMIN_SERVICES_IO } from './admin-services.controller';
@@ -52,6 +55,10 @@ const adminServicesIO = {
     PrismaCatalogAuditRepository,
     ServicesReader,
     adminServicesIO,
+    PrismaSessionRepository,
+    PrismaUserRepository,
+    // AdminSessionGuard реєструється як APP_GUARD для захисту /admin/* маршрутів
+    { provide: AdminSessionGuard, useClass: AdminSessionGuard },
     ...RECOMMENDED_PROVIDERS,
     {
       provide: CreateServiceHandler,
