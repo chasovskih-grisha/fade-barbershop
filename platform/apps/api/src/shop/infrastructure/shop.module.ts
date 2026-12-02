@@ -1,5 +1,8 @@
 import { Module } from '@nestjs/common';
 import { PrismaService } from '../../shared/prisma/prisma.service';
+import { AdminSessionGuard } from '../../identity/infrastructure/admin-session.guard';
+import { PrismaUserRepository } from '../../identity/infrastructure/prisma-adapters';
+import { PrismaSessionRepository } from '../../identity/infrastructure/prisma-session-repository';
 import { PUBLIC_MEDIA_STORAGE } from '../../shared/media/public-media-storage';
 import { S3PublicMediaStorage } from '../../shared/media/s3-public-media-storage';
 import { AddShopVariantHandler, UpdateShopVariantHandler } from '../application/add-variant';
@@ -94,6 +97,10 @@ const adminShopIO = {
     ...SHOP_ORDERING_PROVIDERS,
     orderingIO,
     ShopReservationExpiryWorker,
+    // Залежності для AdminSessionGuard (HTTP-гард для адмін-сесій)
+    PrismaSessionRepository,
+    PrismaUserRepository,
+    { provide: AdminSessionGuard, useClass: AdminSessionGuard },
   ],
   exports: [PrismaShopProductRepository],
 })
