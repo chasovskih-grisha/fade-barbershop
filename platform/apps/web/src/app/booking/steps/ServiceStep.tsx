@@ -35,11 +35,11 @@ export default function ServiceStep({ services, loading = false, error, onBack, 
     );
   }
   return (
-    <div className="flex flex-col gap-4">
+    <fade-card-premium className="flex flex-col gap-4">
       <Button variant="ghost" onClick={onBack}>
         ← Повернутись
       </Button>
-      <h2 className="font-display text-h4">Оберіть послугу</h2>
+      <h2 className="font-display text-h4 text-fg">Оберіть послугу</h2>
       {services.length === 0 && (
         <div className="flex flex-col items-start gap-2">
           <p className="text-fg-secondary">У цій локації послуг поки немає.</p>
@@ -53,8 +53,8 @@ export default function ServiceStep({ services, loading = false, error, onBack, 
           const isSelected = selected === svc.id;
           const content = (
             <>
-              <h3 className="font-text text-h4 font-semibold">{svc.name}</h3>
-              <p>
+              <h3 className="font-text text-h4 font-semibold text-fg">{svc.name}</h3>
+              <p className="text-fg-secondary">
                 {svc.duration} хв, {svc.price} ₴
               </p>
             </>
@@ -72,11 +72,11 @@ export default function ServiceStep({ services, loading = false, error, onBack, 
             },
           };
           return isSelected ? (
-            <div key={svc.id} {...choiceProps} className={SELECTED_CARD}>
+            <div key={svc.id} {...choiceProps} className="rounded-card border border-accent bg-accent min-h-11 p-4 font-medium text-accent-fg cursor-pointer transition-colors hover:bg-fg-secondary active:bg-fg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue">
               {content}
             </div>
           ) : (
-            <Card key={svc.id} interactive={true} {...choiceProps} className="min-h-11 p-4">
+            <Card key={svc.id} interactive={true} {...choiceProps} className="fade-card p-4 min-h-11">
               {content}
             </Card>
           );
@@ -90,9 +90,10 @@ export default function ServiceStep({ services, loading = false, error, onBack, 
             onSelect(svc);
           }
         }}
+        className="w-full"
       >
         Далі
       </Button>
-    </div>
+    </fade-card-premium>
   );
 }
