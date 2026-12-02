@@ -32,6 +32,7 @@ export type BarberSpecialty = {
 /** Domain event: barber created */
 export class BarberCreated extends DomainEvent {
   readonly type = 'barbers.created';
+  readonly payload: Record<string, unknown>;
   constructor(
     public barberId: string,
     public fullName: string,
@@ -53,6 +54,7 @@ export class BarberCreated extends DomainEvent {
 /** Domain event: barber updated */
 export class BarberUpdated extends DomainEvent {
   readonly type = 'barbers.updated';
+  readonly payload: Record<string, unknown>;
   constructor(
     public barberId: string,
     public changes: { fullName?: string; specialty?: string; isActive?: boolean },
@@ -74,6 +76,7 @@ export class BarberUpdated extends DomainEvent {
 /** Domain event: barber activated */
 export class BarberActivated extends DomainEvent {
   readonly type = 'barbers.activated';
+  readonly payload: Record<string, unknown>;
   constructor(
     public barberId: string,
     public occurredAt: Date = new Date()
@@ -89,6 +92,7 @@ export class BarberActivated extends DomainEvent {
 /** Domain event: barber deactivated */
 export class BarberDeactivated extends DomainEvent {
   readonly type = 'barbers.deactivated';
+  readonly payload: Record<string, unknown>;
   constructor(
     public barberId: string,
     public occurredAt: Date = new Date()
@@ -104,6 +108,7 @@ export class BarberDeactivated extends DomainEvent {
 /** Aggregate Root: Barber */
 export class Barber {
   private events: DomainEvent[] = [];
+  public createdAt: Date;
 
   constructor(
     public id: string,
