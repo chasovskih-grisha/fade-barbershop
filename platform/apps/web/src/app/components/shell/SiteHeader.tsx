@@ -20,47 +20,64 @@ const SERVICE_CATEGORIES = [
 
 export function SiteHeader({ bookingOpen = true }: { bookingOpen?: boolean }) {
   const [phone] = siteContacts();
-  const [servicesOpen, setServicesOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [hoveredCategory, setHoveredCategory] = useState('');
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line-strong/60 bg-surface-base/85 backdrop-blur-2xl shadow-lg">
+    <header 
+      className="sticky top-0 z-30 border-b border-border-default/60 bg-surface-raised/80 backdrop-blur-xl shadow-xl"
+    >
       <div className="relative mx-auto flex h-16 max-w-container items-center justify-between gap-4 px-4">
         <Link href="/" className="flex items-center">
           <BrandLockup />
         </Link>
 
-        <nav aria-label="Основна навігація" className="hidden items-center gap-1 md:flex">
+        <nav 
+          aria-label="Основна навігація" 
+          className="hidden items-center gap-1 md:flex 
+                     hover-scale 
+                     [&>*:not(.booking-cta)]:hover:text-text-primary"
+        >
           {NAV_ITEMS.map((item) => {
             if (item.label === 'Послуги') {
               return (
                 <div
                   key={item.href}
                   className="relative"
-                  onMouseEnter={() => setServicesOpen(true)}
-                  onMouseLeave={() => setServicesOpen(false)}
+                  onMouseEnter={() => setHoveredCategory('services')}
+                  onMouseLeave={() => setHoveredCategory('')}
+                  onFocus={() => setHoveredCategory('services')}
+                  onBlur={() => setHoveredCategory('')}
                 >
                   <Link
                     href={item.href}
                     className={linkClass}
-                    onFocus={() => setServicesOpen(true)}
-                    onBlur={() => setServicesOpen(false)}
+                    onMouseEnter={() => setHoveredCategory('services')}
+                    onMouseLeave={() => setHoveredCategory('')}
                   >
                     {item.label}
                   </Link>
-                  {servicesOpen && (
-                    <div className="absolute left-0 top-full z-50 mt-2 w-72 rounded-card border border-line-strong bg-surface-raised p-4 shadow-2xl">
-                      <div className="grid grid-cols-1 gap-4">
+                  {hoveredCategory === 'services' && (
+                    <div 
+                      className="absolute left-0 top-full z-50 mt-2 w-80 rounded-card fade-card-premium border border-border-strong bg-surface-base p-6 shadow-3xl"
+                      role="menu"
+                      aria-orientation="vertical"
+                      aria-label="Категорії послуг"
+                    >
+                      <div className="grid grid-cols-1 gap-4 mb-6">
                         {SERVICE_CATEGORIES.map((cat) => (
-                          <div key={cat.label}>
-                            <h3 className="mb-2 text-caption font-bold uppercase tracking-wider text-accent-blue">
+                          <div key={cat.label} className="group">
+                            <h3 
+                              className="mb-2 text-caption font-bold uppercase tracking-wider text-accent-primary text-xs"
+                            >
                               {cat.label}
                             </h3>
-                            <ul className="space-y-1">
+                            <ul className="space-y-1.5">
                               {cat.items.map((item) => (
                                 <li key={item}>
                                   <Link
                                     href="/services"
-                                    className="block rounded-input px-2 py-1 text-body text-fg-secondary transition-colors hover:bg-surface-sunken hover:text-fg"
+                                    className="block rounded-input px-3 py-1 text-body text-fg-secondary transition-colors hover:bg-surface-raised hover:text-text-primary"
                                   >
                                     {item}
                                   </Link>
@@ -69,12 +86,14 @@ export function SiteHeader({ bookingOpen = true }: { bookingOpen?: boolean }) {
                             </ul>
                           </div>
                         ))}
-                        <Link
-                          href="/services"
-                          className="mt-2 block rounded-input border border-line px-3 py-2 text-center text-caption font-semibold text-accent transition-colors hover:bg-accent hover:text-accent-fg"
-                        >
-                          Всі послуги →
-                        </Link>
+                        <div>
+                          <Link
+                            href="/services"
+                            className="mt-2 block rounded-input border border-border-strong px-5 py-2 text-center text-caption font-semibold text-accent-primary transition-colors hover:bg-gold hover:text-text-primary"
+                          >
+                            Всі послуги →
+                          </Link>
+                        </div>
                       </div>
                     </div>
                   )}
@@ -82,7 +101,11 @@ export function SiteHeader({ bookingOpen = true }: { bookingOpen?: boolean }) {
               );
             }
             return (
-              <Link key={item.href} href={item.href} className={linkClass}>
+              <Link 
+                key={item.href} 
+                href={item.href} 
+                                  className={linkClass + ' nav-link'}
+              >
                 {item.label}
               </Link>
             );
@@ -101,9 +124,9 @@ export function SiteHeader({ bookingOpen = true }: { bookingOpen?: boolean }) {
           )}
           <HeaderAccountLink />
           {bookingOpen && (
-            <Link
+            <Link 
               href={BOOKING_HREF}
-              className="inline-flex h-11 items-center justify-center rounded-input bg-accent px-5 text-body font-semibold text-accent-fg transition-all duration-300 hover:bg-fg-secondary hover:shadow-lg hover:scale-[1.02] active:scale-[0.98]"
+              className="inline-flex h-11 items-center justify-center rounded-input px-5 text-body font-semibold text-accent-primary transition-all duration-300 hover:bg-surface-raised hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] booking-cta"
             >
               Записатися
             </Link>
