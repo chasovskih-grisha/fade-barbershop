@@ -208,11 +208,14 @@ export class FeedbackSurfacesController {
   @Header('Cache-Control', 'private, no-store')
   async rateReview(@Param('reviewId') reviewId: string, @Body() body: RevaluationRateBody) {
     try {
-      const review = await this.reviewRevaluation.rate(reviewId, {
+      const rateInput: { rating: number; text: string; consentGiven?: boolean } = {
         rating: body.rating,
         text: body.text,
-        consentGiven: body.consentGiven,
-      });
+      };
+      if (body.consentGiven !== undefined) {
+        rateInput.consentGiven = body.consentGiven;
+      }
+      const review = await this.reviewRevaluation.rate(reviewId, rateInput);
       return { success: true, data: review };
     } catch (error) {
       throw new BadRequestException(error instanceof Error ? error.message : String(error));

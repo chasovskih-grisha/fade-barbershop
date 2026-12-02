@@ -3,6 +3,7 @@ import { ApiTags } from '@nestjs/swagger';
 import { ZodError } from 'zod';
 import { AvailableSlots } from './available-slots';
 import type { AvailableSlotDto } from '../dto/available-slot.dto';
+import type { SlotRequestDto } from '../dto/slot-request.dto';
 import {
   publicAvailabilityQueryZodSchema,
   type PublicAvailabilityQuery,
@@ -20,7 +21,7 @@ export class PublicAvailabilityController {
 
   @Get()
   list(@Query() query: Record<string, unknown>): Promise<AvailableSlotDto[]> {
-    return this.slots.handle(parsePublicAvailabilityQuery(query));
+    return this.slots.handle(parsePublicAvailabilityQuery(query) as unknown as SlotRequestDto);
   }
 }
 

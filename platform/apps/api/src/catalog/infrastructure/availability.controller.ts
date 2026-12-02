@@ -13,6 +13,6 @@ export class PublicAvailabilityController {
       return this.reader.getAvailabilityByLocation(locationId);
     }
     // If no locationId, return aggregated availability for homepage CTA
-    return this.reader.getAvailabilityByLocation(undefined);
+    return this.reader.getAvailabilityByLocation('');
   }
 }

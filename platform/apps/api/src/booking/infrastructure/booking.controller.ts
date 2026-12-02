@@ -45,7 +45,7 @@ export class BookingController {
   @Post('slots')
   @UsePipes(new ZodValidationPipe(slotRequestZodSchema))
   listSlots(@Body() dto: SlotRequestZodDto): Promise<AvailableSlotDto[]> {
-    return this.slots.handle(dto as SlotRequestDto);
+    return this.slots.handle(dto as unknown as SlotRequestDto);
   }
 
   // ---------- Waitlist endpoints ----------

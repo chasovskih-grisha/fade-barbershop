@@ -38,6 +38,7 @@ export type CustomerPhone = {
 /** Domain event: customer created */
 export class CustomerCreated extends DomainEvent {
   readonly type = 'customers.created';
+  readonly payload: Record<string, unknown>;
   constructor(
     public customerId: string,
     public fullName: string,
@@ -59,6 +60,7 @@ export class CustomerCreated extends DomainEvent {
 /** Domain event: customer updated */
 export class CustomerUpdated extends DomainEvent {
   readonly type = 'customers.updated';
+  readonly payload: Record<string, unknown>;
   constructor(
     public customerId: string,
     public changes: { fullName?: string; email?: string; phone?: string },
@@ -80,6 +82,7 @@ export class CustomerUpdated extends DomainEvent {
 /** Domain event: loyalty id assigned */
 export class LoyaltyIdAssigned extends DomainEvent {
   readonly type = 'customers.loyalty-id-assigned';
+  readonly payload: Record<string, unknown>;
   constructor(
     public customerId: string,
     public loyaltyId: string,
@@ -104,7 +107,7 @@ export class Customer {
     public email: string | null = null,
     public phone: string | null = null,
     public loyaltyId: string | null = null,
-    createdAt: Date = new Date()
+    public createdAt: Date = new Date()
   ) {
     this.id = id;
     this.fullName = fullName;

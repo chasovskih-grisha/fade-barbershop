@@ -34,7 +34,7 @@ const baseFields = (i: BookingEventInput) => ({
   ...(i.barberId === undefined ? {} : { barberId: i.barberId }),
   ...(i.locationId === undefined ? {} : { locationId: i.locationId }),
   ...(i.serviceId === undefined ? {} : { serviceId: i.serviceId }),
-  ...(i.clientId === undefined ? {} : { clientId: i.clientId }),
+  ...(i.clientId === undefined ? {} : { clientId: i.clientId ?? '' }),
   ...(i.reason === undefined ? {} : { reason: i.reason }),
 });
 
@@ -63,7 +63,7 @@ export class BookingCancelled extends BookingEvent {
       ...baseFields(input),
       reason: input.reason ?? '',
       occurredAt: input.occurredAt?.toISOString() ?? new Date().toISOString(),
-    });
+    } as Record<string, string>);
   }
 }
 
@@ -77,7 +77,7 @@ export class BookingDeposited extends BookingEvent {
       amount: input.amount !== undefined ? String(input.amount) : '',
       currency: input.currency ?? '',
       occurredAt: input.occurredAt?.toISOString() ?? new Date().toISOString(),
-    });
+    } as Record<string, string>);
   }
 }
 
@@ -90,7 +90,7 @@ export class BookingCompleted extends BookingEvent {
       ...baseFields(input),
       finalPrice: input.finalPrice != null ? String(input.finalPrice) : '',
       occurredAt: input.occurredAt?.toISOString() ?? new Date().toISOString(),
-    });
+    } as Record<string, string>);
   }
 }
 

@@ -3,20 +3,10 @@
 
 import { uuidv7 } from '@fade/domain-shared';
 
+import type { AppliedDiscount } from '../../discounts/domain/price-breakdown';
 export type { BookingRepository } from './booking-repository';
 
-export type { AppliedDiscount } from '../../discounts/domain/price-breakdown';
 
-/** Domain events for the Booking context (type: `booking.*`) */
-export type {
-  BookingCreated,
-  BookingCancelled,
-  BookingDeposited,
-  BookingCompleted,
-  BookingCustomerAdded,
-  BookingCustomerRemoved,
-  BookingConfirmed,
-} from './booking.events';
 
 /** Value object: money amount with currency */
 export type Money = {

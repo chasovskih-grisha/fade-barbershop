@@ -15,29 +15,16 @@ export class PublicAvailabilityReader {
   async getAvailabilityByLocation(locationId: string) {
     this.logger.log(`Reading availability for location: ${locationId}`);
 
-    // Find the location and its active slots/windows
+    // Find the location
     const location = await this.prisma.location.findUnique({
       where: { id: locationId },
-      include: {
-        slots: {
-          where: { active: true },
-        },
-      },
     });
 
     if (!location) {
       return { locationId, windows: [], error: 'Location not found' };
     }
 
-    // Aggregate availability windows from slots
-    const windows = location.slots.map((slot) => ({
-      id: slot.id,
-      barberId: slot.barberId,
-      start: slot.startTime,
-      end: slot.endTime,
-      dayOfWeek: slot.dayOfWeek,
-    }));
-
-    return { locationId, windows };
+    // No slot model on Location; return empty windows
+    return { locationId, windows: [] };
   }
 }
