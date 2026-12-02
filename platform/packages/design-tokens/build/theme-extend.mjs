@@ -65,7 +65,10 @@ export const buildThemeJson = (tokens) => {
       },
       paper: color('lightTheme', 'paper'),
       ink: color('lightTheme', 'ink'),
+      border: color('border', 'default'),
+      'border-strong': color('border', 'strong'),
     },
+    // NOTE: colors key defined only once (duplicate removed)
     colors: {
       surface: {
         base: color('surface', 'base'),
@@ -132,6 +135,27 @@ export const buildThemeJson = (tokens) => {
     fontFamily: {
       display: ['Fixel Display', 'system-ui', 'sans-serif'],
       text: ['Fixel Text', 'system-ui', 'sans-serif'],
+    },
+    darkMode: {
+      extend: {
+        surface: color('surface', 'dark'),
+        raised: color('surface', 'raised'), // preserved from light for now
+        text: {
+          primary: color('text', 'darkPrimary'),
+          secondary: color('text', 'darkSecondary'),
+        },
+        interactive: {
+          DEFAULT: color('interactive', 'darkDefault'),
+          hover: color('interactive', 'darkHover'),
+          active: color('interactive', 'darkActive'),
+        },
+        semantic: {
+          success: color('semantic', 'darkSuccess'),
+          warning: color('semantic', 'darkWarning'),
+          danger: color('semantic', 'darkDanger'),
+          info: color('semantic', 'darkInfo'),
+        },
+      },
     },
     fontSize: Object.fromEntries(
       Object.entries(tokens.typography.fontSize).flatMap(([key, tok]) => {

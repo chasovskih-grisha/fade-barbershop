@@ -55,9 +55,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <AnalyticsTracker />
           <ConversionIntelligenceTracker />
           <PwaRegistrar />
-          <AuthProvider>
-            <PublicShell bookingOpen={bookingOpen}>{children}</PublicShell>
-          </AuthProvider>
+          <ThemeProvider>
+            <AuthProvider>
+              <PublicShell bookingOpen={bookingOpen}>{children}</PublicShell>
+            </AuthProvider>
+          </ThemeProvider>
         </NextIntlClientProvider>
       </body>
     </html>

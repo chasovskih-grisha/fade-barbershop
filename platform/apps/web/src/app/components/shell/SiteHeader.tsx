@@ -8,6 +8,7 @@ import { MobileNav } from './MobileNav';
 import { siteContacts } from '@/lib/site-config';
 import { BrandLockup } from './BrandLockup';
 import { useState } from 'react';
+import { ThemeToggleButton } from '@/app/theme/theme-toggle';
 
 const linkClass =
   'rounded-input px-2 py-1 text-body text-fg-secondary transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue';
@@ -131,6 +132,7 @@ export function SiteHeader({ bookingOpen = true }: { bookingOpen?: boolean }) {
               Записатися
             </Link>
           )}
+          <ThemeToggleButton />
         </div>
 
         <MobileNav bookingOpen={bookingOpen} />

@@ -2,6 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Dark mode theme variables */
+@import './globals-dark.css';
+
 /* ==========================================================================
    FADE Premium Design Enhancements
    Plain CSS rules built on top of Tailwind base/components/utilities.
