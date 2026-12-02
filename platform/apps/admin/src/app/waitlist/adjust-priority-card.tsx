@@ -24,7 +24,7 @@ export default function AdjustPriorityCard({ busy, setBusy, notify, onDone }: Wa
   };
 
   return (
-    <Card>
+    <fade-card-premium className="p-4">
       <h2 className="text-h4 text-fg">Adjust client priority</h2>
       <form onSubmit={submit} className="mt-3 flex flex-col gap-3">
         <TextField
@@ -51,6 +51,6 @@ export default function AdjustPriorityCard({ busy, setBusy, notify, onDone }: Wa
           Adjust priority
         </Button>
       </form>
-    </Card>
+    </fade-card-premium>
   );
 }

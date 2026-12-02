@@ -24,7 +24,7 @@ const ROWS: Array<{ label: string; value: (config: WaitlistConfiguration) => str
 
 export default function WaitlistConfigCard({ config }: { config: WaitlistConfiguration | null }) {
   return (
-    <Card>
+    <fade-card-premium className="p-4">
       <h2 className="text-h4 text-fg">Waitlist configuration</h2>
       {config ? (
         <div className="mt-3 flex flex-col gap-2">
@@ -38,6 +38,6 @@ export default function WaitlistConfigCard({ config }: { config: WaitlistConfigu
       ) : (
         <p className="text-fg-muted">Loading configuration...</p>
       )}
-    </Card>
+    </fade-card-premium>
   );
 }

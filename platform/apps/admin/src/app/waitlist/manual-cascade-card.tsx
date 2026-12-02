@@ -23,9 +23,9 @@ export default function ManualCascadeCard({ busy, setBusy, notify, onDone }: Wai
   };
 
   return (
-    <Card>
+    <fade-card-premium className="p-4">
       <h2 className="text-h4 text-fg">Manual cascade trigger</h2>
-      <p className="mt-2 text-caption text-fg-muted">
+      <p className="mt-2 text-caption text-fg-secondary">
         The first waiting client receives an offer for the selected slot.
       </p>
       <form onSubmit={submit} className="mt-3 flex flex-col gap-3">
@@ -45,6 +45,6 @@ export default function ManualCascadeCard({ busy, setBusy, notify, onDone }: Wai
           Trigger cascade
         </Button>
       </form>
-    </Card>
+    </fade-card-premium>
   );
 }
