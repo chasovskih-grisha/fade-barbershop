@@ -49,11 +49,8 @@ export default function PaymentStep({
 
   const paying = status === 'paying';
   return (
-    <div
-      data-testid="deposit-payment-step"
-      className="flex flex-col items-center gap-4 text-center"
-    >
-      <h2 className="font-display text-h4">Сплатіть депозит</h2>
+    <fade-card-premium className="flex flex-col items-center gap-4 text-center">
+      <h2 className="font-display text-h4 text-fg">Сплатіть депозит</h2>
       <p className="text-fg-secondary">
         Крісло тримаємо ще{' '}
         <strong className="text-fg" data-testid="deposit-countdown">
@@ -62,10 +59,10 @@ export default function PaymentStep({
         . Після цього бронювання звільниться.
       </p>
       <p className="text-fg">Депозит: {amount} ₴</p>
-      <Button loading={paying} onClick={() => void pay()}>
+      <Button loading={paying} onClick={() => void pay()} className="w-full">
         Сплатити депозит {amount} ₴
       </Button>
       <p className="text-sm text-fg-secondary">Кошти списуються лише після успішної оплати.</p>
-    </div>
+    </fade-card-premium>
   );
 }
