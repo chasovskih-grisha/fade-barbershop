@@ -14,8 +14,8 @@ export function SiteFooter() {
   const socials = siteSocials();
 
   return (
-    <footer className="mt-16 border-t border-line-strong/80 bg-surface-base relative overflow-hidden">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-32 bg-accent-blue/5 rounded-full blur-3xl pointer-events-none" />
+    <footer className="mt-16 border-t border-line-strong/60 bg-surface-base/80 relative overflow-hidden">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-32 bg-accent-blue/10 rounded-full blur-3xl pointer-events-none" />
       <div className="mx-auto grid max-w-container gap-8 px-4 py-12 md:grid-cols-3">
         <div className="flex flex-col gap-3">
           <Link href="/" className="flex items-center">
@@ -31,7 +31,7 @@ export function SiteFooter() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={social.label}
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-input text-fg-secondary transition-colors hover:bg-interactive hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-input text-fg-secondary transition-colors hover:bg-interactive hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue hover:scale-[1.02] transition-transform"
                   >
                     <Icon name={social.icon} size={24} />
                   </a>

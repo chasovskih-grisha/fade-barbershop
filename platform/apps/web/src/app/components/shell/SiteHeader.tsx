@@ -17,7 +17,7 @@ export function SiteHeader({ bookingOpen = true }: { bookingOpen?: boolean }) {
   const [phone] = siteContacts();
 
   return (
-    <header className="sticky top-0 z-20 border-b border-line-strong/80 bg-surface-base/90 backdrop-blur-xl shadow-sm">
+    <header className="sticky top-0 z-30 border-b border-line-strong/60 bg-surface-base/85 backdrop-blur-2xl shadow-lg">
       <div className="relative mx-auto flex h-16 max-w-container items-center justify-between gap-4 px-4">
         <Link href="/" className="flex items-center">
           <BrandLockup />
@@ -43,9 +43,8 @@ export function SiteHeader({ bookingOpen = true }: { bookingOpen?: boolean }) {
           )}
           <HeaderAccountLink />
           {bookingOpen && (
-            <Link
-              href={BOOKING_HREF}
-              className="inline-flex h-11 items-center justify-center rounded-input bg-accent px-4 text-body font-medium text-accent-fg transition-colors hover:bg-fg-secondary"
+            <Link href={BOOKING_HREF}
+              className="inline-flex h-11 items-center justify-center rounded-input bg-accent px-5 text-body font-semibold text-accent-fg transition-all duration-300 hover:bg-fg-secondary hover:shadow-lg hover:scale-[1.02] active:scale-[0.98]"
             >
               Записатися
             </Link>
