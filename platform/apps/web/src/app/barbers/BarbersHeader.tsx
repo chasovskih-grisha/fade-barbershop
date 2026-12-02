@@ -35,11 +35,11 @@ export function BarbersHeader({
   // коли студій кілька.
   const where = studioCount > 1 ? 'у мережі' : 'у студії';
   return (
-    <header className="flex flex-col gap-6 border-b border-line pb-12 rounded-card p-8 md:p-14">
-      <div className="inline-flex items-center gap-2 rounded-pill border border-line px-4 py-2 text-caption font-semibold uppercase text-fg-muted w-fit">
+    <header className="flex flex-col gap-6 border-b border-border-default/60 pb-12 fade-card-premium p-8 md:p-14">
+      <div className="inline-flex items-center gap-2 rounded-pill border border-border-default/40 px-4 py-2 text-caption font-semibold uppercase text-text-muted w-fit">
         Топ-майстри та експерти бренду Fade
       </div>
-      <h1 className="font-display text-display font-bold text-fg leading-none">
+      <h1 className="font-display text-display font-bold text-text-primary leading-none">
         Архітектори вашого стилю
       </h1>
       {/* T-4854: замість «багаторічного досвіду» й трьох вигаданих цифр — те, що

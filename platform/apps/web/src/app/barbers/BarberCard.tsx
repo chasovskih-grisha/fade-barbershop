@@ -54,12 +54,12 @@ export function BarberCard({
   const footerId = `barber-card-profile-${slug}`;
 
   return (
-    <Card className="group relative flex flex-col h-full overflow-hidden transition-colors hover:border-accent border-line bg-surface">
+    <fade-card-premium className="group relative flex flex-col h-full overflow-hidden transition-colors hover:border-accent bg-surface">
       <Link
         href={`/barbers/${slug}`}
         aria-label={name}
         aria-describedby={footerId}
-        className="absolute inset-0 z-10 rounded-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        className="absolute inset-0 z-10 rounded-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue"
       />
 
       <BarberPortrait name={name} photoUrl={photoUrl} />
@@ -92,6 +92,6 @@ export function BarberCard({
           </span>
         </div>
       </div>
-    </Card>
+    </fade-card-premium>
   );
 }
