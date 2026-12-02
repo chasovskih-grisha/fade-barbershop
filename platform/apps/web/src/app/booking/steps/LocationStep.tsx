@@ -29,7 +29,7 @@ export default function LocationStep({ onSelect }: Props) {
   // а пояснюємо, що запис стартує разом із першою студією.
   if (!loading && !error && data && data.locations.length === 0) {
     return (
-      <section className="fade-card-premium p-8 md:p-10 max-w-md mx-auto text-center">
+      <section className=" p-8 md:p-10 max-w-md mx-auto text-center">
         <div className="mb-6">
           <Badge
             className="text-caption font-bold uppercase tracking-wider text-accent-primary"
@@ -81,7 +81,7 @@ export default function LocationStep({ onSelect }: Props) {
       )}
 
       {error && (
-        <div className="fade-card-premium p-6 rounded-xl text-center">
+        <div className=" p-6 rounded-xl text-center">
           <p className="text-text-secondary">Не вдалося завантажити локації.</p>
           <Button variant="primary" onClick={refresh}>Спробувати ще раз</Button>
         </div>

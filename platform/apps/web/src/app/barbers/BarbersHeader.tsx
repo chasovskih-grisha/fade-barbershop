@@ -35,7 +35,7 @@ export function BarbersHeader({
   // коли студій кілька.
   const where = studioCount > 1 ? 'у мережі' : 'у студії';
   return (
-    <header className="flex flex-col gap-6 border-b border-border-default/60 pb-12 fade-card-premium p-8 md:p-14">
+    <header className="flex flex-col gap-6 border-b border-border-default/60 pb-12 p-8 md:p-14">
       <div className="inline-flex items-center gap-2 rounded-pill border border-border-default/40 px-4 py-2 text-caption font-semibold uppercase text-text-muted w-fit">
         Топ-майстри та експерти бренду Fade
       </div>

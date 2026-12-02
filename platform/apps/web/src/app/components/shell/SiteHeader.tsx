@@ -59,7 +59,7 @@ export function SiteHeader({ bookingOpen = true }: { bookingOpen?: boolean }) {
                   </Link>
                   {hoveredCategory === 'services' && (
                     <div 
-                      className="absolute left-0 top-full z-50 mt-2 w-80 rounded-card fade-card-premium border border-border-strong bg-surface-base p-6 shadow-3xl"
+                      className="absolute left-0 top-full z-50 mt-2 w-80 rounded-card border border-border-strong bg-surface-base p-6 shadow-3xl"
                       role="menu"
                       aria-orientation="vertical"
                       aria-label="Категорії послуг"

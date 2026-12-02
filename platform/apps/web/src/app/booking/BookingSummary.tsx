@@ -38,7 +38,7 @@ export default function BookingSummary({ flow }: { flow: SummaryFlow }) {
   return (
     <section
       aria-label="Ваш запис"
-      className="fade-card-premium border-border-default/60 p-6 md:p-8 rounded-xl sticky top-0 z-10 max-w-md mx-auto"
+      className=" border-border-default/60 p-6 md:p-8 rounded-xl sticky top-0 z-10 max-w-md mx-auto"
     >
       <h2 className="font-display text-h3 font-bold text-text-primary mb-4">Ваш запис</h2>
       <ul className="space-y-3">
