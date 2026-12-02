@@ -14,7 +14,7 @@ export function ReferralShareCard({
   onCopy,
 }: ReferralShareCardProps) {
   return (
-    <Card className="p-6 flex flex-col gap-4">
+    <fade-card-premium className="p-6 flex flex-col gap-4">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <span className="text-caption uppercase text-fg-secondary tracking-wider">
@@ -31,9 +31,9 @@ export function ReferralShareCard({
           type="text"
           readOnly
           value={shareUrl}
-          className="w-full rounded-input border border-line bg-surface px-3 py-2 text-body text-fg"
+          className="w-full rounded-input border border-border-default/40 bg-surface-base px-3 py-2 text-body text-fg"
         />
       </div>
-    </Card>
+    </fade-card-premium>
   );
 }
