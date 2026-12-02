@@ -10,6 +10,7 @@ import { useNearestLocations } from '../../hooks/useNearestLocations';
 import GeoLocationBanner from '../../components/GeoLocationBanner';
 import type { LocationDto } from '../types';
 import { BOOKING_OPENS_SOON_TEXT } from '@/lib/booking-availability';
+import { useState } from 'react';
 
 interface Props {
   onSelect: (loc: LocationDto) => void;
@@ -28,23 +29,29 @@ export default function LocationStep({ onSelect }: Props) {
   // а пояснюємо, що запис стартує разом із першою студією.
   if (!loading && !error && data && data.locations.length === 0) {
     return (
-      <section className="flex flex-col items-start gap-4 rounded-card border border-line bg-surface-sunken p-6">
-        <div className="inline-flex items-center gap-2 rounded-pill border border-line px-3 py-1.5 text-caption font-semibold uppercase text-fg-muted">
-          Готуємось до відкриття
+      <section className="fade-card-premium p-8 md:p-10 max-w-md mx-auto text-center">
+        <div className="mb-6">
+          <Badge
+            className="text-caption font-bold uppercase tracking-wider text-accent-primary"
+          >
+            Готуємось до відкриття
+          </Badge>
         </div>
-        <h2 className="font-display text-h3 font-bold text-fg">Запис ще не відкрито</h2>
-        <p className="text-body text-fg-secondary">{BOOKING_OPENS_SOON_TEXT}</p>
-        <div className="flex flex-wrap gap-3 pt-2">
+        <h2 className="font-display text-[2rem] font-bold text-text-primary mb-3">
+          Запис ще не відкрито
+        </h2>
+        <p className="text-body text-text-secondary mb-4">
+          {BOOKING_OPENS_SOON_TEXT}
+        </p>
+        <div className="flex flex-wrap justify-center gap-3">
           <Link
             href="/locations"
-            className="inline-flex h-11 items-center justify-center rounded-input bg-accent px-5 text-body font-medium text-accent-fg"
-          >
+            className="btn-primary">
             Де ми відкриємось
           </Link>
           <Link
             href="/services"
-            className="inline-flex h-11 items-center justify-center rounded-input border border-line px-5 text-body font-medium text-fg"
-          >
+            className="btn-outline">
             Послуги та прайс
           </Link>
         </div>
@@ -52,9 +59,11 @@ export default function LocationStep({ onSelect }: Props) {
     );
   }
 
+  const [showHint, setShowHint] = useState(false);
+
   return (
-    <div className="flex flex-col gap-4">
-      <h2 className="font-display text-h4">Оберіть локацію</h2>
+    <div className="pace-4">
+      <h2 className="font-display text-h4 mb-4">Оберіть локацію</h2>
 
       <GeoLocationBanner
         city={data?.city ?? null}
@@ -65,16 +74,16 @@ export default function LocationStep({ onSelect }: Props) {
       />
 
       {loading && (
-        <div className="flex flex-col gap-2" aria-busy="true">
+        <div className="flex flex-col gap-2">
           <Skeleton className="h-20" />
           <Skeleton className="h-20" />
         </div>
       )}
 
       {error && (
-        <div className="flex flex-col items-start gap-2">
-          <p className="text-fg-secondary">Не вдалося завантажити локації.</p>
-          <Button onClick={refresh}>Спробувати ще раз</Button>
+        <div className="fade-card-premium p-6 rounded-xl text-center">
+          <p className="text-text-secondary">Не вдалося завантажити локації.</p>
+          <Button variant="primary" onClick={refresh}>Спробувати ще раз</Button>
         </div>
       )}
 
@@ -87,7 +96,7 @@ export default function LocationStep({ onSelect }: Props) {
               role="button"
               tabIndex={0}
               data-testid={`location-card-${loc.id}`}
-              className="min-h-11 p-4"
+              className="fade-card premium-card hover-scale hover-glow"
               onClick={() => onSelect({ id: loc.id, name: loc.name, address: loc.address })}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
@@ -97,12 +106,22 @@ export default function LocationStep({ onSelect }: Props) {
               }}
             >
               <div className="flex items-start justify-between gap-2">
-                <h3 className="font-text text-h4 font-semibold">{loc.name}</h3>
+                <h3 className="font-text text-h4 font-semibold text-text-primary">
+                  {loc.name}
+                </h3>
                 {loc.distanceKm !== null && (
-                  <Badge tone="info">{formatDistance(loc.distanceKm)}</Badge>
+                  <Badge
+                    tone="info"
+                    className="text-caption font-medium"
+                  >
+                    {formatDistance(loc.distanceKm)}
+                  </Badge>
                 )}
+                <span className="text-caption text-text-muted">
+                  {loc.workHours ?? 'Години не вказані'}
+                </span>
               </div>
-              <p className="mt-1 text-sm text-fg-secondary">{loc.address}</p>
+              <p className="mt-2 text-sm text-text-secondary">{loc.address}</p>
             </Card>
           ))}
         </div>

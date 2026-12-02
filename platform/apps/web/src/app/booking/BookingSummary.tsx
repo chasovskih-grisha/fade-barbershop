@@ -1,7 +1,9 @@
 'use client';
-// Закріплений підсумок флоу (T-4711b, booking-flow.md): рішення, які клієнт уже
+
+// Закріплений підсумок Floу (T-4711b, booking-flow.md): рішення, які клієнт уже
 // ухвалив, лишаються видимими, поки він обирає слот. Пін читає стан флоу, а не
 // власну копію, тож очищення сетерів діють і на нього.
+
 import { summaryFacts } from './booking-summary-facts';
 import type { SummaryFact, SummaryState } from './booking-summary-facts';
 
@@ -36,16 +38,32 @@ export default function BookingSummary({ flow }: { flow: SummaryFlow }) {
   return (
     <section
       aria-label="Ваш запис"
-      className="bg-surface-sunken border-line text-fg sticky top-0 z-10 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-[var(--radius-card)] border p-2"
+      className="fade-card-premium border-border-default/60 p-6 md:p-8 rounded-xl sticky top-0 z-10 max-w-md mx-auto"
     >
-      <ul className="flex flex-wrap items-center gap-x-2 gap-y-1">
+      <h2 className="font-display text-h3 font-bold text-text-primary mb-4">Ваш запис</h2>
+      <ul className="space-y-3">
         {facts.map((fact) => (
-          <Fact key={fact.key} fact={fact} onEdit={setStep} />
+          <li key={fact.key} className="text-body text-fg">
+            {fact.target === undefined ? (
+              fact.value
+            ) : (
+              <button
+                type="button"
+                className={chip}
+                aria-label={`Змінити ${fact.name}, ${fact.value}`}
+                onClick={() => setStep(fact.target as number)}
+              >
+                {fact.value}
+              </button>
+            )}
+          </li>
         ))}
       </ul>
-      <p role="status" aria-live="polite" className="sr-only">
-        {slot ? `Обрано ${slot.start}–${slot.end}` : ''}
-      </p>
+      {slot ? (
+        <p role="status" aria-live="polite" className="text-caption text-text-muted">
+          Обрано {slot.start}–{slot.end}
+        </p>
+      ) : null}
     </section>
   );
 }
