@@ -2,198 +2,107 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Dark mode theme variables */
-@import './globals-dark.css';
-
-/* ==========================================================================
-   FADE Premium Design Enhancements
-   Plain CSS rules built on top of Tailwind base/components/utilities.
-   ========================================================================== */
-
-/* Premium color palette */
 :root {
-  --color-gold: #D4AF37;
+  color-scheme: dark;
 }
 
-/* Custom Atmospheric & Fade Effects */
-.fade-glow-bg {
-  background: radial-gradient(
-    circle at 50% 0%,
-    rgba(92, 124, 250, 0.15),
-    rgba(212, 175, 55, 0.05) 40%,
-    transparent 70%
-  );
+<<<<<<< Updated upstream
+/* T-053v: світла тема флоу запису. Значення дзеркалять lightTheme (paper/ink)
+   з design-tokens; перемикаються через `data-theme` з useThemePreference. */
+html[data-theme='light'] {
+  color-scheme: light;
+  --color-surface-base: #f4f1ea;
+  --color-surface-raised: #ffffff;
+  --color-surface-sunken: #eae6dd;
+  --color-border-default: #d8d3c8;
+  --color-border-strong: #b8b2a6;
+  --color-text-primary: #111111;
+  --color-text-secondary: #4a4a4a;
+  --color-text-muted: #5f5f5f;
+  --color-accent-solid: #111111;
+  --color-accent-onSolid: #f4f1ea;
+  --color-interactive-default: #e4dfd4;
+  --color-interactive-hover: #d8d3c8;
+  --color-interactive-active: #ccc6b8;
+  --color-accent-blue: #3b5bdb;
+  --color-text-dangerText: #b42318;
+  --color-text-dangerHoverText: #912018;
+  --color-semantic-success: #067647;
+  --color-semantic-warning: #b54708;
+  --color-semantic-danger: #b42318;
+  --color-semantic-info: #175cd3;
 }
 
+/* Font display: swap prevents FOUC on hero render; optical-sizing improves
+   readability at small sizes. Applied globally so zero-state text and hero
+   typography are never invisible during webfont load. */
+@font-face {
+  font-family: 'System Swap';
+  src: local(Arial), local(Sans-serif);
+  font-display: swap;
+  font-optical-sizing: auto;
+}
+
+=======
+html,
+>>>>>>> Stashed changes
+body {
+  overflow-x: hidden;
+  transition:
+    background-color var(--motion-duration-normal, 200ms) var(--motion-easing-standard, ease),
+    color var(--motion-duration-normal, 200ms) var(--motion-easing-standard, ease);
+}
+
+/* Reduced-motion: same as before — stop transitions for vestibular issues */
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
+}
+
+/* Градієнтний текст: два стопи з токенів, золото — бренд-акцент поза шкалою. */
 .fade-gradient-text {
-  background: linear-gradient(135deg, #f4f4f6 30%, #9ca0a8 70%, #d4af37 100%);
+  background: linear-gradient(
+    135deg,
+    var(--color-text-primary) 30%,
+    var(--color-text-secondary) 70%,
+    #d4af37 100%
+  );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
+/* Преміум-поверхня: лише градієнт тла, зібраний із токенів. Межі, тіні,
+   радіус і hover-стани лишаються Tailwind-утилітами на місці використання —
+   інакше цей клас перекриває їх (він іде після @tailwind utilities), а світла
+   тема отримує свої значення автоматично. */
 .fade-card-gradient {
-  background: linear-gradient(180deg, rgba(21, 22, 25, 0.95) 0%, rgba(14, 14, 16, 0.98) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+  background: linear-gradient(
+    180deg,
+    var(--color-surface-raised) 0%,
+    var(--color-surface-base) 100%
+  );
 }
 
-.fade-gold-border {
-  border-color: rgba(212, 175, 55, 0.3);
+@keyframes floatGlow {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-10px) scale(1.05);
+    opacity: 1;
+  }
 }
 
-/* Premium card enhancements */
-.premium-card {
-  background: var(--fade-card-gradient, linear-gradient(180deg, rgba(21,22,25,0.95) 0%, rgba(14,14,16,0.98) 100%));
-  border: var(--fade-gold-border, 1px solid rgba(212,175,55,0.3));
-  border-radius: 16px;
-  box-shadow: 0 25px 50px -20px rgba(0, 0, 0, 0.5),
-    0 0 0 1px rgba(255, 255, 255, 0.02);
-  transition: box-shadow 0.3s ease;
+.animate-fade-glow {
+  animation: floatGlow 8s ease-in-out infinite;
 }
 
-.premium-card:hover {
-  box-shadow: 0 35px 60px -15px rgba(0, 0, 0, 0.6),
-    0 0 0 1px rgba(255, 255, 255, 0.04);
-}
-
-.gold-border {
-  border-color: rgba(212, 175, 55, 0.3);
-}
-
-/* Enhanced button styles */
-.btn-premium {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
-  font-size: 0.875rem;
-  font-weight: 500;
-  transition: all 0.2s ease;
-  cursor: pointer;
-}
-
-.btn-premium:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-}
-
-.btn-primary {
-  background-color: #5C7CFA;
-  color: #F4F4F6;
-}
-
-.btn-primary:hover {
-  background-color: #4F6DEA;
-}
-
-.btn-gold {
-  background-color: #D4AF37;
-  color: #111111;
-}
-
-.btn-gold:hover {
-  background-color: #EAC455;
-  color: #111111;
-}
-
-.btn-outline {
-  background: transparent;
-  border: 2px solid #2A2D34;
-  color: #F4F4F6;
-}
-
-.btn-outline:hover {
-  background-color: #141416;
-}
-
-/* Button hover interactions */
-.hover-scale {
-  transition: transform 0.2s ease;
-}
-
-.hover-scale:hover {
-  transform: scale(1.02);
-}
-
-.hover-glow {
-  transition: box-shadow 0.3s ease;
-}
-
-.hover-glow:hover {
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
-}
-
-/* Enhanced input styles */
-.premium-input {
-  width: 100%;
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
-  border: 1px solid #2A2D34;
-  font-size: 0.875rem;
-  background-color: #0A0A0C;
-  color: #F4F4F6;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.premium-input:focus {
-  outline: none;
-  border-color: #5C7CFA;
-  box-shadow: 0 0 0 3px rgba(92, 124, 250, 0.15);
-}
-
-.premium-select {
-  appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%2371717A' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 0.75rem center;
-  padding-right: 2.5rem;
-  width: 100%;
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
-  border: 1px solid #2A2D34;
-  font-size: 0.875rem;
-  background-color: #0A0A0C;
-  color: #F4F4F6;
-}
-
-/* Navigation link enhancement */
-.nav-premium {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
-  font-size: 0.875rem;
-  color: #898D94;
-  transition: color 0.15s ease;
-}
-
-.nav-premium:hover {
-  color: #F4F4F6;
-}
-
-/* Section spacing */
-.section-premium {
-  padding: 16px 0 24px 0;
-}
-
-.section-header-premium {
-  margin-bottom: 24px;
-  text-align: center;
-}
-
-.section-header-premium md:text-left {
-  text-align: left;
-}
-
-/* Divider */
-.divider-premium {
-  margin: 16px 0;
-  border-top: 1px solid #3A3D42;
-  opacity: 0.3;
-}
-
-/* Reduced motion */
+/* T-4510c: скорочений рух (WCAG 2.3.3). Одна декларативна політика на весь
+   застосування — переходи й анімації вимикаються, а не «пришвидшуються», бо
+   vestibular-розлади реагують на сам рух, а не на його темп. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -203,25 +112,4 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-/* Additional premium utilities */
-.premium-bg {
-  background-color: rgba(212, 175, 55, 0.1);
-}
-
-.text-gold {
-  color: #D4AF37;
-}
-
-.bg-gold {
-  background-color: #D4AF37;
-}
-
-.text-fade-gold {
-  color: #D4AF37;
-}
-
-.bg-fade-gold {
-  background-color: #D4AF37;
 }
