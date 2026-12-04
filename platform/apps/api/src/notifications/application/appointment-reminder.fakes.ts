@@ -64,8 +64,6 @@ export const makeReminderFakes = (
       .fn()
       .mockResolvedValue(opts.phone === undefined ? '+380501112233' : opts.phone),
     findClientIdByAppointmentId: jest.fn().mockResolvedValue('client-123'),
-    findEmailByAppointmentId: jest.fn().mockResolvedValue('client@example.com'),
-    findNameByAppointmentId: jest.fn().mockResolvedValue('Client Name'),
   };
   const preferences = {
     getPreferences: jest.fn().mockResolvedValue({

@@ -5,6 +5,7 @@ import { ClientProfile } from '../domain/client-profile';
 import type {
   Birthday,
   ClientId,
+  HairProfile,
   ClientProfileProps,
   Note,
   Preference,
@@ -41,6 +42,8 @@ export interface PrClientProfile {
   birthMonth: number | null;
   usualLocationId: string | null;
   usualBarberId: string | null;
+  hairType: string | null;
+  hairTexture: string | null;
   inviteCode: string;
   referredBy: string | null;
   preferences: unknown;
@@ -51,6 +54,11 @@ export interface PrClientProfile {
   updatedAt: Date;
 }
 
+/** Тип/текстура волосся з рядка; порожня пара — клієнт не вказав. */
+function toHairProfile(type: string | null, texture: string | null): HairProfile | null {
+  return type !== null || texture !== null ? { type, texture } : null;
+}
+
 export function toDomainProfile(data: PrClientProfile): ClientProfile {
   return ClientProfile.reconstitute({
     id: data.id as ClientId,
@@ -59,6 +67,7 @@ export function toDomainProfile(data: PrClientProfile): ClientProfile {
     phone: data.phone,
     birthday: toBirthday(data.birthDay, data.birthMonth),
     usualChair: { locationId: data.usualLocationId ?? null, barberId: data.usualBarberId ?? null },
+    hair: toHairProfile(data.hairType, data.hairTexture),
     inviteCode: data.inviteCode ?? `REF-${data.id.substring(0, 6).toUpperCase()}`,
     referredBy: data.referredBy ?? null,
     preferences: (Array.isArray(data.preferences) ? data.preferences : []).map((p) => {
@@ -95,13 +104,15 @@ export function toPrismaProfile(
     birthMonth: props.birthday?.month ?? null,
     usualLocationId: props.usualChair?.locationId ?? null,
     usualBarberId: props.usualChair?.barberId ?? null,
+    hairType: props.hair?.type ?? null,
+    hairTexture: props.hair?.texture ?? null,
     preferences: props.preferences as unknown as Prisma.InputJsonValue[],
     notes: props.notes as unknown as Prisma.InputJsonValue[],
     vipDiscountPercent: props.vipDiscountPercent,
     loyaltyVisitsCount: props.loyaltyVisitsCount,
     createdAt: props.createdAt,
     updatedAt: props.updatedAt,
-  };
+  } as Prisma.ClientProfileUncheckedCreateInput;
 }
 
 export type { Preference, Note };
