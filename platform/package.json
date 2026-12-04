@@ -57,7 +57,8 @@
     "typecheck": "pnpm --filter \"./packages/**\" build && pnpm -r run typecheck",
     "perf:audit": "node scripts/validate-docs.mjs",
     "backlog:conflicts": "node scripts/check-task-conflicts.mjs",
-    "backlog:conflicts:test": "node --test scripts/check-task-conflicts.test.mjs"
+    "backlog:conflicts:test": "node --test scripts/check-task-conflicts.test.mjs",
+    "tokens:verify": "pnpm --filter @fade/design-tokens verify"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",
