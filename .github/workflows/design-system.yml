@@ -65,3 +65,47 @@ jobs:
           # Required env: DATABASE_URL (set by host), FADE_E2E_DB_NAME (optional)
           # To prepare isolated DB locally:
           #   node scripts/e2e-db.cjs prepare
+
+      - name: Run visual suite
+        if: false  # disabled until services are available
+        run: |
+          FADE_E2E_ISOLATED=1 pnpm --filter web e2e:visual
+        env:
+          WEB_PORT: '3001'
+          # API expected at http://localhost:13000 (docker)
+          # Required env: DATABASE_URL (set by host), FADE_E2E_DB_NAME (optional)
+          # To prepare isolated DB locally:
+          #   node scripts/e2e-db.cjs prepare
+
+      - name: Run responsive audit
+        if: false  # disabled until services are available
+        run: |
+          FADE_E2E_ISOLATED=1 pnpm --filter web e2e:responsive-audit
+        env:
+          WEB_PORT: '3001'
+          # API expected at http://localhost:13000 (docker)
+          # Required env: DATABASE_URL (set by host), FADE_E2E_DB_NAME (optional)
+          # To prepare isolated DB locally:
+          #   node scripts/e2e-db.cjs prepare
+
+      - name: Run viewport test
+        if: false  # disabled until services are available
+        run: |
+          FADE_E2E_ISOLATED=1 pnpm --filter web e2e:t-4820-viewport
+        env:
+          WEB_PORT: '3001'
+          # API expected at http://localhost:13000 (docker)
+          # Required env: DATABASE_URL (set by host), FADE_E2E_DB_NAME (optional)
+          # To prepare isolated DB locally:
+          #   node scripts/e2e-db.cjs prepare
+
+      - name: Run seed integrity test
+        if: false  # disabled until services are available
+        run: |
+          FADE_E2E_ISOLATED=1 pnpm --filter web e2e:seed-integrity
+        env:
+          WEB_PORT: '3001'
+          # API expected at http://localhost:13000 (docker)
+          # Required env: DATABASE_URL (set by host), FADE_E2E_DB_NAME (optional)
+          # To prepare isolated DB locally:
+          #   node scripts/e2e-db.cjs prepare
