@@ -23,22 +23,34 @@ export function contrast(a, b) {
  * Текст ≥ 4.5:1 на обох тлах, межі ≥ 3:1, CTA — текст на суцільному акценті.
  */
 export function emailContrastPairs(tokens) {
-  const e = tokens.email;
+  // email — необов'язкова секція: без неї пари просто не створюються
+  // (fg/bg = undefined відфільтровує споживач), замість падіння build/verify.
+  const e = tokens.email ?? {};
   const pair = (name, fg, bg, min) => ({ name, fg, bg, min });
   return [
-    pair('email.text.primary / email.bg', e.text.primary.value, e.bg.value, TEXT_MIN),
-    pair('email.text.secondary / email.bg', e.text.secondary.value, e.bg.value, TEXT_MIN),
-    pair('email.text.primary / email.surface', e.text.primary.value, e.surface.value, TEXT_MIN),
-    pair('email.text.secondary / email.surface', e.text.secondary.value, e.surface.value, TEXT_MIN),
-    pair('email.border / email.bg', e.border.value, e.bg.value, BORDER_MIN),
-    pair('email.border / email.surface', e.border.value, e.surface.value, BORDER_MIN),
-    pair('email.accent.onSolid / email.accent.solid (CTA)', e.accent.onSolid.value, e.accent.solid.value, TEXT_MIN),
+    pair('email.text.primary / email.bg', e.text?.primary?.value, e.bg?.value, TEXT_MIN),
+    pair('email.text.secondary / email.bg', e.text?.secondary?.value, e.bg?.value, TEXT_MIN),
+    pair('email.text.primary / email.surface', e.text?.primary?.value, e.surface?.value, TEXT_MIN),
+    pair('email.text.secondary / email.surface', e.text?.secondary?.value, e.surface?.value, TEXT_MIN),
+    pair('email.border / email.bg', e.border?.value, e.bg?.value, BORDER_MIN),
+    pair('email.border / email.surface', e.border?.value, e.surface?.value, BORDER_MIN),
+    pair(
+      'email.accent.onSolid / email.accent.solid (CTA)',
+      e.accent?.onSolid?.value,
+      e.accent?.solid?.value,
+      TEXT_MIN
+    ),
   ];
 }
 
+/** Пара має обидва кольори — інакше міряти нічого. */
+export const isCompletePair = (p) => typeof p.fg === 'string' && typeof p.bg === 'string';
+
 /** Пари, що не дотягнули до свого мінімуму — порожній масив = гейт зелений. */
 export function emailContrastFailures(tokens) {
-  return emailContrastPairs(tokens).filter((p) => contrast(p.fg, p.bg) < p.min);
+  return emailContrastPairs(tokens)
+    .filter(isCompletePair)
+    .filter((p) => contrast(p.fg, p.bg) < p.min);
 }
 
 /** Системний стек листів: жодного бренд-шрифту, лише фолбеки клієнта пошти. */

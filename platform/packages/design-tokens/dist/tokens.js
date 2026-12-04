@@ -23,11 +23,28 @@ module.exports.tokens = {
     },
     "border": {
       "default": {
-        "value": "#26282C",
-        "comment": "Глибина через 1px-межі, не тіні"
+        "value": "#63666C",
+        "comment": "1px-межі; 3.35:1 на surface.base і 3.14:1 на surface.raised — WCAG 2.2 1.4.11 для меж полів/контролів"
       },
       "strong": {
-        "value": "#3A3D42"
+        "value": "#7A7E85",
+        "comment": "Акцентна межа (hover/піли); тримає ієрархію сильніша за default"
+      },
+      "input": {
+        "value": "#63666C",
+        "comment": "Поля вводу — border-default (3.35:1)"
+      },
+      "card": {
+        "value": "#63666C",
+        "comment": "Межі карток — border-default (3.35:1)"
+      },
+      "pill": {
+        "value": "#7A7E85",
+        "comment": "Межі бейдж/пілів — border-strong"
+      },
+      "micro": {
+        "value": "#63666C",
+        "comment": "Мікро-межі всередині карток — border-default (3.35:1)"
       }
     },
     "text": {
@@ -112,71 +129,87 @@ module.exports.tokens = {
       },
       "ink": {
         "value": "#111111"
-      }
-    }
-  },
-  "email": {
-    "comment": "Листи (T-4611a): світла тема Paper/Ink (design-system.md §Кольори), похідна від color.lightTheme. Жодного нового бренд-кольору — лише відтінки Ink на Paper. Темна тема сайту в листи не заходить.",
-    "bg": {
-      "value": "#F4F1EA",
-      "comment": "Тло листа = lightTheme.paper"
-    },
-    "surface": {
-      "value": "#FFFFFF",
-      "comment": "Картка листа на тлі — декоративна поверхня, не текст (контраст 1.08:1)"
-    },
-    "text": {
-      "primary": {
-        "value": "#111111",
-        "comment": "Основний текст = lightTheme.ink; 16.7:1 на bg (AAA)"
       },
-      "secondary": {
-        "value": "#555452",
-        "comment": "60/40 суміш ink/paper; 6.7:1 на bg (AA)"
-      }
-    },
-    "border": {
-      "value": "#82817e",
-      "comment": "50/50 суміш ink/paper; 3.45:1 на bg — проходить поріг 3:1 для меж"
-    },
-    "accent": {
-      "solid": {
-        "value": "#111111",
-        "comment": "Заливка CTA = ink"
+      "surface": {
+        "base": {
+          "value": "#f4f1ea",
+          "comment": "Аркуш: тло світлої теми"
+        },
+        "raised": {
+          "value": "#ffffff",
+          "comment": "Картки, шіти, дропдауни"
+        },
+        "sunken": {
+          "value": "#eae6dd",
+          "comment": "Вкладені зони, поля вводу"
+        }
       },
-      "onSolid": {
-        "value": "#FFFFFF",
-        "comment": "Вміст на accent.solid; 18.9:1"
-      }
-    },
-    "radius": {
-      "value": 8,
-      "comment": "= radius.input; у листах лише прямий px"
-    },
-    "spacing": {
-      "value": 16,
-      "comment": "= spacing.scale[3]; базовий внутрішній відступ листа"
-    },
-    "fontStack": {
-      "value": "-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif",
-      "comment": "Системний стек: Fixel у листах НЕ використовується (Gmail вирізає webfont, Outlook не підтримує). Фіксований токеном, не рядком у шаблоні."
-    },
-    "fontSize": {
-      "body": {
-        "value": 14,
-        "comment": "= typography.fontSize.body; мінімум для тексту листа"
+      "border": {
+        "default": {
+          "value": "#d8d3c8"
+        },
+        "strong": {
+          "value": "#b8b2a6"
+        }
       },
-      "caption": {
-        "value": 12,
-        "comment": "= typography.fontSize.caption; мінімум для підписів"
+      "text": {
+        "primary": {
+          "value": "#111111",
+          "comment": "Ink; контраст на base 17.7:1 (AAA)"
+        },
+        "secondary": {
+          "value": "#4a4a4a",
+          "comment": "Контраст 7.9:1 (AA)"
+        },
+        "muted": {
+          "value": "#5f5f5f",
+          "comment": "Контраст 5.5:1 (AA)"
+        },
+        "dangerText": {
+          "value": "#b42318"
+        },
+        "dangerHoverText": {
+          "value": "#912018"
+        }
       },
-      "title": {
-        "value": 20,
-        "comment": "Заголовок листа (h1); єдиний розмір заголовка в email"
+      "accent": {
+        "solid": {
+          "value": "#111111",
+          "comment": "Інверсія: заливка CTA"
+        },
+        "onSolid": {
+          "value": "#f4f1ea",
+          "comment": "Вміст на accent-заливці"
+        },
+        "blue": {
+          "value": "#3b5bdb",
+          "comment": "Лише AI-флоу і focus-visible, малі площі"
+        }
       },
-      "figure": {
-        "value": 28,
-        "comment": "Велика цифра (сума, бонуси) — figure-примітив"
+      "interactive": {
+        "default": {
+          "value": "#e4dfd4"
+        },
+        "hover": {
+          "value": "#d8d3c8"
+        },
+        "active": {
+          "value": "#ccc6b8"
+        }
+      },
+      "semantic": {
+        "success": {
+          "value": "#067647"
+        },
+        "warning": {
+          "value": "#b54708"
+        },
+        "danger": {
+          "value": "#b42318"
+        },
+        "info": {
+          "value": "#175cd3"
+        }
       }
     }
   },
@@ -285,21 +318,74 @@ module.exports.tokens = {
       "comment": "Таблиці, ціни, календар"
     }
   },
-  "spacing": {
-    "comment": "База 4px",
-    "scale": [
-      4,
-      8,
-      12,
-      16,
-      24,
-      32,
-      48,
-      64
-    ]
+  "email": {
+    "comment": "Листи (T-4611a): світла тема Paper/Ink (design-system.md §Кольори), похідна від color.lightTheme. Жодного нового бренд-кольору — лише відтінки Ink на Paper. Темна тема сайту в листі не заходить.",
+    "bg": {
+      "value": "#F4F1EA",
+      "comment": "Тло листа = lightTheme.paper"
+    },
+    "surface": {
+      "value": "#FFFFFF",
+      "comment": "Картка листа на тлі — декоративна поверхня, не текст (контраст 1.08:1)"
+    },
+    "text": {
+      "primary": {
+        "value": "#111111",
+        "comment": "Основний текст = lightTheme.ink; 16.7:1 на bg (AAA)"
+      },
+      "secondary": {
+        "value": "#555452",
+        "comment": "60/40 суміш ink/paper; 6.7:1 на bg (AA)"
+      }
+    },
+    "border": {
+      "value": "#82817e",
+      "comment": "50/50 суміш ink/paper; 3.45:1 на bg — проходить поріг 3:1 для меж"
+    },
+    "accent": {
+      "solid": {
+        "value": "#111111",
+        "comment": "Заливка CTA = ink"
+      },
+      "onSolid": {
+        "value": "#FFFFFF",
+        "comment": "Вміст на accent.solid; 18.9:1"
+      }
+    },
+    "radius": {
+      "value": 8,
+      "comment": "= radius.input; у листах лише прямий px"
+    },
+    "spacing": {
+      "value": 16,
+      "comment": "= spacing.scale[3]; базовий внутрішній відступ листа"
+    },
+    "fontStack": {
+      "value": "-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif",
+      "comment": "Системний стек: Fixel у листах НЕ використовується (Gmail вирізає webfont, Outlook не підтримує). Фіксований токеном, не рядком у шаблоні."
+    },
+    "fontSize": {
+      "body": {
+        "value": 14,
+        "comment": "= typography.fontSize.body; мінімум для тексту листа"
+      },
+      "caption": {
+        "value": 12,
+        "comment": "= typography.fontSize.caption; мінімум для підписів"
+      },
+      "title": {
+        "value": 20,
+        "comment": "Заголовок листа (h1); єдиний розмір заголовка в email"
+      },
+      "figure": {
+        "value": 28,
+        "comment": "Велика цифра (сума, бонуси) — figure-примітив"
+      }
+    }
   },
   "radius": {
-    "comment": "Ревізія 2026-09-21, з прототипу T-053. Дрібні елементи (тайли слотів, чипи) — radiusInput, не своя величина",
+    "value": 8,
+    "comment": "= radius.input; у листах лише прямий px",
     "input": {
       "value": 8,
       "comment": "Поля, тайли часу, чипи, OTP-комірки"
@@ -332,6 +418,19 @@ module.exports.tokens = {
       "value": 0,
       "comment": "0 for rounded-t-lg compound"
     }
+  },
+  "spacing": {
+    "comment": "База 4px",
+    "scale": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48,
+      64
+    ]
   },
   "grid": {
     "web": {
@@ -404,6 +503,20 @@ module.exports.tokens = {
     "easing": {
       "value": "standard",
       "comment": "Жодних анімацій на критичному шляху запису; prefers-reduced-motion поважається"
+    },
+    "elevation": {
+      "subtle": {
+        "value": "0 1px 2px 0 rgba(0, 0, 0, 0.05)",
+        "comment": "Невеликі елементи, ховер на кнопках"
+      },
+      "card": {
+        "value": "0 4px 12px 0 rgba(0, 0, 0, 0.05)",
+        "comment": "Картки, модальні вікна"
+      },
+      "overlay": {
+        "value": "0 0 0 1px rgba(0, 0, 0, 0.1)",
+        "comment": "Під модальними вікнами, overlay-панелями"
+      }
     }
   },
   "icons": {

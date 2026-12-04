@@ -1,6 +1,8 @@
 // Генерація dist/tokens.css: CSS-змінні з tokens.json (кольори, радіуси,
 // spacing, типографіка) + світла тема .theme-paper (друк/email/документи).
 
+import { leaves } from './token-path.mjs';
+
 export const renderTokensCss = (tokens) => {
   let out = `/* === ЗГЕНЕРОВАНО з tokens.json — НЕ РЕДАГУВАТИ ===
    Джерело: packages/design-tokens/tokens.json
@@ -12,46 +14,37 @@ export const renderTokensCss = (tokens) => {
 
   const lines = [];
 
-  // — Кольори: surface/border/text/accent/interactive/semantic/lightTheme
-  for (const [group, entries] of Object.entries(tokens.color)) {
-    for (const [key, tok] of Object.entries(entries)) {
-      lines.push([`color-${group}-${key}`, tok.value, tok.comment]);
-    }
+  // — Кольори: lightTheme має вкладені групи
+  //   (lightTheme.surface.base → --color-lightTheme-surface-base).
+  for (const [group, entries] of Object.entries(tokens.color ?? {})) {
+    for (const [name, value, c] of leaves(entries, group)) lines.push([`color-${name}`, value, c]);
   }
 
-  // — Радіуси
-  for (const [key, tok] of Object.entries(tokens.radius)) {
+  // — Радіуси (секція необов'язкова)
+  for (const [key, tok] of Object.entries(tokens.radius ?? {})) {
     if (key === 'comment') continue;
     lines.push([`radius-${key}`, `${tok.value}px`, tok.comment]);
   }
 
-  // — Spacing
-  tokens.spacing.scale.forEach((px, i) => lines.push([`space-${i + 1}`, `${px}px`, null]));
-  lines.push(['space-base', `${tokens.spacing.scale[0]}px`, 'база 4px']);
+  // — Spacing (секція необов'язкова)
+  const spacingScale = tokens.spacing?.scale ?? [];
+  spacingScale.forEach((px, i) => lines.push([`space-${i + 1}`, `${px}px`, null]));
+  if (spacingScale[0] != null) lines.push(['space-base', `${spacingScale[0]}px`, 'база 4px']);
 
-  // — Типографіка: сімейства і шкала
-  for (const [key, tok] of Object.entries(tokens.typography.fontFamily)) {
+  // — Типографіка: сімейства і шкала. Секція необов'язкова: частковий
+  //   tokens.json без typography не має валити build (--check і далі працюють).
+  const typography = tokens.typography ?? {};
+  for (const [key, tok] of Object.entries(typography.fontFamily ?? {})) {
     lines.push([`font-${key}`, `'${tok.value}', system-ui, sans-serif`, tok.comment]);
   }
-  for (const [key, tok] of Object.entries(tokens.typography.fontSize)) {
+  for (const [key, tok] of Object.entries(typography.fontSize ?? {})) {
     lines.push([`font-size-${key}`, `${tok.value}px`, tok.comment]);
   }
 
   // — Email-шар (T-4611a): світла тема Paper/Ink для листів. Кольори/шрифт/
   //   розміри фіксуються токеном, щоб шаблони не мали власних hex. Вкладені
   //   ключі (text.primary, accent.solid, fontSize.body) → `--email-text-primary`.
-  const flattenEmail = (obj, prefix) => {
-    const out = [];
-    for (const [key, tok] of Object.entries(obj)) {
-      if (key === 'comment') continue;
-      const name = prefix ? `${prefix}-${key}` : key;
-      if (tok && typeof tok === 'object' && 'value' in tok)
-        out.push([name, tok.value, tok.comment]);
-      else if (tok && typeof tok === 'object') out.push(...flattenEmail(tok, name));
-    }
-    return out;
-  };
-  for (const [name, value, c] of flattenEmail(tokens.email, '')) {
+  for (const [name, value, c] of leaves(tokens.email)) {
     const isPx = name === 'radius' || name === 'spacing' || name.startsWith('fontSize');
     lines.push([`email-${name}`, isPx ? `${value}px` : value, c]);
   }
@@ -65,14 +58,35 @@ export const renderTokensCss = (tokens) => {
   //    мапа споживається JS-компонентом; тут лише документація конвенції)
   out += `}\n`;
 
-  // Додатковий експорт: світла тема як окремий scope (друк/email/документи)
-  out += `
-/* Світла тема: роздруківки, email, документи — не основні поверхні */
-.theme-paper {
-  --color-surface-base: ${tokens.color.lightTheme.paper.value};
-  --color-text-primary: ${tokens.color.lightTheme.ink.value};
+  // — Світла тема (data-theme="light"): усі групи lightTheme, крім paper/ink
+  //   (вони — лише алиаси базової поверхні й тексту для друку/email).
+  //   Джерело правди — tokens.json; globals.css жодних hex не тримає.
+  const light = tokens.color?.lightTheme ?? {};
+  // paper/ink — не окремі змінні світлої теми: вони лише джерело .theme-paper.
+  const { paper, ink, ...lightGroups } = light;
+  const lightVars = leaves(lightGroups).map(([name, value, c]) => [`color-${name}`, value, c]);
+  if (lightVars.length > 0) {
+    out += `
+/* Світла тема (data-theme="light") — ЗГЕНЕРОВАНО з tokens.color.lightTheme */
+html[data-theme='light'] {
+  color-scheme: light;
+${lightVars.map(([name, value, c]) => `  --${name}: ${value};${comment(c)}`).join('\n')}
 }
 `;
+  }
 
-  return { css: out, varCount: lines.length };
+  // Додатковий експорт: світла тема як окремий scope (друк/email/документи).
+  // Емітимо лише коли обидва кольори є — частковий tokens.json без lightTheme
+  // не має валити build.
+  if (paper?.value && ink?.value) {
+    out += `
+/* Світла тема: роздруківки, email, документи — не основні поверхні */
+.theme-paper {
+  --color-surface-base: ${paper.value};
+  --color-text-primary: ${ink.value};
+}
+`;
+  }
+
+  return { css: out, varCount: lines.length + lightVars.length };
 };

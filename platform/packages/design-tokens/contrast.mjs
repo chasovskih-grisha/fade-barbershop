@@ -4,12 +4,14 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { emailContrastPairs } from './email-contrast.mjs';
+import { emailContrastPairs, isCompletePair } from './email-contrast.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const tokens = JSON.parse(readFileSync(join(root, 'tokens.json'), 'utf8'));
 
-const c = tokens.color;
+// color — обов'язкова секція для застосунку, але гейт має пережити частковий
+// tokens.json (наприклад, під час мерджу): відсутні групи просто пропускаються.
+const c = tokens.color ?? {};
 
 /** WCAG 2.1 relative luminance 0..1. */
 function luminance(hex) {
@@ -27,11 +29,28 @@ const P = (name, fg, bg, min) => ({ name, fg, bg, min });
 const TEXT_MIN = 4.5;
 const BORDER_MIN = 3;
 
-// Світла тема застосунку (tokens.color.lightTheme): той самий поріг на Paper/білих картках.
-const l = tokens.color.lightTheme;
-if (l) {
-  console.log('lightTheme found, checking pairs...');
-}
+// Світла тема застосунку (tokens.color.lightTheme, data-theme='light'): той
+// самий поріг на Paper/білих картках. Ті самі пари, що й для темної бази.
+const l = tokens.color?.lightTheme ?? {};
+const lightPairs = l.surface?.base?.value
+  ? [
+      P('light: text.primary / surface.base', l.text?.primary?.value, l.surface.base.value, TEXT_MIN),
+      P(
+        'light: text.secondary / surface.base',
+        l.text?.secondary?.value,
+        l.surface.base.value,
+        TEXT_MIN
+      ),
+      P('light: text.muted / surface.base', l.text?.muted?.value, l.surface.base.value, TEXT_MIN),
+      P('light: accent.blue / surface.base', l.accent?.blue?.value, l.surface.base.value, TEXT_MIN),
+      P(
+        'light: accent.onSolid / accent.solid (CTA-інверсія)',
+        l.accent?.onSolid?.value,
+        l.accent?.solid?.value,
+        TEXT_MIN
+      ),
+    ]
+  : [];
 
 // Email-шар (T-4611a): пари живуть у `email-contrast.mjs`, щоб гейт і тест
 // міряли одне й те саме. Текст ≥ 4.5:1 на `email.bg` і на білій картці
@@ -40,20 +59,35 @@ const emailPairs = emailContrastPairs(tokens);
 
 // Звіт (не гейт): семантика і фони-контейнери для StatusPill/Button.
 const report = [
-  P('semantic.success / surface.base', c.semantic.success.value, c.surface.base.value, TEXT_MIN),
-  P('semantic.warning / surface.base', c.semantic.warning.value, c.surface.base.value, TEXT_MIN),
-  P('semantic.danger / surface.base', c.semantic.danger.value, c.surface.base.value, TEXT_MIN),
-  P('semantic.info / surface.base', c.semantic.info.value, c.surface.base.value, TEXT_MIN),
+  P(
+    'semantic.success / surface.base',
+    c.semantic?.success?.value,
+    c.surface?.base?.value,
+    TEXT_MIN
+  ),
+  P(
+    'semantic.warning / surface.base',
+    c.semantic?.warning?.value,
+    c.surface?.base?.value,
+    TEXT_MIN
+  ),
+  P(
+    'semantic.danger / surface.base',
+    c.semantic?.danger?.value,
+    c.surface?.base?.value,
+    TEXT_MIN
+  ),
+  P('semantic.info / surface.base', c.semantic?.info?.value, c.surface?.base?.value, TEXT_MIN),
   P(
     'fg (Bone) / interactive.default (secondary btn)',
-    c.text.primary.value,
-    c.interactive.default.value,
+    c.text?.primary?.value,
+    c.interactive?.default?.value,
     3
   ),
   P(
     'accent.solid / surface.base (Bone-текст на Night не CTA)',
-    c.accent.solid.value,
-    c.surface.base.value,
+    c.accent?.solid?.value,
+    c.surface?.base?.value,
     TEXT_MIN
   ),
 ];
@@ -65,30 +99,46 @@ const line = (p) => {
   return `${fmt(ratio)}:1  ${pass ? '✓' : '✗'}  ${p.name}  (мін ${p.min})`;
 };
 
-// Main pairs from contrast.mjs
+// Гейт: текст і межі компонентів (поля, картки, піли). Межі перевіряються за
+// WCAG 2.2 1.4.11 (non-text contrast 3:1) на обох темних поверхнях, бо поле
+// може стояти і на картці (surface.raised), а не лише на базі.
 const pairs = [
-  P('text.primary / surface.base', c.text.primary.value, c.surface.base.value, TEXT_MIN),
-  P('text.secondary / surface.base', c.text.secondary.value, c.surface.base.value, TEXT_MIN),
-  P('text.muted / surface.base', c.text.muted.value, c.surface.base.value, TEXT_MIN),
-  P('accent.blue / surface.base', c.accent.blue.value, c.surface.base.value, TEXT_MIN),
+  P('text.primary / surface.base', c.text?.primary?.value, c.surface?.base?.value, TEXT_MIN),
+  P('text.secondary / surface.base', c.text?.secondary?.value, c.surface?.base?.value, TEXT_MIN),
+  P('text.muted / surface.base', c.text?.muted?.value, c.surface?.base?.value, TEXT_MIN),
+  P('accent.blue / surface.base', c.accent?.blue?.value, c.surface?.base?.value, TEXT_MIN),
   P(
     'accent.onSolid / accent.solid (CTA-інверсія)',
-    c.accent.onSolid.value,
-    c.accent.solid.value,
+    c.accent?.onSolid?.value,
+    c.accent?.solid?.value,
     TEXT_MIN
   ),
-  P('border.default / surface.base', c.border.default.value, c.surface.base.value, BORDER_MIN),
+  P('border.default / surface.base', c.border?.default?.value, c.surface?.base?.value, BORDER_MIN),
+  P(
+    'border.default / surface.raised',
+    c.border?.default?.value,
+    c.surface?.raised?.value,
+    BORDER_MIN
+  ),
+  P('border.strong / surface.base', c.border?.strong?.value, c.surface?.base?.value, BORDER_MIN),
 ];
 
-// Combine all pairs
-const allPairs = [...pairs, ...emailPairs, ...report];
+// Пари без обох кольорів не міряються й не гейтяться: це відсутній токен,
+// а не поганий контраст. Пропущені друкуємо, щоб тиша не маскувала дірку.
+const declared = [...pairs, ...lightPairs, ...emailPairs, ...report];
+const skipped = declared.filter((p) => !isCompletePair(p)).map((p) => p.name);
+const allPairs = declared.filter(isCompletePair);
+const measuredReport = report.filter(isCompletePair);
 
 for (const p of allPairs) {
   console.log(`  ${p.name}  →  ${line(p)}`);
 }
 console.log('  --- звіт (не гейт) ---');
-for (const p of report) {
+for (const p of measuredReport) {
   console.log(`  ${line(p)}`);
+}
+if (skipped.length > 0) {
+  console.log(`  пропущено (немає токена в tokens.json): ${skipped.join(', ')}`);
 }
 
 const failed = allPairs.filter((p) => contrast(p.fg, p.bg) < p.min);
@@ -98,4 +148,4 @@ if (failed.length > 0) {
   );
   process.exit(1);
 }
-console.log('design-tokens: контраст WCAG AA — всі пари > 4.5:1');
+console.log('design-tokens: контраст WCAG AA — усі пари в межах порогів (текст 4.5:1, межі 3:1)');

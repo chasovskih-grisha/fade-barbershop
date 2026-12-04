@@ -3,11 +3,28 @@
 // і NativeWind (mobile). Імена утиліт навмисно прагматичні (surface/line/fg/accent),
 // щоб уникнути `text-text-primary`; мапу задокументовано в README пакета.
 
+import { tokenValue } from './token-path.mjs';
+
+// Друге ім'я класу для токена розміру шрифту: перехідний період екранів
+// (display → text-display, h3 → text-h3), щоб не ламати наявний код.
+const FONT_SIZE_ALIASES = {
+  textBodyS: ['text-body-s'],
+  textBodyXs: ['text-body-xs'],
+  display: ['text-display'],
+  h1: ['text-h1'],
+  h2: ['text-h2'],
+  h3: ['text-h3'],
+  h4: ['text-h4'],
+  body: ['text-body'],
+  caption: ['text-caption'],
+  textCaption: ['text-caption'],
+};
+
 export const buildThemeJson = (tokens) => {
-  const color = (group, key) => {
-    const entry = tokens.color[group][key];
-    return entry && typeof entry === 'object' ? entry.value : entry;
-  };
+  // Відсутня секція/ключ = undefined у theme.extend (Tailwind просто не матиме
+  // цієї утиліти), а не TypeError під час build.
+  const color = (group, key) => tokenValue(tokens, `color.${group}.${key}`);
+  const typography = tokens.typography ?? {};
 
   const themeExtend = {
     text: {
@@ -31,40 +48,6 @@ export const buildThemeJson = (tokens) => {
       textFg: color('text', 'textFg'),
       textFgSecondary: color('text', 'textFgSecondary'),
       textFgMuted: color('text', 'textFgMuted'),
-    },
-    colors: {
-      surface: {
-        base: color('surface', 'base'),
-        raised: color('surface', 'raised'),
-        sunken: color('surface', 'sunken'),
-      },
-      line: {
-        DEFAULT: color('border', 'default'),
-        strong: color('border', 'strong'),
-      },
-      fg: {
-        DEFAULT: color('text', 'primary'),
-        secondary: color('text', 'secondary'),
-        muted: color('text', 'muted'),
-      },
-      accent: {
-        DEFAULT: color('accent', 'solid'),
-        fg: color('accent', 'onSolid'),
-        blue: color('accent', 'blue'),
-      },
-      interactive: {
-        DEFAULT: color('interactive', 'default'),
-        hover: color('interactive', 'hover'),
-        active: color('interactive', 'active'),
-      },
-      semantic: {
-        success: color('semantic', 'success'),
-        warning: color('semantic', 'warning'),
-        danger: color('semantic', 'danger'),
-        info: color('semantic', 'info'),
-      },
-      paper: color('lightTheme', 'paper'),
-      ink: color('lightTheme', 'ink'),
     },
     colors: {
       surface: {
@@ -134,71 +117,21 @@ export const buildThemeJson = (tokens) => {
       text: ['Fixel Text', 'system-ui', 'sans-serif'],
     },
     fontSize: Object.fromEntries(
-      Object.entries(tokens.typography.fontSize).flatMap(([key, tok]) => {
-        if (typeof tok === 'object' && tok.value != null) {
-          const entry = { value: `${tok.value}px`, lineHeight: 1.2 };
-          if (key === 'textBodyS' || key === 'textBodyXs') {
-            return [
-              [key, entry],
-              [key.replace(/([A-Z])/g, '-$1').toLowerCase(), entry],
-            ];
-          }
-          // Прив'язка токена до кількох форм класу, що є у коді: display → text-display,
-          // h3 → text-h3, h4 → text-h4 — щоб не ламати існуючий код екранів під час переходу на систему.
-          if (key === 'display')
-            return [
-              ['display', entry],
-              ['text-display', entry],
-            ];
-          if (key === 'h3')
-            return [
-              ['h3', entry],
-              ['text-h3', entry],
-            ];
-          if (key === 'h4')
-            return [
-              ['h4', entry],
-              ['text-h4', entry],
-            ];
-          if (key === 'h2')
-            return [
-              ['h2', entry],
-              ['text-h2', entry],
-            ];
-          if (key === 'h1')
-            return [
-              ['h1', entry],
-              ['text-h1', entry],
-            ];
-          if (key === 'body')
-            return [
-              ['body', entry],
-              ['text-body', entry],
-            ];
-          if (key === 'caption')
-            return [
-              ['caption', entry],
-              ['text-caption', entry],
-            ];
-          if (key === 'textCaption')
-            return [
-              ['textCaption', entry],
-              ['text-caption', entry],
-            ];
-          return [[key, entry]];
-        }
-        // compat: numeric token (back-compat screens) -> flat px value required by Tailwind fontSize scale
-        const n = Number(tok);
-        if (!Number.isNaN(n)) {
-          return [[key, { value: `${n}px`, lineHeight: 1.2 }]];
-        }
-        return [[key, tok]];
+      Object.entries(typography.fontSize ?? {}).flatMap(([key, tok]) => {
+        // Об'єктний токен { value } і legacy-число дають однакову px-шкалу.
+        const px = typeof tok === 'object' ? tok?.value : Number(tok);
+        if (px == null || Number.isNaN(Number(px))) return [[key, tok]];
+
+        const entry = { value: `${px}px`, lineHeight: 1.2 };
+        return [[key, entry], ...(FONT_SIZE_ALIASES[key] ?? []).map((alias) => [alias, entry])];
       })
     ),
     lineHeight: {
-      snug: `${tokens.typography.lineHeight.min}`,
-      normal: `${tokens.typography.lineHeight.max}`,
-      tight: `${tokens.typography.lineHeight.tight.value}`,
+      ...(typography.lineHeight?.min != null ? { snug: `${typography.lineHeight.min}` } : {}),
+      ...(typography.lineHeight?.max != null ? { normal: `${typography.lineHeight.max}` } : {}),
+      ...(typography.lineHeight?.tight?.value != null
+        ? { tight: `${typography.lineHeight.tight.value}` }
+        : {}),
     },
     letterSpacing: {
       tight: 0,

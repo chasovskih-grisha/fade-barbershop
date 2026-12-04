@@ -10,23 +10,39 @@ import { renderTokensCss } from './build/tokens-css.mjs';
 import { renderJsExports } from './build/machine-exports.mjs';
 import { renderTailwindArtifacts } from './build/tailwind-artifacts.mjs';
 import { renderFonts } from './build/fonts.mjs';
+import { renderAliasMap } from './build/alias-map.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const distDir = join(root, 'dist');
 const distFontsDir = join(distDir, 'fonts');
 const fontsDir = join(root, 'fonts');
+const tokensDir = join(root, 'tokens');
 
 const tokens = JSON.parse(readFileSync(join(root, 'tokens.json'), 'utf8'));
 const { css, varCount } = renderTokensCss(tokens);
 const { js, dts } = renderJsExports(tokens);
 const { twPreset, twNativeWind } = renderTailwindArtifacts(tokens);
 const { fontFiles, fontsCss } = renderFonts(tokens);
+const { json: aliasJson, dts: aliasDts } = renderAliasMap(tokens);
+
+// Той самий CSS як рядок: web інлайнить його в <head>, бо динамічний hero не
+// проходить через critters (той інлайнить лише prerender-сторінки).
+const cssTextJs = `// ЗГЕНЕРОВАНО з tokens.json (build.mjs) — НЕ РЕДАГУВАТИ.
+export const tokensCss = ${JSON.stringify(css)};
+`;
+const cssTextDts = `// ЗГЕНЕРОВАНО з tokens.json (build.mjs) — НЕ РЕДАГУВАТИ.
+export declare const tokensCss: string;
+`;
 
 const cssPath = join(distDir, 'tokens.css');
 const jsPath = join(distDir, 'tokens.js');
 const twPresetPath = join(distDir, 'tailwind-preset.cjs');
 const twNativeWindPath = join(distDir, 'nativewind-theme.js');
 const fontsCssPath = join(distDir, 'fonts.css');
+const aliasJsonPath = join(tokensDir, 'alias-map.json');
+const aliasDtsPath = join(tokensDir, 'alias-map.d.ts');
+const cssTextPath = join(distDir, 'tokens-css.js');
+const cssTextDtsPath = join(distDir, 'tokens-css.d.ts');
 
 const exists = (path) => {
   try {
@@ -54,6 +70,10 @@ if (process.argv.includes('--check')) {
     [twPresetPath, twPreset],
     [twNativeWindPath, twNativeWind],
     [fontsCssPath, fontsCss],
+    [aliasJsonPath, aliasJson],
+    [aliasDtsPath, aliasDts],
+    [cssTextPath, cssTextJs],
+    [cssTextDtsPath, cssTextDts],
   ].filter(([path, expected]) => read(path) !== expected);
 
   const missingFonts = fontFiles.filter((f) => !exists(join(distFontsDir, f)));
@@ -72,17 +92,22 @@ if (process.argv.includes('--check')) {
 
 mkdirSync(distDir, { recursive: true });
 mkdirSync(distFontsDir, { recursive: true });
+mkdirSync(tokensDir, { recursive: true });
 writeFileSync(cssPath, css);
 writeFileSync(jsPath, js);
 writeFileSync(join(distDir, 'tokens.d.ts'), dts);
 writeFileSync(twPresetPath, twPreset);
 writeFileSync(twNativeWindPath, twNativeWind);
 writeFileSync(fontsCssPath, fontsCss);
+writeFileSync(aliasJsonPath, aliasJson);
+writeFileSync(aliasDtsPath, aliasDts);
+writeFileSync(cssTextPath, cssTextJs);
+writeFileSync(cssTextDtsPath, cssTextDts);
 copyFileSync(join(fontsDir, 'README.md'), join(distFontsDir, 'README.md'));
 for (const file of fontFiles) {
   copyFileSync(join(fontsDir, file), join(distFontsDir, file));
 }
 
 console.log(
-  `design-tokens: ${varCount} змінних → dist/tokens.css, dist/tokens.js, dist/tailwind-preset.cjs, dist/nativewind-theme.js; ${fontFiles.length} шрифтів → dist/fonts.css + dist/fonts/`
+  `design-tokens: ${varCount} змінних → dist/tokens.css, dist/tokens.js, dist/tailwind-preset.cjs, dist/nativewind-theme.js; ${fontFiles.length} шрифтів → dist/fonts.css + dist/fonts/; ${Object.keys(JSON.parse(aliasJson).aliases).length} аліасів → tokens/alias-map.json`
 );

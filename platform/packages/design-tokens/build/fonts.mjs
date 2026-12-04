@@ -1,6 +1,8 @@
 // Шрифти: мінімальний робочий набір Fixel для web/admin (brand/fade_01_kit/fonts).
 // @font-face генерується з токенів сімейств; файли копіюються в dist/fonts.
 
+import { tokenValue } from './token-path.mjs';
+
 const WEIGHT_NAMES = {
   400: 'Regular',
   500: 'Medium',
@@ -10,18 +12,14 @@ const WEIGHT_NAMES = {
 };
 
 export const renderFonts = (tokens) => {
+  // Без typography (старіші копії/часткові мерджі) fonts.css лишається без
+  // @font-face, а не валить весь build.
   const webFonts = [
-    {
-      family: tokens.typography.fontFamily.display.value,
-      file: 'FixelDisplay',
-      weights: [600, 700, 800],
-    },
-    {
-      family: tokens.typography.fontFamily.text.value,
-      file: 'FixelText',
-      weights: [400, 500, 600],
-    },
-  ];
+    { key: 'display', file: 'FixelDisplay', weights: [600, 700, 800] },
+    { key: 'text', file: 'FixelText', weights: [400, 500, 600] },
+  ]
+    .map((font) => ({ ...font, family: tokenValue(tokens, `typography.fontFamily.${font.key}`) }))
+    .filter((font) => typeof font.family === 'string');
 
   const fontFiles = [];
   const fontFaces = [];
@@ -34,8 +32,13 @@ export const renderFonts = (tokens) => {
     }
   }
 
+  const familyList = webFonts.map((f) => `${f.family} ${f.weights.join('/')}`).join(' + ');
+  const familiesNote = familyList
+    ? `Мінімальний робочий набір T-004: ${familyList}.`
+    : 'Секція typography.fontFamily відсутня в tokens.json — @font-face не згенеровано.';
+
   const fontsCss = `/* === ЗГЕНЕРОВАНО build.mjs — шрифти Fixel (див. packages/design-tokens/fonts) ===
-   Мінімальний робочий набір T-004: ${tokens.typography.fontFamily.display.value} 600/700/800 + ${tokens.typography.fontFamily.text.value} 400/500/600.
+   ${familiesNote}
    Повний набір і ліцензія: brand/fade_01_kit/fonts (free for commercial use, MacPaw/AlfaBravo).
    Підключення: import '@fade/design-tokens/fonts' у кореневому layout.
 */\n${fontFaces.join('\n\n')}\n`;

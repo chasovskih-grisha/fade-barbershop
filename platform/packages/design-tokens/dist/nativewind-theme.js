@@ -15,8 +15,8 @@ const theme = { extend: {
       "sunken": "#0A0A0C"
     },
     "line": {
-      "DEFAULT": "#26282C",
-      "strong": "#3A3D42"
+      "DEFAULT": "#63666C",
+      "strong": "#7A7E85"
     },
     "fg": {
       "DEFAULT": "#F4F4F6",
@@ -41,8 +41,8 @@ const theme = { extend: {
     },
     "paper": "#F4F1EA",
     "ink": "#111111",
-    "border": "#26282C",
-    "border-strong": "#3A3D42"
+    "border": "#63666C",
+    "border-strong": "#7A7E85"
   },
   "borderRadius": {
     "input": "8px",

@@ -1,0 +1,41 @@
+{
+  "$comment": "ЗГЕНЕРОВАНО з tokens.json (build.mjs) — НЕ РЕДАГУВАТИ. Застаріле ім'я токена → канонічний шлях.",
+  "aliases": {
+    "color.text.textFg": {
+      "canonical": "color.text.primary",
+      "value": "#F4F4F6"
+    },
+    "color.text.textFgSecondary": {
+      "canonical": "color.text.secondary",
+      "value": "#9CA0A8"
+    },
+    "color.text.textFgMuted": {
+      "canonical": "color.text.muted",
+      "value": "#898D94"
+    },
+    "color.border.input": {
+      "canonical": "color.border.default",
+      "value": "#63666C"
+    },
+    "color.border.card": {
+      "canonical": "color.border.default",
+      "value": "#63666C"
+    },
+    "color.border.micro": {
+      "canonical": "color.border.default",
+      "value": "#63666C"
+    },
+    "color.border.pill": {
+      "canonical": "color.border.strong",
+      "value": "#7A7E85"
+    },
+    "email.bg": {
+      "canonical": "color.lightTheme.paper",
+      "value": "#F4F1EA"
+    },
+    "email.text.primary": {
+      "canonical": "color.lightTheme.ink",
+      "value": "#111111"
+    }
+  }
+}
