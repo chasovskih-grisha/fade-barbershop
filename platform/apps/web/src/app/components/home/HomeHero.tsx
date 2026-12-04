@@ -1,7 +1,7 @@
-import { Link } from '@/routing';
-import { HeroAtmosphere } from './HeroAtmosphere';
-import { HeroBadges } from './HeroBadges';
-import { HeroMetrics } from './HeroMetrics';
+import { Link } from '@/routing'
+import { HeroAtmosphere } from './HeroAtmosphere'
+import { HeroBadges } from './HeroBadges'
+import { HeroMetrics } from './HeroMetrics'
 
 export function HomeHero() {
   return (
@@ -16,11 +16,11 @@ export function HomeHero() {
             <p className="text-caption font-semibold uppercase tracking-[0.24em] text-fg-muted">
               Fade / Kyiv
             </p>
-            <h1 className="max-w-4xl font-display text-[2.4rem] font-bold leading-[0.95] tracking-[-0.03em] text-fg sm:text-[3.4rem] md:text-[4.6rem]">
+            <h1 className="max-w-4xl font-display text-h1 font-bold leading-[0.95] tracking-[-0.03em] text-fg">
               Чоловіча стрижка
               <span className="mt-2 block text-fg-secondary">без шуму, черг і конвеєра.</span>
             </h1>
-            <p className="max-w-2xl text-bodyLg leading-8 text-fg-secondary md:text-[1.15rem]">
+            <p className="max-w-2xl text-bodyLg leading-8 text-fg-secondary">
               Приватна студія на два крісла. Точна геометрія, спокійний ритм і сервіс, який
               запамʼятовує ваш стиль — за кілька хвилин від дому.
             </p>
@@ -62,5 +62,5 @@ export function HomeHero() {
         </div>
       </div>
     </section>
-  );
+  )
 }

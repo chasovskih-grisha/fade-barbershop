@@ -18,9 +18,9 @@ export function HomeExclusiveGroomingMasteryVaultPromo() {
           </div>
           <h2
             id="exclusive-grooming-vault-title"
-            className="font-display text-[2.25rem] md:text-[3rem] font-bold text-fg leading-tight"
+            className="font-display text-h2 font-bold text-fg leading-tight"
           >
-            Vault of Grooming Mastery &amp; Bespoke Care
+            Vault of Grooming Mastery & Bespoke Care
           </h2>
           <p className="max-w-2xl text-bodyLg text-fg-secondary">
             Отримайте персональний доступ до закритої колекції професійного догляду та преміальних
@@ -33,15 +33,14 @@ export function HomeExclusiveGroomingMasteryVaultPromo() {
             <span className="text-caption font-bold text-accent-blue uppercase tracking-wider">
               01 / Екстракт Бороди
             </span>
-            <h3 className="text-h5 font-display font-semibold text-fg">Argan &amp; Cedar Elixir</h3>
+            <h3 className="text-h5 font-display font-semibold text-fg">Argan & Cedar Elixir</h3>
             <p className="text-body text-fg-secondary">
-              Живлення шкіри обличчя та пом&rsquo;якшення жорсткого волосся з перших секунд
-              нанесення.
+              Живлення шкіри обличчя та помашнення жорсткого волосся з перших секунд нанесення.
             </p>
           </Card>
           <Card className="p-6 bg-surface-sunken/80 border-line-strong/60 backdrop-blur-md flex flex-col gap-3 shadow-md">
             <span className="text-caption font-bold text-accent-blue uppercase tracking-wider">
-              02 / Геометрія &amp; Фіксація
+              02 / Геометрія & Фіксація
             </span>
             <h3 className="text-h5 font-display font-semibold text-fg">Matte Clay Sculptor</h3>
             <p className="text-body text-fg-secondary">
@@ -77,5 +76,5 @@ export function HomeExclusiveGroomingMasteryVaultPromo() {
         </div>
       </div>
     </section>
-  );
+  )
 }

@@ -1,9 +1,9 @@
-import Image from 'next/image';
+import Image from 'next/image'
 
 interface ServiceCoverProps {
-  name: string;
-  price: number;
-  coverImage: string;
+  name: string
+  price: number
+  coverImage: string
 }
 
 export function ServiceCover({ name, price, coverImage }: ServiceCoverProps) {
@@ -30,11 +30,11 @@ export function ServiceCover({ name, price, coverImage }: ServiceCoverProps) {
         </div>
         <div className="text-right">
           <span className="text-xs text-fg-muted block">Вартість</span>
-          <span className="font-display text-3xl md:text-4xl font-bold text-accent">
+          <span className="font-display text-3xl md:text-h3 font-bold text-accent">
             {price} грн
           </span>
         </div>
       </div>
     </div>
-  );
+  )
 }

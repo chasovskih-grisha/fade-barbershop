@@ -1,7 +1,7 @@
-'use client';
+'use client'
 
-import React from 'react';
-import { Link } from '@/routing';
+import React from 'react'
+import { Link } from '@/routing'
 
 export function HomePrestigeConciergeClubPromo() {
   return (
@@ -14,7 +14,7 @@ export function HomePrestigeConciergeClubPromo() {
           <div className="inline-flex items-center gap-2 rounded-pill bg-semantic-warning/15 border border-semantic-warning/30 px-4 py-1.5 text-caption font-semibold uppercase text-semantic-warning tracking-wider w-fit shadow-sm">
             ✦ Fade Prestige Club
           </div>
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-fg leading-tight">
+          <h2 className="font-display text-h2 font-bold text-fg leading-tight">
             The Executive Prestige Concierge & Priority Access
           </h2>
           <p className="text-bodyLg text-fg-secondary leading-relaxed">
@@ -59,5 +59,5 @@ export function HomePrestigeConciergeClubPromo() {
         </div>
       </div>
     </section>
-  );
+  )
 }
