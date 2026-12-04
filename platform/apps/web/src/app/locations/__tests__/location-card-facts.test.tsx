@@ -7,9 +7,9 @@ import type { Location } from '@/lib/api/locations';
 // `hours` у доменному індексі LocationHours (0 = понеділок … 6 = неділя);
 // 18 листопада 2026 — середа, тобто індекс 2.
 
-jest.mock('next/link', () => ({
+jest.mock('@/routing', () => ({
   __esModule: true,
-  default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
+  Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
     <a href={href} {...rest}>
       {children}
     </a>

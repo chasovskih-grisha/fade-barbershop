@@ -6,7 +6,7 @@ import { location } from '../__fixtures__/location-fixture';
 // T-4826: якщо Leaflet не завантажився, людина бачить те саме речення й повний
 // список студій — карта не забирає з екрана жодної картки.
 
-jest.mock('next/link', () => ({
+jest.mock('@/routing', () => ({
   __esModule: true,
   default: (props: Record<string, unknown>) =>
     mockCreateElement('a', { href: props.href }, props.children as React.ReactNode),

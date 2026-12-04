@@ -1,18 +1,20 @@
-import Link from 'next/link';
+import { Link } from '@/routing';
 import { HeroAtmosphere } from './HeroAtmosphere';
 import { HeroBadges } from './HeroBadges';
 import { HeroMetrics } from './HeroMetrics';
 
 export function HomeHero() {
   return (
-    <section className="relative overflow-hidden rounded-[var(--radius-card)] fade-card-gradient px-6 py-20 md:px-20 md:py-40 shadow-2xl border border-line-strong/85 backdrop-blur-2xl group hover:border-accent-blue/60 transition-all duration-700">
+    <section
+      className="relative overflow-hidden rounded-[var(--radius-card)] bg-surface-raised px-6 py-20 md:px-20 md:py-40 shadow-sm"
+    >
       <HeroAtmosphere />
 
       <div className="relative z-10 flex flex-col items-start gap-10 max-w-4xl">
         <HeroBadges />
 
         <div className="space-y-6">
-          <h1 className="font-display text-[3.25rem] sm:text-[5.25rem] font-extrabold text-fg leading-[0.94] tracking-wider">
+          <h1 className="font-display text-h2 font-extrabold text-fg leading-[0.94]">
             Точність форми. <br />
             <span className="fade-gradient-text drop-shadow-xl inline-block mt-1">
               Мистецтво бритви та преміум стилю.
@@ -20,7 +22,7 @@ export function HomeHero() {
           </h1>
           <p className="text-bodyLg sm:text-[1.3rem] text-fg-secondary max-w-2xl font-normal leading-relaxed">
             Преміальний сусідський барбершоп без конвеєра та метушні. Особистий час, бездоганна
-            геометрія стрижки, авторські ритуали, гарячі рушники та спокійна атмосфера за дві
+            геометрія стрички, авторські ритуали, гарячі рушники та спокійна атмосфера за дві
             хвилини від дому.
           </p>
         </div>
@@ -28,7 +30,7 @@ export function HomeHero() {
         <div className="flex flex-wrap items-center gap-4 pt-4">
           <Link
             href="/booking"
-            className="inline-flex h-14 items-center justify-center rounded-input bg-accent px-10 text-body font-semibold text-accent-fg hover:opacity-95 transition-all duration-300 shadow-2xl hover:scale-[1.02] active:scale-[0.98] ring-offset-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 group/btn"
+            className="inline-flex h-14 items-center justify-center rounded-input bg-accent px-10 text-body font-semibold text-onSolid hover:opacity-95 transition-all duration-300 shadow-2xl hover:scale-[1.02] active:scale-[0.98] ring-offset-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 group/btn"
             aria-label="Записатися онлайн до барбершопу"
           >
             <span>Записатися онлайн</span>

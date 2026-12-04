@@ -5,9 +5,9 @@ import { BarberCard } from '../BarberCard';
 // T-4851a: картка майстра не вигадує факти. Два різні записи дають різні
 // чипи, а запис без спеціалізацій і досвіду — лише ім'я.
 
-jest.mock('next/link', () => ({
+jest.mock('@/routing', () => ({
   __esModule: true,
-  default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
+  Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
     <a href={href} {...rest}>
       {children}
     </a>

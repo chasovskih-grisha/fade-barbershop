@@ -12,9 +12,9 @@ import { getLocationByCode, getLocations } from '@/lib/api/locations';
 jest.mock('../[code]/LocationBarbers', () => ({ LocationBarbers: () => null }));
 jest.mock('../[code]/LocationPrices', () => ({ LocationPrices: () => null }));
 
-jest.mock('next/link', () => ({
+jest.mock('@/routing', () => ({
   __esModule: true,
-  default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
+  Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
     <a href={href} {...rest}>
       {children}
     </a>

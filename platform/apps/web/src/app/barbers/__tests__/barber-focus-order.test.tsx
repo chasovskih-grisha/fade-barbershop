@@ -26,6 +26,10 @@ const studios: StudioRoster[] = [
   },
 ];
 
+jest.mock('next/navigation', () => ({
+  useRouter: () => ({ replace: jest.fn(), push: jest.fn(), refresh: jest.fn() }),
+}));
+
 describe('Порядок фокуса в довіднику (T-4870a)', () => {
   it('walks the breadcrumb, the find field, the chips and then the cards', async () => {
     const user = userEvent.setup();

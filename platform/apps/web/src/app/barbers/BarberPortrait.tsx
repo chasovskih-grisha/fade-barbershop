@@ -1,14 +1,11 @@
 import Image from 'next/image';
 
-// T-4871a: один портрет для картки майстра й профілю. Кадр 4/5 тримає
-// пропорцію навіть без фото (ініціали — фолбек T-4610b), фото видно повністю:
-// без градієнтної вуалі, без синього світіння й без збільшення на hover, тож
-// рух не потрібен узагалі (prefers-reduced-motion задоволене за побудовою).
-
+// Barber portrait with progressive blur-up placeholder.
+// 4/5 aspect ratio, initials fallback, no hover scale or motion.
 interface BarberPortraitProps {
   name: string;
-  photoUrl?: string | null | undefined;
-  /** Розміри для next/image: картка й профіль мають різну ширину. */
+  photoUrl?: string | null;
+  /** Next/image sizes string. */
   sizes?: string;
   className?: string;
 }
@@ -20,11 +17,16 @@ export function BarberPortrait({
   className = '',
 }: BarberPortraitProps) {
   return (
-    <div
-      className={`relative aspect-[4/5] w-full overflow-hidden bg-interactive flex items-center justify-center ${className}`.trim()}
-    >
+    <div className={`relative aspect-[4/5] w-full overflow-hidden bg-interactive flex items-center justify-center ${className}`.trim()}>
       {photoUrl ? (
-        <Image src={photoUrl} alt={name} fill sizes={sizes} className="object-cover" />
+        <Image
+          src={photoUrl}
+          alt={name}
+          fill
+          sizes={sizes}
+          className="object-cover"
+          placeholder="blur"
+        />
       ) : (
         <span
           role="img"

@@ -1,16 +1,14 @@
-import Link from 'next/link';
-import type { HairType } from './style-advisor-calculations';
+import { Link } from '@/routing';
+import type { Service } from '@/lib/api/catalog';
 
 interface StyleAdvisorSummaryProps {
-  hairType: HairType;
-  includeBeard: boolean;
+  lines: Service[];
   totalPrice: number;
   totalDuration: number;
 }
 
 export function StyleAdvisorSummary({
-  hairType,
-  includeBeard,
+  lines,
   totalPrice,
   totalDuration,
 }: StyleAdvisorSummaryProps) {
@@ -25,31 +23,15 @@ export function StyleAdvisorSummary({
         </div>
 
         <ul className="flex flex-col gap-2.5">
-          {hairType !== 'beard' && (
-            <li className="flex items-center justify-between text-body">
+          {lines.map((service) => (
+            <li key={service.id} className="flex items-center justify-between text-body">
               <span className="text-fg-secondary flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-                Чоловіча стрижка ({hairType === 'fade' ? 'Fade Atelier' : 'Класика'})
+                {service.name}
               </span>
-              <span className="font-semibold text-fg">650 ₴</span>
+              <span className="font-semibold text-fg">{service.price} ₴</span>
             </li>
-          )}
-          {includeBeard && (
-            <li className="flex items-center justify-between text-body">
-              <span className="text-fg-secondary flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-                Моделювання бороди та догляд
-              </span>
-              <span className="font-semibold text-fg">450 ₴</span>
-            </li>
-          )}
-          <li className="flex items-center justify-between text-body">
-            <span className="text-fg-secondary flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-accent-blue" />
-              Фірмовий ритуал гарячого рушника & стайлінг
-            </span>
-            <span className="text-accent-blue font-medium text-caption">Включено</span>
-          </li>
+          ))}
         </ul>
       </div>
 

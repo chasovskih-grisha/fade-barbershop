@@ -19,10 +19,10 @@ const ADVANTAGES = [
 
 export function ReputationCompetitive() {
   return (
-    <div className="p-8 rounded-card border border-line bg-surface shadow-xl flex flex-col gap-6">
+    <div className="p-8 rounded-card border border-line bg-surface shadow-sm flex flex-col gap-6">
       <div className="flex flex-col gap-2">
-        <span className="text-caption font-bold uppercase tracking-wider text-accent-blue">
-          Аудит ринкового середовища Києва
+        <span className="text-caption font-bold uppercase text-fg">
+          Аudit ринкового середовища Києва
         </span>
         <h3 className="font-display text-h3 font-bold text-fg">
           Чому гості обирають FADE замість класичних барбершопів

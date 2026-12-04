@@ -18,10 +18,11 @@ export function prefillStep(hasLocation: boolean, hasService: boolean): number {
 }
 
 async function findLocation(id: string): Promise<LocationDto | null> {
-  const res = await fetch('/locations');
+  // `/locations` — сторінка сайту, не JSON. Каталог для браузера — /locations/nearest.
+  const res = await fetch('/locations/nearest');
   if (!res.ok) return null;
-  const list = (await res.json()) as LocationDto[];
-  return list.find((loc) => loc.id === id) ?? null;
+  const body = (await res.json()) as { locations?: LocationDto[] };
+  return body.locations?.find((loc) => loc.id === id) ?? null;
 }
 
 function currentSearch(): string {
@@ -35,8 +36,10 @@ export function useBookAgainPrefill(input: {
   setStep: (step: number) => void;
   /** T-4532: location resolved from the canonical /booking/{code} route. */
   initialLocationId?: string;
+  /** T-4617c: крок із адреси (?step=) — відновлює місце у воронці. */
+  resumeStep?: number;
 }) {
-  const { services, setLocation, setService, setStep, initialLocationId } = input;
+  const { services, setLocation, setService, setStep, initialLocationId, resumeStep } = input;
   const [params] = useState(() => readBookAgainParams(currentSearch()));
   const [location, setResolvedLocation] = useState<LocationDto | null>(null);
   const stepped = useRef(false);
@@ -70,6 +73,7 @@ export function useBookAgainPrefill(input: {
     // Чекаємо, доки локацію вирішено: без неї послуги ще не завантажені.
     if (locationId && !location && !service) return;
     stepped.current = true;
-    setStep(prefillStep(hasLocation, hasService));
-  }, [locationId, location, service, setStep]);
+    // Відновлений крок не може відкотити флоу назад від уже заповнених полів.
+    setStep(Math.max(prefillStep(hasLocation, hasService), resumeStep ?? 0));
+  }, [locationId, location, service, setStep, resumeStep]);
 }

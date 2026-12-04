@@ -20,23 +20,29 @@ export function EmptySlotsState({
   onBack,
 }: EmptySlotsStateProps) {
   return (
-    <div className="flex flex-col items-center gap-2 rounded-xl bg-surface-base border border-border-default/60 p-6 text-center">
+    <div className="flex flex-col items-center gap-3 rounded-card border border-line bg-surface-raised p-6 text-center">
+      <span
+        aria-hidden="true"
+        className="flex h-12 w-12 items-center justify-center rounded-full bg-surface-sunken text-h4 text-fg-secondary"
+      >
+        ∅
+      </span>
       <p className="font-display text-bodyLg text-fg">На цю дату слотів немає</p>
       <p className="text-sm text-fg-secondary">Спробуйте іншу дату або іншого барбера.</p>
       {waitlist?.entryId && (
-        <div className="flex flex-col items-center gap-2 my-2">
+        <div className="my-1 flex w-full max-w-xs flex-col items-center gap-1 rounded-card border border-line bg-surface-sunken p-4">
           <p className="text-sm text-fg-secondary">Ви в черзі очікування</p>
           <p className="font-display text-h5 text-fg">{waitlist.queuePosition ?? ''}-й місце</p>
           <p className="text-sm text-fg-secondary">
             Очікувано {waitlist.estimatedWaitMinutes ?? ''} хв
           </p>
-          <Button variant="secondary" onClick={onCancelWaitlist}>
+          <Button variant="secondary" onClick={onCancelWaitlist} className="mt-2">
             Скасувати запис
           </Button>
         </div>
       )}
       {!waitlist?.entryId && onJoinWaitlist && (
-        <Button variant="primary" onClick={onJoinWaitlist} className="mb-2">
+        <Button variant="primary" onClick={onJoinWaitlist}>
           Приєднатися до черги очікування
         </Button>
       )}

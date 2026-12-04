@@ -71,9 +71,8 @@ describe('Quick Booking Form Validation (T-053au)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Далі' }));
     fireEvent.click(await screen.findByText('Будь‑який барбер'));
     fireEvent.click(screen.getByRole('button', { name: 'Далі' }));
-    const days = await screen.findAllByRole('tab');
-    if (days[3]) fireEvent.click(days[3]);
-    fireEvent.click(await screen.findByText('11:00 – 12:00'));
+    const freeSlots = await screen.findAllByRole('button', { name: /11:00–12:00, .*вільно/ });
+    fireEvent.click(freeSlots[0]!);
     fireEvent.click(screen.getByRole('button', { name: 'Далі' }));
     fireEvent.click(screen.getByRole('button', { name: 'Далі →' }));
 

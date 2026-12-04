@@ -11,9 +11,9 @@ import { getLocationByCode } from '@/lib/api/locations';
 jest.mock('../LocationBarbers', () => ({ LocationBarbers: () => null }));
 jest.mock('../LocationPrices', () => ({ LocationPrices: () => null }));
 
-jest.mock('next/link', () => ({
+jest.mock('@/routing', () => ({
   __esModule: true,
-  default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
+  Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
     <a href={href} {...rest}>
       {children}
     </a>
@@ -104,6 +104,16 @@ describe('LocationDetailPage — місто (T-4821a)', () => {
     expect(container.textContent).toContain('вул. Липська, 1, Львів');
     expect(jsonLd(container).address.addressLocality).toBe('Львів');
     expect(container.textContent).not.toContain('Київ');
+  });
+
+  it('не дублює місто, якщо адреса API вже його містить', async () => {
+    const { container } = await renderPage({
+      ...lviv,
+      address: 'вул. Липська, 1, Львів',
+    });
+
+    expect(container.textContent).toContain('вул. Липська, 1, Львів');
+    expect(container.textContent).not.toContain('Львів, Львів');
   });
 
   it('без міста не вигадує Київ і не віддає addressLocality', async () => {

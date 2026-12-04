@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { Link } from '@/routing';
 import { publicPageAnalytics } from '@/lib/analytics';
 
 // Кнопка запису в кінці статті. Клік відрізняється від hero-кнопки:

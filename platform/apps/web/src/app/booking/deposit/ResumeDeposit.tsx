@@ -4,7 +4,7 @@
 // component re-reads status and deadline before offering payment, so an expired
 // hold shows the released state instead of a stale pay button.
 import { useCallback, useEffect, useState } from 'react';
-import Link from 'next/link';
+import { Link } from '@/routing';
 import { fetchDepositStatus, type DepositPayment } from '../bookingApi';
 import { ResumeDepositOutcome } from './ResumeDepositOutcome';
 import { PRIMARY, ResumeActions, ResumeShell } from './resume-deposit-parts';

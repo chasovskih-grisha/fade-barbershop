@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { buildCsp, createNonce } from './lib/csp';
+import { buildCsp, createNonce, cspMode } from './lib/csp';
 
 // T-4806: CSP з криптографічним nonce на кожен запит. Заголовки транспорту
 // (HSTS, X-Frame-Options, nosniff) уже стоять у next.config.js — тут лише те,
@@ -10,7 +10,7 @@ export function middleware(request: NextRequest) {
   requestHeaders.set('x-nonce', nonce);
 
   const response = NextResponse.next({ request: { headers: requestHeaders } });
-  response.headers.set('Content-Security-Policy', buildCsp(nonce));
+  response.headers.set('Content-Security-Policy', buildCsp(nonce, cspMode()));
   return response;
 }
 

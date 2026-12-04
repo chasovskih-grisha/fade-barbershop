@@ -17,13 +17,13 @@ export function BarberSearch({ value, onChange }: BarberSearchProps) {
         placeholder="Ім'я майстра"
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="w-full rounded-input border-border-default/40 bg-surface-base px-3 py-2 text-body text-fg"
+        className="w-full"
       />
       {value && (
         <button
           type="button"
           onClick={() => onChange('')}
-          className="h-11 rounded-input border-border-default/40 px-3 text-caption font-semibold text-fg-secondary transition-colors hover:text-fg cursor-pointer"
+          className="h-11 rounded-input border border-line px-3 text-caption font-semibold text-fg-secondary transition-colors hover:text-fg cursor-pointer"
         >
           Очистити
         </button>

@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { Link } from '@/routing';
 import { Button } from '@fade/ui';
 import { MATRIX_HREF } from '../party-flow';
 import type { PairCandidate, PairProblem } from '../party-flow';
@@ -66,11 +66,16 @@ export default function BarberPairStep({
   onNext: () => void;
 }) {
   return (
-    <div className="flex flex-col gap-4" data-testid="party-pair-step">
-      <Button variant="ghost" onClick={onBack}>
+    <section className="flex flex-col gap-5" data-testid="party-pair-step">
+      <Button variant="ghost" onClick={onBack} className="self-start">
         ← Повернутись до режиму
       </Button>
-      <h2 className="font-display text-h4">Два барбери</h2>
+      <header className="flex flex-col gap-1">
+        <h2 className="font-display text-h4 text-fg">Два барбери</h2>
+        <p className="text-body-s text-fg-secondary">
+          Оберіть пару майстрів або довіртеся вільним кріслам.
+        </p>
+      </header>
       <button
         type="button"
         aria-pressed={selected.length === 0}
@@ -98,9 +103,13 @@ export default function BarberPairStep({
           {PROBLEM_TEXT[problem]}
         </p>
       ) : null}
-      <Button disabled={problem !== null} onClick={onNext}>
+      <Button
+        className="w-full sm:w-auto sm:self-end"
+        disabled={problem !== null}
+        onClick={onNext}
+      >
         Далі
       </Button>
-    </div>
+    </section>
   );
 }

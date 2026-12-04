@@ -1,5 +1,5 @@
-import '@fade/design-tokens/css';
 import '@fade/design-tokens/fonts';
+import { tokensCss } from '@fade/design-tokens/css-text';
 import './globals.css';
 import type { Metadata, Viewport } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
@@ -18,6 +18,15 @@ import { isBookingOpen } from '@/lib/api/booking-readiness';
 // Метадані сторінок перевизначають `title`/`description` через pageMetadata (lib/metadata).
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
+// Критичний CSS першого пейнту. Hero рендериться динамічно, тому critters
+// (optimizeCss вище) його не інлайнить; змінні токенів вставляємо в <head>
+// самі — вони малі й детерміновані. Правила нижче лише фарбують перший кадр,
+// повна типографіка/утиліти приходять звичайним stylesheet-ом.
+const CRITICAL_CSS = [
+  'html{background-color:var(--color-surface-base);color:var(--color-text-primary)}',
+  'body{margin:0;background-color:var(--color-surface-base);color:var(--color-text-primary);font-family:var(--font-text)}',
+].join('');
 
 export const metadata: Metadata = {
   ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
@@ -49,17 +58,19 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const bookingOpen = isBookingOpen(await getLocations());
   return (
     <html lang={locale}>
+      <head>
+        <style id="fade-tokens" dangerouslySetInnerHTML={{ __html: tokensCss }} />
+        <style id="fade-critical" dangerouslySetInnerHTML={{ __html: CRITICAL_CSS }} />
+      </head>
       <body>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <RumReporter />
           <AnalyticsTracker />
           <ConversionIntelligenceTracker />
           <PwaRegistrar />
-          <ThemeProvider>
-            <AuthProvider>
-              <PublicShell bookingOpen={bookingOpen}>{children}</PublicShell>
-            </AuthProvider>
-          </ThemeProvider>
+          <AuthProvider>
+            <PublicShell bookingOpen={bookingOpen}>{children}</PublicShell>
+          </AuthProvider>
         </NextIntlClientProvider>
       </body>
     </html>

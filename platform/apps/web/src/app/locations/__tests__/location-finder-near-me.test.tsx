@@ -6,9 +6,9 @@ import { studio } from '../__fixtures__/location-finder.fixtures';
 // T-4822a: «Біля мене» — порядок із координат і дозволу браузера, а не
 // обіцянка «поруч». Без дозволу лишається список по містах.
 
-jest.mock('next/link', () => ({
+jest.mock('@/routing', () => ({
   __esModule: true,
-  default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) =>
+  Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) =>
     mockCreateElement('a', { href, ...rest }, children),
 }));
 

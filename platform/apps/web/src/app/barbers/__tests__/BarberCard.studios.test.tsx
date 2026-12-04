@@ -5,9 +5,9 @@ import { BarberCard } from '../BarberCard';
 // T-4852a продовжений: студії людини — посилання на сторінки студій, а сама
 // картка й далі веде в профіль.
 
-jest.mock('next/link', () => ({
+jest.mock('@/routing', () => ({
   __esModule: true,
-  default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
+  Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
     <a href={href} {...rest}>
       {children}
     </a>

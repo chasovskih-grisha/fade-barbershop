@@ -1,8 +1,9 @@
 import Image from 'next/image';
-import Link from 'next/link';
+import { Link } from '@/routing';
 import { Button, Card } from '@fade/ui';
 import { ActionLink } from '@/app/components/ActionLink';
 import { LocationLogo } from '@/app/components/shell/LocationLogo';
+import { factsFrom } from '@/app/components/record-facts';
 import type { Location } from '@/lib/api/locations';
 
 import { LocationChairLine } from './LocationChairLine';
@@ -33,6 +34,10 @@ export function LocationCard({
   onShowOnMap?: ((code: string) => void) | undefined;
 }) {
   const photo = coverPhoto(location);
+  // T-4820: та сама умова, що й у картці майстра — лише непорожні факти без
+  // повторів. Порожні адреса чи телефон не стають ані рядком, ані прочерком.
+  const facts = factsFrom(location.address, location.phone);
+  const phone = facts.find((fact) => fact === (location.phone ?? '').trim());
   // T-4820 продовжений: стан «сьогодні/відкрито» рахує клієнт у момент показу,
   // а не серверний рендер, який замерзає в кеші сторінки.
   const renderedAt = new Date().toISOString();
@@ -68,22 +73,31 @@ export function LocationCard({
         <h2 className="font-display text-h4 font-bold text-fg group-hover:text-accent transition-colors">
           {location.name}
         </h2>
-        <p className="text-body text-fg-secondary">{location.address}</p>
+        {facts.length > 0 && (
+          <ul className="flex flex-col gap-1 text-body text-fg-secondary">
+            {facts.map((fact) => (
+              <li key={fact}>
+                {fact === phone ? (
+                  <a
+                    href={`tel:${fact}`}
+                    className="relative z-20 w-fit font-semibold text-fg hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-input"
+                  >
+                    {fact}
+                  </a>
+                ) : (
+                  fact
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
         <LocationChairLine chairs={location.chairs} />
         <LocationOpenState hours={location.hours} initialNow={renderedAt} />
-        {location.phone && (
-          <a
-            href={`tel:${location.phone}`}
-            className="relative z-20 w-fit text-body font-semibold text-fg hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-input"
-          >
-            {location.phone}
-          </a>
-        )}
       </div>
 
       <div className="relative z-20 mx-8 mb-8 flex items-center gap-3 pt-5 border-t border-line">
         <ActionLink
-          href="/booking"
+          href={`/booking?location=${encodeURIComponent(location.code)}`}
           variant="secondary"
           className="h-12 flex-1 text-body font-medium"
         >

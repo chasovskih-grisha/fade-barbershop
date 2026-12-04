@@ -7,9 +7,9 @@ import type { Location } from '@/lib/api/locations';
 // виглядає як початок запису. Картка — одне посилання на студію з назвою як
 // доступною назвою; «Записатися» — окремий контрол зі своїм href; список — `ul`.
 
-jest.mock('next/link', () => ({
+jest.mock('@/routing', () => ({
   __esModule: true,
-  default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
+  Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
     <a href={href} {...rest}>
       {children}
     </a>
@@ -48,11 +48,11 @@ describe('LocationCard — картка веде в студію, запис о�
     expect(cardLink.getAttribute('href')).toBe('/locations/BAUMANA');
   });
 
-  it('«Записатися» веде в /booking і не є посиланням на студію', () => {
+  it('«Записатися» веде в /booking із кодом студії, а не на сторінку студії', () => {
     render(<LocationCityGroups locations={[studio()]} />);
 
     const book = screen.getByRole('link', { name: 'Записатися' });
-    expect(book.getAttribute('href')).toBe('/booking');
+    expect(book.getAttribute('href')).toBe('/booking?location=BAUMANA');
     expect(book.getAttribute('href')).not.toBe('/locations/BAUMANA');
     expect(within(book).queryByRole('heading')).toBeNull();
 
@@ -67,7 +67,8 @@ describe('LocationCard — картка веде в студію, запис о�
 
     expect(screen.queryByRole('link', { name: 'Деталі' })).toBeNull();
     expect(container.querySelector('[role="feed"]')).toBeNull();
-    const list = screen.getByRole('list');
-    expect(within(list).getAllByRole('listitem')).toHaveLength(1);
+    const studioList = screen.getAllByRole('list').find((node) => node.classList.contains('grid'));
+    expect(studioList).toBeTruthy();
+    expect(studioList?.querySelectorAll(':scope > li')).toHaveLength(1);
   });
 });

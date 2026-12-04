@@ -28,7 +28,7 @@ const STEP_VIEWS: ReadonlyArray<StepView | null> = [
   (flow) => <Step2 flow={flow} />,
   (flow) => (
     // prettier-ignore
-    <SlotStep slots={flow.slots} days={flow.days} date={flow.date} loading={flow.loading} selectedSlot={flow.slot} onDate={flow.chooseDate} onSelect={flow.chooseSlot} onBack={() => flow.setStep(2)} onNext={() => flow.setStep(4)} onJoinWaitlist={flow.onJoinWaitlist} onCancelWaitlist={flow.onCancelWaitlist} waitlist={flow.waitlist} instantSlot={pickInstantSlot(flow.slots, flow.date)} onInstantBook={(slot) => { flow.chooseSlot(slot); flow.setStep(5); }} />
+    <SlotStep slots={flow.slots} days={flow.days} date={flow.date} loading={flow.loading} selectedSlot={flow.slot} onDate={flow.chooseDate} onSelect={flow.chooseSlot} onBack={() => flow.setStep(2)} onNext={() => flow.setStep(4)} onJoinWaitlist={flow.onJoinWaitlist} onCancelWaitlist={flow.onCancelWaitlist} waitlist={flow.waitlist} instantSlot={pickInstantSlot(flow.slots, flow.date)} onInstantBook={(slot) => { flow.chooseSlot(slot); flow.setStep(5); }} availability={flow.partyMode ? null : flow.availability} onPick={flow.pickFromGrid} />
   ),
   (flow) => (
     // prettier-ignore
@@ -51,6 +51,9 @@ const STEP_VIEWS: ReadonlyArray<StepView | null> = [
     <CommentStep
       comment={flow.comment}
       setComment={flow.setComment}
+      promoCode={flow.promoCode}
+      setPromoCode={flow.setPromoCode}
+      {...(flow.service?.id ? { serviceId: flow.service.id } : {})}
       onBack={() => flow.setStep(4)}
       onConfirm={() => void flow.confirm()}
       submitting={flow.submitting}

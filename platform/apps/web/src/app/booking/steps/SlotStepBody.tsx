@@ -64,7 +64,7 @@ export function SlotStepBody({
       {instantSlot && onInstantBook && (
         <InstantBookingCard slot={instantSlot} onBook={onInstantBook} />
       )}
-      <Card>
+      <Card className="p-4">
         <SlotPicker
           slots={slots.map(toSlot)}
           value={selectedSlotId(slots, selectedSlot)}

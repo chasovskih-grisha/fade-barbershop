@@ -42,15 +42,17 @@ export function HomeFaqChat() {
     <>
       <button
         onClick={() => setChatOpen(!chatOpen)}
-        className="inline-flex items-center gap-2 rounded-input bg-accent text-accent-fg border border-accent px-4 py-2.5 text-body font-semibold hover:opacity-90 transition-all shadow-sm"
+        className="inline-flex items-center gap-2 rounded-input bg-accent text-fg border border-line px-4 py-2.5 text-body font-semibold hover:opacity-90 transition-all shadow-sm"
       >
         💬 {chatOpen ? 'Закрити чат' : 'Живий консьєрж'}
       </button>
       {chatOpen && (
-        <div className="rounded-[var(--radius-card)] bg-surface-raised border border-accent-blue/30 p-5 shadow-lg flex flex-col gap-4 animate-fadeIn">
+        <div
+          className="rounded-[var(--radius-card)] bg-surface-raised border border-line p-5 shadow-lg flex flex-col gap-4"
+        >
           <div className="flex items-center justify-between border-b border-line pb-3">
             <div className="flex items-center gap-2">
-              <span className="h-3 w-3 rounded-full bg-semantic-success animate-pulse" />
+              <span className="h-3 w-3 rounded-full bg-semantic-success" />
               <h3 className="font-display text-h4 font-medium text-fg">
                 Онлайн-підтримка FADE (24/7 консьєрж)
               </h3>
@@ -68,7 +70,7 @@ export function HomeFaqChat() {
                 <div
                   className={`p-3 rounded-card text-sm ${
                     msg.sender === 'user'
-                      ? 'bg-accent text-accent-fg rounded-br-none'
+                      ? 'bg-accent text-onSolid rounded-br-none'
                       : 'bg-surface-sunken border border-line text-fg rounded-bl-none'
                   }`}
                 >
@@ -87,9 +89,7 @@ export function HomeFaqChat() {
               aria-label="Повідомлення для підтримки"
               className="flex-1 rounded-input border border-line bg-surface-base px-3.5 py-2.5 text-sm text-fg focus:outline-none focus:border-accent"
             />
-            <Button type="submit" variant="primary">
-              Надіслати
-            </Button>
+            <Button type="submit" variant="primary">Надіслати</Button>
           </form>
         </div>
       )}

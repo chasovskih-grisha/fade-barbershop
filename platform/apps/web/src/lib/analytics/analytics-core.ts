@@ -42,6 +42,8 @@ export type UtmParams = {
   [key: string]: unknown;
 };
 
+import { bufferPreLaunchEvent } from './analytics-flush';
+
 let currentFunnelInstanceId: string | null = null;
 
 function newFunnelInstanceId(): string {
@@ -104,5 +106,11 @@ export function trackEvent(eventName: string, params: FunnelEventParams = {}) {
     if (!window.dataLayer) window.dataLayer = [];
     window.dataLayer.push({ event: eventName, ...enrichedParams });
     if (window.amplitude?.track) window.amplitude.track(eventName, enrichedParams);
+
+    // У фазі `pre` події не публічні: тримаємо їх у буфері, який після
+    // переходу в `live` віддає AnalyticsTracker на `/_analytics`.
+    if (process.env.NEXT_PUBLIC_LAUNCH_PHASE !== 'live') {
+      bufferPreLaunchEvent(eventName, enrichedParams);
+    }
   }
 }

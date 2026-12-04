@@ -6,6 +6,10 @@ import * as directoryApi from '@/lib/api/studio-directory';
 // «100%» і «Прямий запис» зникають, а опис маршруту перестає обіцяти вільні
 // вікна, портфоліо й ціни, яких у записі немає.
 
+jest.mock('next/navigation', () => ({
+  useRouter: () => ({ replace: jest.fn(), push: jest.fn(), refresh: jest.fn() }),
+}));
+
 jest.mock('@/lib/api/studio-directory');
 
 const barber = {

@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { Link } from '@/routing';
 import type { ReactNode } from 'react';
 import { cn } from '@fade/ui';
 import { ACTION_LINK_CLASS } from './ActionLink';

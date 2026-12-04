@@ -5,12 +5,13 @@ export interface ServiceItem {
   duration: number;
 }
 
-export const BEARD_CARE = { name: 'Моделювання бороди', price: 350, duration: 30 };
-export const SHAMPOO_RITUAL = {
-  name: 'СПА-миття та масаж голови',
-  price: 150,
-  duration: 15,
-};
+export const BEARD_ADDON = /beard|бород/i;
+export const RITUAL_ADDON = /spa|shampoo|миття/i;
+
+/** Add-on rows must be catalog services. A missing name is not a made-up price. */
+export function catalogAddon(services: ServiceItem[], pattern: RegExp): ServiceItem | undefined {
+  return services.find((service) => pattern.test(service.name));
+}
 
 export interface BundleInput {
   services: ServiceItem[];
@@ -35,18 +36,19 @@ export function calculateBundleTotals({
   includeBeardCare,
   includeShampoo,
 }: BundleInput): BundleTotals {
-  const selectedServices = services.filter((s) => selectedIds.includes(s.id));
-  const itemCount = selectedServices.length + Number(includeBeardCare) + Number(includeShampoo);
-  const baseTotal =
-    selectedServices.reduce((sum, s) => sum + s.price, 0) +
-    (includeBeardCare ? BEARD_CARE.price : 0) +
-    (includeShampoo ? SHAMPOO_RITUAL.price : 0);
-  const hasBundle = itemCount >= 2;
+  const chosen = services.filter((service) => selectedIds.includes(service.id));
+  const extras = [
+    includeBeardCare ? catalogAddon(services, BEARD_ADDON) : undefined,
+    includeShampoo ? catalogAddon(services, RITUAL_ADDON) : undefined,
+  ].filter(
+    (service): service is ServiceItem =>
+      service !== undefined && !chosen.some((item) => item.id === service.id)
+  );
+  const selectedServices = [...chosen, ...extras];
+  const baseTotal = selectedServices.reduce((sum, service) => sum + service.price, 0);
+  const hasBundle = selectedServices.length >= 2;
   const discount = hasBundle ? Math.round(baseTotal * 0.12) : 0;
-  const totalDuration =
-    selectedServices.reduce((sum, s) => sum + s.duration, 0) +
-    (includeBeardCare ? BEARD_CARE.duration : 0) +
-    (includeShampoo ? SHAMPOO_RITUAL.duration : 0);
+  const totalDuration = selectedServices.reduce((sum, service) => sum + service.duration, 0);
 
   return {
     selectedServices,

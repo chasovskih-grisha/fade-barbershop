@@ -1,72 +1,51 @@
 import { Button } from '@fade/ui';
-import type { AvailableSlotDto } from '../types';
-import type { DayOption } from '../useBookingFlow';
-import { SlotDayTabs } from './SlotDayTabs';
-import { SlotStepBody } from './SlotStepBody';
+import { AvailabilityGrid } from './AvailabilityGrid';
+import InstantBookingCard from './InstantBookingCard';
+import { SlotDayView } from './SlotDayView';
+import type { SlotStepProps } from './slot-step-props';
 
-interface Props {
-  slots: AvailableSlotDto[];
-  days: DayOption[];
-  date: string;
-  loading?: boolean;
-  error?: string;
-  selectedSlot: AvailableSlotDto | null;
-  onDate: (date: string) => void;
-  onSelect: (slot: AvailableSlotDto) => void;
-  onBack: () => void;
-  onNext: () => void;
-  onJoinWaitlist?: () => void;
-  onCancelWaitlist?: () => void;
-  waitlist?: { entryId?: string; queuePosition?: number; estimatedWaitMinutes?: number };
-  retrySlots?: () => void;
-  instantSlot?: AvailableSlotDto | null;
-  onInstantBook?: (slot: AvailableSlotDto) => void;
-}
-
-/** Екран 3 (booking-flow.md): стрічка дат 14 днів, сітка слотів 15 хв;
- * ∅ «На цю дату слотів немає» з підказкою змінити дату/барбера. */
-export default function SlotStep({
-  slots,
-  days,
-  date,
-  loading = false,
-  error,
-  selectedSlot,
-  onDate,
-  onSelect,
-  onBack,
-  onNext,
-  onJoinWaitlist,
-  onCancelWaitlist,
-  waitlist,
-  retrySlots,
-  instantSlot,
-  onInstantBook,
-}: Props) {
+/** Екран 3 (booking-flow.md): сітка вільних вікон на 14 днів; без даних сітки —
+ * стрічка дат + слоти одного дня; ∅ «На цю дату слотів немає». */
+export default function SlotStep(props: SlotStepProps) {
+  const grid = props.availability && props.onPick ? props.availability : null;
   return (
-    <div className="flex flex-col gap-4">
-      <Button variant="ghost" onClick={onBack}>
+    <section className="flex flex-col gap-5">
+      <Button variant="ghost" onClick={props.onBack} className="self-start">
         ← Повернутись
       </Button>
-      <h2 className="font-display text-h4">Оберіть слот</h2>
-      <SlotDayTabs days={days} date={date} onDate={onDate} />
-      <SlotStepBody
-        loading={loading}
-        error={error}
-        retrySlots={retrySlots}
-        slots={slots}
-        selectedSlot={selectedSlot}
-        waitlist={waitlist}
-        onJoinWaitlist={onJoinWaitlist}
-        onCancelWaitlist={onCancelWaitlist}
-        onBack={onBack}
-        onSelect={onSelect}
-        instantSlot={instantSlot}
-        onInstantBook={onInstantBook}
-      />
-      <Button disabled={!selectedSlot} onClick={onNext}>
+      <header className="flex flex-col gap-1">
+        <h2 className="font-display text-h4 text-fg">Оберіть слот</h2>
+        <p className="text-body-s text-fg-secondary">
+          Вільні 15-хвилинні вікна на найближчі два тижні.
+        </p>
+      </header>
+      {grid && props.onPick ? (
+        <>
+          {props.instantSlot && props.onInstantBook && (
+            <InstantBookingCard slot={props.instantSlot} onBook={props.onInstantBook} />
+          )}
+          <AvailabilityGrid
+            days={props.days}
+            byDate={grid.byDate}
+            date={props.date}
+            selectedSlot={props.selectedSlot}
+            loading={grid.loading}
+            error={grid.error}
+            updatedAt={grid.updatedAt}
+            onRefresh={grid.refresh}
+            onPick={props.onPick}
+          />
+        </>
+      ) : (
+        <SlotDayView {...props} />
+      )}
+      <Button
+        className="w-full sm:w-auto sm:self-end"
+        disabled={!props.selectedSlot}
+        onClick={props.onNext}
+      >
         Далі
       </Button>
-    </div>
+    </section>
   );
 }

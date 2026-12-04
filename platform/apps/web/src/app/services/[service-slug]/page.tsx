@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Link } from '@/routing';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getServices, getBarbersForService, getSlotsForService } from '@/lib/api/catalog';
@@ -6,12 +6,12 @@ import { pageMetadata } from '@/lib/metadata';
 import { ServiceOverview } from './service-overview';
 import { buildServiceFaqs, buildServiceReviews } from './service-content';
 import { buildServiceJsonLd } from './service-json-ld';
+import { kyivCalendarDate } from './preview-date';
 
 // T-4808: сторінка послуги з цінами — ISR на 300 с; зміна ціни приходить вебхуком /api/revalidate.
 export const revalidate = 300;
 
 // T-250 verified service seo page
-
 export async function generateMetadata({
   params,
 }: {
@@ -44,13 +44,14 @@ export default async function ServiceDetailPage({
 
   if (!service) notFound();
 
+  const date = kyivCalendarDate();
   const [barbersResult, slotsResult] = await Promise.all([
     getBarbersForService(service.id),
-    getSlotsForService(service.id, '2026-10-02'),
+    getSlotsForService(service.id, date),
   ]);
 
   const faqs = buildServiceFaqs(service);
-  const reviews = buildServiceReviews(service);
+  const { reviews } = buildServiceReviews(service);
   const jsonLd = buildServiceJsonLd({ service, serviceSlug, faqs, reviews });
 
   return (
@@ -64,6 +65,7 @@ export default async function ServiceDetailPage({
       </Link>
       <ServiceOverview
         service={service}
+        date={date}
         barbersResult={barbersResult}
         slotsResult={slotsResult}
         faqs={faqs}

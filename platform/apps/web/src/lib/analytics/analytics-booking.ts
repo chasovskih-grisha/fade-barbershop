@@ -11,6 +11,19 @@ export const bookingAnalytics = {
     });
     return fid;
   },
+  /** T-4618: кожен показаний крок воронки — база для step-to-step конверсії. */
+  stepViewed: (stepName: string, stepIndex: number) => {
+    trackEvent('booking_step_viewed', { step_name: stepName, step_index: stepIndex });
+  },
+  waitlistJoined: (locationCode: string, serviceId: string) => {
+    trackEvent('booking_waitlist_joined', {
+      location_code: locationCode,
+      service_id: serviceId,
+    });
+  },
+  waitlistLeft: (reason: 'cancelled' | 'converted') => {
+    trackEvent('booking_waitlist_left', { reason });
+  },
   locationSelected: (locationCode: string) => {
     trackEvent('booking_location_selected', { location_code: locationCode });
   },

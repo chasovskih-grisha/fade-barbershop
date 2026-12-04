@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import { Link } from '@/routing';
 import { Card } from '@fade/ui';
 
 export function QuickBookingBar() {

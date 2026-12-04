@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Link } from '@/routing';
 import { BrandLockup } from '../components/shell/BrandLockup';
 
 interface LoginHeaderProps {

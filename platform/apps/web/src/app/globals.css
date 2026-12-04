@@ -6,6 +6,30 @@
   color-scheme: dark;
 }
 
+/* Світла тема (data-theme='light') генерується з tokens.color.lightTheme у
+   @fade/design-tokens/css — тут жодних значень, щоб тема не розходилась з
+   токенами. Перемикання — useThemePreference / theme-boot. */
+
+/* Font display: swap prevents FOUC on hero render; optical-sizing improves
+   readability at small sizes. Applied globally so zero-state text and hero
+   typography are never invisible during webfont load. */
+@font-face {
+  font-family: 'System Swap';
+  src: local(Arial), local(Sans-serif);
+  font-display: swap;
+  font-optical-sizing: auto;
+}
+
+body {
+  background-color: var(--color-surface-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-text);
+  overflow-x: hidden;
+  transition:
+    background-color var(--motion-duration-normal, 200ms) var(--motion-easing-standard, ease),
+    color var(--motion-duration-normal, 200ms) var(--motion-easing-standard, ease);
+}
+
 /* Reduced-motion: same as before — stop transitions for vestibular issues */
 @media (prefers-reduced-motion: reduce) {
   body {
@@ -53,9 +77,9 @@
   animation: floatGlow 8s ease-in-out infinite;
 }
 
-/* T-4510c: shortened motion (WCAG 2.3.3). One declarative policy across the
-   entire application — transitions and animations are turned off, not "accelerated",
-   because vestibular disorders react to the movement itself, not its pace. */
+/* T-4510c: скорочений рух (WCAG 2.3.3). Одна декларативна політика на весь
+   застосунок — переходи й анімації вимикаються, а не «пришвидшуються», бо
+   vestibular-розлади реагують на сам рух, а не на його темп. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -3,13 +3,15 @@
 // Дані флоу запису (T-041): каталог і барбери локації + вільні слоти на дату.
 // Відокремлено від стану виборів за LOC-гейтом (ADR 0019).
 // T-053h: waitlist integration
-import { useEffect, useState } from 'react';
-import { listBarbers, listServices, listSlots } from './bookingApi';
+import { useEffect, useLayoutEffect, useState } from 'react';
+import { listBarbers, listServices } from './bookingApi';
 import { cancellable, noopCleanup } from './cancellable';
 import { isPartyService } from './party-flow';
 import type { PartyMode } from './party-flow';
 import { useWaitlist } from './useWaitlist';
-import type { AvailableSlotDto, BarberDto, LocationDto, ServiceDto } from './types';
+import { useSlotsFeed } from './useSlotsFeed';
+import type { DayOption } from './dateStrip';
+import type { BarberDto, LocationDto, ServiceDto } from './types';
 
 export function useBookingData(input: {
   location: LocationDto | null;
@@ -17,18 +19,34 @@ export function useBookingData(input: {
   barberId: string;
   date: string;
   fulfillmentMode?: PartyMode | null;
+  /** Сітка вільних вікон (екран 3): вмикається лише на кроці слоту. */
+  grid: { days: DayOption[]; enabled: boolean };
 }) {
-  const { location, service, barberId, date, fulfillmentMode } = input;
+  const { location, service, barberId, date, fulfillmentMode, grid } = input;
   const [services, setServices] = useState<ServiceDto[]>([]);
   const [barbers, setBarbers] = useState<BarberDto[]>([]);
   // T-4521c: повний склад локації для вибору пари — окремо від виконавців послуги.
   const [roster, setRoster] = useState<BarberDto[]>([]);
-  const [slots, setSlots] = useState<AvailableSlotDto[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  // До першого кадру після зміни вибору тримаємо скелетон, а не «каталог порожній».
+  const requestKey = `${location?.id ?? ''}|${service?.id ?? ''}|${date}|${barberId}|${fulfillmentMode ?? ''}`;
+  useLayoutEffect(() => {
+    if (location) setLoading(true);
+  }, [requestKey, location]);
 
   const waitlistFeature = useWaitlist({ location, service, barberId, date, setLoading, setError });
-  const { setWaitlist } = waitlistFeature;
+  const slotsFeed = useSlotsFeed({
+    location,
+    service,
+    barberId,
+    date,
+    ...(fulfillmentMode ? { fulfillmentMode } : {}),
+    grid,
+    setLoading,
+    setError,
+    setWaitlist: waitlistFeature.setWaitlist,
+  });
 
   const loadServices = () => {
     if (!location) return noopCleanup;
@@ -65,44 +83,21 @@ export function useBookingData(input: {
     });
   };
 
-  const loadSlots = (hideWaitlist: boolean) => {
-    if (!location || !service) return noopCleanup;
-    return cancellable(
-      listSlots({
-        locationId: location.id,
-        date,
-        serviceId: service.id,
-        ...(barberId ? { barberId } : {}),
-        ...(fulfillmentMode ? { fulfillmentMode } : {}),
-      }),
-      {
-        onSuccess: (s) => {
-          setSlots(s);
-          setError('');
-          if (hideWaitlist && s.length > 0) setWaitlist({});
-        },
-        onError: () => setError('Не вдалося завантажити слоти'),
-        setLoading,
-      }
-    );
-  };
-
   useEffect(() => loadServices(), [location]);
   useEffect(() => loadBarbers(false), [location, service]);
   useEffect(() => loadRoster(), [location, service]);
-  useEffect(() => loadSlots(true), [location, service, date, barberId, fulfillmentMode]);
+  useEffect(() => slotsFeed.loadSlots(true), [location, service, date, barberId, fulfillmentMode]);
 
   return {
     services,
     barbers,
     roster,
-    slots,
     loading,
     error,
     setError,
+    ...slotsFeed,
     ...waitlistFeature,
     retryServices: loadServices,
     retryBarbers: () => loadBarbers(true),
-    retrySlots: () => loadSlots(false),
   };
 }

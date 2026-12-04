@@ -10,6 +10,7 @@ export async function submitBooking(input: {
   date: string;
   barberId: string;
   comment: string;
+  promoCode?: string;
   referenceSource: ReferenceSource;
   selectedVariantObjectKey: string | null;
 }) {
@@ -23,6 +24,7 @@ export async function submitBooking(input: {
     end: input.slot.end,
     ...(input.barberId ? { barberId: input.barberId } : {}),
     ...(input.comment ? { comment: input.comment } : {}),
+    ...(input.promoCode ? { promoCode: input.promoCode } : {}),
     ...(haircutReferenceId ? { haircutReferenceId } : {}),
   });
 }

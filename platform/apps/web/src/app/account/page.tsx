@@ -58,6 +58,7 @@ export default function AccountPage() {
         device={device}
         saving={accountName.saving}
         canSave={!accountName.saving && accountName.name.trim() !== (user?.name ?? '')}
+        showNamePrompt={!(user.name ?? '').trim()}
         error={accountName.error}
         saved={accountName.saved}
         onNameChange={accountName.setName}

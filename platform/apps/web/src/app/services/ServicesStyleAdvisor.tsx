@@ -4,7 +4,6 @@ import { useState } from 'react';
 import type { Service } from '@/lib/api/catalog';
 import {
   calculateSetTotals,
-  recommendServices,
   type HairType,
   type Urgency,
 } from './style-advisor-calculations';
@@ -20,9 +19,8 @@ export function ServicesStyleAdvisor({ services }: ServicesStyleAdvisorProps) {
   const [urgency, setUrgency] = useState<Urgency>('standard');
   const [includeBeard, setIncludeBeard] = useState<boolean>(true);
 
-  const recommendedServices = recommendServices(services);
-  const { totalPrice, totalDuration } = calculateSetTotals(
-    recommendedServices,
+  const { lines, totalPrice, totalDuration } = calculateSetTotals(
+    services,
     includeBeard,
     hairType
   );
@@ -55,8 +53,7 @@ export function ServicesStyleAdvisor({ services }: ServicesStyleAdvisorProps) {
           onIncludeBeard={setIncludeBeard}
         />
         <StyleAdvisorSummary
-          hairType={hairType}
-          includeBeard={includeBeard}
+          lines={lines}
           totalPrice={totalPrice}
           totalDuration={totalDuration}
         />

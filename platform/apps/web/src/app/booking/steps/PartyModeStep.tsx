@@ -16,7 +16,10 @@ function ModeOption({
   selected: boolean;
   onPick: (id: PartyMode) => void;
 }) {
-  const tone = selected ? 'border-accent/60 bg-surface-base' : 'border-border-default/40 bg-surface-base';
+  const tone = selected
+    ? 'border-accent bg-accent text-accent-fg'
+    : 'border-line bg-surface-raised text-fg hover:bg-interactive';
+  const muted = selected ? 'text-accent-fg opacity-80' : 'text-fg-secondary';
   return (
     <button
       type="button"
@@ -24,19 +27,19 @@ function ModeOption({
       disabled={card.disabled}
       data-testid={`party-mode-${card.id}`}
       onClick={() => onPick(card.id)}
-      className={`flex flex-col items-start gap-1 rounded-xl border p-4 text-left transition-all ${tone} ${
-        card.disabled ? 'cursor-not-allowed opacity-60' : 'hover:border-accent/80'
+      className={`flex flex-col items-start gap-1 rounded-card border p-4 text-left transition-colors ${tone} ${
+        card.disabled ? 'cursor-not-allowed opacity-60' : ''
       }`}
     >
-      <span className="font-semibold text-fg">{card.title}</span>
-      <span className="text-body-s text-fg-secondary">{card.subtitle}</span>
-      <span className="text-body-s text-fg">{card.text}</span>
+      <span className="font-semibold">{card.title}</span>
+      <span className={`text-body-s ${muted}`}>{card.subtitle}</span>
+      <span className="text-body-s">{card.text}</span>
       {card.warning ? (
-        <span role="note" className="text-body-s text-fg">
+        <span role="note" className={`text-body-s font-medium ${selected ? '' : 'text-fg'}`}>
           ⚑ {card.warning}
         </span>
       ) : null}
-      {card.reason ? <span className="text-body-s text-fg-secondary">{card.reason}</span> : null}
+      {card.reason ? <span className={`text-body-s ${muted}`}>{card.reason}</span> : null}
     </button>
   );
 }
@@ -55,14 +58,16 @@ export default function PartyModeStep({
   const blocked = chosen?.disabled ?? false;
 
   return (
-    <div className="flex flex-col gap-4" data-testid="party-mode-step">
-      <Button variant="ghost" onClick={onBack}>
+    <section className="flex flex-col gap-5" data-testid="party-mode-step">
+      <Button variant="ghost" onClick={onBack} className="self-start">
         ← Повернутись до послуг
       </Button>
-      <h2 className="font-display text-h4 text-fg">Режим виконання</h2>
-      <p className="text-body-s text-fg-secondary">
-        Ціна пакета локації однакова в обох режимах.
-      </p>
+      <header className="flex flex-col gap-1">
+        <h2 className="font-display text-h4 text-fg">Режим виконання</h2>
+        <p className="text-body-s text-fg-secondary">
+          Ціна пакета локації однакова в обох режимах.
+        </p>
+      </header>
       <div className="flex flex-col gap-3">
         {cards.map((card) => (
           <ModeOption
@@ -73,9 +78,13 @@ export default function PartyModeStep({
           />
         ))}
       </div>
-      <Button disabled={selected === null || blocked} onClick={() => selected && onNext(selected)} className="w-full">
+      <Button
+        className="w-full sm:w-auto sm:self-end"
+        disabled={selected === null || blocked}
+        onClick={() => selected && onNext(selected)}
+      >
         Далі
       </Button>
-    </div>
+    </section>
   );
 }

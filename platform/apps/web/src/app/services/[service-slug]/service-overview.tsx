@@ -9,7 +9,6 @@ import { ServiceSlotsSection } from './ServiceSlotsSection';
 import { ServiceFaqSection } from './ServiceFaqSection';
 import { ServiceReviewsSection } from './ServiceReviewsSection';
 import {
-  FIXED_DATE,
   type Barbers,
   type Slots,
   type ServiceFaq,
@@ -18,6 +17,7 @@ import {
 
 interface ServiceOverviewProps {
   service: Service;
+  date: string;
   barbersResult: Barbers;
   slotsResult: Slots;
   faqs?: ServiceFaq[];
@@ -26,13 +26,14 @@ interface ServiceOverviewProps {
 
 export function ServiceOverview({
   service,
+  date,
   barbersResult,
   slotsResult,
   faqs = [],
   reviews = [],
 }: ServiceOverviewProps) {
   const bookingHref = (s?: { start: string; end: string }) =>
-    `/booking?serviceId=${service.id}&date=${FIXED_DATE}${s ? `&start=${s.start}&end=${s.end}` : ''}`;
+    `/booking?serviceId=${service.id}&date=${date}${s ? `&start=${s.start}&end=${s.end}` : ''}`;
 
   return (
     <div className="space-y-10 max-w-7xl mx-auto">
@@ -59,7 +60,7 @@ export function ServiceOverview({
         </div>
       </section>
 
-      <ServiceBookingCallout name={service.name} bookingHref={bookingHref} />
+      <ServiceBookingCallout name={service.name} date={date} bookingHref={bookingHref} />
 
       <section className="rounded-card bg-surface-raised w-full p-8 border border-line">
         <div className="flex items-center justify-between mb-6">
@@ -83,6 +84,7 @@ export function ServiceOverview({
         bookingHref={bookingHref}
         name={service.name}
         duration={service.duration}
+        date={date}
       />
 
       {faqs.length > 0 && <ServiceFaqSection faqs={faqs} name={service.name} />}

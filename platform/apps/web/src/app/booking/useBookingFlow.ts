@@ -35,7 +35,7 @@ export const STEPS = [
 export type { DayOption } from './dateStrip';
 export type { ReferenceSource };
 
-export function useBookingFlow(input: { initialLocationId?: string } = {}) {
+export function useBookingFlow(input: { initialLocationId?: string; resumeStep?: number } = {}) {
   const [step, setStep] = useState(0);
   const [location, setLocation] = useState<LocationDto | null>(null);
   const [service, setService] = useState<ServiceDto | null>(null);
@@ -46,6 +46,7 @@ export function useBookingFlow(input: { initialLocationId?: string } = {}) {
   const [date, setDate] = useState(todayIso);
   const [slot, setSlot] = useState<AvailableSlotDto | null>(null);
   const [comment, setComment] = useState('');
+  const [promoCode, setPromoCode] = useState('');
   const [referenceSource, setReferenceSource] = useState<ReferenceSource>('none');
   const [selectedVariantObjectKey, setSelectedVariantObjectKey] = useState<string | null>(null);
   const [uploadedPhoto, setUploadedPhoto] = useState<string | null>(null);
@@ -66,7 +67,16 @@ export function useBookingFlow(input: { initialLocationId?: string } = {}) {
     started.current = true;
     bookingAnalytics.started('web_direct');
   }, []);
-  const data = useBookingData({ location, service, barberId, date, fulfillmentMode: partyMode });
+  const data = useBookingData({
+    location,
+    service,
+    barberId,
+    date,
+    fulfillmentMode: partyMode,
+    // Сітка всіх 14 днів — лише на кроці слоту й лише для звичайного запису:
+    // партія має власну логіку пари барберів (party-flow).
+    grid: { days, enabled: step === 3 && !partyMode },
+  });
   // T-4477b: `?barber=` приймається, лише коли барбер справді виконує послугу
   // локації; сміття й чужий id лишаються непоміченими, флоу йде звичайно.
   useEffect(() => {
@@ -85,9 +95,20 @@ export function useBookingFlow(input: { initialLocationId?: string } = {}) {
     setService,
     setStep,
     ...(input.initialLocationId ? { initialLocationId: input.initialLocationId } : {}),
+    ...(typeof input.resumeStep === 'number' ? { resumeStep: input.resumeStep } : {}),
   });
   const actions = bookingActions(
-    { location, service, slot, date, barberId, comment, referenceSource, selectedVariantObjectKey },
+    {
+      location,
+      service,
+      slot,
+      date,
+      barberId,
+      comment,
+      promoCode,
+      referenceSource,
+      selectedVariantObjectKey,
+    },
     {
       setStep,
       setLocation,
@@ -117,6 +138,8 @@ export function useBookingFlow(input: { initialLocationId?: string } = {}) {
     slot,
     comment,
     setComment,
+    promoCode,
+    setPromoCode,
     referenceSource,
     setReferenceSource,
     selectedVariantObjectKey,
@@ -144,6 +167,8 @@ export function useBookingFlow(input: { initialLocationId?: string } = {}) {
     onCancelWaitlist: data.cancelWaitlist,
     getWaitlistPosition: data.getWaitlistPosition,
     retryBarbers: data.retryBarbers,
+    availability: data.availability,
+    pickFromGrid: actions.pickSlotFromGrid,
     ...actions,
     ...party,
   };

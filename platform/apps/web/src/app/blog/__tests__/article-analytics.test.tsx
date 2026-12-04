@@ -18,7 +18,7 @@ jest.mock('@/app/components/states/ErrorState', () => ({
     return React.createElement('div', { role: 'alert' }, message);
   },
 }));
-jest.mock('next/link', () => ({
+jest.mock('@/routing', () => ({
   __esModule: true,
   default: (props: { href: string; children: unknown }) => {
     const React = jest.requireActual('react');

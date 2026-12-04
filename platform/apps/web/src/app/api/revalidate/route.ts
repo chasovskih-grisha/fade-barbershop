@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { z } from 'zod';
 
-// On-demand revalidation endpoint для блогу та контенту.
-// Викликається після публікації/зняття статті або оновлення контенту.
-// Потрібен секретний токен для безпеки.
+// On-demand revalidation for blog and content. Called after an article is
+// published or removed; the secret token keeps it closed to the public.
 
 export const dynamic = 'force-dynamic';
 
@@ -42,15 +42,28 @@ async function readRevalidationRequest(
   }
 }
 
-function collectArticlePaths(articles: Array<{ slug?: string }>): string[] {
-  return ['/blog', ...articles.flatMap((a) => (a.slug ? [`/blog/${a.slug}`] : []))];
+function applyTags(tags: string[] | undefined): void {
+  for (const tag of tags ?? []) revalidateTag(tag);
 }
 
-async function revalidatePaths(paths: string[], apiBase: string): Promise<void> {
-  process.stdout.write(`Revalidating paths: ${paths.join(', ')}\n`);
-  for (const p of paths) {
-    await fetch(`${apiBase}/api/revalidate-internal?path=${encodeURIComponent(p)}`);
+async function revalidateArticles(apiBase: string): Promise<NextResponse> {
+  const result = await fetch(`${apiBase}/content/articles?limit=50`, { cache: 'no-store' });
+  if (!result.ok) {
+    return NextResponse.json(
+      { error: 'Failed to fetch articles for revalidation' },
+      { status: 502 }
+    );
   }
+  const articles = (await result.json()) as Array<{ slug?: string }>;
+  const paths = ['/blog', ...articles.flatMap((a) => (a.slug ? [`/blog/${a.slug}`] : []))];
+  for (const p of paths) revalidatePath(p);
+  return NextResponse.json({ revalidated: true, paths });
+}
+
+function revalidationError(e: unknown): NextResponse {
+  const detail = e instanceof Error ? (e.stack ?? e.message) : String(e);
+  process.stderr.write(`Revalidate failed: ${detail}\n`);
+  return NextResponse.json({ error: 'Revalidation failed' }, { status: 500 });
 }
 
 export async function POST(request: NextRequest) {
@@ -61,37 +74,16 @@ export async function POST(request: NextRequest) {
   const parsed = await readRevalidationRequest(request);
   if ('response' in parsed) return parsed.response;
 
-  try {
-    const { path: targetPath, tags } = parsed.data;
-    const apiBase = process.env.WEB_API_URL ?? 'http://localhost:13000';
+  const { path: targetPath, tags } = parsed.data;
+  applyTags(tags);
 
+  try {
     if (targetPath) {
-      process.stdout.write(`Revalidating specific path: ${targetPath}\n`);
-      await fetch(`${apiBase}/api/revalidate-internal?path=${encodeURIComponent(targetPath)}`);
+      revalidatePath(targetPath);
       return NextResponse.json({ revalidated: true, paths: [targetPath], tags });
     }
-
-    // Перегенеруємо шлях і всі пов'язані сторінки (свіжі дані — без кешу).
-    const result = await fetch(`${apiBase}/content/articles?limit=50`, {
-      cache: 'no-store',
-    });
-
-    if (!result.ok) {
-      return NextResponse.json(
-        { error: 'Failed to fetch articles for revalidation' },
-        { status: 502 }
-      );
-    }
-
-    const articles = (await result.json()) as Array<{ slug?: string }>;
-    const pathsToRevalidate = collectArticlePaths(articles);
-    await revalidatePaths(pathsToRevalidate, apiBase);
-
-    return NextResponse.json({ revalidated: true, paths: pathsToRevalidate, tags });
+    return await revalidateArticles(process.env.WEB_API_URL ?? 'http://localhost:13000');
   } catch (e) {
-    process.stderr.write(
-      `Revalidate failed: ${e instanceof Error ? (e.stack ?? e.message) : String(e)}\n`
-    );
-    return NextResponse.json({ error: 'Revalidation failed' }, { status: 500 });
+    return revalidationError(e);
   }
 }

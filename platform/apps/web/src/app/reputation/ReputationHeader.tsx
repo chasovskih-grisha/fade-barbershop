@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Link } from '@/routing';
 
 const METRICS = [
   {
@@ -21,18 +21,20 @@ const METRICS = [
 
 export function ReputationHeader() {
   return (
-    <header className="flex flex-col gap-6 border-b border-line pb-12 relative overflow-hidden rounded-[var(--radius-card)] fade-card-gradient p-8 md:p-14 shadow-xl border-line-strong/60">
-      <div className="absolute -right-20 -top-20 w-80 h-80 bg-accent-blue/15 rounded-full blur-3xl pointer-events-none" />
+    <header
+      className="flex flex-col gap-6 border-b border-line pb-12 relative overflow-hidden rounded-[var(--radius-card)] bg-surface-sunken p-8 md:p-14 shadow-sm"
+    >
+      <div className="absolute -right-20 -top-20 w-80 h-80 bg-surface-sunken/15 rounded-full pointer-events-none" />
       <Link
         href="/"
         className="text-body text-fg-secondary hover:text-fg w-fit transition-colors flex items-center gap-2 relative z-10"
       >
         &larr; На головну
       </Link>
-      <div className="inline-flex items-center gap-2 rounded-pill bg-accent-blue/15 border border-accent-blue/30 px-4.5 py-2 text-caption font-semibold uppercase text-accent-blue tracking-wider w-fit shadow-sm relative z-10">
+      <div className="inline-flex items-center gap-2 rounded-pill bg-surface-sunken/15 border border-line/30 py-2 text-caption font-semibold uppercase text-fg shadow-sm relative z-10">
         ✦ Бренд-репутація та ринковий лідерство у Києві
       </div>
-      <h1 className="font-display text-[2.75rem] md:text-[3.5rem] font-bold text-fg leading-none relative z-10">
+      <h1 className="font-display text-[2.25rem] md:text-[3.5rem] font-bold text-fg leading-none relative z-10">
         Репутаційний індекс & Конкурентна розвідка
       </h1>
       <p className="max-w-3xl text-bodyLg text-fg-secondary relative z-10">
@@ -46,7 +48,7 @@ export function ReputationHeader() {
             key={metric.label}
             className="p-6 rounded-card bg-surface-sunken/90 border border-line backdrop-blur-md flex flex-col gap-1.5 shadow-md"
           >
-            <span className="text-caption font-bold text-accent-blue uppercase tracking-wider">
+            <span className="text-caption font-bold text-fg uppercase">
               {metric.label}
             </span>
             <span className="font-display text-[2.25rem] font-bold text-fg flex items-center gap-2">

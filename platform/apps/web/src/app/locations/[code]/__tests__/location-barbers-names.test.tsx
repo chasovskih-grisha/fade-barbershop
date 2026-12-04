@@ -3,9 +3,9 @@ import { render, screen } from '@testing-library/react';
 import { LocationBarbers } from '../LocationBarbers';
 import { getBarbersForLocation } from '@/lib/api/location-staff';
 
-jest.mock('next/link', () => ({
+jest.mock('@/routing', () => ({
   __esModule: true,
-  default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) =>
+  Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) =>
     mockCreateElement('a', { href, ...rest }, children),
 }));
 
@@ -41,7 +41,17 @@ describe('LocationBarbers names — no repeated labels', () => {
   it('barber link is named by its visible name, not a duplicate aria-label', async () => {
     getBarbersForLocationMock.mockResolvedValue({
       state: 'ok',
-      data: [{ id: 'b1', userId: 'u1', name: 'Іван', slug: 'ivan', role: 'Барбер', active: true, photoUrl: null }],
+      data: [
+        {
+          id: 'b1',
+          userId: 'u1',
+          name: 'Іван',
+          slug: 'ivan',
+          role: 'barber',
+          active: true,
+          photoUrl: null,
+        },
+      ],
     });
     const { container } = render(await LocationBarbers({ locationId: 'loc-1' }));
     expect(repeatedLabels(container)).toEqual([]);

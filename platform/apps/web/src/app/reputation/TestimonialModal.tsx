@@ -24,10 +24,12 @@ export function TestimonialModal({ onClose }: TestimonialModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-md p-4">
-      <div className="w-full max-w-lg rounded-card bg-surface border border-line p-8 shadow-2xl relative flex flex-col gap-6">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-surface/80 backdrop-blur-md p-4">
+      <div className="w-full max-w-lg rounded-card border border-line bg-surface p-8 shadow-2xl relative flex flex-col gap-6">
         <div className="flex items-center justify-between">
-          <h3 className="font-display text-h4 font-bold text-fg">Залишити відгук про візит</h3>
+          <h3 className="font-display text-h4 font-bold text-fg">
+            Залишити відгук про візит
+          </h3>
           <button
             type="button"
             onClick={onClose}
@@ -38,7 +40,7 @@ export function TestimonialModal({ onClose }: TestimonialModalProps) {
         </div>
 
         {submitted ? (
-          <div className="p-6 rounded-card bg-accent-blue/15 border border-accent-blue text-center flex flex-col gap-3">
+          <div className="p-6 rounded-card border border-line bg-surface-sunken text-center flex flex-col gap-3">
             <span className="text-h4 font-display font-bold text-fg">
               Дякуємо за ваш відгук! 🎉
             </span>
@@ -49,7 +51,9 @@ export function TestimonialModal({ onClose }: TestimonialModalProps) {
         ) : (
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div className="flex flex-col gap-1.5">
-              <label className="text-caption font-semibold text-fg">Ваше ім’я</label>
+              <label className="text-caption font-semibold text-fg">
+                Ваше ім’я
+              </label>
               <input
                 type="text"
                 required
@@ -60,19 +64,29 @@ export function TestimonialModal({ onClose }: TestimonialModalProps) {
               />
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-caption font-semibold text-fg">Ошатна послуга / Студія</label>
+              <label className="text-caption font-semibold text-fg">
+                Ошатна послуга / Студія
+              </label>
               <select
                 value={form.service}
                 onChange={(event) => setForm({ ...form, service: event.target.value })}
                 className="h-12 rounded-input border border-line bg-surface-sunken px-4 text-body text-fg focus:outline-none focus:border-accent"
               >
-                <option value="Комплексна стрижка">Комплексна стрижка • Печерськ</option>
-                <option value="Моделювання бороди">Моделювання бороди • Поділ</option>
-                <option value="Батько + Син">Комплекс «Батько + Син» • Шевченківський</option>
+                <option value="Комплексна стрижка">
+                  Комплексна стрижка • Печерськ
+                </option>
+                <option value="Моделювання бороди">
+                  Моделювання бороди • Поділ
+                </option>
+                <option value="Батько + Син">
+                  Комплекс «Батько + Син» • Шевченківський
+                </option>
               </select>
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-caption font-semibold text-fg">Ваш відгук та враження</label>
+              <label className="text-caption font-semibold text-fg">
+                Ваш відгук та враження
+              </label>
               <textarea
                 required
                 rows={4}
@@ -84,7 +98,7 @@ export function TestimonialModal({ onClose }: TestimonialModalProps) {
             </div>
             <button
               type="submit"
-              className="mt-2 h-13 rounded-input bg-accent text-accent-fg font-semibold text-body shadow-lg hover:opacity-95 transition-all"
+              className="mt-2 h-13 rounded-input bg-accent text-onSolid font-semibold text-body shadow-lg hover:opacity-95 transition-all"
             >
               Опублікувати відгук &rarr;
             </button>

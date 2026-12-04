@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { Link } from '@/routing';
 import { Avatar, Icon } from '@fade/ui';
 import { useAccountControl } from './useAccountControl';
 

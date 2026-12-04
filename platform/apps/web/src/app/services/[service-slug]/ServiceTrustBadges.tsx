@@ -1,5 +1,7 @@
+import type { ServiceReview } from "./service-overview.types";
 interface ServiceTrustBadgesProps {
   duration: number;
+  reviews?: ServiceReview[]
 }
 
 export function ServiceTrustBadges({ duration }: ServiceTrustBadgesProps) {

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Link } from '@/routing';
 import type { QuizQuestion } from './home-hair-style-quiz-data';
 
 type QuizOption = QuizQuestion['options'][number];

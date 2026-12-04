@@ -1,12 +1,13 @@
-import Link from 'next/link';
+import { Link } from '@/routing';
 import { SlotsGrid } from './slots-grid';
-import { FIXED_DATE, type BookingHref, type Slots } from './service-overview.types';
+import { type BookingHref, type Slots } from './service-overview.types';
 
 interface ServiceSlotsSectionProps {
   slotsResult: Slots;
   bookingHref: BookingHref;
   name: string;
   duration: number;
+  date: string;
 }
 
 export function ServiceSlotsSection({
@@ -14,6 +15,7 @@ export function ServiceSlotsSection({
   bookingHref,
   name,
   duration,
+  date,
 }: ServiceSlotsSectionProps) {
   return (
     <section className="rounded-card bg-surface-raised p-8 border border-line">
@@ -22,7 +24,7 @@ export function ServiceSlotsSection({
           <h3 className="font-display text-xl font-semibold text-fg">Вільні вікна запису</h3>
           <p className="text-sm text-fg-secondary">
             Оберіть зручний час на дату:{' '}
-            <span className="text-accent font-medium">{FIXED_DATE}</span>
+            <span className="text-accent font-medium">{date}</span>
           </p>
         </div>
         <span className="text-xs bg-semantic-success/10 text-semantic-success px-3 py-1 rounded-full font-medium">

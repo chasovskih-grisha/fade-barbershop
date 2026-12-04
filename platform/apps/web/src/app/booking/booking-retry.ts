@@ -5,8 +5,8 @@ const RETRYABLE_STATUSES = new Set([408, 425, 429, 500, 502, 503, 504]);
 const MAX_DELAY_MS = 8000;
 
 export class ApiError extends Error {
-  constructor(readonly status: number) {
-    super(`API error ${status}`);
+  constructor(readonly status: number, detail?: string) {
+    super(detail?.trim() || `API error ${status}`);
     this.name = 'ApiError';
   }
 }

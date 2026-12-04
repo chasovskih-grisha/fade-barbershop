@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useId, useState } from 'react';
-import Link from 'next/link';
-import { Avatar, Button, Icon } from '@fade/ui';
+import { Link } from '@/routing';
+import { Avatar, buttonClass, Icon, IconButton } from '@fade/ui';
 import { BOOKING_HREF, NAV_ITEMS } from './nav-items';
 import { useAccountControl } from './useAccountControl';
 
@@ -26,16 +26,15 @@ export function MobileNav({ bookingOpen = true }: { bookingOpen?: boolean }) {
 
   return (
     <div className="md:hidden">
-      <Button
+      <IconButton
+        name={open ? 'close' : 'menu'}
         variant="ghost"
         size="lg"
         aria-expanded={open}
         aria-controls={panelId}
-        aria-label={open ? 'Закрити меню' : 'Відкрити меню'}
+        label={open ? 'Закрити меню' : 'Відкрити меню'}
         onClick={() => setOpen((value) => !value)}
-      >
-        <Icon name={open ? 'close' : 'menu'} size={24} />
-      </Button>
+      />
 
       {open && (
         <div
@@ -73,7 +72,7 @@ export function MobileNav({ bookingOpen = true }: { bookingOpen?: boolean }) {
                 <Link
                   href={BOOKING_HREF}
                   onClick={() => setOpen(false)}
-                  className="flex min-h-12 items-center justify-center rounded-input bg-accent px-4 py-3 font-medium text-accent-fg"
+                  className={buttonClass({ size: 'lg', className: 'min-h-12 w-full' })}
                 >
                   Записатися
                 </Link>

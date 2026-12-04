@@ -1,15 +1,19 @@
 import React from 'react';
-import Link from 'next/link';
+import { Link } from '@/routing';
 
 export function HomeMembershipVIP() {
   return (
-    <section className="relative overflow-hidden rounded-[var(--radius-card)] bg-surface border border-line p-8 md:p-12 shadow-md">
+    <section
+      className="relative overflow-hidden rounded-[var(--radius-card)] bg-surface border border-line p-8 md:p-12 shadow-sm"
+    >
       {/* Ambient background glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-64 bg-accent-blue/10 rounded-full blur-3xl pointer-events-none" />
+      <div
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-64 bg-surface-sunken/10 rounded-full pointer-events-none"
+      />
 
       <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
         <div className="flex flex-col gap-4 max-w-2xl">
-          <div className="inline-flex items-center gap-2 rounded-pill bg-accent-blue/10 px-3.5 py-1.5 text-caption font-semibold uppercase tracking-wider text-accent-blue w-fit">
+          <div className="inline-flex items-center gap-2 rounded-pill bg-surface-sunken/10 px-3.5 py-1.5 text-caption font-semibold uppercase text-fg w-fit">
             <span>👑 Клубна програма FADE VIP</span>
           </div>
           <h2 className="text-h3 font-display font-semibold text-fg">
@@ -20,17 +24,17 @@ export function HomeMembershipVIP() {
             закріплений топ-майстер, преміальна косметика для домашнього догляду в подарунок
             щомісяця та доступ до закритих подій студії.
           </p>
-          <div className="flex flex-wrap items-center gap-6 pt-2 text-caption font-medium text-fg-secondary">
+          <div className="flex flex-wrap items-center gap-6 pt-2 text-caption text-fg-secondary">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-accent-blue" />
+              <span className="w-2 h-2 rounded-full bg-surface-sunken" />
               <span>Фіксований час без очікування</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-accent-blue" />
+              <span className="w-2 h-2 rounded-full bg-surface-sunken" />
               <span>Знижка 20% на всю косметику</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-accent-blue" />
+              <span className="w-2 h-2 rounded-full bg-surface-sunken" />
               <span>Консьєрж-сервіс</span>
             </div>
           </div>
@@ -39,7 +43,7 @@ export function HomeMembershipVIP() {
         <div className="flex flex-col sm:flex-row lg:flex-col items-center gap-4 shrink-0 w-full lg:w-auto">
           <Link
             href="/account"
-            className="inline-flex h-12 w-full sm:w-auto lg:w-64 items-center justify-center rounded-input bg-accent px-7 text-body font-semibold text-accent-fg hover:opacity-90 transition-all shadow-md text-center"
+            className="inline-flex h-12 w-full sm:w-auto lg:w-64 items-center justify-center rounded-input bg-accent px-7 text-body font-semibold text-onSolid hover:opacity-90 transition-all shadow-md text-center"
           >
             Оформити VIP-статус &rarr;
           </Link>

@@ -36,20 +36,21 @@ export function AIStylingConcierge() {
   };
 
   const currentRecs = STYLE_PRESETS[profile.faceShape] || STYLE_PRESETS.oval;
-  const activeRecommendation = (
-    currentRecs.length > 0
-      ? currentRecs.find((r) => r.id === selectedStyleId) || currentRecs[0]
-      : STYLE_PRESETS.oval[0]
-  )!;
+  const activeRecommendation = currentRecs.length > 0
+    ? currentRecs.find((r) => r.id === selectedStyleId) || currentRecs[0]
+    : STYLE_PRESETS.oval[0];
 
   return (
-    <section className="relative overflow-hidden rounded-[var(--radius-card)] bg-surface-raised border border-line p-8 md:p-14 shadow-2xl my-8">
-      <div className="absolute top-0 right-0 w-96 h-96 bg-accent-blue/10 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-80 h-80 bg-semantic-warning/10 rounded-full blur-[140px] pointer-events-none" />
+    <section
+      className="relative overflow-hidden rounded-[var(--radius-card)] bg-surface-raised border border-line p-8 md:p-14 shadow-2xl my-8"
+    >
+      {/* Subtle surface accent */}
+      <div className="absolute top-0 right-0 w-96 h-96 bg-surface-sunken/20 rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-80 h-80 bg-semantic-warning/10 rounded-full pointer-events-none" />
 
       <div className="relative z-10 max-w-4xl mx-auto">
         <div className="text-center space-y-3 mb-10">
-          <div className="inline-flex items-center gap-2 rounded-pill bg-semantic-warning/10 border border-semantic-warning/30 px-4 py-1.5 text-caption font-semibold uppercase tracking-wider text-semantic-warning">
+          <div className="inline-flex items-center gap-2 rounded-pill bg-semantic-warning/10 border border-semantic-warning/30 px-4 py-1.5 text-caption font-semibold uppercase text-fg w-fit">
             ✨ FADE AI • Інтелектуальний Консьєрж Стилю
           </div>
           <h2 className="font-display text-h3 md:text-h2 font-bold text-fg">
@@ -71,7 +72,7 @@ export function AIStylingConcierge() {
           />
         )}
 
-        {step === 2 && (
+        {step === 2 && activeRecommendation && (
           <AiStylingResultsStep
             recommendations={currentRecs}
             activeRecommendation={activeRecommendation}

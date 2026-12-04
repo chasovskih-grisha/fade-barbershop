@@ -35,6 +35,10 @@ const studios: StudioRoster[] = [
   },
 ];
 
+jest.mock('next/navigation', () => ({
+  useRouter: () => ({ replace: jest.fn(), push: jest.fn(), refresh: jest.fn() }),
+}));
+
 describe('Чипи спеціалізацій у довіднику (T-4853a)', () => {
   it('shows «Усі» plus one button per distinct specialty and no rank labels', () => {
     render(<BarbersClient studios={studios} />);

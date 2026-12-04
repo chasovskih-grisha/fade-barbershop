@@ -3,9 +3,9 @@ import LocationStep from '../steps/LocationStep';
 import { useNearestLocations } from '../../hooks/useNearestLocations';
 import { BOOKING_OPENS_SOON_TEXT } from '@/lib/booking-availability';
 
-jest.mock('next/link', () => ({
+jest.mock('@/routing', () => ({
   __esModule: true,
-  default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
+  Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
     <a href={href} {...rest}>
       {children}
     </a>

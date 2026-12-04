@@ -1,19 +1,20 @@
-import Link from 'next/link';
-import { FIXED_DATE, type BookingHref } from './service-overview.types';
+import { Link } from '@/routing';
+import { type BookingHref } from './service-overview.types';
 
 interface ServiceBookingCalloutProps {
   name: string;
+  date: string;
   bookingHref: BookingHref;
 }
 
-export function ServiceBookingCallout({ name, bookingHref }: ServiceBookingCalloutProps) {
+export function ServiceBookingCallout({ name, date, bookingHref }: ServiceBookingCalloutProps) {
   return (
     <section className="relative overflow-hidden rounded-card bg-gradient-to-r from-surface-raised via-surface to-surface-raised border border-accent/40 p-8 shadow-xl">
       <div className="absolute top-0 right-0 transform translate-x-4 -translate-y-4 w-32 h-32 bg-accent/10 rounded-full blur-2xl pointer-events-none" />
       <div className="flex flex-col md:flex-row items-center justify-between gap-6 relative z-10">
         <div className="space-y-2 text-center md:text-left">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/20 text-accent text-xs font-semibold uppercase tracking-wider">
-            🔥 Високий попит на {FIXED_DATE}
+            🔥 Вікна на {date}
           </span>
           <h3 className="font-display text-2xl font-bold text-fg">
             Забронюйте свій візит за лічені секунди

@@ -6,7 +6,8 @@ import type { ReferenceSource } from './submitBooking';
 import type { AvailableSlotDto, LocationDto, ServiceDto } from './types';
 import { bookingAnalytics } from '@/lib/analytics';
 import type { ConfirmedBooking } from './bookingApi';
-
+import { ApiError } from './booking-retry';
+import type { BookingActionState } from './bookingActions.types';
 type Setters = {
   setStep: Dispatch<SetStateAction<number>>;
   setLocation: Dispatch<SetStateAction<LocationDto | null>>;
@@ -23,19 +24,7 @@ type Setters = {
   setError: Dispatch<SetStateAction<string>>;
 };
 
-export function bookingActions(
-  state: {
-    location: LocationDto | null;
-    service: ServiceDto | null;
-    slot: AvailableSlotDto | null;
-    date: string;
-    barberId: string;
-    comment: string;
-    referenceSource: ReferenceSource;
-    selectedVariantObjectKey: string | null;
-  },
-  setters: Setters
-) {
+export function bookingActions(state: BookingActionState, setters: Setters) {
   return {
     confirm: async () => {
       if (!state.location || !state.service || !state.slot) return;
@@ -58,9 +47,14 @@ export function bookingActions(
           bookingValue: state.service.price,
         });
         setters.setStep(res.deposit ? 6 : 7);
-      } catch (err: any) {
-        setters.setError('Не вдалося створити запис — спробуйте ще раз');
-        bookingAnalytics.failed(err?.message || 'SUBMIT_ERROR', 'confirm');
+      } catch (err: unknown) {
+        const detail = err instanceof ApiError ? err.message : '';
+        setters.setError(
+          detail && !detail.startsWith('API error')
+            ? detail
+            : 'Не вдалося створити запис — спробуйте ще раз'
+        );
+        bookingAnalytics.failed(err instanceof Error ? err.message : 'SUBMIT_ERROR', 'confirm');
       } finally {
         setters.setSubmitting(false);
       }
@@ -93,6 +87,12 @@ export function bookingActions(
       setters.setStep(3);
     },
     chooseSlot: (s: AvailableSlotDto) => {
+      setters.setSlot(s);
+      bookingAnalytics.slotSelected(s.start);
+    },
+    // Клітинка сітки несе і день, і слот: дата скидає вибір, тому ставимо її першою.
+    pickSlotFromGrid: (d: string, s: AvailableSlotDto) => {
+      setters.setDate(d);
       setters.setSlot(s);
       bookingAnalytics.slotSelected(s.start);
     },

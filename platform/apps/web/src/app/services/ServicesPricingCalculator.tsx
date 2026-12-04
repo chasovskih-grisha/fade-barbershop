@@ -2,9 +2,10 @@
 
 import { useState } from 'react';
 import {
-  BEARD_CARE,
-  SHAMPOO_RITUAL,
+  BEARD_ADDON,
+  RITUAL_ADDON,
   calculateBundleTotals,
+  catalogAddon,
   type ServiceItem,
 } from './service-pricing-calculations';
 import { ServiceOptionButton } from './ServiceOptionButton';
@@ -17,7 +18,11 @@ interface ServicesPricingCalculatorProps {
 export function ServicesPricingCalculator({ services }: ServicesPricingCalculatorProps) {
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [includeBeardCare, setIncludeBeardCare] = useState(false);
-  const [includeShampoo, setIncludeShampoo] = useState(true);
+  const [includeShampoo, setIncludeShampoo] = useState(false);
+  const beardAddon = catalogAddon(services, BEARD_ADDON);
+  const ritualAddon = catalogAddon(services, RITUAL_ADDON);
+  const addonIds = new Set([beardAddon?.id, ritualAddon?.id].filter((id): id is string => Boolean(id)));
+  const mainServices = services.filter((service) => !addonIds.has(service.id)).slice(0, 4);
 
   const toggleService = (id: string) => {
     if (selectedIds.includes(id)) {
@@ -57,7 +62,7 @@ export function ServicesPricingCalculator({ services }: ServicesPricingCalculato
             1. Оберіть основну послугу:
           </span>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {services.slice(0, 4).map((service) => (
+            {mainServices.map((service) => (
               <ServiceOptionButton
                 key={service.id}
                 name={service.name}
@@ -73,28 +78,28 @@ export function ServicesPricingCalculator({ services }: ServicesPricingCalculato
             2. Додайте фірмові ритуали догляду:
           </span>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <ServiceOptionButton
-              name={BEARD_CARE.name}
-              duration={BEARD_CARE.duration}
-              price={BEARD_CARE.price}
-              selected={includeBeardCare}
-              onToggle={() => setIncludeBeardCare(!includeBeardCare)}
-            />
-            <ServiceOptionButton
-              name={SHAMPOO_RITUAL.name}
-              duration={SHAMPOO_RITUAL.duration}
-              price={SHAMPOO_RITUAL.price}
-              selected={includeShampoo}
-              onToggle={() => setIncludeShampoo(!includeShampoo)}
-            />
+            {beardAddon && (
+              <ServiceOptionButton
+                name={beardAddon.name}
+                duration={beardAddon.duration}
+                price={beardAddon.price}
+                selected={includeBeardCare}
+                onToggle={() => setIncludeBeardCare(!includeBeardCare)}
+              />
+            )}
+            {ritualAddon && (
+              <ServiceOptionButton
+                name={ritualAddon.name}
+                duration={ritualAddon.duration}
+                price={ritualAddon.price}
+                selected={includeShampoo}
+                onToggle={() => setIncludeShampoo(!includeShampoo)}
+              />
+            )}
           </div>
         </div>
 
-        <PricingSummary
-          totals={totals}
-          includeBeardCare={includeBeardCare}
-          includeShampoo={includeShampoo}
-        />
+        <PricingSummary totals={totals} />
       </div>
     </section>
   );

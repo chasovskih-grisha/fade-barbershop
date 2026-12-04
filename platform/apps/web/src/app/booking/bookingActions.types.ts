@@ -26,6 +26,7 @@ export interface BookingActionState {
   date: string;
   barberId: string;
   comment: string;
+  promoCode: string;
   referenceSource: ReferenceSource;
   selectedVariantObjectKey: string | null;
 }

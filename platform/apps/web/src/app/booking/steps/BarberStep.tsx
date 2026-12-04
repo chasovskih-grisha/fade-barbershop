@@ -25,35 +25,44 @@ export default function BarberStep({
   const [selected, setSelected] = useState<string | null>(null);
   if (loading) {
     return (
-      <div className="flex flex-col gap-4" aria-busy="true">
-        <Skeleton className="h-16" />
-        <Skeleton className="h-16" />
+      <div className="flex flex-col gap-3" aria-busy="true">
+        <Skeleton className="h-12 w-48" />
+        <Skeleton className="h-20" />
+        <Skeleton className="h-20" />
       </div>
     );
   }
   if (error) {
     return (
-      <div className="flex flex-col items-start gap-2" role="alert">
+      <div
+        className="flex flex-col items-start gap-3 rounded-card border border-line bg-surface-raised p-5"
+        role="alert"
+      >
         <p className="text-fg-secondary">Не вдалося завантажить барберів.</p>
         <Button onClick={retryBarbers}>Спробувати ще раз</Button>
       </div>
     );
   }
   return (
-    <div className="flex flex-col gap-4">
-      <Button variant="ghost" onClick={onBack}>
+    <section className="flex flex-col gap-5">
+      <Button variant="ghost" onClick={onBack} className="self-start">
         ← Повернутись
       </Button>
-      <h2 className="font-display text-h4">Оберіть барбера</h2>
+      <header className="flex flex-col gap-1">
+        <h2 className="font-display text-h4 text-fg">Оберіть барбера</h2>
+        <p className="text-body-s text-fg-secondary">
+          Конкретного майстра або будь-якого — підберемо вільного на ваш час.
+        </p>
+      </header>
       {barbers.length <= 1 && (
-        <div className="flex flex-col items-start gap-2">
+        <div className="flex flex-col items-start gap-2 rounded-card border border-line bg-surface-raised p-5">
           <p className="text-fg-secondary">У цій локації барберів ще немає.</p>
           <Button variant="secondary" onClick={onBack}>
             Повернутись до послуг
           </Button>
         </div>
       )}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {barbers.map((b) => (
           <BarberCard
             key={b.id || 'any'}
@@ -63,9 +72,13 @@ export default function BarberStep({
           />
         ))}
       </div>
-      <Button disabled={selected === null} onClick={() => onSelect(selected ?? '')}>
+      <Button
+        className="w-full sm:w-auto sm:self-end"
+        disabled={selected === null}
+        onClick={() => onSelect(selected ?? '')}
+      >
         Далі
       </Button>
-    </div>
+    </section>
   );
 }

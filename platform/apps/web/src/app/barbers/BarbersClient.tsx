@@ -42,21 +42,6 @@ export function BarbersClient({
   // Одна студія з мережі або вся мережа; фільтр лише вибирає групи.
   const [studioCode, setStudioCode] = useState(initialStudio);
 
-  // Restore filters from URL on browser back/forward.
-  useEffect(() => {
-    const handlePopState = () => {
-      const params = new URLSearchParams(window.location.search);
-      const filter = params.get('filter');
-      const q = params.get('q');
-      const studio = params.get('studio');
-      setActiveFilter(isBarberFilter(filter) ? (filter as BarberFilter) : 'all');
-      setSearchQuery(q || '');
-      setStudioCode(studio || 'all');
-    };
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
-
   const everyone = studios.flatMap((studio) => studio.barbers);
   // T-4853a: набір чипів — «Усі» плюс спеціалізації завантажених майстрів.
   // Значення з адреси, якого немає в наборі, не лишає порожній екран.
@@ -98,21 +83,8 @@ export function BarbersClient({
     setStudioCode('all');
   };
 
-  const filteredCount = groups.reduce((sum, g) => sum + g.barbers.length, 0);
-  const filterParts: string[] = [];
-  if (activeSpecialty !== ALL_SPECIALTIES) filterParts.push(`категорія «${activeSpecialty}»`);
-  if (searchQuery.trim()) filterParts.push(`пошук «${searchQuery.trim()}»`);
-  if (studioCode !== 'all') filterParts.push('студія');
-  const filterText = filterParts.length > 0 ? `Фільтри: ${filterParts.join(', ')}. ` : '';
-  const statusText = filteredCount === 0
-    ? 'майстрів не знайдено'
-    : `${filterText}Показано майстрів: ${filteredCount}`;
-
   return (
     <div className="mx-auto flex max-w-container flex-col gap-14 px-4 py-16 md:py-24">
-      <span role="status" aria-live="polite" className="sr-only">
-        {statusText}
-      </span>
       <BarberBreadcrumb />
       <BarbersHeader
         activeFilter={activeSpecialty}
@@ -141,7 +113,7 @@ export function BarbersClient({
               >
                 <h2 id={`studio-${studio.code}`} className="font-display text-h4 font-bold text-fg">
                   {studio.name}
-                  {studio.city ? <span className="ml-3 text-body font-normal text-fg-secondary">{studio.city}</span> : null}
+                  {studio.city ? <span className="ml-3 text-body font-normal text-fg-secondary"> {studio.city}</span> : null}
                 </h2>
                 <p className="text-body text-fg-secondary">
                   Не вдалося завантажити майстрів цієї студії. Спробуйте ще раз.

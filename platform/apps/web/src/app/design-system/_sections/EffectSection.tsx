@@ -23,7 +23,7 @@ const SHADOWS = Object.entries(elevationData)
     key,
     value: safeElevValue(tok),
     cls: SHADOW_CLASS[key as keyof typeof SHADOW_CLASS] ?? 'shadow-subtle',
-  })) as const;
+  }));
 
 /** Радіуси, стримані тіні, межі й кільце фокуса. */
 export function EffectSection() {

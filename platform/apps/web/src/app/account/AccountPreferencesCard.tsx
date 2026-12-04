@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { Link } from '@/routing';
 import { Card, Field, Button } from '@fade/ui';
 import {
   PREFERENCE_LIMIT_MESSAGE,
@@ -80,12 +80,20 @@ export function AccountReferralsLink() {
       <p className="text-body-s text-fg-secondary">
         Запрошуйте друзів і отримуйте бонус на наступні візити.
       </p>
-      <Link
-        href="/account/referrals"
-        className="mt-1 w-fit font-text text-body font-medium text-accent-blue underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue"
-      >
-        Відкрити реферальну програму
-      </Link>
+      <div className="space-y-2">
+        <Link
+          href="/account/referrals"
+          className="mt-1 w-fit font-text text-body font-medium text-accent-blue underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue"
+        >
+          Відкрити реферальну програму
+        </Link>
+        <Link
+          href="/gift"
+          className="w-fit font-text text-caption text-fg-secondary underline-offset-4 hover:text-accent-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue"
+        >
+          Сертифікати
+        </Link>
+      </div>
     </Card>
   );
 }

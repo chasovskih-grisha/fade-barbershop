@@ -14,7 +14,7 @@ jest.mock('@/lib/api/appointments', () => ({
 }));
 jest.mock('../../booking/referencePhotoApi', () => ({ getReferencePhotoUrl: jest.fn() }));
 jest.mock('../../components/auth/AuthProvider', () => ({ useAuth: jest.fn() }));
-jest.mock('next/link', () => ({
+jest.mock('@/routing', () => ({
   __esModule: true,
   default: ({ href, children }: { href: string; children: React.ReactNode }) => (
     <a href={href}>{children}</a>

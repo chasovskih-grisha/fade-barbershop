@@ -35,6 +35,15 @@ describe('buildCsp (T-4806)', () => {
     const csp = buildCsp('abc123');
 
     expect(csp).toContain("script-src 'self' 'nonce-abc123' 'strict-dynamic'");
+    expect(csp).not.toContain('unsafe-eval');
+    expect(csp).not.toContain('ws:');
     expect(csp).not.toContain("script-src 'self' 'unsafe-inline'");
+  });
+
+  it('у dev дозволяє eval і websocket, без яких Next не гідрує сторінку', () => {
+    const csp = buildCsp('abc123', 'development');
+
+    expect(csp).toContain("'unsafe-eval'");
+    expect(csp).toContain('ws:');
   });
 });

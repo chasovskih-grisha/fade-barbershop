@@ -16,9 +16,38 @@ export type { DepositHoldStatus } from '@fade/contracts';
 
 export type { ConfirmedBooking, DepositPayment } from './deposit-types';
 
+async function failureDetail(res: Response): Promise<string | undefined> {
+  try {
+    const body = (await res.json()) as { blocks?: { message?: string }[] };
+    const message = body.blocks?.find((block) => typeof block.message === 'string')?.message;
+    return message?.trim() || undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 async function json<T>(res: Response): Promise<T> {
-  if (!res.ok) throw new ApiError(res.status);
+  if (!res.ok) throw new ApiError(res.status, await failureDetail(res));
   return (await res.json()) as T;
+}
+
+/** Миттєва перевірка промокоду (DSC-WEB-01…03): текст помилки — з сервера. */
+export interface PromoVerdict {
+  code: string;
+  valid: boolean;
+  message: string;
+}
+
+export function validatePromoCode(
+  code: string,
+  clientId: string,
+  serviceId?: string
+): Promise<PromoVerdict> {
+  return fetch('/discounts/validate-promo', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ code, clientId, ...(serviceId ? { serviceId } : {}) }),
+  }).then(json<PromoVerdict>);
 }
 
 export function listServices(locationId: string): Promise<ServiceDto[]> {
@@ -89,6 +118,7 @@ export function confirmBooking(input: {
   clientId?: string;
   comment?: string;
   haircutReferenceId?: string;
+  promoCode?: string;
 }): Promise<ConfirmedBooking> {
   // prettier-ignore
   const body = {

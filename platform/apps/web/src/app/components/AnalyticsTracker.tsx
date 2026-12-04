@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { persistUtmParams, publicPageAnalytics } from '@/lib/analytics';
+import { flushPreLaunchAnalytics, persistUtmParams, publicPageAnalytics } from '@/lib/analytics';
 import { resolvePageName } from './analytics-page-name';
 
 export function AnalyticsTracker() {
@@ -15,6 +15,11 @@ export function AnalyticsTracker() {
       const search = window.location && window.location.search ? window.location.search : '';
       // Persist UTM parameters from current URL search query
       persistUtmParams(search);
+
+      // Pre-launch буфер віддається один раз після переходу в `live`.
+      if (process.env.NEXT_PUBLIC_LAUNCH_PHASE === 'live') {
+        void flushPreLaunchAnalytics().catch(() => {});
+      }
 
       // Determine readable page name from pathname
       const pageName = resolvePageName(pathname);

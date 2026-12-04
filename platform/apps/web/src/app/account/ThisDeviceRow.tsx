@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { Link } from '@/routing';
 import { CHANNEL_LABEL, otherDevicesLabel } from './devices/labels';
 import type { ThisDevice } from './useThisDevice';
 

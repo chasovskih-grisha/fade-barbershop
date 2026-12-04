@@ -73,10 +73,9 @@ describe('Booking flow happy path (T-041)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Далі' }));
     fireEvent.click(await screen.findByText('Будь‑який барбер'));
     fireEvent.click(screen.getByRole('button', { name: 'Далі' }));
-    const days = await screen.findAllByRole('tab');
-    expect(days).toHaveLength(14);
-    if (days[3]) fireEvent.click(days[3]);
-    fireEvent.click(await screen.findByText('11:00 – 12:00'));
+    expect(await screen.findByRole('table', { name: 'Вільні вікна на два тижні' })).toBeInTheDocument();
+    const freeSlots = await screen.findAllByRole('button', { name: /11:00–12:00, .*вільно/ });
+    fireEvent.click(freeSlots[0]!);
     fireEvent.click(screen.getByRole('button', { name: 'Далі' }));
     fireEvent.click(screen.getByRole('button', { name: 'Далі →' }));
     fireEvent.change(screen.getByPlaceholderText('Коментар до зачіски…'), {

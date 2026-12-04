@@ -3,17 +3,19 @@ import { Card } from '@fade/ui';
 
 export function HomeSocialProof() {
   return (
-    <section className="flex flex-col gap-8 rounded-[var(--radius-card)] bg-surface border border-line p-8 md:p-12 shadow-md">
+    <section
+      className="flex flex-col gap-8 rounded-[var(--radius-card)] bg-surface border border-line p-8 md:p-12 shadow-md"
+    >
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="flex flex-col gap-2 max-w-xl">
-          <div className="inline-flex items-center gap-2 rounded-pill bg-accent-blue/10 px-3 py-1 text-caption font-semibold uppercase tracking-wider text-accent-blue w-fit">
+          <div className="inline-flex items-center gap-2 rounded-pill bg-surface-sunken/10 px-3 py-1 text-caption font-semibold uppercase text-fg w-fit">
             <span>⭐️ Соціальний доказ та довіра</span>
           </div>
           <h2 className="text-h3 font-display font-semibold text-fg">
             Вибір понад 1,400 чоловіків, які цінують свій час і стиль
           </h2>
           <p className="text-body text-fg-secondary">
-            Ми не женемося за кількістю крісел. Наші студії створені для комфорту, конфіденційності
+            Ми не женуємося за кількістю крісел. Наші студії створені для комфорту, конфіденційності
             та ідеальної точності стрижки.
           </p>
         </div>
@@ -40,7 +42,7 @@ export function HomeSocialProof() {
             </p>
           </div>
           <div className="flex items-center gap-3 pt-4 border-t border-line/50">
-            <div className="w-10 h-10 rounded-full bg-accent-blue/20 flex items-center justify-center font-display font-semibold text-accent-blue">
+            <div className="w-10 h-10 rounded-full bg-surface-sunken/20 flex items-center justify-center font-display font-semibold text-fg">
               МК
             </div>
             <div>
@@ -59,7 +61,7 @@ export function HomeSocialProof() {
             </p>
           </div>
           <div className="flex items-center gap-3 pt-4 border-t border-line/50">
-            <div className="w-10 h-10 rounded-full bg-accent-blue/20 flex items-center justify-center font-display font-semibold text-accent-blue">
+            <div className="w-10 h-10 rounded-full bg-surface-sunken/20 flex items-center justify-center font-display font-semibold text-fg">
               ДШ
             </div>
             <div>
@@ -78,7 +80,7 @@ export function HomeSocialProof() {
             </p>
           </div>
           <div className="flex items-center gap-3 pt-4 border-t border-line/50">
-            <div className="w-10 h-10 rounded-full bg-accent-blue/20 flex items-center justify-center font-display font-semibold text-accent-blue">
+            <div className="w-10 h-10 rounded-full bg-surface-sunken/20 flex items-center justify-center font-display font-semibold text-fg">
               ОР
             </div>
             <div>

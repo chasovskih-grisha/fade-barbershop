@@ -1,18 +1,25 @@
 import type { OpeningHour } from '@/lib/api/locations';
 
-// T-4820: «сьогодні» на картці — це рядок із записаних `hours` локації, а не
-// загальна обіцянка мережі. Доменний індекс дня той самий, що в LocationHours:
-// 0 = понеділок … 6 = неділя (opening-hours.ts), тому Date.getDay() (0 = неділя)
-// переводиться зсувом. Поки зона студії не зберігається, «сьогодні» — день
-// пристрою, як і в годиннику детальної сторінки.
+// Studio timezone: Europe/Kyiv (T-4488) — the barbershop's own schedule timezone.
+// All day-of-week and time calculations use this IANA zone so that a visitor in
+// any device timezone sees the studio's actual "today" and "open now" state.
+const STUDIO_TIME_ZONE = 'Europe/Kyiv';
 
-/** Доменний індекс дня (0 = понеділок … 6 = неділя) для будь-якого моменту. */
-export const domainDayIndex = (now: Date = new Date()): number => (now.getDay() + 6) % 7;
+/** Domain index of the day (0 = Monday … 6 = Sunday) in the studio's timezone. */
+export const domainDayIndex = (now: Date = new Date()): number => {
+  const day = new Intl.DateTimeFormat('ru-RU', {
+    timeZone: STUDIO_TIME_ZONE,
+    weekday: 'short',
+  }).format(now);
+  // Monday=1..Sunday=7 in locale, convert to 0=Mon..6=Sun
+  const weekdayMap: Record<string, number> = {
+    пн: 0, вт: 1, ср: 2, чт: 3, пт: 4, сб: 5, не: 6,
+    Пн: 0, Вт: 1, Ср: 2, Чт: 3, Пт: 4, Сб: 5, Не: 6,
+  };
+  return weekdayMap[day] ?? weekdayMap[day.toLowerCase()] ?? 0;
+};
 
-/**
- * Години на сьогодні: `null` — рядок не рендериться (годин немає або дня немає
- * в розкладі), «Вихідний» — записаний вихідний, інакше «10:00–20:00».
- */
+/** Hours for today based on the studio's timezone schedule. */
 export function todayHours(hours: OpeningHour[], now: Date = new Date()): string | null {
   if (hours.length === 0) return null;
   const today = hours.find((day) => day.dayOfWeek === domainDayIndex(now));
@@ -21,23 +28,29 @@ export function todayHours(hours: OpeningHour[], now: Date = new Date()): string
   return `${today.open}–${today.close}`;
 }
 
-/** Хвилини доби з «HH:MM»; нечитабельний час — null, щоб не вигадувати стан. */
+/** Minutes of day from "HH:MM"; null for unparseable time. */
 const minutesOfDay = (time: string): number | null => {
   const [hours, minutes] = time.split(':');
   return hours && minutes ? Number(hours) * 60 + Number(minutes) : null;
 };
 
-/**
- * Чи працює студія в момент `now` — лише коли запис має сьогоднішній інтервал.
- * `null` — годин на сьогодні немає (дня немає в розкладі, вихідний, час не
- * читається): картка тоді не додає стану, якого запис не знає.
- */
+/** Check if the studio is open right now, according to the studio's timezone schedule. */
 export function openNow(hours: OpeningHour[], now: Date = new Date()): boolean | null {
   const today = hours.find((day) => day.dayOfWeek === domainDayIndex(now));
   if (!today || today.closed || !today.open || !today.close) return null;
   const opens = minutesOfDay(today.open);
   const closes = minutesOfDay(today.close);
   if (opens === null || closes === null) return null;
-  const minutes = now.getHours() * 60 + now.getMinutes();
-  return minutes >= opens && minutes < closes;
+  // Get current hour+minute in the studio timezone
+  const hourStr = new Intl.DateTimeFormat('en-US', {
+    timeZone: STUDIO_TIME_ZONE,
+    hour: '2-digit',
+    hourCycle: 'h24',
+  }).format(now);
+  const minuteStr = new Intl.DateTimeFormat('en-US', {
+    timeZone: STUDIO_TIME_ZONE,
+    minute: '2-digit',
+  }).format(now);
+  const m = Number(minuteStr) + Number(hourStr) * 60;
+  return m >= opens && m < closes;
 }

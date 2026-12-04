@@ -16,21 +16,30 @@ export const URGENCIES: Array<{ id: Urgency; label: string; time: string }> = [
   { id: 'luxury', label: '👑 Королівський', time: '~90 хв' },
 ];
 
-/** The current heuristic is a simple preview of the first three services. */
-export function recommendServices(services: Service[]): Service[] {
-  return services.slice(0, 3);
+const BEARD_NAME = /beard|бород/i;
+
+function isBeardService(service: Service): boolean {
+  return BEARD_NAME.test(service.name);
 }
 
+/** Quote only catalog rows the summary will print, so the total matches the lines. */
 export function calculateSetTotals(
-  recommended: Service[],
+  services: Service[],
   includeBeard: boolean,
   hairType: HairType
-): { totalPrice: number; totalDuration: number } {
+): { lines: Service[]; totalPrice: number; totalDuration: number } {
+  const beard = services.find(isBeardService);
+  const haircut = services.find((service) => !isBeardService(service));
+  const lines: Service[] = [];
+  if (hairType === 'beard') {
+    if (beard) lines.push(beard);
+  } else if (haircut) {
+    lines.push(haircut);
+    if (includeBeard && beard) lines.push(beard);
+  }
   return {
-    totalPrice: recommended.reduce(
-      (acc, s) => acc + s.price,
-      includeBeard && hairType !== 'beard' ? 450 : 0
-    ),
-    totalDuration: recommended.reduce((acc, s) => acc + (s.duration || 45), 15),
+    lines,
+    totalPrice: lines.reduce((sum, service) => sum + service.price, 0),
+    totalDuration: lines.reduce((sum, service) => sum + service.duration, 0),
   };
 }

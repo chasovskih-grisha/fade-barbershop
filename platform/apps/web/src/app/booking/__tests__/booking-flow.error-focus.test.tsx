@@ -54,7 +54,8 @@ async function walkToConfirm(): Promise<void> {
   fireEvent.click(screen.getByRole('button', { name: 'Далі' }));
   fireEvent.click(await screen.findByText('Будь‑який барбер'));
   fireEvent.click(screen.getByRole('button', { name: 'Далі' }));
-  fireEvent.click(await screen.findByText('11:00 – 12:00'));
+  const freeSlots = await screen.findAllByRole('button', { name: /11:00–12:00, .*вільно/ });
+  fireEvent.click(freeSlots[0]!);
   fireEvent.click(screen.getByRole('button', { name: 'Далі' }));
   fireEvent.click(await screen.findByRole('button', { name: 'Далі →' }));
 }

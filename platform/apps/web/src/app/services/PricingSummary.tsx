@@ -1,15 +1,13 @@
-import Link from 'next/link';
-import { BEARD_CARE, SHAMPOO_RITUAL, type BundleTotals } from './service-pricing-calculations';
+import { Link } from '@/routing';
+import { type BundleTotals } from './service-pricing-calculations';
 
 interface PricingSummaryProps {
   totals: BundleTotals;
-  includeBeardCare: boolean;
-  includeShampoo: boolean;
 }
 
-export function PricingSummary({ totals, includeBeardCare, includeShampoo }: PricingSummaryProps) {
+export function PricingSummary({ totals }: PricingSummaryProps) {
   const { selectedServices, hasBundle, discount, baseTotal, finalTotal, totalDuration } = totals;
-  const isEmpty = selectedServices.length === 0 && !includeBeardCare && !includeShampoo;
+  const isEmpty = selectedServices.length === 0;
 
   return (
     <div className="lg:col-span-5 flex flex-col justify-between rounded-card border border-line bg-surface p-6 shadow-xl">
@@ -33,18 +31,6 @@ export function PricingSummary({ totals, includeBeardCare, includeShampoo }: Pri
                 <span className="font-semibold text-fg shrink-0">{s.price} ₴</span>
               </div>
             ))}
-            {includeBeardCare && (
-              <div className="flex items-center justify-between text-body">
-                <span className="text-fg">{BEARD_CARE.name}</span>
-                <span className="font-semibold text-fg shrink-0">{BEARD_CARE.price} ₴</span>
-              </div>
-            )}
-            {includeShampoo && (
-              <div className="flex items-center justify-between text-body">
-                <span className="text-fg">{SHAMPOO_RITUAL.name}</span>
-                <span className="font-semibold text-fg shrink-0">{SHAMPOO_RITUAL.price} ₴</span>
-              </div>
-            )}
           </div>
         )}
       </div>

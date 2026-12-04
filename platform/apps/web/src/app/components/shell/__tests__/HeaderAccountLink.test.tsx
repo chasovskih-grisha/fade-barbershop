@@ -4,9 +4,9 @@ import { HeaderAccountLink } from '../HeaderAccountLink';
 import { MobileNav } from '../MobileNav';
 import { useAuth } from '@/app/components/auth/AuthProvider';
 
-jest.mock('next/link', () => ({
+jest.mock('@/routing', () => ({
   __esModule: true,
-  default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
+  Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
     <a href={href} {...rest}>
       {children}
     </a>

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Link } from '@/routing';
 import { PortfolioShowcaseCard } from './PortfolioShowcaseCard';
 import { PORTFOLIO_SHOWCASE_ITEMS } from './portfolio-showcase-data';
 

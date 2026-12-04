@@ -19,9 +19,9 @@ jest.mock(
   }),
   { virtual: true }
 );
-jest.mock('next/link', () => ({
+jest.mock('@/routing', () => ({
   __esModule: true,
-  default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
+  Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
     <a href={href} {...rest}>
       {children}
     </a>
@@ -45,9 +45,13 @@ const barber = (id: string, name: string, photoUrl: string | null = null): Barbe
   photoUrl,
 });
 
-const paint = async (locationId = 'loc-kyiv', barbers: Barber[] = []) => {
+const paint = async (
+  locationId = 'loc-kyiv',
+  barbers: Barber[] = [],
+  studioCode?: string
+) => {
   mockedLoad.mockResolvedValue(barbers.length === 0 ? empty() : ok(barbers));
-  return render(await LocationBarbers({ locationId }));
+  return render(await LocationBarbers({ locationId, studioCode }));
 };
 
 describe('Майстри студії (T-4836a)', () => {
@@ -61,6 +65,15 @@ describe('Майстри студії (T-4836a)', () => {
       '/barbers/ivan',
     ]);
     expect(screen.getByText('Майстри')).toBeTruthy();
+  });
+
+  it('веде з регіону майстрів у відфільтрований довідник студії', async () => {
+    const { container } = await paint('loc-lviv', [barber('ivan', 'Іван')], 'LVI-01');
+
+    expect([...container.querySelectorAll('a')].map((link) => link.getAttribute('href'))).toEqual([
+      '/barbers?studio=LVI-01',
+      '/barbers/ivan',
+    ]);
   });
 
   it('без фото показує ініціали, а не зламане зображення', async () => {

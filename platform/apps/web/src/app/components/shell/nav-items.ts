@@ -8,12 +8,10 @@ export interface NavItem {
 
 export const NAV_ITEMS: NavItem[] = [
   { href: '/', label: 'Головна' },
-  { href: '/about', label: 'Про нас' },
-  { href: '/services', label: 'Послуги' },
   { href: '/locations', label: 'Локації' },
+  { href: '/services', label: 'Послуги' },
   { href: '/barbers', label: 'Барбери' },
   { href: '/blog', label: 'Блог' },
-  { href: '/faq', label: 'Часті запитання' },
 ];
 
 /** CTA запису веде на `/booking` того самого сайту (web-screens §0, T-053). */

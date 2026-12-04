@@ -21,11 +21,7 @@ export function ReputationTabs({ activeTab, onTab, onWriteReview }: ReputationTa
           key={tab.id}
           type="button"
           onClick={() => onTab(tab.id)}
-          className={`px-5 py-2.5 rounded-pill text-body font-semibold transition-all ${
-            activeTab === tab.id
-              ? 'bg-accent text-accent-fg shadow-md'
-              : 'bg-surface-sunken border border-line text-fg-secondary hover:text-fg'
-          }`}
+          className="px-5 py-2.5 rounded-pill text-body font-semibold transition-all"
         >
           {tab.label}
         </button>
@@ -34,7 +30,7 @@ export function ReputationTabs({ activeTab, onTab, onWriteReview }: ReputationTa
         <button
           type="button"
           onClick={onWriteReview}
-          className="inline-flex h-11 items-center justify-center rounded-input bg-accent-blue text-white px-6 text-body font-semibold shadow-lg hover:opacity-95 transition-all"
+          className="inline-flex h-11 items-center justify-center rounded-input bg-accent text-white px-6 text-body font-semibold shadow-sm hover:opacity-95 transition-all"
         >
           + Залишити відгук
         </button>

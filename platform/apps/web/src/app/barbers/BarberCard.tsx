@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Link } from '@/routing';
 import { Card } from '@fade/ui';
 import { factsFrom, uniqueTexts } from '@/app/components/record-facts';
 import { BarberPortrait } from './BarberPortrait';
@@ -54,15 +54,15 @@ export function BarberCard({
   const footerId = `barber-card-profile-${slug}`;
 
   return (
-    <div className="group relative flex flex-col h-full overflow-hidden transition-colors hover:border-accent bg-surface">
+    <Card className="group relative flex flex-col h-full overflow-hidden transition-colors hover:border-accent border-line bg-surface">
       <Link
         href={`/barbers/${slug}`}
         aria-label={name}
         aria-describedby={footerId}
-        className="absolute inset-0 z-10 rounded-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue"
+        className="absolute inset-0 z-10 rounded-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       />
 
-      <BarberPortrait name={name} photoUrl={photoUrl} />
+      <BarberPortrait name={name} photoUrl={photoUrl ?? null} />
 
       <div className="p-7 flex flex-col flex-1 justify-between gap-6">
         <div className="space-y-3">
@@ -92,6 +92,6 @@ export function BarberCard({
           </span>
         </div>
       </div>
-    </div>
+    </Card>
   );
 }

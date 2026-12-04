@@ -2,9 +2,9 @@ import { render, screen, within, fireEvent } from '@testing-library/react';
 import { PublicShell } from '../PublicShell';
 import { NAV_ITEMS } from '../nav-items';
 
-jest.mock('next/link', () => ({
+jest.mock('@/routing', () => ({
   __esModule: true,
-  default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
+  Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
     <a href={href} {...rest}>
       {children}
     </a>

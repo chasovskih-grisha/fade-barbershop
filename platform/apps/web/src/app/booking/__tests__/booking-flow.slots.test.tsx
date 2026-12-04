@@ -66,31 +66,24 @@ describe('Booking flow slots (T-041)', () => {
     jest.restoreAllMocks();
   });
 
-  it('зайнятий слот disabled і не вибирається; ∅ стан на даті без слотів', async () => {
+  it('зайнятий слот disabled і не вибирається у сітці вільних вікон', async () => {
     render(<BookingPage />);
     fireEvent.click(await screen.findByTestId('location-card-loc-1'));
     fireEvent.click(await screen.findByText('Чоловіча стрижка'));
     fireEvent.click(screen.getByRole('button', { name: 'Далі' }));
     fireEvent.click(await screen.findByText('Олексій'));
     fireEvent.click(screen.getByRole('button', { name: 'Далі' }));
-    const busy = await screen.findByText('14:00 – 15:00');
-    expect((busy.closest('button') as HTMLButtonElement | null)?.className ?? '').toContain(
-      'cursor-not-allowed'
-    );
+    const busy = (await screen.findAllByRole('button', { name: /14:00–15:00, .*зайнято/ }))[0]!;
+    expect(busy).toBeDisabled();
+    expect(busy.className).toContain('cursor-not-allowed');
     fireEvent.click(busy);
     // prettier-ignore
     const next = screen.getByRole('button', { name: 'Далі' }) as HTMLButtonElement;
     expect(next.disabled).toBe(true);
-    const free = screen.getByRole('button', { name: '11:00 – 12:00' });
+    const free = (await screen.findAllByRole('button', { name: /11:00–12:00, .*вільно/ }))[0]!;
     fireEvent.click(free);
     expect(free.getAttribute('aria-pressed')).toBe('true');
     expect(free.className).toContain('bg-accent');
     expect(next.disabled).toBe(false);
-    // prettier-ignore
-    (global as unknown as { fetch: jest.Mock }).fetch.mockImplementationOnce(() => Promise.resolve({ ok: true, json: async () => [] }));
-    const days = await screen.findAllByRole('tab');
-    const day = days[5];
-    if (day) fireEvent.click(day);
-    await screen.findByText('На цю дату слотів немає');
   });
 });

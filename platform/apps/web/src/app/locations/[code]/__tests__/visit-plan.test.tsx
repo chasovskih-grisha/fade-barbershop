@@ -6,9 +6,9 @@ import type { Location } from '@/lib/api/locations';
 // T-4831: сторінка студії — план візиту. Порядок регіонів перевіряється на
 // справжньому компоненті сторінки, а не на окремих блоках.
 
-jest.mock('next/link', () => ({
+jest.mock('@/routing', () => ({
   __esModule: true,
-  default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
+  Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
     <a href={href} {...rest}>
       {children}
     </a>

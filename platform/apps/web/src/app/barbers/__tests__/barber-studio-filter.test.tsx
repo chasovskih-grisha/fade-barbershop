@@ -17,6 +17,10 @@ const studios = [
   { code: 'LVI-01', name: 'Fade Lviv', city: 'Львів', barbers: [barber('ivan', 'Іван')] },
 ];
 
+jest.mock('next/navigation', () => ({
+  useRouter: () => ({ replace: jest.fn(), push: jest.fn(), refresh: jest.fn() }),
+}));
+
 describe('filterStudiosByCode', () => {
   it('keeps only the chosen studio', () => {
     expect(filterStudiosByCode(studios, 'LVI-01').map((studio) => studio.code)).toEqual([

@@ -2,6 +2,10 @@ import { render, screen } from '@testing-library/react';
 import BarbersPage from '../page';
 import * as directoryApi from '@/lib/api/studio-directory';
 
+jest.mock('next/navigation', () => ({
+  useRouter: () => ({ replace: jest.fn(), push: jest.fn(), refresh: jest.fn() }),
+}));
+
 jest.mock('@/lib/api/studio-directory');
 
 describe('BarbersPage', () => {

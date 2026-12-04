@@ -51,10 +51,14 @@ function TopicCard({ topic }: { topic: Topic }) {
         <span className="text-body font-bold text-fg">
           {topic.icon} {topic.name}
         </span>
-        <span className="text-caption font-bold text-accent-blue">{topic.score} POS</span>
+        <span className="text-caption font-bold text-fg">
+          {topic.score} POS
+        </span>
       </div>
       <div className="w-full bg-line h-2 rounded-full overflow-hidden">
-        <div className={`bg-accent-blue h-full ${topic.widthClass}`} />
+        <div className="h-full bg-surface-sunken rounded-full overflow-hidden">
+          <div className={topic.widthClass} />
+        </div>
       </div>
       <span className="text-caption text-fg-secondary">{topic.mentions}</span>
     </div>
@@ -63,12 +67,14 @@ function TopicCard({ topic }: { topic: Topic }) {
 
 export function ReputationTopics() {
   return (
-    <div className="p-8 rounded-card border border-line bg-surface shadow-xl flex flex-col gap-8">
+    <div className="p-8 rounded-card border border-line bg-surface shadow-sm flex flex-col gap-8">
       <div className="flex flex-col gap-2">
-        <span className="text-caption font-bold uppercase tracking-wider text-accent-blue">
+        <span className="text-caption font-bold uppercase text-fg">
           Аналіз ключових тем & Розподіл тональності
         </span>
-        <h3 className="font-display text-h3 font-bold text-fg">Тематичний зріз відгуків гостей</h3>
+        <h3 className="font-display text-h3 font-bold text-fg">
+          Тематичний зріз відгуків гостей
+        </h3>
         <p className="text-body text-fg-secondary">
           Автоматична NLP-класифікація відгуків у реальному часі за ключовими аспектами сервісу.
         </p>

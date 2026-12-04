@@ -13,9 +13,9 @@ import { getLocations, getLocationByCode } from '@/lib/api/locations';
 jest.mock('../[code]/LocationBarbers', () => ({ LocationBarbers: () => null }));
 jest.mock('../[code]/LocationPrices', () => ({ LocationPrices: () => null }));
 
-jest.mock('next/link', () => ({
+jest.mock('@/routing', () => ({
   __esModule: true,
-  default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) =>
+  Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) =>
     mockCreateElement('a', { href, ...rest }, children),
 }));
 
@@ -100,7 +100,7 @@ describe('Location names and focus — website', () => {
     const { container } = render(await LocationsPage());
     const order = Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE)).map(name);
 
-    expect(order.slice(0, 2)).toEqual(['Головна', 'Найближча']);
+    expect(order.slice(0, 2)).toEqual(['Головна', 'Знайти студію']);
     expect(order.indexOf('Fade на Баумана')).toBeGreaterThan(1);
     expect(repeatedLabels(container)).toEqual([]);
   });

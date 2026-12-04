@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import Link from 'next/link';
+import { Link } from '@/routing';
 import { notFound } from 'next/navigation';
 import { getPublishedArticle } from '@/lib/api/articles';
 import { pageMetadata } from '@/lib/metadata';
@@ -15,7 +15,6 @@ export const revalidate = 300;
 // Сторінка статті — /blog/{slug} (web-screens §3, SEO: стаття має бути в
 // пошуку). Чернетка для гостя = 404 (API такий slug не віддає), помилка API —
 // жива сторінка з повтором, не мертва 404.
-
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const result = await getPublishedArticle(slug);
@@ -32,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return pageMetadata({
     title: `${article.title} — блог Fade`,
     path: `/blog/${article.slug}`,
-    // Анонс і обкладинка опційні: без них лишаються дефолтні SEO-поля.
+    // Анонс і обкладинку опційні: без них лишаються дефолтні SEO-поля.
     ...(article.excerpt ? { description: article.excerpt } : {}),
     ...(article.coverUrl ? { image: article.coverUrl } : {}),
   });
@@ -94,7 +93,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             ))}
           </ul>
         )}
-        <Link href="/blog" className="text-body text-accent-blue hover:underline">
+        <Link href="/blog" className="text-body hover:underline">
           ← Усі статті
         </Link>
         <ArticleBookCta />

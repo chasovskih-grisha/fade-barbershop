@@ -7,9 +7,9 @@ import { locations } from '../__fixtures__/location-finder.fixtures';
 // поля: порожнє (усі студії), збіг (лише потрібні) і без збігу (речення +
 // кнопка очищення). Поле — перед картками, тож до нього доходить клавіатура.
 
-jest.mock('next/link', () => ({
+jest.mock('@/routing', () => ({
   __esModule: true,
-  default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) =>
+  Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) =>
     mockCreateElement('a', { href, ...rest }, children),
 }));
 

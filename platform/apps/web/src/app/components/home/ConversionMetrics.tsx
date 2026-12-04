@@ -17,12 +17,12 @@ export function ConversionMetrics({ startedCount, completedCount }: ConversionMe
           key={metric.label}
           className="bg-surface border border-line rounded-[var(--radius-card)] p-4 flex flex-col justify-between shadow-sm"
         >
-          <span className="text-xs font-medium text-fg-secondary uppercase tracking-wider">
+          <span className="text-xs font-medium text-fg-secondary uppercase">
             {metric.label}
           </span>
           <div className="flex items-baseline justify-between mt-2">
             <span className="text-xl font-bold font-display text-fg">{metric.value}</span>
-            <span className="text-xs text-accent font-medium">{metric.hint}</span>
+            <span className="text-xs text-fg-medium">{metric.hint}</span>
           </div>
         </div>
       ))}

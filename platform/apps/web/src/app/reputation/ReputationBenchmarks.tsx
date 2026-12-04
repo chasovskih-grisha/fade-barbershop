@@ -1,16 +1,18 @@
-import Link from 'next/link';
+import { Link } from '@/routing';
 import { DISTRICT_BENCHMARKS, type DistrictBenchmark } from './reputation-data';
 
 function BenchmarkCard({ benchmark }: { benchmark: DistrictBenchmark }) {
   return (
-    <div className="p-8 rounded-card border border-line bg-surface shadow-lg flex flex-col justify-between gap-6 relative overflow-hidden group hover:border-accent transition-all">
-      <div className="absolute -right-12 -top-12 w-32 h-32 rounded-full bg-accent-blue/10 blur-2xl group-hover:bg-accent-blue/20 transition-all pointer-events-none" />
+    <div
+      className="p-8 rounded-card border border-line bg-surface shadow-sm flex flex-col justify-between gap-6 relative overflow-hidden group"
+    >
+      <div className="absolute -right-12 -top-12 w-32 h-32 rounded-full bg-surface-sunken/10 pointer-events-none" />
       <div className="flex flex-col gap-3 relative z-10">
         <div className="flex items-center justify-between">
-          <span className="text-caption font-bold uppercase tracking-wider text-accent-blue">
+          <span className="text-caption font-bold uppercase text-fg">
             {benchmark.badge}
           </span>
-          <span className="text-caption font-semibold text-fg-secondary">
+          <span className="text-caption text-fg-secondary">
             Відгуків: {benchmark.reviewsCount}
           </span>
         </div>
@@ -32,7 +34,7 @@ function BenchmarkCard({ benchmark }: { benchmark: DistrictBenchmark }) {
           <div className="h-10 w-[1px] bg-line" />
           <div className="flex flex-col">
             <span className="text-caption text-fg-secondary">Тональність</span>
-            <span className="font-display text-2xl font-bold text-accent-blue">
+            <span className="font-display text-2xl font-bold text-fg">
               {benchmark.sentimentScore}
             </span>
           </div>
@@ -42,7 +44,7 @@ function BenchmarkCard({ benchmark }: { benchmark: DistrictBenchmark }) {
         <span className="text-caption text-fg-secondary">
           Перевищує ринковий стандарт на <strong className="text-fg">+0.36★</strong>
         </span>
-        <Link href="/booking" className="text-body font-semibold text-accent-blue hover:underline">
+        <Link href="/booking" className="text-body font-semibold hover:underline">
           Записатися тут &rarr;
         </Link>
       </div>

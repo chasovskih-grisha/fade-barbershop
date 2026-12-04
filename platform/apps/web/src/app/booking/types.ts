@@ -70,6 +70,7 @@ export interface ServiceDto {
   name: string;
   duration: number; // minutes
   price: number;
+  description?: string;
   /** Пакет із двома ногами (T-4521c): тривалість parallel-режиму, інакше null. */
   parallelDuration?: number | null;
 }

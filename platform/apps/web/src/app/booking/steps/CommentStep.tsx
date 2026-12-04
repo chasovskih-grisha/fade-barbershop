@@ -1,10 +1,15 @@
 import { Button } from '@fade/ui';
+import PromoCodeField from './PromoCodeField';
 
 interface Props {
   comment: string;
   setComment: (c: string) => void;
   onBack: () => void;
   onConfirm: () => void;
+  /** Промокод (DSC-WEB-01…03, T-090c); недійсний код не блокує запис. */
+  promoCode?: string;
+  setPromoCode?: (code: string) => void;
+  serviceId?: string;
   submitting?: boolean;
   /** Вибрані факти візиту — зі стану флоу, не з DOM (T-4736b). */
   locationName?: string | undefined;
@@ -26,6 +31,9 @@ export default function CommentStep({
   setComment,
   onBack,
   onConfirm,
+  promoCode = '',
+  setPromoCode,
+  serviceId,
   submitting = false,
   locationName,
   serviceName,
@@ -35,15 +43,20 @@ export default function CommentStep({
   time,
 }: Props) {
   return (
-    <div className="flex flex-col gap-4">
-      <Button variant="ghost" onClick={onBack}>
+    <section className="flex flex-col gap-5">
+      <Button variant="ghost" onClick={onBack} className="self-start">
         ← Повернутись
       </Button>
-      <h2 className="font-display text-h4 text-fg">Додайте коментар (необов’язково)</h2>
+      <header className="flex flex-col gap-1">
+        <h2 className="font-display text-h4 text-fg">Підтвердьте запис</h2>
+        <p className="text-body-s text-fg-secondary">
+          Перевірте деталі візиту — коментар до зачіски необов’язковий.
+        </p>
+      </header>
 
       <dl
         aria-label="Ваш візит"
-        className="flex flex-col gap-1 rounded-xl border border-border-default/60 bg-surface-base p-4 text-sm text-fg-secondary"
+        className="flex flex-col gap-2 rounded-card border border-line bg-surface-raised p-5 text-sm"
       >
         <FactRow label="Локація" value={locationName} />
         <FactRow
@@ -63,35 +76,41 @@ export default function CommentStep({
       </dl>
 
       {/* Підпис і лічильник зв'язані з полем (T-053av): placeholder — не ім'я. */}
-      <label htmlFor="booking-comment" className="text-sm font-medium text-fg">
-        Коментар до зачіски (необов’язково)
-      </label>
-      <textarea
-        id="booking-comment"
-        aria-describedby="booking-comment-counter"
-        className="fade-card p-2 rounded-xl w-full h-32 text-fg"
-        maxLength={500}
-        placeholder="Коментар до зачіски…"
-        value={comment}
-        onChange={(e) => setComment(e.target.value)}
+      <div className="flex flex-col gap-2">
+        <label htmlFor="booking-comment" className="text-body font-medium text-fg">
+          Коментар до зачіски (необов’язково)
+        </label>
+        <textarea
+          id="booking-comment"
+          aria-describedby="booking-comment-counter"
+          className="min-h-32 w-full resize-none rounded-card border border-line bg-surface-raised p-3 text-body text-fg placeholder:text-fg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue"
+          maxLength={500}
+          placeholder="Коментар до зачіски…"
+          value={comment}
+          onChange={(e) => setComment(e.target.value)}
+        />
+        <p id="booking-comment-counter" className="text-right text-sm text-fg-secondary">
+          {`${comment.length}/500`}
+        </p>
+      </div>
+      <PromoCodeField
+        value={promoCode}
+        onChange={setPromoCode ?? (() => undefined)}
+        {...(serviceId ? { serviceId } : {})}
       />
-      <p
-        id="booking-comment-counter"
-        className="text-fg-secondary"
-      >{`${comment.length}/500`}</p>
-      <Button loading={submitting} onClick={onConfirm} className="w-full">
+      <Button className="w-full sm:w-auto sm:self-end" loading={submitting} onClick={onConfirm}>
         Підтвердити запис
       </Button>
-    </div>
+    </section>
   );
 }
 
 function FactRow({ label, value }: { label: string; value?: string | undefined }) {
   if (!value) return null;
   return (
-    <div className="flex gap-2">
-      <dt className="text-fg-secondary">{label}:</dt>
-      <dd className="text-fg">{value}</dd>
+    <div className="flex items-baseline justify-between gap-3">
+      <dt className="text-fg-secondary">{label}</dt>
+      <dd className="text-right font-medium text-fg">{value}</dd>
     </div>
   );
 }

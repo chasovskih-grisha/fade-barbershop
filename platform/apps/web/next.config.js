@@ -12,6 +12,12 @@ const nextConfig = {
   poweredByHeader: false,
   outputFileTracingRoot: __dirname,
   transpilePackages: ['@fade/contracts', '@fade/domain-shared', '@fade/design-tokens', '@fade/ui'],
+  experimental: {
+    // Critical CSS для сторінок, які Next рендерить на етапі build (robots,
+    // sitemap, статичні маршрути). Динамічний hero critters не обробляє:
+    // його критичні токени інлайняться в <head> з layout.tsx (css-text).
+    optimizeCss: true,
+  },
   eslint: {
     ignoreDuringBuilds: true,
   },
@@ -42,6 +48,8 @@ const nextConfig = {
     return [
       { source: '/locations/nearest', destination: `${api}/locations/nearest` },
       { source: '/booking/:path*', destination: `${api}/booking/:path*` },
+      // T-090c: публічна перевірка промокоду з поля «Промокод» (DSC-WEB-01…03).
+      { source: '/discounts/validate-promo', destination: `${api}/discounts/validate-promo` },
       { source: '/appointments/:path*', destination: `${api}/appointments/:path*` },
       // T-4619b/T-4619c: лише публічне списання депозиту. Решта payment-ендпоінтів
       // (refunds/onsite) не проксіюється на публічний origin.
@@ -52,8 +60,16 @@ const nextConfig = {
       { source: '/haircut-ai/:path*', destination: `${api}/haircut-ai/:path*` },
       { source: '/identity/:path*', destination: `${api}/identity/:path*` },
       { source: '/content/articles/:path*', destination: `${api}/content/articles/:path*` },
+      // Кабінет кличе чат і відгуки з того самого origin. Без проксі браузер
+      // отримує HTML 404 сайту, а не JSON API.
+      { source: '/messaging/:path*', destination: `${api}/messaging/:path*` },
+      { source: '/feedback-surfaces/:path*', destination: `${api}/feedback-surfaces/:path*` },
+      { source: '/feedback/:path*', destination: `${api}/feedback/:path*` },
       // RUM-маяк Core Web Vitals (T-4204) — той самий origin, без CORS.
       { source: '/telemetry/:path*', destination: `${api}/telemetry/:path*` },
+      // Публічна назва флашу pre-launch аналітики. Реальний обробник живе в
+      // `app/api/analytics/route.ts` (тека з `_` у Next — приватна, не маршрут).
+      { source: '/_analytics', destination: '/api/analytics' },
     ];
   },
   images: {

@@ -9,12 +9,15 @@ export function HomeStyleConfigurator() {
   const [selectedStyle, setSelectedStyle] = useState<StyleItem>(STYLES[0] as StyleItem);
 
   return (
-    <section className="py-20 bg-gradient-to-b from-surface-sunken via-surface to-surface-sunken relative overflow-hidden">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-semantic-warning/10 blur-[140px] rounded-full pointer-events-none" />
+    <section
+      className="py-20 bg-surface-sunken via-surface bg-surface relative overflow-hidden"
+    >
+      {/* Subtle accent */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-semantic-warning/10 rounded-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-semantic-warning/10 text-semantic-warning border border-semantic-warning/20 text-xs font-medium uppercase tracking-wider mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-semantic-warning/10 border border-semantic-warning/20 text-semantic-warning font-medium uppercase w-fit mb-4">
             <SparkleIcon />
             Інтерактивний Конфігуратор Образу
           </div>
@@ -35,20 +38,18 @@ export function HomeStyleConfigurator() {
                 type="button"
                 key={style.id}
                 onClick={() => setSelectedStyle(style)}
-                className={`relative cursor-pointer rounded-card p-6 transition-all duration-300 border text-left ${
-                  isSelected
-                    ? 'bg-surface border-semantic-warning shadow-2xl scale-[1.02]'
-                    : 'bg-surface/50 border-line hover:border-line-strong hover:bg-surface/80'
-                }`}
+                className="relative cursor-pointer rounded-card p-6 transition-all duration-300 border text-left"
               >
                 {style.badge && (
-                  <span className="absolute top-4 right-4 px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-semantic-warning/20 text-semantic-warning border border-semantic-warning/30">
+                  <span className="absolute top-4 right-4 px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase w-fit">
                     {style.badge}
                   </span>
                 )}
                 <div className="flex items-center gap-3 mb-4">
                   <div
-                    className={`w-10 h-10 rounded-card flex items-center justify-center ${isSelected ? 'bg-semantic-warning text-accent-fg font-bold' : 'bg-surface-raised text-fg-secondary'}`}
+                    className={`w-10 h-10 rounded-card flex items-center justify-center ${
+                      isSelected ? 'bg-semantic-warning text-fg font-bold' : 'bg-surface-raised text-fg-secondary'
+                    }`}
                   >
                     <svg
                       className="w-5 h-5"
@@ -68,8 +69,7 @@ export function HomeStyleConfigurator() {
                   </div>
                   <div>
                     <span className="text-xs text-fg-secondary flex items-center gap-1.5">
-                      <ClockIcon />
-                      {style.duration}
+                      <ClockIcon /> {style.duration}
                     </span>
                     <span className="text-h4 font-bold text-semantic-warning">{style.price}</span>
                   </div>

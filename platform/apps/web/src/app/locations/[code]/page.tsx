@@ -99,7 +99,7 @@ export default async function LocationDetailPage({
       />
       <LocationDetail
         location={location}
-        barbers={<LocationBarbers locationId={location.id} />}
+        barbers={<LocationBarbers locationId={location.id} studioCode={location.code} />}
         prices={<LocationPrices locationId={location.id} />}
       />
     </>

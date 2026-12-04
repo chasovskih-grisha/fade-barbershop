@@ -5,6 +5,10 @@ import * as directoryApi from '@/lib/api/studio-directory';
 // T-4852a: сторінка довідника показує кожну студію своїм блоком, а людина з
 // двома призначеннями — одна картка, яка називає обидві студії.
 
+jest.mock('next/navigation', () => ({
+  useRouter: () => ({ replace: jest.fn(), push: jest.fn(), refresh: jest.fn() }),
+}));
+
 jest.mock('@/lib/api/studio-directory');
 
 const studio = (code: string, name: string) => ({ code, name });

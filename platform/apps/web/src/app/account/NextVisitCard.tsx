@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { Link } from '@/routing';
 import { Badge, Card } from '@fade/ui';
 import type { ExtendedAppointment } from '@/lib/api/appointments';
 import { ActionLink } from '@/app/components/ActionLink';

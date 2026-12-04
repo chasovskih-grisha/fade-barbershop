@@ -7,9 +7,9 @@ import type { Location } from '@/lib/api/locations';
 // підписом як доступною назвою; порожня галерея — токен-поверхня без
 // зламаного зображення й без стокового плейсхолдера.
 
-jest.mock('next/link', () => ({
+jest.mock('@/routing', () => ({
   __esModule: true,
-  default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
+  Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
     <a href={href} {...rest}>
       {children}
     </a>
@@ -67,11 +67,20 @@ describe('LocationCard (T-4822)', () => {
     expect(screen.getByAltText('Логотип Fade на Баумана')).toBeTruthy();
   });
 
+  it('drops empty contact facts instead of rendering a blank line (T-4820)', () => {
+    render(<LocationCard location={{ ...base, address: '   ', phone: null }} />);
+    expect(screen.queryByRole('link', { name: /\+380/ })).toBeNull();
+    expect(screen.queryByRole('list')).toBeNull();
+    expect(screen.getByRole('heading', { name: 'Fade на Баумана' })).toBeTruthy();
+  });
+
   it('links the card to the studio and keeps booking a separate control (T-4823)', () => {
     render(<LocationCard location={base} />);
     expect(screen.getByRole('link', { name: 'Fade на Баумана' }).getAttribute('href')).toBe(
       '/locations/BAUMANA'
     );
-    expect(screen.getByRole('link', { name: 'Записатися' }).getAttribute('href')).toBe('/booking');
+    expect(screen.getByRole('link', { name: 'Записатися' }).getAttribute('href')).toBe(
+      '/booking?location=BAUMANA'
+    );
   });
 });

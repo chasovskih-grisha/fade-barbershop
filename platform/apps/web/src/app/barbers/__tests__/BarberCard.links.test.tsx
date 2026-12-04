@@ -5,9 +5,9 @@ import { BarberCard } from '../BarberCard';
 // T-4859: картка має одне місце призначення (профіль) і каже про нього
 // екранному читачеві; жодних бейджів чи «вільних вікон» вона не обіцяє.
 
-jest.mock('next/link', () => ({
+jest.mock('@/routing', () => ({
   __esModule: true,
-  default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
+  Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
     <a href={href} {...rest}>
       {children}
     </a>

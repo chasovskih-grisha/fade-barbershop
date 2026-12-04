@@ -3,11 +3,13 @@
 import { AiGenerator } from '../AiGenerator';
 import { UploadReferencePanel } from './UploadReferencePanel';
 
-const SOURCE_LABELS = {
+const SOURCES = ['ai', 'upload', 'none'] as const;
+
+const SOURCE_LABELS: Record<(typeof SOURCES)[number], string> = {
   ai: 'З AI-підбору',
   upload: 'Завантажити фото',
   none: 'Без референсу',
-} as const;
+};
 
 export function ReferenceSourcePicker({
   referenceSource,
@@ -37,14 +39,10 @@ export function ReferenceSourcePicker({
   return (
     <>
       <div className="space-y-2">
-        {(['ai', 'upload', 'none'] as const).map((source) => (
+        {SOURCES.map((source) => (
           <label
             key={source}
-            className={`flex items-center gap-3 p-3 rounded-input border transition-colors cursor-pointer ${
-              referenceSource === source
-                ? 'border-accent-blue bg-interactive'
-                : 'border-line hover:bg-interactive'
-            }`}
+            className="flex items-center gap-3 rounded-input border cursor-pointer transition-colors p-3"
           >
             <input
               type="radio"
@@ -52,7 +50,7 @@ export function ReferenceSourcePicker({
               value={source}
               checked={referenceSource === source}
               onChange={() => setReferenceSource(source)}
-              className="accent-accent-blue"
+              className="rounded-input border text-fg"
             />
             <span className="text-body">{SOURCE_LABELS[source]}</span>
           </label>

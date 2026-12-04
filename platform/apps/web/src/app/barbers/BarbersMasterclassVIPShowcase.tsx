@@ -1,14 +1,14 @@
 'use client';
 
 import React, { useState } from 'react';
-import { MASTERCLASSES, type Masterclass } from './masterclass-data';
+import { MASTERCLASSES } from './masterclass-data';
 import { MasterclassDetailCard } from './MasterclassDetailCard';
 
 export function BarbersMasterclassVIPShowcase() {
   const [selectedMasterclass, setSelectedMasterclass] = useState<number | null>(1);
   const [bookedSuccess, setBookedSuccess] = useState(false);
 
-  const currentClass = MASTERCLASSES.find((m) => m.id === selectedMasterclass) ?? (MASTERCLASSES[0] as Masterclass);
+  const currentClass = MASTERCLASSES.find((m) => m.id === selectedMasterclass) ?? MASTERCLASSES[0];
 
   const handleBooking = () => {
     setBookedSuccess(true);
@@ -61,11 +61,13 @@ export function BarbersMasterclassVIPShowcase() {
           ))}
         </div>
 
-        <MasterclassDetailCard
-          masterclass={currentClass}
-          bookedSuccess={bookedSuccess}
-          onBook={handleBooking}
-        />
+        {currentClass && (
+          <MasterclassDetailCard
+            masterclass={currentClass}
+            bookedSuccess={bookedSuccess}
+            onBook={handleBooking}
+          />
+        )}
 
       </div>
     </section>

@@ -6,9 +6,9 @@ import { BarberCard } from '../BarberCard';
 // T-4871a: один портрет 4/5 для картки й профілю. Фото видно повністю — без
 // вуалі й без збільшення на hover; без фото лишаються ініціали й пропорція.
 
-jest.mock('next/link', () => ({
+jest.mock('@/routing', () => ({
   __esModule: true,
-  default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
+  Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
     <a href={href} {...rest}>
       {children}
     </a>

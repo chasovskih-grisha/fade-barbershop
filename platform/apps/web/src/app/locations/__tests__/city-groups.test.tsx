@@ -6,9 +6,9 @@ import type { Location } from '@/lib/api/locations';
 // T-4821a: місто береться з `addressParts.city`. Групи — у порядку відповіді
 // API, локації без міста — хвіст без вигаданого заголовка.
 
-jest.mock('next/link', () => ({
+jest.mock('@/routing', () => ({
   __esModule: true,
-  default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
+  Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
     <a href={href} {...rest}>
       {children}
     </a>

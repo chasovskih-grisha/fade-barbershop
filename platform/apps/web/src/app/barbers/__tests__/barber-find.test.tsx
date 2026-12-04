@@ -4,6 +4,10 @@ import userEvent from '@testing-library/user-event';
 import { BarbersClient } from '../BarbersClient';
 import type { StudioRoster } from '@/lib/api/studio-directory';
 
+jest.mock('next/navigation', () => ({
+  useRouter: () => ({ replace: jest.fn(), push: jest.fn(), refresh: jest.fn() }),
+}));
+
 jest.mock(
   '@fade/ui',
   () => {

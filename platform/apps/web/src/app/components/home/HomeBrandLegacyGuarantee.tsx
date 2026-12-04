@@ -1,16 +1,20 @@
 import React from 'react';
-import Link from 'next/link';
+import { Link } from '@/routing';
 
 export function HomeBrandLegacyGuarantee() {
   return (
-    <section className="relative overflow-hidden rounded-[var(--radius-card)] bg-surface border border-line p-8 md:p-12 shadow-md">
+    <section
+      className="relative overflow-hidden rounded-[var(--radius-card)] bg-surface border border-line p-8 md:p-12 shadow-sm"
+    >
       {/* Ambient background glow */}
-      <div className="absolute top-1/2 right-0 -translate-y-1/2 w-96 h-96 bg-accent/10 rounded-full blur-3xl pointer-events-none" />
+      <div
+        className="absolute top-1/2 right-0 -translate-y-1/2 w-96 h-96 bg-surface-raised/10 rounded-full pointer-events-none"
+      />
 
       <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
         <div className="flex flex-col gap-4 max-w-2xl">
-          <div className="inline-flex items-center gap-2 rounded-pill bg-accent/10 px-3.5 py-1.5 text-caption font-semibold uppercase tracking-wider text-accent w-fit">
-            <span>✨ FADE Brand Impact &amp; Гарантія Якості</span>
+          <div className="inline-flex items-center gap-2 rounded-pill bg-surface-raised/10 px-3.5 py-1.5 text-caption font-semibold uppercase text-fg w-fit">
+            <span>✨ FADE Brand Impact & Гарантія Якості</span>
           </div>
           <h2 className="text-h3 font-display font-semibold text-fg">
             Безкомпромісна точність та бездоганний стиль у кожній деталі
@@ -39,7 +43,7 @@ export function HomeBrandLegacyGuarantee() {
         <div className="flex flex-col sm:flex-row lg:flex-col items-center gap-4 shrink-0 w-full lg:w-auto">
           <Link
             href="/booking"
-            className="inline-flex h-12 w-full sm:w-auto lg:w-64 items-center justify-center rounded-input bg-accent px-7 text-body font-semibold text-accent-fg hover:opacity-90 transition-all shadow-md text-center"
+            className="inline-flex h-12 w-full sm:w-auto lg:w-64 items-center justify-center rounded-input bg-accent px-7 text-body font-semibold text-onSolid hover:opacity-90 transition-all shadow-md text-center"
           >
             Записатися на стрижку &rarr;
           </Link>

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Link } from '@/routing';
 import type { Recommendation } from './ai-styling-presets';
 
 interface AiStylingResultsStepProps {

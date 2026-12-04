@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Link } from '@/routing';
 import { getPublishedArticles } from '@/lib/api/articles';
 
 // Тизер блогу на головній (web-screens §0, блок 7): 2–3 останні статті.

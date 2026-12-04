@@ -12,6 +12,7 @@ export function AccountProfileCard({
   device,
   saving,
   canSave,
+  showNamePrompt = false,
   error,
   saved,
   onNameChange,
@@ -20,6 +21,8 @@ export function AccountProfileCard({
 }: {
   name: string;
   phone: string;
+  /** The stored name is empty, so the account section asks for one (T-4726). */
+  showNamePrompt?: boolean;
   /** Минулі візити з того самого списку, що вантажить кабінет; null — запит упав (T-4734b). */
   visitCount: number | null;
   /** Канал поточної сесії та кількість інших пристроїв (T-4724b). */
@@ -35,6 +38,7 @@ export function AccountProfileCard({
   return (
     <Card className="flex flex-col gap-4 p-6">
       <h2 className="font-display text-display">Акаунт</h2>
+      {showNamePrompt && <p className="text-body text-fg-secondary">Як до вас звертатись?</p>}
       <div className="grid gap-4 sm:grid-cols-2">
         <Field id="name" label="Ім’я">
           <input

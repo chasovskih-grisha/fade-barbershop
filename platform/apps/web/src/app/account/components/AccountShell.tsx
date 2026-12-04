@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
-import Link from 'next/link';
+import { Link } from '@/routing';
 import { Button } from '@fade/ui';
 import { useAuth } from '@/app/components/auth/AuthProvider';
 import { safeNextPath } from '@/app/login/useLoginActions';

@@ -13,6 +13,7 @@ import LocationGallery from './LocationGallery';
 import { LocationDirections } from './LocationDirections';
 import { LocationBrandImpact } from './LocationBrandImpact';
 import { LocationShare } from './LocationShare';
+import { formatStudioAddress } from './studio-address';
 
 // T-4831: студія — один план візиту, а не колонка `max-w-3xl`. Порядок
 // регіонів фіксований: герой → дії → години → контакти → (майстри, ціни) →
@@ -32,6 +33,7 @@ export function LocationDetail({
   const mapUrl = `https://www.openstreetmap.org/?mlat=${location.lat}&mlon=${location.lng}#map=17/${location.lat}/${location.lng}`;
   const cover = [...location.photos].sort((a, b) => a.sortOrder - b.sortOrder)[0];
   const city = location.addressParts?.city?.trim();
+  const address = formatStudioAddress(location.address, city);
 
   return (
     <div className="mx-auto flex max-w-container flex-col gap-10 px-4 py-10 md:py-16">
@@ -57,8 +59,7 @@ export function LocationDetail({
           <div className="flex flex-col gap-1">
             <h1 className="font-display text-h2">{location.name}</h1>
             <p className="text-bodyLg text-fg-secondary">
-              {location.address}
-              {city ? `, ${city}` : ''}
+              {address}
             </p>
           </div>
         </div>

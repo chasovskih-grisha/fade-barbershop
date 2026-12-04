@@ -4,9 +4,9 @@ import { NAV_ITEMS } from '../nav-items';
 
 // next/link у jsdom робить prefetch і оновлює стан поза act() — підменюємо на звичайний
 // <a>: для перевірки навігації цього достатньо, консоль тестів лишається чистою.
-jest.mock('next/link', () => ({
+jest.mock('@/routing', () => ({
   __esModule: true,
-  default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
+  Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
     <a href={href} {...rest}>
       {children}
     </a>

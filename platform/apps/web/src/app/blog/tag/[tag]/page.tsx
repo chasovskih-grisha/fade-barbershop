@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Link } from '@/routing';
 import { notFound } from 'next/navigation';
 import { getPublishedArticles } from '@/lib/api/articles';
 import { pageMetadata } from '@/lib/metadata';

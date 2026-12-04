@@ -7,7 +7,7 @@ const LOCKUP_SRC =
     ? '/lockup-on-dark.svg'
     : assetUrl(lockup);
 
-export function BrandLockup({ className = 'h-6 w-auto' }: { className?: string }) {
+export function BrandLockup({ className = 'h-6 w-auto max-w-full' }: { className?: string }) {
   return (
     <Image src={LOCKUP_SRC} alt="FADE" width={620} height={246} className={className} priority />
   );

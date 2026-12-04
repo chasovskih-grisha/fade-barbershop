@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Link } from '@/routing';
 import type { DepositPayment } from '../bookingApi';
 import PaymentStep from '../steps/PaymentStep';
 import DepositOutcome from '../steps/DepositOutcome';

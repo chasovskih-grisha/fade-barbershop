@@ -7,9 +7,9 @@ import { getLocations } from '@/lib/api/locations';
 // три різні екрани. Тест звіряє саме їх, бо «помилка → порожня таблиця»
 // повертає гостя на сторінку без пояснення. Логотип локації — T-4609.
 
-jest.mock('next/link', () => ({
+jest.mock('@/routing', () => ({
   __esModule: true,
-  default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
+  Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
     <a href={href} {...rest}>
       {children}
     </a>
@@ -79,7 +79,7 @@ describe('LocationsPage — стани', () => {
     expect(screen.getByRole('link', { name: 'Fade на Баумана' }).getAttribute('href')).toBe(
       '/locations/BAUMANA'
     );
-    expect(screen.getByRole('link', { name: 'Записатися' }).getAttribute('href')).toBe('/booking');
+    expect(screen.getByRole('link', { name: 'Записатися' }).getAttribute('href')).toBe('/booking?location=BAUMANA');
     expect(screen.queryAllByRole('alert')).toHaveLength(0);
   });
 

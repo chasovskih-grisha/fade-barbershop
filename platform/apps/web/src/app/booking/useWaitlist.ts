@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { listSlots } from './bookingApi';
+import { bookingAnalytics } from '@/lib/analytics';
 import { cancellable, noopCleanup } from './cancellable';
 import type { WaitlistInfo, UseWaitlistInput } from './useWaitlist.types';
 
@@ -43,6 +44,7 @@ export function useWaitlist({
             queuePosition: result.queuePosition,
             estimatedWaitMinutes: result.estimatedWaitMinutes,
           });
+          bookingAnalytics.waitlistJoined(location.id, service.id);
           setError('');
           setLoading(false);
         }
@@ -63,6 +65,7 @@ export function useWaitlist({
       {
         onSuccess: () => {
           setWaitlist({});
+          bookingAnalytics.waitlistLeft('cancelled');
           setError('');
         },
         onError: () => setError('Не вдалося скасувати запис на waitlist'),

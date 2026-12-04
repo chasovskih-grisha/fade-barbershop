@@ -13,7 +13,7 @@ jest.mock('leaflet', () => ({
   default: jest.requireActual<{ leafletStub: unknown }>('../__fixtures__/leaflet-stub').leafletStub,
 }));
 
-jest.mock('next/link', () => ({
+jest.mock('@/routing', () => ({
   __esModule: true,
   default: (props: Record<string, unknown>) =>
     mockCreateElement('a', { href: props.href }, props.children as React.ReactNode),
