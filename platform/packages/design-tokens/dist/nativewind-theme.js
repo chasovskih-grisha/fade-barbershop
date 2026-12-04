@@ -81,14 +81,6 @@ const theme = { extend: {
       "sans-serif"
     ]
   },
-  "darkMode": {
-    "extend": {
-      "raised": "#151619",
-      "text": {},
-      "interactive": {},
-      "semantic": {}
-    }
-  },
   "fontSize": {
     "caption": {
       "value": "12px",

@@ -10,39 +10,39 @@ module.exports = { theme: { extend: {
   },
   "colors": {
     "surface": {
-      "base": "#0E0E10",
-      "raised": "#151619",
-      "sunken": "#0A0A0C"
+      "base": "color-mix(in srgb, var(--color-surface-base) calc(<alpha-value> * 100%), transparent)",
+      "raised": "color-mix(in srgb, var(--color-surface-raised) calc(<alpha-value> * 100%), transparent)",
+      "sunken": "color-mix(in srgb, var(--color-surface-sunken) calc(<alpha-value> * 100%), transparent)"
     },
     "line": {
-      "DEFAULT": "#26282C",
-      "strong": "#3A3D42"
+      "DEFAULT": "color-mix(in srgb, var(--color-border-default) calc(<alpha-value> * 100%), transparent)",
+      "strong": "color-mix(in srgb, var(--color-border-strong) calc(<alpha-value> * 100%), transparent)"
     },
     "fg": {
-      "DEFAULT": "#F4F4F6",
-      "secondary": "#9CA0A8",
-      "muted": "#898D94"
+      "DEFAULT": "color-mix(in srgb, var(--color-text-primary) calc(<alpha-value> * 100%), transparent)",
+      "secondary": "color-mix(in srgb, var(--color-text-secondary) calc(<alpha-value> * 100%), transparent)",
+      "muted": "color-mix(in srgb, var(--color-text-muted) calc(<alpha-value> * 100%), transparent)"
     },
     "accent": {
-      "DEFAULT": "#F4F4F6",
-      "fg": "#0E0E10",
-      "blue": "#5C7CFA"
+      "DEFAULT": "color-mix(in srgb, var(--color-accent-solid) calc(<alpha-value> * 100%), transparent)",
+      "fg": "color-mix(in srgb, var(--color-accent-onSolid) calc(<alpha-value> * 100%), transparent)",
+      "blue": "color-mix(in srgb, var(--color-accent-blue) calc(<alpha-value> * 100%), transparent)"
     },
     "interactive": {
-      "DEFAULT": "#26282C",
-      "hover": "#3A3D42",
-      "active": "#4A4E55"
+      "DEFAULT": "color-mix(in srgb, var(--color-interactive-default) calc(<alpha-value> * 100%), transparent)",
+      "hover": "color-mix(in srgb, var(--color-interactive-hover) calc(<alpha-value> * 100%), transparent)",
+      "active": "color-mix(in srgb, var(--color-interactive-active) calc(<alpha-value> * 100%), transparent)"
     },
     "semantic": {
-      "success": "#4ADE80",
-      "warning": "#FBBF24",
-      "danger": "#F87171",
-      "info": "#93C5FD"
+      "success": "color-mix(in srgb, var(--color-semantic-success) calc(<alpha-value> * 100%), transparent)",
+      "warning": "color-mix(in srgb, var(--color-semantic-warning) calc(<alpha-value> * 100%), transparent)",
+      "danger": "color-mix(in srgb, var(--color-semantic-danger) calc(<alpha-value> * 100%), transparent)",
+      "info": "color-mix(in srgb, var(--color-semantic-info) calc(<alpha-value> * 100%), transparent)"
     },
-    "paper": "#F4F1EA",
-    "ink": "#111111",
-    "border": "#26282C",
-    "border-strong": "#3A3D42"
+    "paper": "color-mix(in srgb, var(--color-lightTheme-paper) calc(<alpha-value> * 100%), transparent)",
+    "ink": "color-mix(in srgb, var(--color-lightTheme-ink) calc(<alpha-value> * 100%), transparent)",
+    "border": "color-mix(in srgb, var(--color-border-default) calc(<alpha-value> * 100%), transparent)",
+    "border-strong": "color-mix(in srgb, var(--color-border-strong) calc(<alpha-value> * 100%), transparent)"
   },
   "borderRadius": {
     "input": "8px",
@@ -80,14 +80,6 @@ module.exports = { theme: { extend: {
       "system-ui",
       "sans-serif"
     ]
-  },
-  "darkMode": {
-    "extend": {
-      "raised": "#151619",
-      "text": {},
-      "interactive": {},
-      "semantic": {}
-    }
   },
   "fontSize": {
     "caption": {
