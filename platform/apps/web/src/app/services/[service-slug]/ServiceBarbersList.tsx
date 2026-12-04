@@ -17,13 +17,6 @@ export function ServiceBarbersList({ result }: { result: Barbers }) {
             </span>
             <div className="flex-1 min-w-0">
               <h4 className="font-medium text-fg line-clamp-1">{b.name}</h4>
-              {b.ratingValue ? (
-                <p className="text-xs text-accent font-medium">
-                  {`Експерт-барбер ★ ${b.ratingValue}`}
-                </p>
-              ) : (
-                <p className="text-xs text-fg-secondary font-medium">Немає рейтингу</p>
-              )}
             </div>
           </div>
         ))}

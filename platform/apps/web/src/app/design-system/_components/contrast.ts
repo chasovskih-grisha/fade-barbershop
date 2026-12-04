@@ -1,47 +1,48 @@
 import tokens from '@fade/design-tokens/tokens.json';
 
-// Контраст для живої сторінки дизайн-системи: ті самі пари, що перевіряє
-// гейт packages/design-tokens/contrast.mjs, але пораховані з tokens.json,
-// а не вписані числами. Змінився токен — змінилася таблиця.
+// Ті самі пари, що гейт packages/design-tokens/contrast.mjs: нічний текст і
+// межі, інверсія CTA, світла тема на Paper. Числа рахуються з tokens.json.
 
 const luminance = (hex: string): number => {
-  const channels = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
-  const linear = channels.map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  const channels = [1, 3, 5].map((offset) => parseInt(hex.slice(offset, offset + 2), 16) / 255);
+  const linear = channels.map((channel) =>
+    channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
+  );
   return 0.2126 * (linear[0] ?? 0) + 0.7152 * (linear[1] ?? 0) + 0.0722 * (linear[2] ?? 0);
 };
 
 export function contrastRatio(fg: string, bg: string): number {
-  const hi = luminance(fg);
-  const lo = luminance(bg);
-  if (Number.isNaN(hi) || Number.isNaN(lo) || lo === 0) return 1;
+  const [hi, lo] = [luminance(fg), luminance(bg)].sort((a, b) => b - a);
+  if (hi === undefined || lo === undefined || Number.isNaN(hi) || Number.isNaN(lo)) return 1;
   return (hi + 0.05) / (lo + 0.05);
 }
 
-const tokensColor = tokens.color;
-// Guard: tokens.json type may not include lightTheme at top level
-const lightTheme = 'lightTheme' in tokens ? (tokens as unknown as { lightTheme: { paper: string; ink: string } }).lightTheme : undefined;
+type Pair = { name: string; fg: string; bg: string; min: number };
 
-type ColorToken = { value: string } | string;
-const safeValue = (v: ColorToken): string => (typeof v === 'string' ? v : v.value);
+const night = tokens.color;
+const paper = tokens.color.lightTheme;
 
-const PAIRS = [
-  ['text.primary / surface.base', safeValue(tokensColor.text.primary), safeValue(tokensColor.surface.base), 4.5],
-  ['text.secondary / surface.base', safeValue(tokensColor.text.secondary), safeValue(tokensColor.surface.base), 4.5],
-  ['text.muted / surface.base', safeValue(tokensColor.text.muted), safeValue(tokensColor.surface.base), 4.5],
-  ['accent.blue / surface.base', safeValue(tokensColor.accent.blue), safeValue(tokensColor.surface.base), 4.5],
-  ['light text.primary / surface.base', safeValue(lightTheme?.paper ?? tokensColor.surface.base), safeValue(tokensColor.surface.base), 4.5],
-  ['light text.secondary / surface.base', safeValue(lightTheme?.ink ?? tokensColor.surface.base), safeValue(tokensColor.surface.base), 4.5],
-  ['light text.muted / surface.base', safeValue(lightTheme?.paper ?? tokensColor.surface.base), safeValue(tokensColor.surface.base), 4.5],
-  ['light accent.blue / surface.base', safeValue(lightTheme?.ink ?? tokensColor.surface.base), safeValue(tokensColor.surface.base), 4.5],
-] as const;
+const PAIRS: Pair[] = [
+  { name: 'text.primary / surface.base', fg: night.text.primary.value, bg: night.surface.base.value, min: 4.5 },
+  { name: 'text.secondary / surface.base', fg: night.text.secondary.value, bg: night.surface.base.value, min: 4.5 },
+  { name: 'text.muted / surface.base', fg: night.text.muted.value, bg: night.surface.base.value, min: 4.5 },
+  { name: 'accent.blue / surface.base', fg: night.accent.blue.value, bg: night.surface.base.value, min: 4.5 },
+  { name: 'CTA ink / bone', fg: night.accent.onSolid.value, bg: night.accent.solid.value, min: 4.5 },
+  { name: 'border.default / surface.base', fg: night.border.default.value, bg: night.surface.base.value, min: 3 },
+  { name: 'border.default / surface.raised', fg: night.border.default.value, bg: night.surface.raised.value, min: 3 },
+  { name: 'border.strong / surface.base', fg: night.border.strong.value, bg: night.surface.base.value, min: 3 },
+  { name: 'light text.primary / paper', fg: paper.text.primary.value, bg: paper.surface.base.value, min: 4.5 },
+  { name: 'light text.secondary / paper', fg: paper.text.secondary.value, bg: paper.surface.base.value, min: 4.5 },
+  { name: 'light text.muted / paper', fg: paper.text.muted.value, bg: paper.surface.base.value, min: 4.5 },
+  { name: 'light accent.blue / paper', fg: paper.accent.blue.value, bg: paper.surface.base.value, min: 4.5 },
+];
 
-export const CONTRAST_ROWS = PAIRS.map(([name, fg, bg, min]) => {
-  const ratio = contrastRatio(fg, bg);
-  const pass = ratio >= min;
-  return [
-    name,
-    `${ratio.toFixed(2)}:1`,
-    `${min}:1 (AA)`,
-    pass ? (ratio >= 7 ? 'AAA' : 'AA') : 'FAIL',
-  ];
+const grade = (ratio: number, min: number) => {
+  if (ratio < min) return 'FAIL';
+  return ratio >= 7 ? 'AAA' : 'AA';
+};
+
+export const CONTRAST_ROWS = PAIRS.map((pair) => {
+  const ratio = contrastRatio(pair.fg, pair.bg);
+  return [pair.name, `${ratio.toFixed(2)}:1`, `${pair.min}:1`, grade(ratio, pair.min)];
 });

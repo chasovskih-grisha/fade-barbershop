@@ -35,7 +35,7 @@ export function TypographySection() {
     <Section
       id="typography"
       title="Типографіка"
-      intro="Fixel Display — заголовки, ціни, hero. Fixel Text — інтерфейс і форми. Клас дорівнює ключу токена: text-bodyLg, а не text-bodyLg."
+      intro="Fixel Display — заголовки, ціни, hero. Fixel Text — інтерфейс і форми. Клас дорівнює ключу токена: text-bodyLg існує, text-body-lg не генерується."
     >
       <div className="grid gap-4 md:grid-cols-2">
         <Example label="Fixel Display · font-display">

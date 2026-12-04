@@ -25,11 +25,11 @@ export function SectionNav() {
   }, []);
 
   return (
-    <nav aria-label="Розділи дизайн-системи" className="lg:sticky lg:top-24">
+    <nav aria-label="Розділи дизайн-системи" className="min-w-0 lg:sticky lg:top-24">
       <p className="mb-3 hidden text-caption font-medium text-fg-muted lg:block">
         Зміст
       </p>
-      <ol className="flex gap-1 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
+      <ol className="flex max-w-full gap-1 overflow-x-auto pb-2 lg:max-w-none lg:flex-col lg:overflow-visible lg:pb-0">
         {SECTIONS.map((section, index) => {
           const current = active === section.id;
           return (
@@ -42,7 +42,7 @@ export function SectionNav() {
                 <span className="tabular-nums text-fg-muted">
                   {String(index + 1).padStart(2, '0')}
                 </span>
-                {section.title}
+                <span className="whitespace-nowrap">{section.nav}</span>
               </a>
             </li>
           );

@@ -41,7 +41,9 @@ describe('GiftNominalPicker (GFT-WEB-01/02)', () => {
   it('номінал без телефону не активує оплату', () => {
     render(<GiftNominalPicker />);
 
-    fireEvent.click(screen.getByLabelText(formatHryvnia(1000)));
+    // Доступна назва нормалізується без NBSP (getByLabelText згортає його в
+    // звичайний пробіл), тому запит будуємо з ASCII-пробілом.
+    fireEvent.click(screen.getByLabelText(formatHryvnia(1000).replace(/\u00A0/g, ' ')));
 
     expect(screen.getByRole('button', { name: 'Купити' })).toBeDisabled();
   });

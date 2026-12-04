@@ -1,42 +1,60 @@
 import { Example, Section } from '../_components/Section';
 import { BrandLockup } from '../../components/shell/BrandLockup';
 
-/** Бренд та ідентичність: тон, знак і голос. */
+const PRINCIPLES = [
+  {
+    title: 'Монохром',
+    body: 'Сіра шкала є фірмовим виразом. Колір у UI лише для стану, помилки та AI.',
+  },
+  {
+    title: 'Геометрія',
+    body: '1px межі і рівні поверхонь. Глибина контрастом, не декоративною тінню.',
+  },
+  {
+    title: 'Тиша',
+    body: 'Без золота і градієнтів в інтерфейсі. Синій це світло фокуса, не фарба.',
+  },
+];
+
+/** Бренд та ідентичність: знак, голос і три правила. */
 export function BrandSection() {
   return (
     <Section
       id="brand"
       title="Бренд та ідентичність"
-      intro="FADE — барбершоп точності: темна база, монохром, стриманий рух. Бренд задає тон, токени роблять його однаковим на всіх поверхнях."
+      intro="FADE це барбершоп точності: темна база, монохром, стриманий рух. Токени тримають цей тон на сайті, в адмінці та в застосунку."
     >
-      <div className="grid gap-4 md:grid-cols-2">
-        <Example label="Wordmark / характер">
+      <div className="grid gap-4 lg:grid-cols-2">
+        <div className="flex min-h-52 flex-col justify-between rounded-card border border-line bg-surface-sunken p-6">
           <BrandLockup className="h-8 w-auto" />
-          <p className="mt-4 text-body text-fg-secondary">Точність форми. Мистецтво бритви.</p>
-        </Example>
-        <Example label="Monochrome-first">
-          <p className="text-body text-fg-secondary">
-            Сіра шкала — фірмовий вираз. Колір у UI лише семантичний: стан, помилка, AI-флоу.
-          </p>
-        </Example>
-        <Example label="Геометрія">
-          <p className="text-body text-fg-secondary">
-            Геометрія, 1px-межі, рівні поверхонь. Глибина — контрастом, не декоративними тінями.
-          </p>
-        </Example>
-        <Example label="Тиша">
-          <p className="text-body text-fg-secondary">
-            Без золота, градієнтів в інтерфейсі та «преміум»-блиску. Дозований синій — світло, не фарба.
-          </p>
-        </Example>
-        <Example label="Голос · так">
-          <p className="text-body text-fg">«Ваш час. Ваш майстер. Ваша форма.»</p>
-          <p className="mt-2 text-caption text-fg-muted">Коротко, на «ви», без окличних і тиску.</p>
-        </Example>
-        <Example label="Голос · ні">
-          <p className="text-caption text-fg-secondary">«Ексклюзивна преміум пропозиція!!! Золотий сертифікат!!!»</p>
-        </Example>
+          <div>
+            <p className="font-display text-h2 text-fg">Точність форми.</p>
+            <p className="mt-2 max-w-sm text-body text-fg-secondary">
+              Мистецтво бритви. Темна база, монохром, стриманий рух.
+            </p>
+          </div>
+        </div>
+        <div className="grid gap-4">
+          <Example label="Голос, так">
+            <p className="font-display text-h4 text-fg">«Ваш час. Ваш майстер. Ваша форма.»</p>
+            <p className="mt-2 text-caption text-fg-muted">Коротко, на «ви», без тиску.</p>
+          </Example>
+          <Example label="Голос, ні">
+            <p className="text-body text-fg-muted line-through decoration-line">
+              Ексклюзивна преміум пропозиція. Золотий сертифікат.
+            </p>
+            <p className="mt-2 text-caption text-fg-muted">Без окличних, золота і слова «преміум».</p>
+          </Example>
+        </div>
       </div>
+      <ul className="mt-6 grid gap-4 md:grid-cols-3">
+        {PRINCIPLES.map((item) => (
+          <li key={item.title} className="border-t border-line pt-3">
+            <p className="text-body font-medium text-fg">{item.title}</p>
+            <p className="mt-1 text-caption text-fg-secondary">{item.body}</p>
+          </li>
+        ))}
+      </ul>
     </Section>
   );
 }

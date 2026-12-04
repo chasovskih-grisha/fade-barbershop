@@ -66,6 +66,7 @@ export function GiftNominalPicker({
               type="radio"
               name="gift-nominal"
               value={value}
+              aria-label={formatHryvnia(value)}
               checked={nominal === value}
               onChange={() => setNominal(value)}
             />

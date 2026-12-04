@@ -7,6 +7,7 @@ import { LayoutSection } from '../_sections/LayoutSection';
 import { ButtonSection } from '../_sections/ButtonSection';
 import { FormSection } from '../_sections/FormSection';
 import { CardSection } from '../_sections/CardSection';
+import { PatternSection } from '../_sections/PatternSection';
 import { NavigationSection } from '../_sections/NavigationSection';
 import { OverlaySection } from '../_sections/OverlaySection';
 import { TableSection } from '../_sections/TableSection';
@@ -16,7 +17,7 @@ import { MotionSection } from '../_sections/MotionSection';
 import { StateSection } from '../_sections/StateSection';
 import { InventorySection } from '../_sections/InventorySection';
 
-/** Повний документ дизайн-системи: обкладинка, зміст і 15 розділів. */
+/** Повний документ дизайн-системи: обкладинка, зміст і 16 розділів. */
 export function DesignSystemBody() {
   return (
     <div className="mx-auto max-w-container px-4 py-10 md:py-16">
@@ -31,6 +32,7 @@ export function DesignSystemBody() {
           <ButtonSection />
           <FormSection />
           <CardSection />
+          <PatternSection />
           <NavigationSection />
           <OverlaySection />
           <TableSection />

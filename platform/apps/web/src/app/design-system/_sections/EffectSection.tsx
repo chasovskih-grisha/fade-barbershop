@@ -11,19 +11,12 @@ const RADII = [
 ] as const;
 
 // Static map: Tailwind doesn't see dynamic `shadow-${key}`.
-const SHADOW_CLASS = { subtle: 'shadow-subtle', card: 'shadow-card', overlay: 'shadow-overlay' };
-type ElevToken = { value: string } | string;
-const safeElevValue = (v: ElevToken): string => (typeof v === 'string' ? v : v.value);
-
-// tokens.elevation may not exist in all token versions - use defensive access
-const elevationData = (tokens as { elevation?: Record<string, ElevToken> }).elevation || {};
-const SHADOWS = Object.entries(elevationData)
-  .filter(([, tok]) => tok && typeof tok === 'object')
-  .map(([key, tok]) => ({
-    key,
-    value: safeElevValue(tok),
-    cls: SHADOW_CLASS[key as keyof typeof SHADOW_CLASS] ?? 'shadow-subtle',
-  }));
+const ELEVATION = tokens.motion.elevation;
+const SHADOWS = [
+  { key: 'subtle', value: ELEVATION.subtle.value, cls: 'shadow-subtle' },
+  { key: 'card', value: ELEVATION.card.value, cls: 'shadow-card' },
+  { key: 'overlay', value: ELEVATION.overlay.value, cls: 'shadow-overlay' },
+];
 
 /** Радіуси, стримані тіні, межі й кільце фокуса. */
 export function EffectSection() {
@@ -31,7 +24,7 @@ export function EffectSection() {
     <Section
       id="effects"
       title="Межі, радіуси, тіні, ефекти"
-      intro="Глибина — насамперед рівнями поверхонь і 1px-межами. Тіні стримані й темні; glow дозволений лише малим акцентним елементом. Фокус — завжди 2px text-fg."
+      intro="Глибина насамперед рівнями поверхонь і 1px-межами. Тіні стримані. Фокус це 2px accent.blue з offset на поверхні, не заливка і не glow."
     >
       <div className="grid gap-4 lg:grid-cols-2">
         <Example label="Радіуси">
@@ -67,17 +60,17 @@ export function EffectSection() {
             <div className="rounded-input border border-line-strong px-3 py-2 text-caption text-fg-secondary">
               line-strong · 1px
             </div>
-            <div className="rounded-input px-3 py-2 text-caption text-fg-secondary">
-              focus · 2px text-fg
+            <div className="rounded-input px-3 py-2 text-caption text-fg-secondary ring-2 ring-accent-blue ring-offset-2 ring-offset-surface-raised">
+              focus · 2px accent.blue
             </div>
           </div>
         </Example>
         <Example label="Focus">
-          <Button className="ring-2 ring-text-fg ring-offset-2 ring-offset-bg-surface-base">
-            Фокусований елемент
+          <Button className="ring-2 ring-accent-blue ring-offset-2 ring-offset-surface-base">
+            Кільце фокуса
           </Button>
           <p className="mt-3 text-caption text-fg-muted">
-            ring-2 ring-text-fg + offset. Глибина — shadow-card, не glow на великій площі.
+            ring-2 ring-accent-blue, offset на поверхні. accent.blue лише для фокуса і AI.
           </p>
         </Example>
       </div>

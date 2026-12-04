@@ -2,7 +2,12 @@ import tokens from '@fade/design-tokens/tokens.json';
 import { Example, Section } from '../_components/Section';
 import { SpecTable } from '../_components/SpecTable';
 
-const SPACE = tokens.spacing.scale.map((px, index) => ({ px, token: `space-${index + 1}` }));
+const BAR = ['w-2', 'w-4', 'w-6', 'w-8', 'w-12', 'w-16', 'w-24', 'w-32'] as const;
+const SPACE = tokens.spacing.scale.map((px, index) => ({
+  px,
+  token: `space-${index + 1}`,
+  bar: BAR[index] ?? 'w-2',
+}));
 
 const BREAKS: [string, number, string][] = [
   ['xs', tokens.grid.web.maxXs.value, 'Mobile portrait'],
@@ -27,7 +32,7 @@ export function LayoutSection() {
             {SPACE.map((step) => (
               <li key={step.token} className="flex items-center gap-3">
                 <span className="w-12 text-caption tabular-nums text-fg-secondary">{step.px}px</span>
-                <span className="h-2 rounded-pill bg-fg-muted" style={{ width: step.px * 2 }} />
+                <span className={`h-2 rounded-pill bg-fg-muted ${step.bar}`} />
                 <span className="text-caption text-fg-muted">{step.token}</span>
               </li>
             ))}

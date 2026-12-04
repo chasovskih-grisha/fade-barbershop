@@ -8,6 +8,8 @@ import { location } from '../__fixtures__/location-fixture';
 
 jest.mock('@/routing', () => ({
   __esModule: true,
+  Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) =>
+    mockCreateElement('a', { href, ...rest }, children),
   default: (props: Record<string, unknown>) =>
     mockCreateElement('a', { href: props.href }, props.children as React.ReactNode),
 }));

@@ -25,7 +25,6 @@ export function BarberPortrait({
           fill
           sizes={sizes}
           className="object-cover"
-          placeholder="blur"
         />
       ) : (
         <span

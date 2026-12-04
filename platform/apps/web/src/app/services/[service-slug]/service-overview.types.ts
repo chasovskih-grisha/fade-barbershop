@@ -4,8 +4,6 @@ export type Barbers = LoadableList<{
   id: string;
   name: string;
   slug: string;
-  /** Середня оцінка майстра, якщо бекенд її віддає. */
-  ratingValue?: number;
 }>;
 export type Slots = LoadableList<{ start: string; end: string; barbers: string[] }>;
 

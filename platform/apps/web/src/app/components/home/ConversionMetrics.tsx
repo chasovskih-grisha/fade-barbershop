@@ -22,7 +22,7 @@ export function ConversionMetrics({ startedCount, completedCount }: ConversionMe
           </span>
           <div className="flex items-baseline justify-between mt-2">
             <span className="text-xl font-bold font-display text-fg">{metric.value}</span>
-            <span className="text-xs text-fg-medium">{metric.hint}</span>
+            <span className="text-xs text-fg-secondary">{metric.hint}</span>
           </div>
         </div>
       ))}

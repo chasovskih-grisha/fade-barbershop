@@ -3,8 +3,9 @@ import { Example, Section } from '../_components/Section';
 
 // Реєстр читається з реальних експортів @fade/ui, а не з рукописного списку:
 // новий компонент з'являється тут у тому ж коміті, що й у пакеті.
-const EXPORTS = Object.keys(ui)
-  .filter((name) => /^[A-Z]/.test(name))
+const uiRecord = ui as Record<string, unknown>;
+const EXPORTS = Object.keys(uiRecord)
+  .filter((name) => /^[A-Z]/.test(name) && typeof uiRecord[name] === 'function')
   .sort();
 
 /** Реєстр @fade/ui: спершу шукати тут, потім розширювати систему. */
