@@ -53,3 +53,15 @@ jobs:
       - run: pnpm --filter @fade/ui test
       - run: pnpm --filter web test -- --silent
       - run: pnpm --filter admin test -- --silent
+
+      # E2E / Playwright
+      - name: Run e11y suite
+        if: false  # disabled until services are available; see https://github.com/chasovskih-grisha/fade-barbershop/issues/4513
+        run: |
+          FADE_E2E_ISOLATED=1 pnpm --filter web e2e:a11y
+        env:
+          WEB_PORT: '3001'
+          # API expected at http://localhost:13000 (docker)
+          # Required env: DATABASE_URL (set by host), FADE_E2E_DB_NAME (optional)
+          # To prepare isolated DB locally:
+          #   node scripts/e2e-db.cjs prepare
