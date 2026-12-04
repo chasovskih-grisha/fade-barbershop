@@ -37,7 +37,6 @@ beforeEach(() => {
   // Флоу пише ?step/?service у URL, а readResumeStep відновлює його на маунті:
   // без скидання наступний тест стартує з кроку попереднього.
   window.history.replaceState({}, '', '/booking');
-  sessionStorage.clear();
   roster = ROSTER;
   slotBodies = [];
   // @ts-expect-error - мок global.fetch

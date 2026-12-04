@@ -19,10 +19,10 @@ export function ServiceBarbersList({ result }: { result: Barbers }) {
               <h4 className="font-medium text-fg line-clamp-1">{b.name}</h4>
               {b.ratingValue ? (
                 <p className="text-xs text-accent font-medium">
-                  {'Эксперт-барбер ★' + ' ' + b.ratingValue}
+                  {`Експерт-барбер ★ ${b.ratingValue}`}
                 </p>
               ) : (
-                <p className="text-xs text-fg-secondary font-medium">Нет рейтинга</p>
+                <p className="text-xs text-fg-secondary font-medium">Немає рейтингу</p>
               )}
             </div>
           </div>

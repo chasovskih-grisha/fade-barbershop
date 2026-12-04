@@ -57,8 +57,8 @@ const lightPairs = l.surface?.base?.value
 // `email.surface`, межі ≥ 3:1, CTA — текст на суцільному акценті.
 const emailPairs = emailContrastPairs(tokens);
 
-// Звіт (не гейт): семантика і фони-контейнери для StatusPill/Button.
-const report = [
+// Додаткові пари (теж гейт): семантика і фони-контейнери для StatusPill/Button.
+const extraPairs = [
   P(
     'semantic.success / surface.base',
     c.semantic?.success?.value,
@@ -125,17 +125,12 @@ const pairs = [
 
 // Пари без обох кольорів не міряються й не гейтяться: це відсутній токен,
 // а не поганий контраст. Пропущені друкуємо, щоб тиша не маскувала дірку.
-const declared = [...pairs, ...lightPairs, ...emailPairs, ...report];
+const declared = [...pairs, ...lightPairs, ...emailPairs, ...extraPairs];
 const skipped = declared.filter((p) => !isCompletePair(p)).map((p) => p.name);
 const allPairs = declared.filter(isCompletePair);
-const measuredReport = report.filter(isCompletePair);
 
 for (const p of allPairs) {
   console.log(`  ${p.name}  →  ${line(p)}`);
-}
-console.log('  --- звіт (не гейт) ---');
-for (const p of measuredReport) {
-  console.log(`  ${line(p)}`);
 }
 if (skipped.length > 0) {
   console.log(`  пропущено (немає токена в tokens.json): ${skipped.join(', ')}`);

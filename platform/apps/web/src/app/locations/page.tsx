@@ -12,8 +12,6 @@ import { LocationsExplorer } from './LocationsExplorer'
 import { LocationNetworkStandard } from './LocationNetworkStandard'
 import { BOOKING_OPENS_SOON_TEXT } from '@/lib/booking-availability'
 
-const MAX_WIDTH = 1440
-
 export const metadata: Metadata = pageMetadata({
   title: 'Локації — Fade',
   description:
@@ -28,7 +26,7 @@ export default async function LocationsPage() {
   // ── Zero-location "coming soon" state ──────────────────────────
   if (locations.length === 0) {
     return (
-      <div className="mx-auto max-w-[MAX_WIDTH] px-4 py-24 md:py-32">
+      <div className="mx-auto max-w-[1440px] px-4 py-24 md:py-32">
         <div className="text-center">
           {/* Decorative accent line — using border token */}
           <div className="inline-block mt-6 rounded-full h-px border-strong/80" />
@@ -39,7 +37,7 @@ export default async function LocationsPage() {
 
           <p className="text-2xl md:text-3xl lg:text-4xl text-textFgSecondary mb-8">
             Ми підготовлюємося до відкриття першої фізичної локації.
-            Скороше увімкнемо онлайн-запис.
+            Скоро увімкнемо онлайн-запис.
           </p>
 
           {/* CTA buttons — neutral token palette */}
@@ -60,7 +58,7 @@ export default async function LocationsPage() {
 
           {/* Elegant storytelling tagline */}
           <p className="mt-8 text-xl text-textFgSecondary">
-            «Простор винятковоїestableтика, де час належить тільки вам.»
+            «Простір виняткової естетики, де час належить тільки вам.»
           </p>
         </div>
       </div>
@@ -69,7 +67,7 @@ export default async function LocationsPage() {
 
   // ── Full locations state ───────────────────────────────────────
   return (
-    <div className="mx-auto max-w-[MAX_WIDTH] px-4 py-24 md:py-32">
+    <div className="mx-auto max-w-[1440px] px-4 py-24 md:py-32">
       <div className="flex flex-col gap-10">
         <LocationBreadcrumb />
 
