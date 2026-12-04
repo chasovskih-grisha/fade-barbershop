@@ -3,6 +3,11 @@
 
 import { leaves } from './token-path.mjs';
 
+// Мініфікована копія для інлайну в <head>: коментарі/відступи не потрібні
+// в HTML, але потрібні в dist/tokens.css для рев'ю та дизайн-системи.
+export const minifyCss = (css) =>
+  css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s+|\s+$/gm, '').replace(/\n{2,}/g, '\n');
+
 export const renderTokensCss = (tokens) => {
   let out = `/* === ЗГЕНЕРОВАНО з tokens.json — НЕ РЕДАГУВАТИ ===
    Джерело: packages/design-tokens/tokens.json

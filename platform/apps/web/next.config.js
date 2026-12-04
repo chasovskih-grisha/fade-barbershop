@@ -12,12 +12,9 @@ const nextConfig = {
   poweredByHeader: false,
   outputFileTracingRoot: __dirname,
   transpilePackages: ['@fade/contracts', '@fade/domain-shared', '@fade/design-tokens', '@fade/ui'],
-  experimental: {
-    // Critical CSS для сторінок, які Next рендерить на етапі build (robots,
-    // sitemap, статичні маршрути). Динамічний hero critters не обробляє:
-    // його критичні токени інлайняться в <head> з layout.tsx (css-text).
-    optimizeCss: true,
-  },
+  // optimizeCss (critters) вимкнено: єдині prerender-маршрути — /robots.txt,
+  // /sitemap.xml, /blog/rss.xml та /icon.svg, жодної HTML-сторінки. Критичні
+  // токени динамічного hero інлайнить layout.tsx через @fade/design-tokens/css-text.
   eslint: {
     ignoreDuringBuilds: true,
   },

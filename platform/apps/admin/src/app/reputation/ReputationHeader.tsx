@@ -21,11 +21,11 @@ export default function ReputationHeader({
         </p>
       </div>
       <div className="flex gap-3 items-center">
-        <div className="bg-white border border-line rounded-lg px-4 py-2 text-center shadow-sm">
+        <div className="bg-white border border-line rounded-lg px-4 py-2 text-center shadow-subtle">
           <div className="text-xs text-fg-muted font-medium uppercase">Avg Rating</div>
           <div className="text-h4 font-bold text-fg">⭐ {summary.averageRating} / 5.0</div>
         </div>
-        <div className="bg-white border border-line rounded-lg px-4 py-2 text-center shadow-sm">
+        <div className="bg-white border border-line rounded-lg px-4 py-2 text-center shadow-subtle">
           <div className="text-xs text-fg-muted font-medium uppercase">Sentiment</div>
           <div className="text-h4 font-bold text-semantic-success">
             {summary.sentimentBreakdown.positivePercentage}% Positive

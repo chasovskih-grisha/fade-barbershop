@@ -56,9 +56,9 @@ export function HomeHairStyleMatcherQuiz() {
                   <button
                     key={idx}
                     onClick={() => handleOptionSelect(idx)}
-                    className="group text-left p-5 rounded-card bg-surface-base border border-line hover:border-semantic-warning/50 hover:bg-interactive-hover transition-all duration-300 flex items-start gap-4 cursor-pointer shadow-md hover:shadow-none transition-shadow duration-300"
+                    className="group text-left p-5 rounded-card bg-surface-base border border-line hover:border-semantic-warning/50 hover:bg-interactive-hover transition-all duration-slow flex items-start gap-4 cursor-pointer shadow-md hover:shadow-none transition-shadow duration-slow"
                   >
-                    <span className="text-3xl p-2.5 rounded-lg bg-surface-raised border border-line group-hover:scale-110 transition-transform duration-300">
+                    <span className="text-3xl p-2.5 rounded-lg bg-surface-raised border border-line group-hover:scale-110 transition-transform duration-slow">
                       {option.icon}
                     </span>
                     <div>

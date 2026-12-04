@@ -2,7 +2,7 @@ import { Link } from '@/routing';
 
 export function ServicesPageHeader() {
   return (
-    <header className="flex flex-col gap-6 border-b border-line pb-12 relative overflow-hidden rounded-[var(--radius-card)] fade-card-gradient p-8 md:p-14 shadow-xl border-line-strong/60">
+    <header className="flex flex-col gap-6 border-b border-line pb-12 relative overflow-hidden rounded-[var(--radius-card)] fade-card-gradient p-8 md:p-14 shadow-card border-line-strong/60">
       <div className="absolute -right-20 -top-20 w-80 h-80 bg-accent-blue/15 rounded-full blur-3xl pointer-events-none" />
       <Link
         href="/"
@@ -10,7 +10,7 @@ export function ServicesPageHeader() {
       >
         &larr; На головну
       </Link>
-      <div className="inline-flex items-center gap-2 rounded-pill bg-accent-blue/15 border border-accent-blue/30 px-4.5 py-2 text-caption font-semibold uppercase text-accent-blue tracking-wider w-fit shadow-sm relative z-10">
+      <div className="inline-flex items-center gap-2 rounded-pill bg-accent-blue/15 border border-accent-blue/30 px-4.5 py-2 text-caption font-semibold uppercase text-accent-blue tracking-wider w-fit shadow-subtle relative z-10">
         ✦ Архітектурне меню та ритуали FADE
       </div>
       <h1 className="font-display text-[2.75rem] md:text-[3.5rem] font-bold text-fg leading-none relative z-10">
@@ -27,7 +27,7 @@ export function ServicesPageHeader() {
           (category, index) => (
             <span
               key={category}
-              className={`inline-flex items-center rounded-pill px-4 py-2 text-caption font-semibold shadow-sm ${
+              className={`inline-flex items-center rounded-pill px-4 py-2 text-caption font-semibold shadow-subtle ${
                 index === 0
                   ? 'bg-accent text-accent-fg'
                   : 'bg-surface-sunken border border-line text-fg-secondary hover:text-fg transition-colors cursor-pointer font-medium'
@@ -39,7 +39,7 @@ export function ServicesPageHeader() {
         )}
       </div>
 
-      <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-6 rounded-card border-2 border-accent-blue/40 bg-surface-sunken p-8 shadow-xl backdrop-blur-md relative z-10">
+      <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-6 rounded-card border-2 border-accent-blue/40 bg-surface-sunken p-8 shadow-card backdrop-blur-md relative z-10">
         <div className="flex flex-col gap-2">
           <span className="text-bodyLg font-display font-bold text-fg">
             Спеціальна пропозиція для нових гостей
@@ -50,7 +50,7 @@ export function ServicesPageHeader() {
         </div>
         <Link
           href="/booking"
-          className="inline-flex h-13 items-center justify-center rounded-input bg-accent px-8 text-body font-semibold text-accent-fg hover:opacity-95 w-fit shrink-0 transition-all shadow-lg hover:scale-[1.02]"
+          className="inline-flex h-13 items-center justify-center rounded-input bg-accent px-8 text-body font-semibold text-accent-fg hover:opacity-95 w-fit shrink-0 transition-all shadow-card hover:scale-[1.02]"
         >
           Скористатися знижкою &rarr;
         </Link>

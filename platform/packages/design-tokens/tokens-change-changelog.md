@@ -12,6 +12,9 @@
   `--color-lightTheme-ink` у `dist/tokens.css`). Джерело правди — одне.
 
 ### Changed
+- `dist/tokens-css.js` (`@fade/design-tokens/css-text`, інлайн у `<head>`) тепер
+  мініфікований: без коментарів і вирівнювання — 3.9 KB замість 7.8 KB на кожну
+  відповідь. `dist/tokens.css` зберігає коментарі для рев'ю.
 - `color.border.default` `#26282C` → `#63666C` (1.31:1 → 3.35:1 на `surface.base`,
   3.14:1 на `surface.raised`), `color.border.strong` `#3A3D42` → `#7A7E85`.
   `border.default` — це межа полів вводу й карток (`border.input/card/micro`

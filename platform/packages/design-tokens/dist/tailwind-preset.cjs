@@ -187,5 +187,17 @@ module.exports = { theme: { extend: {
   "letterSpacing": {
     "tight": 0,
     "wider": "0.05em"
+  },
+  "transitionDuration": {
+    "fast": "100ms",
+    "min": "150ms",
+    "normal": "200ms",
+    "max": "250ms",
+    "slow": "300ms"
+  },
+  "boxShadow": {
+    "subtle": "0 1px 2px 0 rgba(0, 0, 0, 0.05)",
+    "card": "0 4px 12px 0 rgba(0, 0, 0, 0.05)",
+    "overlay": "0 0 0 1px rgba(0, 0, 0, 0.1)"
   }
 } } };

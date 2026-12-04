@@ -5,7 +5,7 @@ import type { DayOption } from '../dateStrip';
 import { shortDate } from './availability-grid-helpers';
 
 const CELL =
-  'min-h-11 min-w-11 rounded-input border px-2 py-1 text-caption tabular-nums transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base';
+  'min-h-11 min-w-11 rounded-input border px-2 py-1 text-caption tabular-nums transition-colors duration-min focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base';
 const FREE =
   'border-line bg-surface-sunken text-fg hover:border-line-strong hover:bg-interactive';
 const BUSY = 'cursor-not-allowed border-line bg-surface-base text-fg-muted line-through';

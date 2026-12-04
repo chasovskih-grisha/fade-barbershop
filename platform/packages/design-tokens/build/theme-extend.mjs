@@ -25,6 +25,12 @@ export const buildThemeJson = (tokens) => {
   // цієї утиліти), а не TypeError під час build.
   const color = (group, key) => tokenValue(tokens, `color.${group}.${key}`);
   const typography = tokens.typography ?? {};
+  // motion.duration/elevation — джерело утиліт `duration-*`/`shadow-*`:
+  // без них код змушений писати сирі значення, які валить design-values-lint.
+  const duration = tokens.motion?.duration ?? {};
+  const elevation = tokens.motion?.elevation ?? {};
+
+  const ms = (value) => (value == null ? undefined : `${value}ms`);
 
   const themeExtend = {
     text: {
@@ -136,6 +142,18 @@ export const buildThemeJson = (tokens) => {
     letterSpacing: {
       tight: 0,
       wider: '0.05em',
+    },
+    transitionDuration: {
+      fast: ms(duration.fast),
+      min: ms(duration.min),
+      normal: ms(duration.normal),
+      max: ms(duration.max),
+      slow: ms(duration.slow),
+    },
+    boxShadow: {
+      subtle: elevation.subtle?.value,
+      card: elevation.card?.value,
+      overlay: elevation.overlay?.value,
     },
   };
 

@@ -6,7 +6,7 @@
 import { copyFileSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { renderTokensCss } from './build/tokens-css.mjs';
+import { minifyCss, renderTokensCss } from './build/tokens-css.mjs';
 import { renderJsExports } from './build/machine-exports.mjs';
 import { renderTailwindArtifacts } from './build/tailwind-artifacts.mjs';
 import { renderFonts } from './build/fonts.mjs';
@@ -25,10 +25,10 @@ const { twPreset, twNativeWind } = renderTailwindArtifacts(tokens);
 const { fontFiles, fontsCss } = renderFonts(tokens);
 const { json: aliasJson, dts: aliasDts } = renderAliasMap(tokens);
 
-// Той самий CSS як рядок: web інлайнить його в <head>, бо динамічний hero не
-// проходить через critters (той інлайнить лише prerender-сторінки).
+// Мініфікований CSS як рядок: web інлайнить його в <head> (динамічний hero не
+// проходить через critters). Коментарі лишаються тільки в dist/tokens.css.
 const cssTextJs = `// ЗГЕНЕРОВАНО з tokens.json (build.mjs) — НЕ РЕДАГУВАТИ.
-export const tokensCss = ${JSON.stringify(css)};
+export const tokensCss = ${JSON.stringify(minifyCss(css))};
 `;
 const cssTextDts = `// ЗГЕНЕРОВАНО з tokens.json (build.mjs) — НЕ РЕДАГУВАТИ.
 export declare const tokensCss: string;

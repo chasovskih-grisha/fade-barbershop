@@ -34,6 +34,10 @@ let slotBodies: Array<Record<string, unknown>> = [];
 const respond = (data: unknown) => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(data), headers: new Headers(), text: () => Promise.resolve(JSON.stringify(data)) });
 
 beforeEach(() => {
+  // Флоу пише ?step/?service у URL, а readResumeStep відновлює його на маунті:
+  // без скидання наступний тест стартує з кроку попереднього.
+  window.history.replaceState({}, '', '/booking');
+  sessionStorage.clear();
   roster = ROSTER;
   slotBodies = [];
   // @ts-expect-error - мок global.fetch
