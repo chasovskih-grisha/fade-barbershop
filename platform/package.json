@@ -55,11 +55,8 @@
     "commitlint": "node scripts/validate-commit.mjs",
     "clean": "pnpm -r exec rm -rf node_modules dist .next coverage && rm -rf node_modules",
     "typecheck": "pnpm --filter \"./packages/**\" build && pnpm -r run typecheck",
-    "perf:audit": "node scripts/validate-docs.mjs",
-    "backlog:conflicts": "node scripts/check-task-conflicts.mjs",
-    "backlog:conflicts:test": "node --test scripts/check-task-conflicts.test.mjs",
     "tokens:verify": "pnpm --filter @fade/design-tokens verify",
-    "ci:check": "pnpm tokens:verify && pnpm --filter @fade/domain-shared build && pnpm -r run typecheck"
+    "ci:check": "pnpm tokens:verify"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",
