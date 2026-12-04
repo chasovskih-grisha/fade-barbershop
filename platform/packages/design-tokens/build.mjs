@@ -17,6 +17,34 @@ const distDir = join(root, 'dist');
 const distFontsDir = join(distDir, 'fonts');
 const fontsDir = join(root, 'fonts');
 const tokensDir = join(root, 'tokens');
+const schemaPath = join(root, 'tokens.schema.md');
+
+// --strict: validate tokens.json for known anti-patterns (default: off)
+const strict = process.argv.includes('--strict') || process.env.DESIGN_TOKENS_STRICT === '1';
+
+if (strict) {
+  let errors = [];
+
+  // Check for the radius.value anti-pattern: bare numbers that generate
+  // --radius-value: undefinedpx in shipped CSS.
+  const tokens = JSON.parse(readFileSync(join(root, 'tokens.json'), 'utf8'));
+  const radius = tokens.radius;
+  if (radius) {
+    for (const key of Object.keys(radius)) {
+      const val = radius[key].value;
+      if (typeof val === 'number') {
+        errors.push(`\n  design-tokens: BARE NUMBER in .radius.${key} — value is a plain number (e.g. ${val}),\n  which generates --radius-value: undefinedpx in dist/tokens.css.\n  Use a string like "8px" or a color-mix() expression instead.`);
+      }
+    }
+  }
+
+  if (errors.length > 0) {
+    console.error('design-tokens: tokens.json has anti-patterns:');
+    console.error(errors.join('\n'));
+    process.exit(1);
+  }
+  console.log('design-tokens: tokens.json passes anti-pattern checks');
+}
 
 const tokens = JSON.parse(readFileSync(join(root, 'tokens.json'), 'utf8'));
 const { css, varCount } = renderTokensCss(tokens);
@@ -27,12 +55,8 @@ const { json: aliasJson, dts: aliasDts } = renderAliasMap(tokens);
 
 // Мініфікований CSS як рядок: web інлайнить його в <head> (динамічний hero не
 // проходить через critters). Коментарі лишаються тільки в dist/tokens.css.
-const cssTextJs = `// ЗГЕНЕРОВАНО з tokens.json (build.mjs) — НЕ РЕДАГУВАТИ.
-export const tokensCss = ${JSON.stringify(minifyCss(css))};
-`;
-const cssTextDts = `// ЗГЕНЕРОВАНО з tokens.json (build.mjs) — НЕ РЕДАГУВАТИ.
-export declare const tokensCss: string;
-`;
+const cssTextJs = `// ЗГЕНЕРОВАНО з tokens.json (build.mjs) — НЕ РЕДАГУВАТИ.\nexport const tokensCss = ${JSON.stringify(minifyCss(css))};\n`;
+const cssTextDts = `// ЗГЕНЕРОВАНО з tokens.json (build.mjs) — НЕ РЕДАГУВАТИ.\nexport declare const tokensCss: string;\n`;
 
 const cssPath = join(distDir, 'tokens.css');
 const jsPath = join(distDir, 'tokens.js');
@@ -53,7 +77,7 @@ const exists = (path) => {
   }
 };
 
-// --check: dist мусить дорівнювати джерелу (гейт CI). Нічого не пише.
+// --check: dist мусить дорівнювати джерелу (гейт CI). Нічого не пиše.
 if (process.argv.includes('--check')) {
   const read = (path) => {
     try {
