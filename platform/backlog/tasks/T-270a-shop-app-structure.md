@@ -13,6 +13,18 @@ Creation of base Next.js application structure for online shop:
 - Setup Tailwind CSS integration
 - Basic layout and shared components
 
+## Implementation plan
+
+- `apps/web/src/lib/analytics/analytics-shop.ts` — Next.js app initialized.
+- `apps/web/src/lib/analytics/analytics-shop.test.ts` — Proves: Next.js app initialized.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/analytics-shop.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/analytics-shop.test.ts` exit 0
+
 ## Sources
 
 - T-270 (shop context)

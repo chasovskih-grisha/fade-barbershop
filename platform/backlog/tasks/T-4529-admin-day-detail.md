@@ -7,6 +7,21 @@
 
 Сторінка **дня** (`/admin/day/{yyyy-mm-dd}[?location=]`): таймлайн візитів по барберах (як §5.1, день), блоки підсумків дня: кількість записів, виручка дня (з проекцій T-110), завантаженість крісел, no-show/walk-in/скасування за день, топ-барбери дня; часовий проміжок з особливими датами (T-4414) і time-block (T-4420). Dії: перейти на T-4524 (перенесення, bulk) та картку візиту §5.2. Лінк на локацію T-4525. Копіювання дня як шаблону — поза v1 (полегшує T-4523 тижня, див. прогалини).
 
+
+
+## Implementation plan
+
+- `apps/web/src/lib/api/barber-day-money.ts` — Роут дня; таймлайн по барберах з фільтром локації.
+- `apps/admin/src/app/services/use-service-detail.ts` — Підсумки дня з T-110; особливі дати/time-block видимі.
+- `apps/api/src/payment/application/barber-day-money.spec.ts` — Proves: Роут дня; таймлайн по барберах з фільтром локації.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/payment/application/barber-day-money.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/payment/application/barber-day-money.spec.ts` exit 0
+
 ## Why
 
 Після календаря (T-045) і продуктивності (T-4524) бракує «зведення конкретного дня»: власник має бачити план точки на конкретну дату і як він виповнився (виручка, no-show). Це зв'язка операційного дня і аналітики. Детальна сторінка дня — одиниця планування, про яку питають оператори щодня.

@@ -12,6 +12,22 @@ Docker containerization for the online shop application (Next.js app build → p
 - Environment variable configuration
 - Add to docker-compose.yml
 
+## Implementation plan
+
+- Dockerfile created.
+- Multi-stage build works.
+- Production image works.
+- Env vars configured.
+- Added to docker-compose.yml.
+- Build succeeds.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Sources
 
 - T-270a (app structure)

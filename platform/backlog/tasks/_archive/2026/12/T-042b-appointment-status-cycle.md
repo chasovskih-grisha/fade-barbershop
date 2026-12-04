@@ -7,6 +7,22 @@
 
 ADT transition model `booked → confirmed → in_progress → completed` (+ no_show/cancelled): disallowed transitions blocked by types; statuses do not roll back; rescheduling and cancellation by client/admin, not barber.
 
+
+
+## Implementation plan
+
+- `apps/api/src/scheduling/domain/appointment-status-history.ts` — Disallowed transitions blocked by types (ADT), not just runtime check.
+- `apps/api/src/locations/domain/open-status.ts` — Statuses do not roll back; Tests for every forbidden transition.
+- `apps/api/src/scheduling/domain/payment-status.ts` — Barber cancellation blocked at use case level.
+- `apps/api/src/scheduling/domain/appointment-status-history.spec.ts` — Proves: Disallowed transitions blocked by types (ADT), not just runtime check.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/domain/appointment-status-history.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/domain/appointment-status-history.spec.ts` exit 0
+
 ## Why
 
 Slice 2/3 of parent T-042 — mechanical work per `scheduling` README when ADT model is agreed.

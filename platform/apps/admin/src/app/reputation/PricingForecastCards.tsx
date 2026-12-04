@@ -9,7 +9,7 @@ export default function PricingForecastCards({
 }) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div className="bg-white rounded-card border border-line shadow-sm p-6 space-y-3">
+      <div className="bg-surface-raised rounded-card border border-line shadow-sm p-6 space-y-3">
         <h3 className="text-body font-bold text-fg">
           🏷️ Competitor Pricing &amp; Positioning Matrix
         </h3>
@@ -25,7 +25,7 @@ export default function PricingForecastCards({
           <span className="font-semibold">AI Recommendation:</span> {pricingMatrix.recommendation}
         </div>
       </div>
-      <div className="bg-white rounded-card border border-line shadow-sm p-6 space-y-3">
+      <div className="bg-surface-raised rounded-card border border-line shadow-sm p-6 space-y-3">
         <h3 className="text-body font-bold text-fg">
           📈 Review Sentiment Trend &amp; Loyalty Forecast
         </h3>

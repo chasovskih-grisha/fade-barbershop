@@ -14,6 +14,20 @@ Referral tracking for quick-booking:
 - Referral link generation
 - Attribution reporting
 
+## Implementation plan
+
+- `apps/admin/src/app/referrals/referral-model.ts` — Referral code parsing works.
+- `apps/admin/src/app/referrals/referral-labels.ts` — Validation works.
+- `apps/admin/src/app/referrals/referral-fixtures.ts` — Discount application works.
+- `apps/admin/src/app/referrals/page.test.tsx` — Proves: Referral code parsing works.
+
+Checks:
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/referrals/page.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/referrals/page.test.tsx` exit 0
+
 ## Sources
 
 - T-062 (campaign attribution)

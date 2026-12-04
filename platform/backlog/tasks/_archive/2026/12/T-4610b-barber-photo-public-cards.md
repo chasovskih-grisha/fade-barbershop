@@ -13,6 +13,22 @@
 
 «Будь-який барбер» (id `''`) лишається першою опцією і не має фото; фото є лише у конкретних барберів. Рейтинг/середній чек поруч **не** додаються (`booking-flow.md:114` — рейтинг лише після публічних відгуків, phase 25).
 
+
+
+## Implementation plan
+
+- `apps/admin/src/app/barbers/use-barber-photo-form.ts` — photo у публічній відповіді бронювання: { url, alt, width, height } | null.
+- `apps/api/src/identity/domain/barber-photo.ts` — Картка екрана 2: фото (опційно) + ім'я + чип локації; фолбек — Avatar з ініціалами.
+- `apps/api/src/identity/domain/ports.barber-photo.ts` — Фото тільки для активних барберів цієї локації (MNG-ADM-05/06) — узгоджено з поточним фільтром.
+- `apps/admin/src/app/barbers/BarberPhotoSection.test.tsx` — Proves: photo у публічній відповіді бронювання: { url, alt, width, height } | null.
+
+Checks:
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/barbers/BarberPhotoSection.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/barbers/BarberPhotoSection.test.tsx` exit 0
+
 ## Why
 
 Сьогодні `BarberDto` = `{ id, name }`, а `BarberStep.tsx` малює саме ім'я — усі картки ідентичні, тому клієнт і обирає «Будь-який барбер» (перша опція). Фото робить вибір порівняльним, це і є мета екрана.

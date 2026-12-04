@@ -19,6 +19,24 @@
 - **UI enforcement**: приховування/дизайблінг елементів по permissions (frontend guard HOC)
 - **Audit**: зміна ролей/пермішнів логується в T-4565
 
+
+
+## Implementation plan
+
+- Permission registry: enum Permission, RolePermissionMatrix (default + overrides).
+- Authorization guard: @RequirePermission('clients:edit') на controller/usecase level.
+- Frontend: usePermissions() hook, <Can permission="..."> component wrapper.
+- Admin UI: Role Manager (CRUD ролей, матриця пермішнів, location scoping).
+- Migration: існуючі role checks → permission checks.
+- Tests: matrix coverage (кожна роль + кожен ресурс = allow/deny).
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 Безпека, принцип least privilege, розділення відповідальності при масштабуванні команди.

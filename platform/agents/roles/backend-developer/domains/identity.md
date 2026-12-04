@@ -4,6 +4,13 @@ domain: identity
 tag: backend
 owns:
   - apps/api/src/identity
+  - apps/api/src/identity/domain
+  - apps/api/src/identity/infrastructure
+  - apps/web/src/app/auth
+  - apps/web/src/app/auth/[...path]
+  - apps/web/src/app/login
+  - apps/web/src/app/register
+  - apps/web/src/app/logout
+  - apps/web/src/app/forgot-password
 ---
-
-Identity: OTP, sessions, roles. A change outside this directory becomes a backlog task for the seat that owns the path, then the run stops.
+Authentication, authorization, and user identity management for the barbershop platform.

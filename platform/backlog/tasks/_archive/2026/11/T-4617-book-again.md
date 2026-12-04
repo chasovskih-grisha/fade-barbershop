@@ -19,6 +19,22 @@
 
 Дія є на сайті в кабінеті і в застосунку в «Моїх візитах». Майбутній візит цієї кнопки не має: там уже є перенос.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/account/appointments/book-again.ts` — Слайси a і b у статусі done.
+- `apps/mobile/src/lib/api/book-again.ts` — Завершений візит дає один шлях «Записатися знову» на сайті і в застосунку.
+- `apps/api/src/scheduling/application/book-again-intent.ts` — Новий візит ніколи не успадковує стару ціну.
+- `apps/web/src/app/account/appointments/__tests__/book-again-button.test.tsx` — Proves: Слайси a і b у статусі done.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/appointments/__tests__/book-again-button.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/appointments/__tests__/book-again-button.test.tsx` exit 0
+
 ## Why
 
 Повторний візит — основне повернення в барбершоп. Клієнт, який щойно підвівся з крісла, не має заново шукати послугу і майстра. Аналітика вже хоче рахувати повторний запис. Кнопки, з якої він починається, none.
@@ -29,23 +45,6 @@
 - ADR 0006 (новий снепшот ціни)
 - T-042 (завершений візит), T-041 / T-053 (флоу, який приймає передзаповнення)
 - products.md §3 (мої візити)
-
-## Implementation plan
-
-Paths:
-
-- `apps/web/src/app/account/appointments/AppointmentCard.tsx`
-- `apps/web/src/app/account/appointments/test-fixtures.ts`
-- `apps/web/src/lib/api/appointment-types.ts`
-- `apps/web/src/lib/api/appointments.ts`
-- `apps/web/src/app/account/NextVisitCard.test.tsx`
-- `apps/web/src/app/account/appointments/__tests__/card-polish.test.tsx`
-- `apps/web/src/app/account/appointments/visit-dialogs.test.tsx`
-- `apps/web/src/app/account/next-visit.test.ts`
-
-Checks:
-
-- pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/account/NextVisitCard.test.tsx" "$PWD/apps/web/src/app/account/appointments/__tests__/card-polish.test.tsx" "$PWD/apps/web/src/app/account/appointments/visit-dialogs.test.tsx" "$PWD/apps/web/src/app/account/next-visit.test.ts"
 
 ## Done
 
@@ -64,7 +63,3 @@ Checks:
 - Повторне замовлення товару — **T-4471**
 - Перенос існуючого візиту — **T-4533**
 - Рекомендації «вам підійде інша послуга» — не тут
-
-## QA
-
-- `pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/account/NextVisitCard.test.tsx" "$PWD/apps/web/src/app/account/appointments/__tests__/card-polish.test.tsx" "$PWD/apps/web/src/app/account/appointments/visit-dialogs.test.tsx" "$PWD/apps/web/src/app/account/next-visit.test.ts"` exit 0

@@ -18,3 +18,15 @@
 - T-1300a (календар)
 - T-1300b (картки)
 - T-1300c (push)
+
+## Implementation plan
+
+- Carry out the work this task describes.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+

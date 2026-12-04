@@ -14,6 +14,20 @@ Stock allocation optimization for online shop:
 - ML-based demand prediction
 - Stock allocation dashboard in admin
 
+## Implementation plan
+
+- `apps/api/src/shop/application/set-stock.ts` — Predictive allocation works.
+- `apps/api/src/shop/domain/shop-events.ts` — Forecasting works.
+- `apps/api/src/shop/application/shop.fakes.ts` — Rebalancing works.
+- `apps/api/src/shop/application/shop-variants-stock.spec.ts` — Proves: Predictive allocation works.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/application/shop-variants-stock.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/application/shop-variants-stock.spec.ts` exit 0
+
 ## Sources
 
 - T-270l (stock management)

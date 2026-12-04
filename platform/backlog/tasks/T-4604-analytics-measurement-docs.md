@@ -29,6 +29,22 @@
 - `backlog/coverage-matrix.md` — рядки `web`, `contracts`, `analytics`.
 - T-4576 — back-port `booking_failed` і зауваження про GA4-підмножину.
 
+
+
+## Implementation plan
+
+- `apps/web/src/lib/analytics.ts` — docs/analytics.md (файл не створено — створюється в T-4604) створено з усіма 10 розділами.
+- `scripts/check-analytics-pii.mjs` — Матриця вимірювання в документі збігається з T-4597 (єдина версія).
+- `apps/mobile/src/lib/analytics.ts` — Чек-лист «як Add подію» (7 кроків) є в документі.
+- `apps/web/src/lib/__tests__/analytics-acquisition.test.ts` — Proves: docs/analytics.md (файл не створено — створюється в T-4604) створено з усіма 10 розділами.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/__tests__/analytics-acquisition.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/__tests__/analytics-acquisition.test.ts` exit 0
+
 ## Why
 
 Кожна аналітика без документації деградує за один квартал: з'являється подія «бо мабуть тут треба», контейнер оновлюють без експорту, а через пів року ніхто не знає, чому воронка показує на 30% менше, ніж DB. Документ + чек-лист — дешевша версія постійного аудиту.

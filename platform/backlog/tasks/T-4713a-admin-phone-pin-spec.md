@@ -47,6 +47,22 @@ Region name «Запис для клієнта». One polite live message when a
 └──────────────────────────────┘
 ```
 
+
+
+## Implementation plan
+
+- `docs/admin-screens.md` — §6.2 has the fact table, the client-change rule, and the wireframe.
+- The section states that a service is out of the pin until the form has a service field.
+- «Змінити клієнта, {name or phone}» returns to the phone step. The slot is dropped. The verified client is not kept in the background.
+- «Змінити локацію» and «Змінити барбера» focus that select.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 The public booking spec does not mention a verified client or a form with no service. Copying it would show the wrong facts.
@@ -67,10 +83,3 @@ The public booking spec does not mention a verified client or a form with no ser
 
 - [ ] **The pin becomes a second form.** It reflects the fields. It does not store its own location or slot
 
-## Implementation plan
-
-- `apps/admin/src/app/bookings/phone/PhonePin.tsx` — the component the §6.2 facts table describes, one fact per cell.
-- `apps/admin/src/app/bookings/phone/phone-pin.ts` — the omission rules the spec fixes: no empty option, no unverified client.
-
-Checks:
-- `pnpm --filter @fade/admin exec jest apps/admin/src/app/bookings/phone/phone-pin.test.tsx`

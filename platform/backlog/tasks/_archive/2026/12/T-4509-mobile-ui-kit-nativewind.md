@@ -7,6 +7,21 @@
 
 Перевести `apps/mobile` з ручних `StyleSheet` + `tokens.js` на NativeWind-тему з тих самих токенів (`nativewind-theme.js` уже генерується пакетом `design-tokens`). Зібрати мобільний UI-кіт з токенів: Button, Card, Badge/StatusPill, Field/PhoneInput/OtpInput, Skeleton, EmptyState, Toast, Sheet, Tabs (таб-бар), SlotPicker, PriceBreakdown. Споживається екранами client (T-070–T-072) і barber (T-082–T-084).
 
+
+
+## Implementation plan
+
+- `apps/mobile/ui` — apps/mobile/ui збирається з NativeWind-токенів (жодного hex у компонентах).
+- `apps/mobile/package.json` — Примітиви флоу (Button/Card/Field/PhoneInput/OtpInput/Sheet/Toast/SlotPicker/PriceBreakdown) готові.
+- `apps/mobile/ui/ui.spec.ts` — Proves: apps/mobile/ui збирається з NativeWind-токенів (жодного hex у компонентах).
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest apps/mobile/ui/ui.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/mobile exec jest apps/mobile/ui/ui.spec.ts` exit 0
+
 ## Why
 
 `design-system.md` §Архітектура: mobile-компоненти живуть у `apps/mobile/ui` **на NativeWind з тих самих токенів**; phase 6 — офіційна точка перетворення (відзначено ще в T-004). Без кіту ф6-екрани дублюють стилі та hex, а тема NativeWind лишається мертвим артефактом.

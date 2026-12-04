@@ -7,6 +7,20 @@
 
 Single outbox event subscriber with processed events log (ADR 0009 pattern): redelivery does not duplicate effects. Pattern copied by loyalty (T-140), reviews (T-150), waitlist (T-170), analytics (T-110).
 
+## Implementation plan
+
+- `apps/api/src/crm/domain/visit-reference.ts` — Handler with processed log; redelivery does not duplicate effects (Tests).
+- `apps/api/src/scheduling/application/reference-photo-urls.ts` — Artificial red delivery (simulated failure + retry) passes.
+- `apps/api/src/haircut-ai/application/get-reference-photo-url.ts` — Relay lag monitoring (outbox lag metric).
+- `apps/api/src/crm/domain/visit-reference.spec.ts` — Proves: Handler with processed log; redelivery does not duplicate effects (Tests).
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/crm/domain/visit-reference.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/crm/domain/visit-reference.spec.ts` exit 0
+
 ## Why
 
 Slice 3/3 of parent T-042 — template for ~6 future subscribers; an error here replicates across the entire system.

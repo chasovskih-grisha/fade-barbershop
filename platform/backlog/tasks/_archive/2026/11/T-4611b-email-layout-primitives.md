@@ -44,15 +44,11 @@ T-4608 is the sole template, so previously there was no shared layer: layout, co
 ## Implementation plan
 
 Paths:
-- apps/api/src/notifications/application/primitives/email-tokens.ts
-- apps/api/src/notifications/application/primitives/email-escape.ts
-- apps/api/src/notifications/application/primitives/email-logo.ts
-- apps/api/src/notifications/application/primitives/email-blocks.ts
-- apps/api/src/notifications/application/primitives/email-layout.ts
+- apps/api/src/notifications/application/primitives/
 - apps/api/src/notifications/application/primitives/email-layout.spec.ts
 
 Checks:
-- `pnpm --filter @fade/api exec jest --runTestsByPath "$PWD/apps/api/src/notifications/application/primitives/email-layout.spec.ts"`
+- `pnpm --filter @fade/api exec jest src/notifications/application/primitives`
 
 ## Implementation notes
 
@@ -71,7 +67,3 @@ Checks:
 - [ ] **Escaping text only** — attribute contexts (`href`, `alt`) must be escaped separately
 - [ ] **Preheader not escaped** or leaking into visible text body — minor detail, but noticeable in Gmail
 - [ ] **Logo missing `alt`** — breaks screen reader accessibility; empty `alt` devalues it
-
-## QA
-
-- `pnpm --filter @fade/api exec jest --runTestsByPath "$PWD/apps/api/src/notifications/application/primitives/email-layout.spec.ts"` exit 0

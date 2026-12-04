@@ -20,6 +20,22 @@
 - **Blacklist/Restrictions**: блокування онлайн-букінгу, позначка "не обслуговувати", причина
 - **Client audit history**: хто/коли змінив профіль (T-4216, T-4496)
 
+
+
+## Implementation plan
+
+- `apps/api/src/crm/crm.module.ts` — Prisma: розширення ClientProfile з новими полями, індекси для пошуку.
+- `apps/api/src/crm/application/crm-ports.ts` — API: CRUD, search (full-text PostgreSQL tsvector), filters, bulk actions.
+- `apps/api/src/crm/application/crm-errors.ts` — Адмінка: список клієнтів з колонками, фільтрами, збереженими фільтрами, картка клієнта з вкладками (Profile, Visits, Payments, Notes, Tags, Consents, Audit).
+- `apps/api/src/seed-customers-crm.spec.ts` — Proves: Prisma: розширення ClientProfile з новими полями, індекси для пошуку.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/seed-customers-crm.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/seed-customers-crm.spec.ts` exit 0
+
 ## Why
 
 Централізована база клієнта для маркетингу, утримання, сервісу. Merge дублікатів — критично після міграції/імпорту.

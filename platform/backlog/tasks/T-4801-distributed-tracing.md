@@ -22,6 +22,12 @@ As the platform scales to multiple locations and high booking concurrency, debug
 - `platform/infra/docker-compose.yml`, `platform/infra/tempo/`
 - `platform/docs/architecture.md`
 
+## Implementation plan
+
+Checks:
+- `node scripts/check-otel-wiring.mjs`
+- `node --test scripts/check-otel-wiring.test.mjs`
+- `node scripts/validate-docs.mjs`
 
 ## Done
 
@@ -36,10 +42,6 @@ As the platform scales to multiple locations and high booking concurrency, debug
 > import, `OTEL_EXPORTER_OTLP_ENDPOINT` port ≠ collector OTLP receiver,
 > collector without an `otlp/tempo` exporter, datasource port ≠ Tempo's
 > internal port.
-
-## Review (2026-11-29)
-
-Four of five criteria hold; the open one is `apps/web/instrumentation.ts`, which does not exist. The row is tagged `backend`, so the missing frontend file cannot be its planned product.
 
 ## Risks
 

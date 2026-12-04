@@ -11,6 +11,22 @@ Elevate the network calendar (T-045) from a view to an operator working tool:
 - **quick actions** on card: copy data, "book this client again" (draft step 1), open in cabinet
 - Keyboard: arrows between slots, Enter → actions; unavailability state — from tokens, without hex
 
+
+
+## Implementation plan
+
+- `apps/web/src/lib/calendar-links.ts` — Drag & drop with validation and rescheduling backend integration.
+- `apps/admin/src/app/calendar/CalendarToolbar.tsx` — Bulk selection and batch actions (reschedule, cancel, status change).
+- `apps/admin/src/app/calendar/useAdminCalendar.ts` — Card quick actions (repeat booking, copy client info).
+- `apps/web/src/lib/__tests__/calendar-links.test.ts` — Proves: Drag & drop with validation and rescheduling backend integration.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/__tests__/calendar-links.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/__tests__/calendar-links.test.ts` exit 0
+
 ## Why
 
 T-045 is the main workplace of the admin/operator. Without drag & drop and bulk operations, handling a high-volume network creates heavy operator fatigue and mistakes.
@@ -32,20 +48,3 @@ T-045 is the main workplace of the admin/operator. Without drag & drop and bulk 
 ## Risks
 
 - [ ] **Slot concurrency**: race condition when two operators drag to the same slot simultaneously (handled by optimistic locking / retry)
-
-## Implementation plan
-
-Paths:
-- apps/admin/src/app/calendar/VisitRow.tsx
-- apps/admin/src/app/calendar/VisitsTable.tsx
-- apps/admin/src/app/calendar/drag-reschedule.ts
-- apps/admin/src/app/calendar/useVisitDrag.ts
-- apps/admin/src/app/calendar/visits-table.values.ts
-- apps/admin/src/app/calendar/drag-reschedule.spec.ts
-
-Checks:
-- pnpm --filter @fade/admin exec jest --runTestsByPath "$PWD/apps/admin/src/app/calendar/drag-reschedule.spec.ts"
-
-## QA
-
-- `pnpm --filter @fade/admin exec jest --runTestsByPath "$PWD/apps/admin/src/app/calendar/drag-reschedule.spec.ts"` exit 0

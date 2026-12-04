@@ -14,6 +14,20 @@ Responsive design for the online shop:
 - Mobile navigation menu
 - Responsive images
 
+## Implementation plan
+
+- `apps/web/src/lib/analytics/analytics-shop.ts` — Mobile layout works perfectly.
+- `apps/web/src/app/design-system/_components/DesignSystemBody.tsx` — Tablet layout optimized.
+- `apps/web/src/app/design-system/_components/DesignSystemHeader.tsx` — Desktop layout works.
+- `apps/web/src/app/booking/__tests__/booking-flow.responsive.test.tsx` — Proves: Mobile layout works perfectly.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/booking-flow.responsive.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/booking-flow.responsive.test.tsx` exit 0
+
 ## Sources
 
 - T-4508 (public web shell)

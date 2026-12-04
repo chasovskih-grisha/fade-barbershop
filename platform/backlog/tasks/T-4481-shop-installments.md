@@ -7,6 +7,22 @@
 
 Installment plan for shop products (T-275): "installments" provider (partner payment organization) via card, without re-entering data; plan screen (amount/period/rate) at checkout, client limit check by provider, standard receipt (T-4434), provider payment status in log. Limitations: not for all categories, minimum amount.
 
+
+
+## Implementation plan
+
+- `apps/api/src/shop/domain/shop-events.ts` — Installment initialization at checkout; limit check; standard receipt.
+- `apps/api/src/shop/application/shop.fakes.ts` — Provider payment status updates (in log with T-4404).
+- `apps/api/src/shop/application/shop-errors.ts` — Cancellation/refund works with installments (test).
+- `apps/api/src/shop/application/shop-catalog.spec.ts` — Proves: Installment initialization at checkout; limit check; standard receipt.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/application/shop-catalog.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/application/shop-catalog.spec.ts` exit 0
+
 ## Why
 
 Items > average check (2-3K cream) are rarely bought together; installments increase purchases (required by CLT-01), financial risk is on the provider.

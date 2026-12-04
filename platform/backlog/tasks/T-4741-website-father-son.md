@@ -11,6 +11,20 @@ On the website, after the service, the client can choose «Батько + син
 
 The open 90-minute versus 95-minute question stays where T-044 left it. This task uses the duration the API already books.
 
+
+
+## Implementation plan
+
+- `apps/api/src/appointment-party/infrastructure/appointment-party.controller.ts` — A normal booking never enters the party step.
+- `apps/api/src/appointment-party/infrastructure/appointment-party.controller.spec.ts` — Proves: A normal booking never enters the party step.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/appointment-party/infrastructure/appointment-party.controller.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/appointment-party/infrastructure/appointment-party.controller.spec.ts` exit 0
+
 ## Why
 
 The domain can hold two chairs for a father and a son. A client on the site cannot ask for that visit.

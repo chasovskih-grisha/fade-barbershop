@@ -1,0 +1,55 @@
+# Дизайн-система як контракт: токени, класи, значення, збірка й тести.
+# Усі гейти запускаються локально тим самим `pnpm design:check`; тут вони
+# виконуються на кожен PR, щоб «мертвий» клас або hex не дожили до продакшену.
+name: Design system
+
+on:
+  pull_request:
+  push:
+    branches: [stage, main]
+
+concurrency:
+  group: design-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: platform
+
+jobs:
+  design:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.1.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Токени: dist мусить дорівнювати tokens.json, контраст — AA (dark + light).
+      - run: pnpm --filter @fade/design-tokens verify
+
+      - run: pnpm --filter @fade/ui build
+
+      # CSS обох застосунків: без нього theme:lint не має що перевіряти.
+      - run: pnpm --filter web build
+      - run: pnpm --filter admin build
+
+      - run: pnpm --filter web theme:lint
+      - run: pnpm --filter admin theme:lint
+      - run: pnpm --filter web copy:lint
+      - run: node scripts/design-values-lint.mjs
+
+      - run: pnpm --filter web typecheck
+      - run: pnpm --filter admin typecheck
+      - run: pnpm --filter @fade/ui test
+      - run: pnpm --filter web test -- --silent
+      - run: pnpm --filter admin test -- --silent

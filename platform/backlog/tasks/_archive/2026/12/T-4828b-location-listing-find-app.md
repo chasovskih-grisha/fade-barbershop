@@ -7,6 +7,20 @@
 
 The app location list gets the same name-or-street filter as the website. It filters the cards T-4843 renders. No match is one sentence and a clear control. It does not replace the services block.
 
+
+
+## Implementation plan
+
+- `apps/mobile/src/app/index-home.tsx` — The filter narrows location cards and leaves the services block alone.
+- `apps/mobile/src/app/index-home.states.test.tsx` — Proves: The filter narrows location cards and leaves the services block alone.
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/app/index-home.states.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/app/index-home.states.test.tsx` exit 0
+
 ## Why
 
 The home list will grow past one city, and the rows are not searchable.
@@ -15,19 +29,6 @@ The home list will grow past one city, and the rows are not searchable.
 
 - T-4828
 - `apps/mobile/src/app/index-home.tsx`
-
-## Implementation plan
-
-Paths:
-
-- `apps/mobile/src/app/location-name-field.tsx`
-- `apps/mobile/src/app/location-search-section.tsx`
-- `apps/mobile/src/app/location-name-filter.ts`
-- `apps/mobile/src/app/location-name-filter.test.tsx`
-
-Checks:
-
-- pnpm --filter @fade/mobile exec jest --runTestsByPath $PWD/apps/mobile/src/app/location-name-filter.test.tsx
 
 ## Done
 
@@ -42,7 +43,3 @@ Checks:
 ## Out of scope
 
 - The website field (T-4828a)
-
-## QA
-
-- `pnpm --filter @fade/mobile exec jest --runTestsByPath $PWD/apps/mobile/src/app/location-name-filter.test.tsx` exit 0

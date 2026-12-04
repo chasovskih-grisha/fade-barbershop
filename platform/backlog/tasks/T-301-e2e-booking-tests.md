@@ -7,6 +7,21 @@
 
 Автоматизувати 8 сценаріїв `booking-flow-tests.md` (e2e: web-флоу + гілки — party, AI inline, промокод з капом, waitlist, помилки оплати) + регрес ключових AC-гейтів (PAY, LYL, DSC). Mobile-гілки — на тих самих сценаріях (окремий розділ booking-flow.md).
 
+## Implementation plan
+
+- `apps/api/package.json` — Сценарії в CI; червоний білд при порушенні AC.
+- `scripts/seed-dev.ts` — Піраміда дотримана за engineering-principles.md: e2e ≤ 10%, ковередж не нижче гейтів (api ≥ 85% рядків), фейкові ACL-порти замість моків.
+- `apps/api/src/e2e` — Піраміда дотримана за engineering-principles.md: e2e ≤ 10%, ковередж не нижче гейтів (api ≥ 85% рядків), фейкові ACL-порти замість моків.
+- `apps/api/prisma/schema.prisma` — Піраміда дотримана за engineering-principles.md: e2e ≤ 10%, ковередж не нижче гейтів (api ≥ 85% рядків), фейкові ACL-порти замість моків.
+- `apps/api/src/booking/e2e/booking-flow-gwt.e2e.spec.ts` — Proves: Сценарії в CI; червоний білд при порушенні AC.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/booking/e2e/booking-flow-gwt.e2e.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/booking/e2e/booking-flow-gwt.e2e.spec.ts` exit 0
+
 ## Sources
 
 - `booking-flow-tests.md` (сценарії і правило приймання); traceability (гейти)

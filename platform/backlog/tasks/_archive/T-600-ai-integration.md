@@ -18,3 +18,15 @@
 - T-600a (AI-рекомендації)
 - T-600b (AI-чат)
 - T-600c (AI-описи)
+
+## Implementation plan
+
+- Carry out the work this task describes.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+

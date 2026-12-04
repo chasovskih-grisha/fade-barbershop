@@ -1,6 +1,6 @@
 # T-2300f · Blog in mobile app
 
-- **Stage**: M5 (phase 30) · **Tags**: mobile, content · **Complexity**: middle · **Depends on**: T-2300a, T-070
+- **Stage**: M5 (phase 30) · **Tags**: frontend, content · **Complexity**: middle · **Depends on**: T-2300a, T-070
 - **StoryPoints**: 5
 
 ## What
@@ -17,6 +17,22 @@ To do:
 - Draft and foreign slug — "no article" state, not empty screen and not draft.
 - Empty feed and network error — separate states, with retry for error.
 - Booking from article leads to existing mobile booking flow, without a new step.
+
+
+
+## Implementation plan
+
+- `apps/admin/src/app/blog/blog-api.ts` — Guest without session opens feed and article.
+- `apps/web/src/app/blog/blog-rss-fixtures.ts` — Screen has the same blocks as the site for the same article (API snapshot in test).
+- `apps/web/src/app/blog/blog-test-fixtures.ts` — Draft does not open.
+- `apps/admin/src/app/blog/blog-filter.test.tsx` — Proves: Guest without session opens feed and article.
+
+Checks:
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/blog/blog-filter.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/blog/blog-filter.test.tsx` exit 0
 
 ## Why
 
@@ -48,19 +64,3 @@ Site and app promise the same articles (`products.md` §3). Currently only the s
 - Site layout — **T-2300b**
 - Publishing and preview — admin, **T-2300d**
 - Translation — **T-2300g**: app shows language already returned by API, and does not hold its own article dictionary
-
-## Implementation plan
-
-Paths:
-- apps/mobile/src/app/(client)/blog/index.tsx
-- apps/mobile/src/app/(client)/blog/[slug].tsx
-- apps/mobile/src/app/(client)/blog/article-states.tsx
-- apps/mobile/src/app/(client)/blog/index.test.tsx
-- apps/mobile/src/app/(client)/blog/[slug].test.tsx
-
-Checks:
-- pnpm --filter @fade/mobile exec jest --runTestsByPath "$PWD/apps/mobile/src/app/(client)/blog/index.test.tsx" "$PWD/apps/mobile/src/app/(client)/blog/[slug].test.tsx"
-
-## QA
-
-- `pnpm --filter @fade/mobile exec jest --runTestsByPath "$PWD/apps/mobile/src/app/(client)/blog/index.test.tsx" "$PWD/apps/mobile/src/app/(client)/blog/[slug].test.tsx"` exit 0

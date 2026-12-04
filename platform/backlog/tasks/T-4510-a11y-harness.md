@@ -11,6 +11,21 @@
 - Підтримка `prefers-reduced-motion` у компонентах з анімацією (транзиції не рухають інтерфейс при on)
 - `<html lang="uk">` (у адмінці зараз `en` — Fix)
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/account/account-notifications.harness.tsx` — axe-core прогон у CI на публічних сторінках, 0 критичних/серйозних.
+- `apps/admin/src/app/components/admin-shell.drawer.harness.tsx` — prefers-reduced-motion підтримується в анімованих компонентах @fade/ui.
+- `apps/web/src/app/login/__tests__/login.a11y.test.tsx` — Proves: axe-core прогон у CI на публічних сторінках, 0 критичних/серйозних.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/login/__tests__/login.a11y.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/login/__tests__/login.a11y.test.tsx` exit 0
+
 ## Why
 
 T-3501 (повний WCAG-аудит) стоїть у M5 — після запуску. Щоб ф2–ф3 екрани не накопичували а11y-борг, який потім виправляється регресами, потрібен безперервний гейт. `docs/ux-guidelines.md` і `review-checklist.md` вже закріплюють мову/семантику/фокус — ця задача робить їх автоматичною перевіркою.

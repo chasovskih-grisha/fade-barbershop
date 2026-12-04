@@ -9,6 +9,18 @@
 
 The dialog names the visit as it does now. It adds a consequence only when the visit carries one. No deposit: no sentence about money. A deposit with a stored cancellation window: «Deposit will be returned» or «Deposit is retained», using that window, not a hardcoded four hours. A deposit with no stored window: do not invent the sentence. The dialog does not call a refund. T-091 moves the money.
 
+## Implementation plan
+
+- `apps/web/src/app/account/appointments/CancelVisitDialog.tsx` — A visit with no deposit gets no money sentence.
+- `apps/web/src/app/account/appointments/cancel-consequence.test.tsx` — Proves: A visit with no deposit gets no money sentence.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/appointments/cancel-consequence.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/appointments/cancel-consequence.test.tsx` exit 0
+
 ## Why
 
 A cancel button that never mentions the deposit will surprise the client the day a deposit exists, and a hardcoded four hours will be wrong the day the window is not four hours.

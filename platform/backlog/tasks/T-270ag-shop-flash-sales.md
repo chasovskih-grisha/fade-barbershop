@@ -7,6 +7,20 @@
 
 Support for time-limited flash sales, promotional countdown timers, special discount codes, and banner announcements in the online shop.
 
+
+
+## Implementation plan
+
+- `apps/web/src/lib/analytics/analytics-shop.ts` — Flash sale scheduling and discount rules implemented.
+- `apps/web/src/lib/analytics/analytics-shop.test.ts` — Proves: Flash sale scheduling and discount rules implemented.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/analytics-shop.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/analytics-shop.test.ts` exit 0
+
 ## Why
 
 Flash sales drive urgency and boost conversion rates during promotional campaigns.

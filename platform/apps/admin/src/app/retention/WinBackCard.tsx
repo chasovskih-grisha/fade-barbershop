@@ -16,7 +16,7 @@ export default function WinBackCard({
   onSend: () => void;
 }) {
   return (
-    <div className="bg-gradient-to-r from-gray-900 to-gray-800 text-white rounded-card p-6 shadow-xl space-y-4">
+    <div className="space-y-4 rounded-card border border-line bg-surface-raised p-6 text-fg">
       <div className="flex justify-between items-start">
         <div>
           <span className="bg-semantic-warning/20 text-semantic-warning text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">
@@ -28,35 +28,31 @@ export default function WinBackCard({
             пропозицію за критеріями RetentionEngine.
           </p>
         </div>
-        <button onClick={onClose} className="text-fg-muted hover:text-white text-sm font-semibold">
-          ✕ Закрити
-        </button>
+        <Button variant="ghost" size="sm" onClick={onClose}>
+          Закрити
+        </Button>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 bg-white/10 p-4 rounded-card backdrop-blur-sm">
+      <div className="grid grid-cols-1 gap-4 rounded-card bg-surface-sunken p-4 md:grid-cols-3">
         <div>
           <p className="text-xs text-fg-secondary">Знижка</p>
           <p className="text-2xl font-bold text-semantic-warning">{offer.discountPercentage}%</p>
         </div>
         <div>
           <p className="text-xs text-fg-secondary">Промокод</p>
-          <p className="text-xl font-mono font-bold text-white">{offer.promoCode}</p>
+          <p className="font-mono text-xl font-bold text-fg">{offer.promoCode}</p>
         </div>
         <div>
           <p className="text-xs text-fg-secondary">Бонусний подарунок</p>
-          <p className="text-sm font-medium text-white">
+          <p className="text-sm font-medium text-fg">
             {offer.bonusPerk || 'Стандартний догляд'}
           </p>
         </div>
       </div>
       <div className="flex justify-end gap-3 pt-2">
-        <Button variant="ghost" onClick={onClose} className="text-white hover:bg-white/10">
+        <Button variant="ghost" onClick={onClose}>
           Скасувати
         </Button>
-        <Button
-          variant="primary"
-          onClick={onSend}
-          className="bg-semantic-warning hover:bg-interactive-hover text-fg font-bold"
-        >
+        <Button variant="primary" onClick={onSend}>
           Надіслати пропозицію (SMS / Push)
         </Button>
       </div>

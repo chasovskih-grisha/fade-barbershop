@@ -19,6 +19,22 @@ Tasks:
 - **Cache invalidation.** Upon successful `PublishArticle`, `UnpublishArticle`, and editing of an already published article, the API calls `POST /api/revalidate` on web with the `NEXT_REVALIDATE_SECRET` secret. Paths: `/blog`, `/blog/{slug}`, old slug, sitemap, RSS, tag archives of this article. The secret is not in the repository. Revalidation failure does not roll back publication: the article is already in the database, 300s ISR remains a fallback, and the error is logged.
 - Drafts and unknown slugs remain 404 and `noindex`. The preview token of slice d also gets `noindex`.
 
+
+
+## Implementation plan
+
+- `apps/admin/src/app/blog/blog-api.ts` — Published article outputs valid BlogPosting and BreadcrumbList; draft does not output them.
+- `apps/web/src/app/blog/blog-rss-fixtures.ts` — seoTitle / seoDescription override title / excerpt when filled, and are not populated when empty.
+- `apps/web/src/app/blog/blog-test-fixtures.ts` — sitemap contains only published URLs and updates lastmod.
+- `apps/admin/src/app/blog/blog-filter.test.tsx` — Proves: Published article outputs valid BlogPosting and BreadcrumbList; draft does not output them.
+
+Checks:
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/blog/blog-filter.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/blog/blog-filter.test.tsx` exit 0
+
 ## Why
 
 An article without structure in search is just a long page. An article that was unpublished while still lingering in cache for five minutes and longer in index without a sitemap contradicts the promise "draft is invisible to guests". A redirect without 301 on the site leaves the old URL returning 404, even though the model already remembers the new one.

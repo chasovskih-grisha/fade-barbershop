@@ -11,6 +11,22 @@ Admin UI and backend support for location gallery and multi-channel publication 
 - Channel visibility flags: control which photos/content appear on website vs mobile app vs booking widget.
 - API endpoints for public locations API serving channel-filtered galleries.
 
+
+
+## Implementation plan
+
+- `apps/api/src/locations/domain/location-channel.ts` — Admin gallery CRUD with photo upload, cropping, and reordering.
+- `apps/admin/src/app/settings/appointment-reminder/channels.ts` — Channel visibility toggles (web, mobile, widget) per gallery item.
+- `apps/admin/src/app/settings/booking-confirmation/channels.ts` — Public API endpoints returning channel-filtered location galleries.
+- `apps/api/src/locations/domain/location-channel.spec.ts` — Proves: Admin gallery CRUD with photo upload, cropping, and reordering.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/locations/domain/location-channel.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/locations/domain/location-channel.spec.ts` exit 0
+
 ## Why
 
 Locations require rich media presentations tailored to different client touchpoints (website showcase, mobile app, booking widget) without hardcoded frontend deployments.

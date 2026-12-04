@@ -13,6 +13,22 @@ In `docs/web-cabinet-screens.md` §1, the success line already allows `?next=`. 
 - `/login` is never a `next`.
 - §3 keeps its line about the visits page. It is the same rule, not a second one.
 
+
+
+## Implementation plan
+
+- `docs/web-cabinet-screens.md` — §1 states the guard rule and the four paths.
+- §3 still points at the same rule.
+- A signed-out request for a cabinet path redirects to /login?next= that path.
+- The paths are /account, /account/appointments, /account/devices, and /account/referrals.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 §3 mentions `next` only for visits. Devices and referrals fall off the end of that sentence.
@@ -33,11 +49,3 @@ In `docs/web-cabinet-screens.md` §1, the success line already allows `?next=`. 
 
 - [ ] **Two redirect stories.** The visits bullet and the guard rule must name the same helper
 
-## Implementation plan
-
-- `apps/web/src/app/login/page.tsx` — the login page reads `next` through `safeNextPath` and falls back to `/account/appointments`.
-- `apps/web/src/app/login/useLoginActions.ts` — the success handler sends the client to the sanitised `next`, never to `/login`.
-- `apps/web/src/app/components/shell/HeaderAccountLink.tsx` — the shell builds `?next=` only for the four cabinet paths, and never a value `safeNextPath` would drop.
-
-Checks:
-- `pnpm --filter @fade/web exec jest apps/web/src/app/login/__tests__/login.a11y.test.tsx`

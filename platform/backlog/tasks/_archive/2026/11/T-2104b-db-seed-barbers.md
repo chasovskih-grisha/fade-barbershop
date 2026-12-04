@@ -6,6 +6,18 @@
 ## What
 Create сід-файл для барберів: тестові акаунти з різними спеціалізаціями, локаціями, графіками. Використовувати `prisma` seeders.
 
+## Implementation plan
+
+- `scripts/seed-dev.mjs` — Сід-барбери створені (seed-dev.mjs, role=barber, E.164).
+- `scripts/seed-appointments.mjs` — Локації призначені (StaffAssignment ×3 локації + AvailabilityWindow Пн–Сб).
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 Тестування запису, лояльності, персоналу потребує реальних барберів. Сід забезпечує різноманітні сценарії.
 

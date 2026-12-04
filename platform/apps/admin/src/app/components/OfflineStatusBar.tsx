@@ -19,7 +19,7 @@ export default function OfflineStatusBar() {
       role="status"
       aria-label="Статус підключення та синхронізації"
       className={`flex items-center justify-between px-4 py-2 text-sm font-medium ${
-        !isOnline ? 'bg-semantic-warning text-slate-950' : 'bg-blue-600 text-white'
+        !isOnline ? 'bg-semantic-warning text-accent-fg' : 'bg-surface-raised text-fg'
       }`}
     >
       <div className="flex items-center gap-2">
@@ -30,7 +30,7 @@ export default function OfflineStatusBar() {
         <Button
           variant="secondary"
           onClick={() => void triggerSync()}
-          className="text-xs bg-white text-fg hover:bg-interactive-hover px-2.5 py-1 h-auto"
+          size="sm"
         >
           Синхронізувати зараз
         </Button>

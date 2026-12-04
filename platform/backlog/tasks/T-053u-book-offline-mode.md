@@ -13,6 +13,20 @@ Offline mode for quick-booking:
 - Optimistic UI updates
 - Conflict resolution for competing appointments
 
+## Implementation plan
+
+- `apps/web/scripts/dark-mode-audit.mjs` — Service Worker caches steps.
+- `apps/admin/src/app/components/offline-sync.ts` — Offline queue works.
+- `apps/admin/src/app/components/offline-context.ts` — Background sync works.
+- `apps/admin/src/app/clients/[id]/page.book.test.tsx` — Proves: Service Worker caches steps.
+
+Checks:
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/clients/[id]/page.book.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/clients/[id]/page.book.test.tsx` exit 0
+
 ## Sources
 
 - T-4429 (offline cache pattern)

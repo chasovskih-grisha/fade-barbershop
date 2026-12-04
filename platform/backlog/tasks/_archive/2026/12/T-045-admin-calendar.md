@@ -7,6 +7,18 @@
 
 `admin-screens.md` §5: day/week view by locations/barbers, visit card (reference, comment, statuses, confirm/reschedule/cancel), filters. Rescheduling uses the same slot validator; actions are logged.
 
+## Implementation plan
+
+- `apps/admin/src/app/calendar` — Calendar shows network visits with references (backend read-API done 2026-09-26: GET /admin/calendar; web-UI grid + toolbar done 2026-09-26).
+- `packages/ui/src/Calendar.test.tsx` — Proves: Calendar shows network visits with references (backend read-API done 2026-09-26: GET /admin/calendar; web-UI grid + toolbar done 2026-09-26).
+
+Checks:
+- `pnpm --filter @fade/ui exec jest packages/ui/src/Calendar.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/ui exec jest packages/ui/src/Calendar.test.tsx` exit 0
+
 ## Sources
 
 - `MNG-ADM-15`, `REF-ADM-01…04`; `admin-screens.md` §5 (including on-site payment §5.2 — phase 8 gate)

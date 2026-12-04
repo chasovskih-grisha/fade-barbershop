@@ -10,6 +10,22 @@
 - Add barcode scanning support on mobile/tablet for inventory stocktaking and audit reconciliation.
 - Provide central warehouse and multi-location inventory dashboard reporting inventory turnover and shrinkage.
 
+
+
+## Implementation plan
+
+- `apps/api/src/scheduling/domain/multi-location-slot-routing-optimizer.ts` — Multi-location inventory database schema and transfer state machine implemented.
+- `apps/api/src/catalog/domain/inventory.ts` — Barcode scanning and stocktaking workflows added to mobile app.
+- `apps/api/scripts/seed/service-location.ts` — Automated low-stock reordering notification and purchase order generation built.
+- `apps/api/src/scheduling/domain/multi-location-slot-routing-optimizer.spec.ts` — Proves: Multi-location inventory database schema and transfer state machine implemented.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/domain/multi-location-slot-routing-optimizer.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/domain/multi-location-slot-routing-optimizer.spec.ts` exit 0
+
 ## Why
 
 As the barbershop network expands (M10), inventory needs to be fluidly balanced between locations to prevent stockouts on popular retail products and minimize dead stock tied up in slow-moving branches.

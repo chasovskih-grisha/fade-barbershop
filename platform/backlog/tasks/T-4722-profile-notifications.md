@@ -11,6 +11,22 @@ Persist the four booleans on the client profile. Both screens read them back. Ma
 
 The app does not show the token string. The push switch registers or revokes the push token the app already knows how to register. The other three switches save with it.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/account/AccountNotificationsCard.tsx` — Reload shows the saved switches, not the defaults.
+- `apps/web/src/app/account/page.tsx` — The app profile no longer renders the Expo token.
+- `apps/mobile/src/app/(client)/account/profile/index.tsx` — Turning push off leaves the client signed in.
+- `apps/web/src/app/account/account-notifications.test.tsx` — Proves: Reload shows the saved switches, not the defaults.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/account-notifications.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/account-notifications.test.tsx` exit 0
+
 ## Why
 
 A switch that resets teaches the client that the account ignores them. A token on screen is not a setting.

@@ -6,6 +6,22 @@
 ## What
 Search by catalog/blog/gallery: Meilisearch or Typesense, typo-tolerance, facets (category, location, price), geo-search locations, autocomplete in UI, multi-lang indexes (UK/EN).
 
+
+
+## Implementation plan
+
+- `apps/api/src/automation/domain/workflow-rule-engine.ts` — Search by catalog/blog/gallery: Meilisearch or Typesense, typo-tolerance, facets (category, location, price), geo-search locations, autocomplete in UI, multi-lang indexes (UK/EN).
+- `apps/api/src/retention/domain/win-back-engine.entity.ts` — Search by catalog/blog/gallery: Meilisearch or Typesense, typo-tolerance, facets (category, location, price), geo-search locations, autocomplete in UI, multi-lang indexes (UK/EN).
+- `apps/api/src/retention/domain/vip-referral-engine.entity.ts` — Search by catalog/blog/gallery: Meilisearch or Typesense, typo-tolerance, facets (category, location, price), geo-search locations, autocomplete in UI, multi-lang indexes (UK/EN).
+- `apps/api/src/automation/domain/workflow-rule-engine.spec.ts` — Proves: Search by catalog/blog/gallery: Meilisearch or Typesense, typo-tolerance, facets (category, location, price), geo-search locations, autocomplete in UI,….
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/automation/domain/workflow-rule-engine.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/automation/domain/workflow-rule-engine.spec.ts` exit 0
+
 ## Why
 Client must find service/article in 2 clicks. Search with typos — standard expectation (Google-generation).
 

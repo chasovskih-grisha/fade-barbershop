@@ -7,6 +7,20 @@
 
 Implement `identity`: `RequestOtp` (number → SMS; dev — console sender `OtpSender`) and `VerifyOtp` (number + code → Session; first successful OTP of a new number creates a `User` with role `client` — implicit registration, no separate UI). E.164 normalization `+380…`, Code TTL 5 min, resend limits (60 s), brute-force blocking. Events: `OtpRequested`, `UserRegistered`, `SessionStarted`.
 
+
+
+## Implementation plan
+
+- `packages/contracts/identity.ts` — OTP flow works on web and mobile (dev: code in logs) — backend context ready for both channels (channel: web|mobile|admin), verified end-to-end via HTTP on channel web; UI consumption of cabinet — T-032, mobile — phase 6.
+- `apps/api/src/identity/domain/user.spec.ts` — Proves: OTP flow works on web and mobile (dev: code in logs) — backend context ready for both channels (channel: web|mobile|admin), verified end-to-end via HTTP on….
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/identity/domain/user.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/identity/domain/user.spec.ts` exit 0
+
 ## Why
 
 Unified network identity: single `User` on site, app, and shop; passwordless. v1 checklist gate (phase 1).

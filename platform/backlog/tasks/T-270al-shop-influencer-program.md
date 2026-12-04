@@ -13,6 +13,18 @@ Influencer program for online shop:
 - Payout integration
 - Integration with marketing campaigns (T-062)
 
+## Implementation plan
+
+- `apps/web/src/lib/analytics/analytics-shop.ts` — Registration works.
+- `apps/web/src/lib/analytics/analytics-shop.test.ts` — Proves: Registration works.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/analytics-shop.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/analytics-shop.test.ts` exit 0
+
 ## Sources
 
 - T-062 (campaign attribution)

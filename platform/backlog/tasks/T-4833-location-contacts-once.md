@@ -9,6 +9,21 @@ The listing prints `phone` as a text link. The studio page hides the phone insid
 
 The studio page shows the phone once, in the action row, as a button-sized `tel:` control. The other channels (telegram, instagram, and the rest) are a horizontal row of named controls, not a second copy of the phone. A channel list that is only the phone renders no second block. Slices: website (T-4833a), app (T-4833b).
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/locations/[code]/LocationChannels.tsx` — T-4833a and T-4833b are done.
+- `apps/web/src/app/locations/[code]/channel-format.ts` — A studio with one phone number shows that number once.
+- `apps/web/src/app/locations/[code]/loading.test.tsx` — Proves: T-4833a and T-4833b are done.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/locations/[code]/loading.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/locations/[code]/loading.test.tsx` exit 0
+
 ## Why
 
 The guest who wants to call is hunting an underlined line under a heading, and may find two numbers that are the same number.

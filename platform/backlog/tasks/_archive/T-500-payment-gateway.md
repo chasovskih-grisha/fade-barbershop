@@ -16,3 +16,17 @@
 ## Залежності
 - T-500a (тестування платежів)
 - T-500b (UI оплати)
+
+## Implementation plan
+
+- `apps/api/src/payment/infrastructure/payment-gateways.ts` — Carry out the work this task describes.
+- `apps/api/src/payment/application/checkbox-fiscal-gateway.ts` — Carry out the work this task describes.
+- `apps/api/src/payment/infrastructure/payment-routes.auth.spec.ts` — Proves: Carry out the work this task describes.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/payment/infrastructure/payment-routes.auth.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/payment/infrastructure/payment-routes.auth.spec.ts` exit 0
+

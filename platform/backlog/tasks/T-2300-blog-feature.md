@@ -32,6 +32,20 @@ T-031 уже здано: агрегат `Article`, CMS в адмінці, SSR `/
 | g | Переклад полів статті через T-4613 |
 | h | `article_view` і клік запису зі статті |
 
+
+
+## Implementation plan
+
+- `apps/web/src/lib/api/articles.ts` — Слайси a–h у статусі done; батько закривається лише разом з ними.
+- `apps/mobile/src/lib/api/articles.test.ts` — Proves: Слайси a–h у статусі done; батько закривається лише разом з ними.
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/lib/api/articles.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/lib/api/articles.test.ts` exit 0
+
 ## Why
 
 Блог FADE — це редакція, не стрічка новин і не лендінг. Текст має читатися як журнал (ієрархія Fixel, повітря, одна думка на екран), знаходитися в пошуку і закінчуватися записом. scaffold T-031 це обіцяє і не дотягує: редактор бачить textarea, гість — абзаци, Google — сторінку без структури статті.

@@ -9,6 +9,18 @@
 
 The success screen shows the visit that was just created: location, service, barber, and time, whether or not there is a photo. It links to `/account/appointments`. It does not show a control that claims a save, a reminder, or a support channel that does not exist. The dateless calendar button comes off this screen. A real calendar file stays with T-4446.
 
+## Implementation plan
+
+- `apps/web/src/app/booking/steps/SuccessStep.tsx` — A booking with no photo still shows location, service, barber, and time.
+- `apps/web/src/app/booking/__tests__/success-step.test.tsx` — Proves: A booking with no photo still shows location, service, barber, and time.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/success-step.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/success-step.test.tsx` exit 0
+
 ## Why
 
 The client has just committed. The screen either confirms that visit or it pretends the account recorded a preference and a reminder.

@@ -7,6 +7,7 @@ import type {
   Birthday,
   ClientProfileProps,
   ClientId,
+  HairProfile,
   Note,
   Preference,
   UsualChair,
@@ -34,6 +35,8 @@ export class ClientProfile {
   get birthday(): Birthday | null { return this.props.birthday ?? null; }
   // prettier-ignore
   get usualChair(): UsualChair { return this.props.usualChair ?? { locationId: null, barberId: null }; }
+  // prettier-ignore
+  get hair(): HairProfile { return this.props.hair ?? { type: null, texture: null }; }
   // prettier-ignore
   get preferences(): Preference[] { return [...this.props.preferences]; }
   // prettier-ignore
@@ -64,6 +67,15 @@ export class ClientProfile {
       throw new InvalidBirthdayError(birthday);
     }
     this.props.birthday = birthday;
+    this.touch(clock);
+  }
+
+  /** Зберігає тип/текстуру волосся (T-5103); null — явне очищення поля. */
+  setHair(hair: HairProfile, clock: Clock): void {
+    this.props.hair = {
+      type: hair.type?.trim() || null,
+      texture: hair.texture?.trim() || null,
+    };
     this.touch(clock);
   }
 

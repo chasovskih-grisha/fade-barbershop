@@ -1,8 +1,4 @@
 import { Module } from '@nestjs/common';
-import { PrismaService } from '../../shared/prisma/prisma.service';
-import { AdminSessionGuard } from '../../identity/infrastructure/admin-session.guard';
-import { PrismaUserRepository } from '../../identity/infrastructure/prisma-adapters';
-import { PrismaSessionRepository } from '../../identity/infrastructure/prisma-session-repository';
 import { AdminReputationController } from './reputation.controller';
 import { AnalyzeReviewFeedbackUseCase } from '../application/analyze-review.use-case';
 import { ProcessReviewEscalationUseCase } from '../application/process-review-escalation.use-case';
@@ -59,11 +55,6 @@ class InMemoryReputationRepository implements ReputationRepository {
       provide: 'ReputationRepository',
       useClass: InMemoryReputationRepository,
     },
-    PrismaService,
-    PrismaSessionRepository,
-    PrismaUserRepository,
-    // AdminSessionGuard реєструється як APP_GUARD для захисту /admin/* маршрутів
-    { provide: AdminSessionGuard, useClass: AdminSessionGuard },
   ],
   exports: [
     AnalyzeReviewFeedbackUseCase,

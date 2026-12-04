@@ -6,6 +6,19 @@
 ## What
 API Platform: OpenAPI 3.1 spec (auto-generation from code), versioning (/v1/, /v2/), developer portal (Redoc/Scalar), API keys / OAuth2 / JWT, rate limiting (token bucket), quotas, webhooks (T-3102), request/response validation, caching (ETag, Cache-Control), observability (OpenTelemetry), deprecation policy.
 
+
+
+## Implementation plan
+
+- `docs/architecture.md` — API Platform: OpenAPI 3.1 spec (auto-generation from code), versioning (/v1/, /v2/), developer portal (Redoc/Scalar), API keys / OAuth2 / JWT, rate limiting (token bucket), quotas, webhooks, request/response….
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 Third-party integrations. Partners. Public API for the ecosystem. Flexibility without breaking clients.
 

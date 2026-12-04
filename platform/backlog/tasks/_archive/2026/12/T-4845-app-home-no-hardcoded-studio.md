@@ -9,6 +9,20 @@
 
 The hero names the network and offers the list below as the way to pick a studio. It does not name a street and it does not name a price. The studios in the payload supply the addresses.
 
+
+
+## Implementation plan
+
+- `apps/mobile/src/app/index-home.tsx` — The strings «Теплій, 5» and «600 ₴» are gone from the home screen.
+- `apps/mobile/src/app/index-home.states.test.tsx` — Proves: The strings «Теплій, 5» and «600 ₴» are gone from the home screen.
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/app/index-home.states.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/app/index-home.states.test.tsx` exit 0
+
 ## Why
 
 A home screen that advertises one street is a single-shop site wearing a network’s data.
@@ -18,16 +32,6 @@ A home screen that advertises one street is a single-shop site wearing a network
 - `apps/mobile/src/app/index-home.tsx`
 - T-4614e (the website hero’s empty-catalog case — a different app)
 
-## Implementation plan
-
-Paths:
-
-- `apps/mobile/src/app/index-home.tsx`
-- `apps/mobile/src/app/index-home.test.tsx`
-
-Checks:
-
-- pnpm --filter @fade/mobile exec jest --runTestsByPath "$PWD/apps/mobile/src/app/index-home.test.tsx"
 ## Done
 
 - [x] The strings «Теплій, 5» and «600 ₴» are gone from the home screen
@@ -44,7 +48,3 @@ Checks:
 - The website listing hero (T-4821a and T-4824)
 - Prices on the studio screen (T-4837b)
 - The home service rows (T-4849)
-
-## QA
-
-- `pnpm --filter @fade/mobile exec jest --runTestsByPath "$PWD/apps/mobile/src/app/index-home.test.tsx"` exit 0

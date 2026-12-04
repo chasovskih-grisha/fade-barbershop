@@ -13,3 +13,18 @@ Product reviews for online shop:
 - Review moderation
 - Review aggregation
 - Reviews in product detail page
+
+## Implementation plan
+
+- `apps/api/src/shop/infrastructure/shop-product-row.ts` — Rating system (1-5 stars).
+- `apps/api/src/shop/infrastructure/shop-product-write.ts` — Text reviews.
+- `apps/api/src/shop/infrastructure/admin-shop-products.controller.ts` — Photo reviews.
+- `apps/api/src/shop/infrastructure/shop-product-row.spec.ts` — Proves: Rating system (1-5 stars).
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/infrastructure/shop-product-row.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/infrastructure/shop-product-row.spec.ts` exit 0
+

@@ -24,9 +24,15 @@ export default function AdjustPriorityCard({ busy, setBusy, notify, onDone }: Wa
   };
 
   return (
-    <div className="p-4">
+    <Card>
+      <p className="text-caption font-semibold uppercase tracking-wider text-fg-muted">
+        Waitlist
+      </p>
       <h2 className="text-h4 text-fg">Adjust client priority</h2>
-      <form onSubmit={submit} className="mt-3 flex flex-col gap-3">
+      <p className="mt-2 text-caption text-fg-muted">
+        Change a client&apos;s place in the queue with a recorded reason.
+      </p>
+      <form onSubmit={submit} className="mt-4 flex flex-col gap-3">
         <TextField
           label="Client ID"
           value={clientId}
@@ -47,10 +53,10 @@ export default function AdjustPriorityCard({ busy, setBusy, notify, onDone }: Wa
           disabled={busy}
           onChange={(event) => setReason(event.target.value)}
         />
-        <Button type="submit" disabled={busy || !clientId}>
+        <Button type="submit" className="self-start" disabled={busy || !clientId}>
           Adjust priority
         </Button>
       </form>
-    </div>
+    </Card>
   );
 }

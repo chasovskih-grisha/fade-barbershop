@@ -12,6 +12,21 @@ State pattern for public web pages (T-030, T-032, T-033, T-034):
 - **offline** — `navigator.onLine` message, cached content without repeated requests
 - **inactive location** — explicit state "location temporarily not accepting bookings" instead of 404
 
+
+
+## Implementation plan
+
+- `apps/web/src/lib/api/loadable.ts` — Location page: inactive location shows explicit state (not 404) with CTA.
+- `apps/web/src/app/components/states` — Catalog: Skeleton → list; empty → EmptyState+CTA (list of locations; blog — T-031).
+- `apps/web/src/lib/api/__tests__/loadable.test.ts` — Proves: Location page: inactive location shows explicit state (not 404) with CTA.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/api/__tests__/loadable.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/api/__tests__/loadable.test.ts` exit 0
+
 ## Why
 
 Audit findings: pages without skeletons "blink" with empty layout, catalog empty state is not described, locations with `isActive=false` have no UI solution. Without these patterns, phase 3 screens (T-030) catch "skeleton blinking" and fragmented state handling.

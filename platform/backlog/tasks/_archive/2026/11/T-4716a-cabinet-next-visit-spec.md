@@ -16,6 +16,18 @@ The card is the nearest upcoming visit from the same list `/account/appointments
 - Loading: the profile renders. The card is one quiet line, not a page spinner.
 - Error: the card is absent. The profile remains. The visits page keeps its own error.
 
+## Implementation plan
+
+- `docs/web-cabinet-screens.md` — §2 places the card above «Акаунт» and states the empty, loading, and error states.
+- `docs/client-screens.md` — It points «Деталі» at the visits page and leaves actions there.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 §2 currently starts at the account form. A card added in code without that line will be treated as extra.

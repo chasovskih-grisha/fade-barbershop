@@ -7,6 +7,19 @@
 
 Map the four statuses in `list-item.tsx` to the labels from slice a. Replace the hex colors with theme tokens. In `visits-body.tsx`, remove `/booking` from the empty copy and remove «переносите» from the header until a reschedule control exists. Keep «Записатися».
 
+## Implementation plan
+
+- `apps/mobile/src/app/(client)/account/appointments/list-item.tsx` — A confirmed visit does not show the word confirmed.
+- `apps/mobile/src/app/(client)/account/appointments/visits-body.tsx` — The file has no hex literal.
+- `apps/mobile/src/app/(client)/account/appointments/visit-status.test.tsx` — Proves: A confirmed visit does not show the word confirmed.
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest "apps/mobile/src/app/(client)/account/appointments/visit-status.test.tsx"`
+
+## QA
+
+- `pnpm --filter @fade/mobile exec jest "apps/mobile/src/app/(client)/account/appointments/visit-status.test.tsx"` exit 0
+
 ## Why
 
 The row and the header are the whole visit screen.

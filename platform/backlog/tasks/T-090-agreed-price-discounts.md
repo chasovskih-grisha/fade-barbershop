@@ -7,6 +7,20 @@
 
 Снепшот ціни на записі (ADR 0006): `AgreedPrice` з каталогу локації; застосування знижок при записі (ADR 0007, DSC-001): `DiscountCalculator` (клієнт + слот + послуга + промокод → `AppliedDiscounts`), стек VIP+промокод з капом 30% (DSC-003), `FinalPrice` ≥ 0 (DSC-004). Компонент розбивки FinalPrice (DSC-006) у флоу і на екрані оплати; промокод-поле з миттєвою валідацією (DSC-WEB-01…03). Гейт фази 13 (T-152) — механізм готовий тут, правила адмінки — там.
 
+## Implementation plan
+
+- `apps/api/src/discounts-admin/discounts-admin.service.ts` — Снепшот ціни каталогу на записі (ADR 0006) працює коректно.
+- `apps/api/src/discounts-admin/discounts-admin.controller.ts` — Розбивка «базова → FinalPrice» без знижок працює.
+- `apps/api/src/discounts/domain/discount-rules.ts` — DiscountCalculator застосовує знижки при записі (клієнт + слот + послуга + промокод → AppliedDiscounts).
+- `apps/api/src/discounts/domain/price-breakdown.spec.ts` — Proves: Снепшот ціни каталогу на записі (ADR 0006) працює коректно.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/discounts/domain/price-breakdown.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/discounts/domain/price-breakdown.spec.ts` exit 0
+
 ## Sources
 
 - **ADR 0006/0007**; `DSC-001…006`, `DSC-WEB-01…03`; README `discounts`/`billing`

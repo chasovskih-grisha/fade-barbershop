@@ -15,6 +15,18 @@ SEO optimization for online shop:
 - Mobile-first indexing
 - Rich snippets
 
+## Implementation plan
+
+- `apps/web/src/lib/analytics/analytics-shop.ts` — Meta tags are correct.
+- `apps/web/src/app/__tests__/seo-invariants.test.ts` — Proves: Meta tags are correct.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/__tests__/seo-invariants.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/__tests__/seo-invariants.test.ts` exit 0
+
 ## Sources
 
 - T-2600a (SEO optimization)

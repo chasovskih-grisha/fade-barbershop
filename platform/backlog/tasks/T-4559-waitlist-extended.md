@@ -15,6 +15,22 @@ Extension of waitlist (T-170) into a managed queue:
 - **Notifications**: client «you will be invited at 14:00» with confirmation button (T-4555); barber — «queue updated» (T-084).
 - **Analytics**: waitlist conversion → booking, time to fill, step drop-off (T-4563).
 
+
+
+## Implementation plan
+
+- `apps/api/src/waitlist/waitlist.domain.ts` — Priority scoring: transparent and deterministic, unit tests for edge cases.
+- `apps/api/src/waitlist/waitlist.service.ts` — Offer lifecycle: timeout triggers OfferExpired and next offer.
+- `apps/api/src/waitlist/waitlist.controller.ts` — Client cancellation frees slot immediately.
+- `apps/api/src/waitlist/admin-waitlist-entry.service.spec.ts` — Proves: Priority scoring: transparent and deterministic, unit tests for edge cases.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/waitlist/admin-waitlist-entry.service.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/waitlist/admin-waitlist-entry.service.spec.ts` exit 0
+
 ## Why
 
 A queue without priorities and offer lifecycle turns into «zombie» slots in the schedule; expiration + client cancellation free up slots automatically.

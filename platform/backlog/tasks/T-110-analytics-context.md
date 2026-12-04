@@ -7,6 +7,20 @@
 
 Read-model проекції на подіях (ідемпотентно, патерн ADR 0009): RevenuePerDay, ChairOccupancy, AvgTicket, NoShowRate, CancellationRate, ConversionRate, RepeatBookingRate, ChairHourRevenue, DiscountLeakage (включно з вартістю безкоштовних візитів); вхідні події з README `analytics`. Розширення фаз 16–22 (no-show-канали, waitlist, кампанії, сертифікати, referral) — додаються у свої фази.
 
+## Implementation plan
+
+- `apps/api/src/analytics/infrastructure/analytics.module.ts` — Read-model проекції на подіях працюють ідемпотентно (патерн ADR 0009).
+- `apps/api/src/scheduling/domain/barber-turnover-analytics.ts` — RevenuePerDay проекція збирається з billing.PaymentCaptured.
+- `apps/api/src/analytics/application/forward-analytics-events.ts` — ChairOccupancy проекція розраховує хвилини крісел коректно.
+- `apps/api/src/analytics/infrastructure/amplitude-http.transport.spec.ts` — Proves: Read-model проекції на подіях працюють ідемпотентно (патерн ADR 0009).
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/analytics/infrastructure/amplitude-http.transport.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/analytics/infrastructure/amplitude-http.transport.spec.ts` exit 0
+
 ## Sources
 
 - `ANL-001…010`; analytics README (терміни, вхідні події); roadmap (жорстка вимога v1)

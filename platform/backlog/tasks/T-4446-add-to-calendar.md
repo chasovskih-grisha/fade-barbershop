@@ -7,6 +7,22 @@
 
 Кнопка «Add в календар» на картці запису (web/кабінет): ICS-файл (V event з локацією T-021 і часом у зоні локації), посилання Google Calendar / Apple / Outlook. Подія про створення запису (T-041) генерує посилання; скасування запису → оновлення в доданих календарях (повторна дія).
 
+
+
+## Implementation plan
+
+- `apps/api/src/shop/application/add-variant.ts` — ICS-посилання генерується (UTC→local зона локації); клік — у системний календар.
+- `apps/api/src/scheduling/application/admin-calendar.ts` — Скасування/перенос оновлює подію (ICS + Google URL у посиланні).
+- `apps/api/src/scheduling/infrastructure/calendar-ics.ts` — Тест часових зон (DST).
+- `apps/api/src/scheduling/application/admin-calendar.reference.spec.ts` — Proves: ICS-посилання генерується (UTC→local зона локації); клік — у системний календар.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/application/admin-calendar.reference.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/application/admin-calendar.reference.spec.ts` exit 0
+
 ## Why
 
 На IM-момент «підтверджено» клієнт перенесе в свій календар вручну або забуде; ICS знімає this friction і доводить нагадуванням (попередження T-080 дублюється).

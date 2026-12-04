@@ -1,17 +1,30 @@
 # Build team
 
-Eleven seats write this repository. Product assistants (concierge, owner analyst, ops) stay in the `assistants` context, ADR 0020. The founder is the human: a task that needs a founder decision stays `todo`.
+The backlog is burned through one gated status move at a time. `scripts/agent-gate.mjs` is the
+only writer of `review`, `qa` and `done`; the pre-push hook re-checks every status move against
+`origin/stage`.
 
-A run does one job.
+## Daily loop
 
-- **discover** (product owner at 07:14, 11:14, 15:14, and 19:14, content editor at :16 of those hours, Europe/Kiev) files at most one sourced backlog task, or slices one multi-tag task. It does not edit `apps/` or `packages/`.
-- **implement** (four times an hour, seats staggered by two minutes) claims one ready `todo` only after `## Implementation plan` names an owned product path, a test path, and a command that runs that test. A seat keeps one `in_progress` row. `review` requires that product diff and a new test case. The gate writes `## Implementation notes` from that diff.
-- **accept** (qa at minutes 12, 27, 42, and 57) runs `qa` for the oldest `review` row. The script runs the planned test, then runs it again with the product files restored; the second run must fail. A row flipped before the index was split has no review commit in the current index history, so `node scripts/agent-gate.mjs accept --task <id>` restores each product file the plan names to the commit before the one that last wrote it for that task and requires the planned check to fail without them before it writes the same `## QA` and sets `qa`. `done` closes a row only once its `qa` commit is published on `origin/stage`: the gate looks for the review→qa transition in `origin/stage` history, requires that commit to touch nothing outside `backlog/`, and requires the recorded `## QA` to match the plan's checks. The run that produced the `qa` may therefore close it after pushing, but no run may put `qa` and `done` in one push — the push gate refuses a `done` whose `qa` is not already on the branch it pushes to. An `in_progress` row is not an accept target.
+- `node scripts/agent-gate.mjs triage` — counts, the review rows worth accepting next (by how many
+  `todo` rows they unblock), and the stuck review rows with their exact plan problem code.
+- `node scripts/agent-gate.mjs next --seat <seat>` — ready rows; `--needs-plan` filters to rows
+  whose only gap is the plan.
+- `node scripts/agent-gate.mjs plan --task <id>` — scaffolds `## Implementation plan` from the
+  review commit (or commits citing the task): owned product + test files and the repo's check
+  command. It does not accept the row.
+- `node scripts/agent-gate.mjs accept --task <id>` — needs an owned product, an owned test, a
+  check that runs that test, and a check that fails when the product is reverted.
+- `node scripts/agent-gate.mjs qa --task <id>` then `done --task <id>` — `done` requires the `qa`
+  commit on `origin/stage`; only product files named by this task's plan are allowed to be dirty.
+- `node scripts/agent-gate.mjs withdraw --task <id>` — review rows whose commit has no owned
+  product evidence go back to `todo`.
 
-Each automation runs in its own detached worktree, `~/.gemini/worktrees/fade-barber/platform/<automation>`, created from `origin/stage`. Commits are published with `git push origin HEAD:stage`. A start that finds its own worktree dirty exits, so one seat does not run two tasks at once. The human checkout stays on `stage`. The project manager and the conductor have no schedule. A scheduled job must not create a seat or a sidecar.
+## Audits
 
-Seats: `product-owner`, `content-editor`, `project-manager`, `conductor`, `qa`, `backend-developer`, `frontend-developer`, `mobile-developer`, `designer`, `seo`, `devops`.
+- `audit` — done rows with a placeholder plan, no check, no QA record, or unchecked `Done` boxes.
+- `owns` — review plans naming a product file the row's craft does not own, or a test no craft
+  owns. The product must belong to the row's craft; the test may belong to any craft seat.
 
-Paths live in `roles/<seat>/domains/`. Prompts are rendered with `pnpm agents:render`. The model is Flash Lite (`flash_lite`). Check the tree with `pnpm agents:validate`.
-
-The contract is `plans/agent-team/spec.md`.
+`pnpm agents:validate` still reports pre-existing `owns` overlaps; treat its output as a report,
+not as a blocker.

@@ -9,6 +9,18 @@
 
 The inactive page names the studio, states that it is not taking bookings, and offers one way forward: the list of other studios. It has no book control. Slices: website (T-4839a), app (T-4839b).
 
+## Implementation plan
+
+- `apps/web/src/app/locations/[code]/LocationInactive.tsx` — T-4839a and T-4839b are done.
+- `apps/web/src/app/locations/[code]/LocationInactive.test.tsx` — Proves: T-4839a and T-4839b are done.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/locations/[code]/LocationInactive.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/locations/[code]/LocationInactive.test.tsx` exit 0
+
 ## Why
 
 A closed studio with a primary “book” button is how a guest books the wrong chair.

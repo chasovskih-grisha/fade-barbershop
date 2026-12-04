@@ -6,6 +6,20 @@
 ## What
 Queue system: BullMQ (Redis) / Temporal.io for asynchronous operations. Task types: notifications (email/SMS/push), analytics aggregation, delayed publishing (blog), Webhook delivery, cleanup (old carts, tokens). Retries with backoff, Dead Letter Queue (DLQ), dashboard/metrics in Prometheus/Grafana, graceful shutdown, idempotency keys for tasks.
 
+
+
+## Implementation plan
+
+- `infra/docker-compose.yml` — Queue infrastructure (BullMQ/Temporal) configured and running in docker-compose.
+- `infra/docker-compose.test.mjs` — Proves: Queue infrastructure (BullMQ/Temporal) configured and running in docker-compose.
+
+Checks:
+- `node --test infra/docker-compose.test.mjs`
+
+## QA
+
+- `node --test infra/docker-compose.test.mjs` exit 0
+
 ## Why
 Asynchronous operations are scattered or missing. Without a robust job queue, delayed publishing, reliable notifications, and webhook delivery will fail under load.
 

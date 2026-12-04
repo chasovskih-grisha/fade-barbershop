@@ -14,6 +14,20 @@ Referral program for online shop:
 - Payout and credit processing
 - Integration with referral context (T-062)
 
+## Implementation plan
+
+- `apps/web/src/lib/analytics/analytics-shop.ts` — Code generation works.
+- `apps/admin/src/app/referrals/referral-model.ts` — Share link works.
+- `apps/admin/src/app/referrals/referral-labels.ts` — Referrer discount works.
+- `apps/admin/src/app/referrals/page.test.tsx` — Proves: Code generation works.
+
+Checks:
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/referrals/page.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/referrals/page.test.tsx` exit 0
+
 ## Sources
 
 - T-062 (campaign attribution)

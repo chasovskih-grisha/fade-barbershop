@@ -9,6 +9,21 @@
 
 Move this screen onto the app theme. Background, text, the card, and the button use theme colors. The push switch, once T-4722c replaces the token line, uses the same theme. This task does not add sections. Those are the other profile tasks. It also does not restyle the website profile, which already uses tokens.
 
+
+
+## Implementation plan
+
+- `apps/mobile/src/app/(client)/account/profile/index.tsx` — profile screen paints from theme tokens instead of raw near-black/blue/red.
+- `apps/mobile/src/app/(client)/account/profile/profile-styles.ts` — style map the screen consumes; no literal hex.
+- `apps/mobile/src/app/(client)/account/profile/index.test.tsx` — Proves: The profile file has no raw color literals.
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/app/(client)/account/profile/index.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/app/(client)/account/profile/index.test.tsx` exit 0
+
 ## Why
 
 The profile is the account. A one-off blue and red screen reads as a different product.
@@ -34,10 +49,3 @@ The profile is the account. A one-off blue and red screen reads as a different p
 - New profile sections (T-4719 through T-4727). They land on the theme this task establishes
 - The website profile
 
-## Implementation plan
-
-- `apps/mobile/src/app/(client)/account/profile/index.tsx` — profile screen paints from theme tokens instead of raw near-black/blue/red.
-- `apps/mobile/src/app/(client)/account/profile/profile-styles.ts` — style map the screen consumes; no literal hex.
-
-Checks:
-- `pnpm --filter @fade/mobile exec jest apps/mobile/src/app/(client)/account/profile/index.test.tsx`

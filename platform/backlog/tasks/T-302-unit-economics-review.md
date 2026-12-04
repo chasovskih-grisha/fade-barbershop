@@ -10,6 +10,20 @@ Founder monthly review by dashboard: revenue/day, load, average check, no-show r
 
 - `ANL-006`, `ANL-ADM-01…06`; `network/unit-economics.md`; roadmap (v1 → network)
 
+## Implementation plan
+
+- `apps/api/src/reputation/domain/verified-review.ts` — Ritual launched; next phases decisions made based on data.
+- `apps/api/src/feedback-surfaces/review-processing.policy.ts` — Ritual launched; next phases decisions made based on data.
+- `apps/api/src/feedback-surfaces/review-processing.service.ts` — Ritual launched; next phases decisions made based on data.
+- `apps/api/src/reputation/domain/verified-review-submission.spec.ts` — Proves: Ritual launched; next phases decisions made based on data.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/reputation/domain/verified-review-submission.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/reputation/domain/verified-review-submission.spec.ts` exit 0
+
 ## Done
 
 - [ ] Ritual launched; next phases decisions made based on data

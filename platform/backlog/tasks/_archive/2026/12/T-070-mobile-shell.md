@@ -7,6 +7,19 @@
 
 Expo shell for `client` role (`client-screens.md`): tabs Home/Locations/Services/My Visits/Profile, OTP login (same `User`), push token registration (Expo Notifications), disabled items are hidden. Blog — feed with `content`.
 
+## Implementation plan
+
+- `apps/mobile/src/app/index.tsx` — Login and tabs work.
+- `apps/mobile/src/lib/api/push-tokens.ts` — Push tokens are registered from a real Expo token (currently mock-token).
+- `apps/mobile/src/app/index-account-entry.test.tsx` — Proves: Login and tabs work.
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/app/index-account-entry.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/app/index-account-entry.test.tsx` exit 0
+
 ## Sources
 
 - `client-screens.md` (navigation, §1–3, §5); products.md §3; ADR 0004/0005

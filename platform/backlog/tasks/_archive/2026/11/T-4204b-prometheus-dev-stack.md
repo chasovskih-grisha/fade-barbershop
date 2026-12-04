@@ -7,6 +7,17 @@
 
 `infra/prometheus/` (prometheus.yml: scrape `api:13000` every 15s; alerts.yml: `OutboxRelayBacklog` pending > 50, `OutboxOldestPendingTooOld` oldest > 60s — thresholds identical to /health thresholds from outbox-health.contributor.ts). Service `prometheus` in docker-compose (profile `obs`, port 19090, volume `prometheus_data`).
 
+## Implementation plan
+
+- `docs/observability.md` — infra/prometheus/ (prometheus.yml: scrape api:13000 every 15s; alerts.yml: OutboxRelayBacklog pending > 50, OutboxOldestPendingTooOld oldest > 60s — thresholds identical to /health thresholds from….
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 Outbox lag — first metric on poor (T-042c/T-4204): lagging event relay visible before full stack. Rules verified on live dev stack; delivery (Alertmanager → Slack/PagerDuty) — separate prod deploy step.

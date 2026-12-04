@@ -7,6 +7,20 @@
 
 Ядро `scheduling`: TimeSlot (крок 15 хв), валідація «вільний» = `Availability` барбера + `OpeningHours` локації + інваріант 2 крісел − тривалість послуги. «Будь-який барбер» = агрегат по барберах локації.
 
+
+
+## Implementation plan
+
+- `scripts/benchmark-scheduling.ts` — Слоти враховують Availability + OpeningHours + сервісну тривалість та активні крісла.
+- `scripts/benchmark-scheduling.test.ts` — Proves: Слоти враховують Availability + OpeningHours + сервісну тривалість та активні крісла.
+
+Checks:
+- `node --test scripts/benchmark-scheduling.test.ts`
+
+## QA
+
+- `node --test scripts/benchmark-scheduling.test.ts` exit 0
+
 ## Why
 
 Серце запису; той самий валідатор перевикористовується walk-in, waitlist, живими слотами.

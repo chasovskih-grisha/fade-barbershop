@@ -21,7 +21,7 @@ describe('floor plan seat matrix (T-5029)', () => {
       { ...base, id: 'a' },
       { ...base, id: 'b' },
     ];
-    expect(createFloorPlan([cells[0]!, cells[0]!]).ok).toBe(false);
+    expect(createFloorPlan([cells[0], cells[0]]).ok).toBe(false);
     expect(createFloorPlan(cells)).toEqual({ ok: false, reason: 'duplicate_position' });
   });
 

@@ -12,6 +12,20 @@ Write the sign-out rule into `docs/web-cabinet-screens.md` §2 and point `docs/c
 - Confirm ends the local session only.
 - It does not change notification switches and does not revoke other sessions.
 
+
+
+## Implementation plan
+
+- `docs/web-cabinet-screens.md` — Both docs describe one control and the confirm.
+- `docs/client-screens.md` — One control, labelled "Sign out".
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 §2 lists "Sign out" on the account section and the shell also draws one. The docs never say there is only one, or what it does to push.
@@ -31,10 +45,3 @@ Write the sign-out rule into `docs/web-cabinet-screens.md` §2 and point `docs/c
 
 - [ ] **A different confirm on the app.** The words are the same on both surfaces
 
-## Implementation plan
-
-- `apps/web/src/app/account/components/AccountShell.tsx` — the only «Вийти» control in the cabinet, with the confirm dialog.
-- `apps/web/src/app/account/layout.tsx` — sign-out ends the local session only: switches and other sessions untouched.
-
-Checks:
-- `pnpm --filter @fade/web exec jest apps/web/src/app/account/components/__tests__/AccountShell.test.tsx`

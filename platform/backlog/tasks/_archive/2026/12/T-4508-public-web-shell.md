@@ -7,6 +7,21 @@
 
 Common public site framework `apps/web`: header (logo, navigation: Home/Locations/Services/Barbers/Blog, phone, "Register" CTA), footer (contacts, socials, policy), mobile menu. One layout component, SSR, semantic markup, `<html lang="uk">`, SEO meta tags (common template for T-030 pages).
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/components/shell` — Header/footer/mobile menu as common shell, used by T-030 pages.
+- `infra/docker-compose.yml` — Server render, lang="uk", navigation aria attributes.
+- `apps/mobile/src/app/client-shell.test.tsx` — Proves: Header/footer/mobile menu as common shell, used by T-030 pages.
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/app/client-shell.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/app/client-shell.test.tsx` exit 0
+
 ## Why
 
 T-030 builds 4+ public pages; without common shell each starts duplicating header/footer/navigation. Meanwhile `apps/marketing` already contains copies of public pages with mocks and outside CI — web-shell fixes canonical surface (see T-4512-marketing consolidation).

@@ -7,6 +7,21 @@
 
 The app barber list uses the same grouping: one group per studio, one card per person.
 
+
+
+## Implementation plan
+
+- `apps/mobile/src/lib/api/studio-roster.ts` — Two studios render two headings.
+- `apps/mobile/src/app/(client)/barbers/barber-studio-groups.tsx` — A shared barber renders once.
+- `apps/mobile/src/app/(client)/barbers/barber-directory-states.test.tsx` — Proves: Two studios render two headings.
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest "apps/mobile/src/app/(client)/barbers/barber-directory-states.test.tsx"`
+
+## QA
+
+- `pnpm --filter @fade/mobile exec jest "apps/mobile/src/app/(client)/barbers/barber-directory-states.test.tsx"` exit 0
+
 ## Why
 
 The phone directory has to match the site or the guest thinks a studio has no one.
@@ -39,16 +54,3 @@ and keeps a shared person in the first one; `BarberStudioGroups`
 studio and is wired in `barbers/page.tsx`. `studio-roster.test.ts` (3) covers two headings,
 the shared barber once, and the studio with no listed people; `barbers/page.test.tsx`
 asserts both studio headings. No code change was needed.
-
-## Implementation plan
-
-Paths:
-- apps/mobile/src/lib/api/studio-roster.ts
-- apps/mobile/src/lib/api/studio-roster.test.ts
-
-Checks:
-- pnpm --filter @fade/mobile exec jest --runTestsByPath "$PWD/apps/mobile/src/lib/api/studio-roster.test.ts"
-
-## QA
-
-- `pnpm --filter @fade/mobile exec jest --runTestsByPath "$PWD/apps/mobile/src/lib/api/studio-roster.test.ts"` exit 0

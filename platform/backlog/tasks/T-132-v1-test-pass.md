@@ -7,6 +7,19 @@
 
 Guest → booking → deposit → visit → `complete` → review → (loyalty, if Slice included) — on **production** integrations (acquiring, Checkbox, push, SMS). Regression of GWT scenarios in `booking-flow-tests.md` (all 8) + acceptance of AC gates for phases M1–M3 in `traceability.md`.
 
+## Implementation plan
+
+- `docs/roadmap.md` — Full journey passed without manual data interventions.
+- `docs/booking-flow-tests.md` — M1–M3 AC gates "accepted".
+- `docs/acceptance-criteria/traceability.md` — M1–M3 AC gates "accepted".
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Sources
 
 - `roadmap.md` v1 checklist (test pass); `booking-flow-tests.md`; traceability gates

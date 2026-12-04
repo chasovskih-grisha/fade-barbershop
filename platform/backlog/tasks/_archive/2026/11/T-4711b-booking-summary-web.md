@@ -15,6 +15,20 @@ Build the pin from slice a on `apps/web` `/booking`.
 - The success step does not render the pin.
 - New code stays on tokens. No hex in the screen. The component file stays under the LOC gate (ADR 0019). Missing pieces extend `packages/ui` rather than a one-off control, but this summary is flow-specific and may live next to the booking shell.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/booking/page.tsx` — Slot step: location, service, and barber are visible without scrolling, and stay visible while the grid scrolls.
+- `apps/web/src/app/booking/__tests__/booking-summary.test.tsx` — Proves: Slot step: location, service, and barber are visible without scrolling, and stay visible while the grid scrolls.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/booking-summary.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/booking-summary.test.tsx` exit 0
+
 ## Why
 
 The spec does not help the client who is looking at the slot grid. This slice is the screen they asked for.
@@ -25,19 +39,6 @@ The spec does not help the client who is looking at the slot grid. This slice is
 - `docs/booking-flow.md`
 - `docs/design-system.md`
 - `apps/web/src/app/booking/page.tsx`, `BookingHeader.tsx`, `useBookingFlow.ts`, `bookingActions.ts`
-
-## Implementation plan
-
-Paths:
-
-- `apps/web/src/app/booking/BookingSummary.tsx`
-- `apps/web/src/app/booking/booking-summary-facts.ts`
-- `apps/web/src/app/booking/page.tsx`
-- `apps/web/src/app/booking/__tests__/booking-summary.test.tsx`
-
-Checks:
-
-- pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/booking/__tests__/booking-summary.test.tsx"
 
 ## Done
 
@@ -60,7 +61,3 @@ Checks:
 `Depends on: T-4711a, T-041`; both are `todo` at `91202f68` (`m1.md:161` for T-4711, `m1.md:160`
 for T-041). The pin lives on the booking flow T-041 has not shipped, so this slice has no surface to
 attach to yet.
-
-## QA
-
-- `pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/booking/__tests__/booking-summary.test.tsx"` exit 0

@@ -44,6 +44,20 @@ Tokens only: `surface-sunken`, `line`, `fg`, `fg-secondary`, `radius-card`. No `
 └──────────────────────────────┘
 ```
 
+
+
+## Implementation plan
+
+- `docs/client-screens.md` — §4 describes the pin, the two times, the deposit line, and the reference-editor case.
+- The section says the pin does not repeat FinalPrice and does not navigate.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 Without the section, the dialog will grow a second summary that disagrees with the list card.
@@ -64,9 +78,3 @@ Without the section, the dialog will grow a second summary that disagrees with t
 
 - [x] **Spec copied from T-4711.** Those chips jump back to a step. These facts do not. The section has to say so
 
-## Implementation plan
-
-- `apps/web/src/app/account/appointments/VisitPin.tsx` — cabinet visit pin: facts shown only when set, one row, collapse before it clips.
-
-Checks:
-- `pnpm --filter @fade/web exec jest apps/web/src/app/account/appointments/visit-pin.test.tsx`

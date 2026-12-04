@@ -7,6 +7,22 @@
 
 `RateLimiter` in shared kernel (`shared/rate-limit/`): Redis adapters (ZSET sliding window, prod) and in-memory (dev/test — `LocalGeocoderRateLimitStore` pattern), sliding window per key (number/IP/device), `429` JSON response with `retryAfterSec` + violation counter `fade_rate_limit_violations_total` (read by T-4204). Applied to public OTP endpoints: `POST /identity/otp/request` (5/hour per number) and `POST /identity/otp/verify` (10/hour per number), and admin login: `POST /admin/auth/login` (5/hour per username+IP in prod; dev default 10 — password guessing cheaper than SMS spam).
 
+
+
+## Implementation plan
+
+- `apps/api/src/shared/rate-limit/rate-limiter.ts` — RateLimiter in shared kernel (shared/rate-limit/): Redis adapters (ZSET sliding window, prod) and in-memory (dev/test — LocalGeocoderRateLimitStore pattern), sliding window per key (number/IP/device), 429 JSON….
+- `apps/api/src/shared/rate-limit/rate-limit-tiers.ts` — RateLimiter in shared kernel (shared/rate-limit/): Redis adapters (ZSET sliding window, prod) and in-memory (dev/test — LocalGeocoderRateLimitStore pattern), sliding window per key (number/IP/device), 429 JSON….
+- `apps/api/src/shared/rate-limit/rate-limit.module.ts` — RateLimiter in shared kernel (shared/rate-limit/): Redis adapters (ZSET sliding window, prod) and in-memory (dev/test — LocalGeocoderRateLimitStore pattern), sliding window per key (number/IP/device), 429 JSON….
+- `apps/api/src/shared/rate-limit/rate-limiter.spec.ts` — Proves: RateLimiter in shared kernel (shared/rate-limit/): Redis adapters (ZSET sliding window, prod) and in-memory (dev/test — LocalGeocoderRateLimitStore….
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/shared/rate-limit/rate-limiter.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/shared/rate-limit/rate-limiter.spec.ts` exit 0
+
 ## Why
 
 Unauthenticated public endpoint (T-053) = spam booking, OTP guessing, SMS provider exhaustion — risk already in register; limits in T-053 Done currently "via manual gate", need code scaffold.

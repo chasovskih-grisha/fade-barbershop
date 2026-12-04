@@ -7,6 +7,20 @@
 
 Update `packages/contracts`: усі ID — `string` (UUID), без числових типів. Update zod-схеми валідації (regex UUID v7 у необов'язковому порядку — приймати v4 у dev-фіксчерах). Приклади в README контекстів. Прогнати web/admin на нових контрактах.
 
+
+
+## Implementation plan
+
+- `packages/contracts/identity.ts` — Усі контракти типізовані string-ID; zod-валідація UUID.
+- `apps/api/src/identity/domain/user.spec.ts` — Proves: Усі контракти типізовані string-ID; zod-валідація UUID.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/identity/domain/user.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/identity/domain/user.spec.ts` exit 0
+
 ## Why
 
 Контракти — єдине місце, де споживачі (web/admin/mobile) бачать ID. Пропуск тут = приховані `number`-типи в UI, які вибухнуть на проді.

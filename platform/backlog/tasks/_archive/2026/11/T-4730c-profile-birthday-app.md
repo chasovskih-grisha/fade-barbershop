@@ -7,6 +7,18 @@
 
 Add the same day and month control to the app profile, including clear and the same display. A date saved on the site shows here.
 
+## Implementation plan
+
+- `apps/mobile/src/app/(client)/account/profile/index.tsx` — The app shows a date saved on the site.
+- `apps/mobile/src/app/(client)/account/profile/index.test.tsx` — Proves: The app shows a date saved on the site.
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest "apps/mobile/src/app/(client)/account/profile/index.test.tsx"`
+
+## QA
+
+- `pnpm --filter @fade/mobile exec jest "apps/mobile/src/app/(client)/account/profile/index.test.tsx"` exit 0
+
 ## Why
 
 The date is one profile field. The app has to read it.

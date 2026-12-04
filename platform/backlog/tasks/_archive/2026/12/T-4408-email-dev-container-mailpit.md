@@ -7,6 +7,22 @@
 
 Mirror of T-4301 for email channel: Mailpit Docker container in compose (shared with SMS channel — `smspit`, port 19096), `EmailSender` interface port with environment switching (`EMAIL_PROVIDER`): `ConsoleEmailSender` (default), `MailpitEmailSender` → container HTTP API, `SmtpEmailSender` (nodemailer) — prod only (per T-4202). Web UI for email preview in dev/test.
 
+
+
+## Implementation plan
+
+- `apps/api/src/shared/email/mailpit-email.sender.ts` — Mirror of T-4301 for email channel: Mailpit Docker container in compose (shared with SMS channel — smspit, port 19096), EmailSender interface port with environment switching (EMAIL_PROVIDER): ConsoleEmailSender….
+- `apps/api/scripts/seed-dev.ts` — Mirror of T-4301 for email channel: Mailpit Docker container in compose (shared with SMS channel — smspit, port 19096), EmailSender interface port with environment switching (EMAIL_PROVIDER): ConsoleEmailSender….
+- `scripts/check-email-fonts.mjs` — Mirror of T-4301 for email channel: Mailpit Docker container in compose (shared with SMS channel — smspit, port 19096), EmailSender interface port with environment switching (EMAIL_PROVIDER): ConsoleEmailSender….
+- `apps/api/src/shared/email/email.spec.ts` — Proves: Mirror of T-4301 for email channel: Mailpit Docker container in compose (shared with SMS channel — smspit, port 19096), EmailSender interface port with….
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/shared/email/email.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/shared/email/email.spec.ts` exit 0
+
 ## Why
 
 Email channel is required by upcoming phase tasks (T-4434 electronic receipts, T-4446 Add to calendar, T-4454 win-back) — without dev container, emails are tested "in the dark".

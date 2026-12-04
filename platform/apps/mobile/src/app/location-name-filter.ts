@@ -1,4 +1,5 @@
 import type { LocationDto } from '../lib/api/locations';
+import { matchesSearch } from '../lib/search-text';
 
 /**
  * T-4828b: поле звужує вже завантажені картки студій — те саме правило, що на
@@ -9,11 +10,10 @@ export function filterLocationsByNameOrStreet(
   locations: LocationDto[],
   query: string
 ): LocationDto[] {
-  const needle = query.trim().toLowerCase();
-  if (!needle) return locations;
+  if (!query.trim()) return locations;
 
   return locations.filter((location) => {
     const fields = [location.name, location.address, location.addressParts?.street ?? ''];
-    return fields.some((field) => field.toLowerCase().includes(needle));
+    return fields.some((field) => matchesSearch(field, query));
   });
 }

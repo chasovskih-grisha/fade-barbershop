@@ -81,6 +81,22 @@
 - [ ] Алерти налаштовані і тестовані (спричинені тестовими даними)
 - [ ] Sign-off документ підписаний Tech Lead + Founder
 
+
+
+## Implementation plan
+
+- `apps/api/src/shared/pipes/zod-validation.pipe.ts` — Automated validation script: pnpm analytics:validate (grep events, check schema, PII scan).
+- `apps/api/src/analytics/domain/amplitude-events.ts` — Manual QA: E2E тест повного шляху (guest → booking → payment → visit → review) → перевірка в Amplitude Live.
+- `apps/api/src/content/domain/caption-validation.ts` — Dashboard screenshots в docs/launch/amplitude-dashboard-{date}.png.
+- `apps/api/src/analytics/domain/amplitude-events.spec.ts` — Proves: Automated validation script: pnpm analytics:validate (grep events, check schema, PII scan).
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/analytics/domain/amplitude-events.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/analytics/domain/amplitude-events.spec.ts` exit 0
+
 ## Why
 
 Запуск без валідації = сліпі дані. Amplitude — джерело правди для бізнес-розділень (marketing, operations, finance). Помилки в подіях = неправильні рішення по цінах, маркетингу, штатному розкладу.

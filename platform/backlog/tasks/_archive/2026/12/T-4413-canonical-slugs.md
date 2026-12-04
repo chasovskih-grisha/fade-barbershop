@@ -7,6 +7,21 @@
 
 Idempotent generation/validation of slugs: unique `Slug` constant (lowercase, `-`, ASCII) for `Service` and `Staff` barber, transliteration, change rule (old slug → 301, continuity of old links), lint gate "slug mandatory" in catalog. Forms the basis of SEO pages `/services/{slug}` and blog links.
 
+
+
+## Implementation plan
+
+- Slug in service/staff domain with validation and transliteration.
+- Slug change = 301 redirect to new slug per tests.
+- Existing seed services receive slugs via migration.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 Locations already have canonical codes (normalized uppercase); services and barbers without slugs produce ugly URLs and duplicate pages in Google (penalized by T-2600a).

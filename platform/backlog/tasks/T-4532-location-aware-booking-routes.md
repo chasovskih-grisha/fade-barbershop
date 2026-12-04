@@ -13,6 +13,22 @@ Canonical quick-booking route **`https://fade.com.ua/booking/{location-code}`**,
 - Old `?location={code}` and common `?locationId={id}` cases redirected to canonical path without attribution loss.
 - Unknown or disabled code not substituted with another location: explicit 404/return to choice with clear state.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/booking/location-entry.ts` — fade.com.ua/booking shows all active locations; each item has real href to /booking/{location-code} and works by keyboard.
+- `apps/web/src/app/booking/steps/LocationStep.tsx` — /{location-code} validates code, substitutes exactly this location, skips location choice and loads its services/prices.
+- `apps/mobile/src/lib/push-routes.ts` — All location CTAs and GBP profiles use canonical path URL; internal UUID doesn't get into public link.
+- `apps/web/src/app/booking/__tests__/location-entry.test.ts` — Proves: fade.com.ua/booking shows all active locations; each item has real href to /booking/{location-code} and works by keyboard.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/location-entry.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/location-entry.test.ts` exit 0
+
 ## Why
 
 Each point in Google Maps must lead directly to correct flow, without location search in list. Global root link from ads, QR or brand site must give clear choice of all active locations. Public stable code also separates marketing link from internal booking identifier.

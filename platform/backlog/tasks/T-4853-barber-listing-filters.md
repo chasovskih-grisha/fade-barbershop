@@ -9,6 +9,20 @@ The listing hero renders four pills: «Усі майстри», «Топ-бар�
 
 A chip exists only for a specialty the loaded records actually contain, plus «Усі» when there is more than one chip. Choosing a chip hides cards that lack that specialty. The rank chips are removed. Slices: website (T-4853a), app (T-4853b).
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/barbers/page.tsx` — T-4853a and T-4853b are done.
+- `apps/web/src/app/barbers/__tests__/barber-find-filter.test.ts` — Proves: T-4853a and T-4853b are done.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/barbers/__tests__/barber-find-filter.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/barbers/__tests__/barber-find-filter.test.ts` exit 0
+
 ## Why
 
 A control that looks like a filter and does nothing teaches the guest that the directory is decorative.

@@ -14,6 +14,18 @@ Form validation для quick-booking:
 - Field focus management
 - Accessibility announcements
 
+## Implementation plan
+
+- `apps/web/src/app/login/phoneFormat.ts` — Real-time feedback працює.
+- `apps/web/src/app/login/phoneFormat.test.ts` — Proves: Real-time feedback працює.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/login/phoneFormat.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/login/phoneFormat.test.ts` exit 0
+
 ## Sources
 
 - T-053c (5-step flow)

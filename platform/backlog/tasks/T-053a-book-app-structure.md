@@ -54,10 +54,6 @@ before the slice started: quick-booking is a route of `apps/web` (ADR 0017 revis
 The app map, route table and the "no `apps/book`" rule are written down in
 `apps/web/README.md` so the next slice does not look for a second app.
 
-## Review (2026-11-29)
-
-Structure-only slice, verified in `## Verification`: there is no product file whose removal turns a test red, and `apps/book` was dropped before the slice started.
-
 ## Risks
 
 - [ ] **Shared packages**: shared package versions may conflict

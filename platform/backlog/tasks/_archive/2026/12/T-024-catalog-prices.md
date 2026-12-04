@@ -7,6 +7,22 @@
 
 `catalog` context: services (duration, category, activity), **location-specific pricing**, `father-son` variant (package, 50/90 min), price change mechanism per ADR 0006 (new price applies only to new bookings; history). Public availability: disabled service disappears from site and flow (MNG-ADM-10), unavailable in a location — without card (MNG-ADM-12).
 
+
+
+## Implementation plan
+
+- `apps/api/src/catalog/infrastructure/admin-services-prices.controller.ts` — Services and location prices CRUD; for a single SKU, sequential/parallel duration can be set (e.g., 90/50 min).
+- `apps/api/src/catalog/infrastructure/service-price-queries.ts` — Booking price is fixed as a snapshot; subsequent changes apply only to new bookings (ADR 0006).
+- `apps/api/scripts/seed/data-catalog.ts` — Booking price is fixed as a snapshot; subsequent changes apply only to new bookings (ADR 0006).
+- `apps/api/src/catalog/infrastructure/service-row.spec.ts` — Proves: Services and location prices CRUD; for a single SKU, sequential/parallel duration can be set (e.g., 90/50 min).
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/catalog/infrastructure/service-row.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/catalog/infrastructure/service-row.spec.ts` exit 0
+
 ## Why
 
 Prices are the source of `AgreedPrice` (T-090); gate `MNG-ADM-10…14`.

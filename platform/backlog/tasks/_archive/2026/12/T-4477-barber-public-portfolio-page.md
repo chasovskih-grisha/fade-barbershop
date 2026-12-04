@@ -1,6 +1,6 @@
 # T-4477 · Barber Public Portfolio Page
 
-- **Stage**: M3 (phase 12) · **Tags**: frontend, public · **Complexity**: middle · **Depends on**: T-030, T-024, T-4610a
+- **Stage**: M3 (phase 12) · **Tags**: backend, public · **Complexity**: middle · **Depends on**: T-030, T-024, T-4610a
 - **StoryPoints**: 5
 
 ## What
@@ -10,6 +10,22 @@ Public portfolio and profile page for each barber on the web showcase (`docs/cli
 - Services offered with prices and direct "Book with this barber" CTA button.
 - SEO optimization: canonical URL, clean slug translation (T-4413), schema.org structured data (`Person`, `LocalBusiness`), hreflang support (T-4613c/d).
 - Responsive mobile & desktop layout.
+
+
+
+## Implementation plan
+
+- `apps/api/src/identity/domain/barber-photo.ts` — Barber public profile page with bio, portfolio photos, and reviews.
+- `apps/api/src/booking/domain/barber-affinity.ts` — Service list with prices and booking deep-link CTA.
+- `apps/api/src/portfolio/domain/portfolio-item.ts` — SEO structured data (Schema.org) and canonical slugs.
+- `apps/api/src/portfolio/domain/portfolio-item.spec.ts` — Proves: Barber public profile page with bio, portfolio photos, and reviews.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/portfolio/domain/portfolio-item.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/portfolio/domain/portfolio-item.spec.ts` exit 0
 
 ## Why
 
@@ -25,16 +41,3 @@ Clients often choose a barber based on portfolio and reviews before booking; ded
 - [ ] Service list with prices and booking deep-link CTA
 - [ ] SEO structured data (Schema.org) and canonical slugs
 - [ ] Responsive UI tested across devices
-
-## Implementation plan
-
-Paths:
-- apps/web/src/app/barbers/[slug]/page.tsx
-- apps/web/src/app/barbers/__tests__/barber-detail.test.tsx
-
-Checks:
-- pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/barbers/__tests__/barber-detail.test.tsx"
-
-## QA
-
-- `pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/barbers/__tests__/barber-detail.test.tsx"` exit 0

@@ -6,7 +6,7 @@ export default function CompetitorActionPlan({
   plan: ReputationAnalytics['actionPlan'];
 }) {
   return (
-    <div className="lg:col-span-2 bg-white rounded-card border border-line shadow-sm p-6 space-y-4">
+    <div className="lg:col-span-2 bg-surface-raised rounded-card border border-line shadow-sm p-6 space-y-4">
       <div className="flex justify-between items-center">
         <div>
           <h2 className="text-h4 font-bold text-fg">🎯 Strategic Competitor Action Plan</h2>
@@ -31,7 +31,7 @@ export default function CompetitorActionPlan({
         {plan.actionItems.map((item, index) => (
           <div
             key={index}
-            className="flex items-start gap-3 p-3 bg-white border border-line rounded-lg shadow-sm"
+            className="flex items-start gap-3 p-3 bg-surface-raised border border-line rounded-lg shadow-sm"
           >
             <span className="text-sm">📌</span>
             <div className="space-y-1 flex-1">

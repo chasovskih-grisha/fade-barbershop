@@ -25,6 +25,21 @@
 
 **(3) migration.** T-4608 переводиться на примітиви; з'являється ** другий** шаблон (рекомендація/чек) — щоб Verify, що примітиви справді перевикористовуються, а не «підганяються» під одного листа. T-4523 (редагування текстів) лишається власником контенту, T-4555 — власником каналів і ретраїв; ця задача дає їм API, а не замінює їх.
 
+
+
+## Implementation plan
+
+- `apps/api/src/notifications/application/booking-confirmation-template.ts` — Нарізка email.* у packages/design-tokens/tokens.json (bg, surface, text, border, accent, radius, spacing) + перевірка контрасту ≥ 4.5:1 через contrast.mjs.
+- `packages/design-tokens/tokens.json` — Зафіксоване правило шрифтів: email = системний стек, Fixel не використовується (пояснення в README) — регрес-тест, що кастомний шрифт не просочився.
+- `apps/api/src/notifications/application/booking-confirmation-template.spec.ts` — Proves: Нарізка email.* у packages/design-tokens/tokens.json (bg, surface, text, border, accent, radius, spacing) + перевірка контрасту ≥ 4.5:1 через contrast.mjs.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/notifications/application/booking-confirmation-template.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/notifications/application/booking-confirmation-template.spec.ts` exit 0
+
 ## Why
 
 Кожен наступний лист (T-080 нагадування, T-4479 покинутий кошик, T-4459 день народження, T-4434 чек, T-4454 win-back) — це копія першого рядка замість перевикористання. Без спільних примітивів до кінця M2 буде 5+ копій з різними відступами, кольорами й жодним логотипом, а T-4523/T-4555 отримають по 5 файлів для редагування текстів. Крім того, «шапка без логотипа» — це перша точка, де клієнт бачить FADE: у листі, а не на сайті.

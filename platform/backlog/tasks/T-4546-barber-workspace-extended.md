@@ -14,6 +14,22 @@ Expansion of barber mobile (T-082/083/084) into a full-featured working tool:
 - **Client preferences**: view favorite services, allergies, notes from previous visits
 - **Schedule management**: if "Barber manages schedule" is enabled (T-4522/phase 22) — edit own slots
 
+
+
+## Implementation plan
+
+- `apps/web/src/lib/api/barber-onsite.ts` — API: GET /barber/me/stats?period=, GET /barber/me/commissions, GET /barber/me/tips.
+- `apps/web/src/lib/api/barber-day-money.ts` — Mobile: tabs "Today", "Schedule", "Statistics", "Earnings".
+- `apps/web/src/lib/api/barber-visibility.ts` — Add-on flow: service selection modal (only services available to the barber), price confirmation, AppointmentServiceAdded event.
+- `apps/web/src/lib/api/__tests__/barbers-by-studio.test.ts` — Proves: API: GET /barber/me/stats?period=, GET /barber/me/commissions, GET /barber/me/tips.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/api/__tests__/barbers-by-studio.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/api/__tests__/barbers-by-studio.test.ts` exit 0
+
 ## Why
 
 Barber is the core economic unit. Earning transparency + ability to upsell during a visit = higher revenue.

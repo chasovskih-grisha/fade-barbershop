@@ -26,6 +26,20 @@ Creation of Google Tag Manager Web Container and its change infrastructure: work
 - `NEXT_PUBLIC_GA4_MEASUREMENT_ID` (`G-XXXXXXX`, staging and live are different)
 - `GA4_API_SECRET` — **server-only**, never `NEXT_PUBLIC_`, only for Measurement Protocol (T-4597)
 
+
+
+## Implementation plan
+
+- `infra/analytics/gtm/container.json` — Created Web Container Fade Web (fade.com.ua) with description (Tracking Tag Manager / Consent Mode sections).
+- `infra/analytics/gtm/environments.json` — Enabled Workspace; first workspace commit is a base version without GA4 tags.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 Without versioning, changing tags is a manual operation in a third-party UI without diff, without review, and without a rollback capability. For a solo founder, GTM is the single easiest place to break sales ("broken" GA4 Config tag = zero analytics with a fully live site), so the container behaves like code: export to repository, review in PR, promotion via environments.

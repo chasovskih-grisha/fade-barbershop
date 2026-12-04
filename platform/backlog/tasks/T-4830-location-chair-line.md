@@ -7,6 +7,21 @@
 
 The listing badge says "2 chairs open" with a pulsing dot, which reads as live availability. The detail badge says "chairs (private format)". Both are the count of `chairs` with `active`. The line names the count, and a chair `name` when the record has one. It does not pulse and does not say the chair is free. Slices: website (T-4830a), app (T-4830b).
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/locations/page.tsx` — T-4830a and T-4830b are done.
+- `apps/web/src/app/locations/[code]/LocationDetail.tsx` — The word "open" is not the chair line.
+- `apps/web/src/app/locations/__tests__/chair-line.test.tsx` — Proves: T-4830a and T-4830b are done.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/locations/__tests__/chair-line.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/locations/__tests__/chair-line.test.tsx` exit 0
+
 ## Why
 
 A guest who sees “open chairs” expects a free slot. The number is furniture.

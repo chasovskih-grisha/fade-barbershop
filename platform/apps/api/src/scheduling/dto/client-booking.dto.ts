@@ -22,6 +22,8 @@ export interface ClientBookingDto {
   clientId?: string;
   /** Екран 4: референс/коментар (T-043) — снепшот на записі. */
   reference?: ClientReferenceDto;
+  /** Промокод із поля екрана підтвердження (DSC-WEB-01…03, T-090c). */
+  promoCode?: string;
   /** Токен checkout-резервації слота (T-4802), отриманий із POST /booking/slot-reservations. */
   reservationToken?: string;
 }

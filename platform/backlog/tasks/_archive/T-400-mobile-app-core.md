@@ -18,3 +18,15 @@
 - T-400a (UI-компоненти)
 - T-400b (API-інтеграція)
 - T-400c (тестування)
+
+## Implementation plan
+
+- Carry out the work this task describes.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+

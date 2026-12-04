@@ -19,6 +19,13 @@ describe('Mobile UI Kit T-4509', () => {
     expect(queryByText('Submit')).toBeNull();
   });
 
+  it('renders a ghost button with a transparent fill', () => {
+    const { getByTestId } = render(
+      <MobileButton title="Decline" variant="ghost" onPress={() => {}} testID="ghost-btn" />
+    );
+    expect(JSON.stringify(getByTestId('ghost-btn').props.style)).toContain('transparent');
+  });
+
   it('renders skeleton nodes while list is loading', () => {
     const { getByTestId } = render(<MobileSkeleton testID="loading-skeleton" />);
     expect(getByTestId('loading-skeleton')).toBeTruthy();

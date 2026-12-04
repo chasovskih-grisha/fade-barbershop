@@ -35,22 +35,11 @@ Simultaneous booking attempts by multiple users for the exact same barber and ti
 ## Implementation plan
 
 Paths:
-- apps/api/src/scheduling/application/slot-lock.ports.ts
-- apps/api/src/scheduling/application/slot-reservations.service.ts
-- apps/api/src/scheduling/domain/slot-reservation.ts
-- apps/api/src/scheduling/infrastructure/in-memory-slot-lock.ts
-- apps/api/src/scheduling/infrastructure/redis-slot-lock.ts
-- apps/api/src/scheduling/infrastructure/slot-lock.audit.logger.ts
-- apps/api/src/scheduling/infrastructure/slot-lock.providers.ts
-- apps/api/src/scheduling/infrastructure/slot-reservations.controller.ts
-- apps/api/src/scheduling/infrastructure/client-bookings.controller.ts
-- apps/api/src/scheduling/scheduling.module.ts
-- apps/api/src/scheduling/application/slot-reservations.service.spec.ts
-- apps/api/src/scheduling/domain/slot-reservation.spec.ts
-- apps/api/src/scheduling/infrastructure/redis-slot-lock.spec.ts
+- apps/api/src/scheduling/
+- apps/api/src/scheduling/README.md
 
 Checks:
-- `pnpm --filter @fade/api exec jest --runTestsByPath "$PWD/apps/api/src/scheduling/application/slot-reservations.service.spec.ts" "$PWD/apps/api/src/scheduling/domain/slot-reservation.spec.ts" "$PWD/apps/api/src/scheduling/infrastructure/redis-slot-lock.spec.ts"`
+- `pnpm --filter @fade/api exec jest src/scheduling/application/slot-reservations src/scheduling/domain/slot-reservation src/scheduling/infrastructure/redis-slot-lock`
 
 ## Implementation notes
 
@@ -68,6 +57,3 @@ Checks:
 - apps/api/src/scheduling/infrastructure/slot-reservations.controller.ts
 - apps/api/src/scheduling/scheduling.module.ts
 
-## QA
-
-- `pnpm --filter @fade/api exec jest --runTestsByPath "$PWD/apps/api/src/scheduling/application/slot-reservations.service.spec.ts" "$PWD/apps/api/src/scheduling/domain/slot-reservation.spec.ts" "$PWD/apps/api/src/scheduling/infrastructure/redis-slot-lock.spec.ts"` exit 0

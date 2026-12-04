@@ -7,6 +7,22 @@
 
 Публічне `status.fade` (окремий домен) зі статусом компонентів (api, admin, web, оплати, sms, viber, пошта): сигнали з моніторингу T-4204, історія інцидентів, час роботи за період; автоматична публікація статусу + закрите повідомлення про TCP.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/locations/open-status.ts` — status.fade показує статуси з T-4204; історія і апайтейм.
+- `apps/admin/src/app/calendar/visit-status.ts` — Авто-публікація інциденту; ручний editor для опису.
+- `apps/api/src/locations/domain/open-status.ts` — Без «перебиття» конфіденційності (локації, маски).
+- `apps/web/src/app/locations/__tests__/open-status.test.ts` — Proves: status.fade показує статуси з T-4204; історія і апайтейм.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/locations/__tests__/open-status.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/locations/__tests__/open-status.test.ts` exit 0
+
 ## Why
 
 Клієнт не бачить «система лежить» — підтримка отримує шквал; статус-сторінка знижує кількість звернень і робить прозорість (операційний рівень).

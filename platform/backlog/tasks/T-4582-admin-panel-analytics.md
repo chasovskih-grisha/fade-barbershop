@@ -46,6 +46,21 @@ Tracking founder/admin actions in the admin panel: viewing dashboards, CRUD oper
 - [ ] `admin_appointment_created` has `source: admin_walkin` to distinguish from barber (T-4581)
 - [ ] Events contain no PII (phone, email) — only IDs and metadata
 
+
+
+## Implementation plan
+
+- `apps/admin/src/app/layout.tsx` — AdminAnalyticsProvider in apps/admin/src/app/layout.tsx.
+- `apps/admin/src/lib/analytics/admin.ts` — useAdminAnalytics hook in apps/admin/src/lib/analytics/admin.ts.
+- `apps/admin/e2e/admin-env.ts` — Proves: AdminAnalyticsProvider in apps/admin/src/app/layout.tsx.
+
+Checks:
+- `pnpm --filter @fade/admin exec jest apps/admin/e2e/admin-env.ts`
+
+## QA
+
+- `pnpm --filter @fade/admin exec jest apps/admin/e2e/admin-env.ts` exit 0
+
 ## Why
 
 Admin UX analytics: which sections are used, which settings are changed, time on operations. Data to improve admin panel and audit admin actions.

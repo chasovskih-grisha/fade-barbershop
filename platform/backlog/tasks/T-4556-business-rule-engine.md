@@ -14,6 +14,22 @@
 - **Integration points**: use cases викликають `RuleEngine.evaluate(ruleType, context)` → `{ allowed: boolean, reason?: string, modifications?: Partial<Context> }`
 - **Audit**: кожне спрацювання правила логується (ruleId, version, context, result) для T-4216
 
+
+
+## Implementation plan
+
+- `apps/api/src/automation/domain/workflow-rule-engine.ts` — Core: RuleEngine (parser JSON Logic/CEL, sandboxed evaluation, type-safe context), RuleRegistry (CRUD, versioning).
+- `apps/api/src/pricing/domain/surge-rule.ts` — Context providers: для кожного ruleType — провайдер що збирає контекст з DB (appointment, client, barber, location, policy).
+- `apps/api/src/booking/policy/risk-deposit-rule.ts` — Integration: заміна hardcoded перевірок в bookAppointment, cancelAppointment, rescheduleAppointment, calculatePrice, calculateCommission, sendNotification.
+- `apps/api/src/automation/domain/workflow-rule-engine.spec.ts` — Proves: Core: RuleEngine (parser JSON Logic/CEL, sandboxed evaluation, type-safe context), RuleRegistry (CRUD, versioning).
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/automation/domain/workflow-rule-engine.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/automation/domain/workflow-rule-engine.spec.ts` exit 0
+
 ## Why
 
 Уникнути розкиданих `if (client.noShowCount > 2) ...` по коді. Централізована конфігурація, безпечні зміни бізнес-логіки без деплою.

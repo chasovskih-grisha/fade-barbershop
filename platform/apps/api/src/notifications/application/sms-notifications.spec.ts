@@ -40,8 +40,6 @@ function recorder() {
 const clientWith = (phone: string | null): ClientContacts => ({
   findPhoneByAppointmentId: async () => phone,
   findClientIdByAppointmentId: async () => 'client-1',
-  findEmailByAppointmentId: async () => 'client@example.com',
-  findNameByAppointmentId: async () => 'Client Name',
 });
 
 const location: LocationContacts = {

@@ -36,6 +36,21 @@
 - [ ] Відмова cookie-банера = жодної події в Amplitude (перевірка в Network tab / Amplitude Live)
 - [ ] Події відображаються в Amplitude Live за < 10с
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/layout.tsx` — AnalyticsProvider в apps/web/src/app/layout.tsx (lazy init за згоди).
+- `apps/web/src/lib/analytics/amplitude.ts` — useAmplitude хук в apps/web/src/lib/analytics/amplitude.ts.
+- `apps/web/src/lib/analytics/__tests__/utm-defaults.test.ts` — Proves: AnalyticsProvider в apps/web/src/app/layout.tsx (lazy init за згоди).
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/__tests__/utm-defaults.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/__tests__/utm-defaults.test.ts` exit 0
+
 ## Why
 
 Acquisition funnel — основа для розрахунку CAC, LTV, ROI по каналах. Amplitude дає кращу ідентифікацію користувачів ніж GA4 (cross-device по user_id).

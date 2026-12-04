@@ -18,6 +18,20 @@
 
 Уже створені візити цей Slice не переоцінює.
 
+## Implementation plan
+
+- `apps/api/scripts/seed/data-catalog.ts` — Вибір послуги в записі не читає JSON.
+- `apps/api/src/booking/booking.module.ts` — Вимкнена послуга і послуга без ціни локації відсутні в списку цієї локації.
+- `apps/api/src/scheduling/domain/booking.ts` — Порожній каталог дає порожній крок, не демонстраційний прайс.
+- `apps/api/src/booking/booking.module.spec.ts` — Proves: Вибір послуги в записі не читає JSON.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/booking/booking.module.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/booking/booking.module.spec.ts` exit 0
+
 ## Why
 
 Інакше адмін вимикає послугу, а гість усе одно записується на неї з файлу. Два прайси не можна пояснити ні клієнту, ні касі.

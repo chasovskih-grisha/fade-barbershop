@@ -6,6 +6,22 @@
 ## What
 infrastructure push: налаштування FCM (Android) / APNs (iOS), реєстрація/оновлення/ротація токенів, silent pushes (синхронізація даних у фоні), rich notifications (зображення, дії, категорії), керування бейджами, critical alerts (високий пріоритет), підписки на теми (per локація/барбер), інвалідація токенів при logout/видаленні додатка, delivery receipts, fallback на email/SMS.
 
+
+
+## Implementation plan
+
+- `apps/api/src/notifications/infrastructure/expo-push-sender.ts` — infrastructure push: налаштування FCM (Android) / APNs (iOS), реєстрація/оновлення/ротація токенів, silent pushes (синхронізація даних у фоні), rich notifications (зображення, дії, категорії), керування бейджами,….
+- `apps/api/src/identity/infrastructure/push-tokens.controller.ts` — infrastructure push: налаштування FCM (Android) / APNs (iOS), реєстрація/оновлення/ротація токенів, silent pushes (синхронізація даних у фоні), rich notifications (зображення, дії, категорії), керування бейджами,….
+- `apps/api/src/notifications/infrastructure/device-push-tokens.ts` — infrastructure push: налаштування FCM (Android) / APNs (iOS), реєстрація/оновлення/ротація токенів, silent pushes (синхронізація даних у фоні), rich notifications (зображення, дії, категорії), керування бейджами,….
+- `apps/api/src/notifications/infrastructure/push-sender.spec.ts` — Proves: infrastructure push: налаштування FCM (Android) / APNs (iOS), реєстрація/оновлення/ротація токенів, silent pushes (синхронізація даних у фоні), rich….
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/notifications/infrastructure/push-sender.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/notifications/infrastructure/push-sender.spec.ts` exit 0
+
 ## Why
 Push = головний канал engagement. Silent pushes = real-time sync без polling. Rich = кращий UX.
 

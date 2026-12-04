@@ -22,14 +22,21 @@ PWA support for quick-booking:
 
 ## Done
 
-- [ ] Service Worker registered
-- [ ] Install prompt works
-- [ ] Manifest correct
-- [ ] Offline cache works
-- [ ] Background sync works
-- [ ] Push notifications work
-- [ ] Add to home screen works
+- [x] Service Worker registered (T-5027, `apps/web/src/lib/pwa.ts`)
+- [x] Install prompt works (`PwaInstallPrompt` + `lib/pwa-install.ts`, 2026-12-03)
+- [x] Manifest correct (`apps/web/public/manifest.webmanifest`)
+- [x] Offline cache works (`apps/web/public/sw.js` app shell + catalog GETs)
+- [ ] Background sync for pending bookings
+- [ ] Push notifications for reminders
+- [x] Add to home screen works (`PwaInstallPrompt` CTA + `appinstalled` handling)
 
+## Implementation plan
+
+- Owned paths: `apps/web/src/app/components/PwaInstallPrompt.tsx`, `apps/web/src/lib/pwa-install.ts`, `apps/web/src/app/booking/layout.tsx`
+- Tests: `apps/web/src/app/components/__tests__/pwa-install-prompt.test.tsx`, `apps/web/src/lib/__tests__/pwa-install.test.ts`
+
+Checks:
+- `pnpm --filter @fade/web exec jest src/lib/__tests__/pwa-install.test.ts src/app/components/__tests__/pwa-install-prompt.test.tsx`
 ## Risks
 
 - [ ] **Browser support**: iOS limits PWA

@@ -16,3 +16,15 @@
 ## Залежності
 - T-1500a (повторні записи)
 - T-1500b (групові записи)
+
+## Implementation plan
+
+- Carry out the work this task describes.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+

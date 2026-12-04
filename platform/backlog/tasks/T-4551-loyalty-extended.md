@@ -18,6 +18,22 @@ Extension of loyalty (T-140/141/142/4450) into a flexible system:
 - **Loyalty transaction history**: complete log of accruals/spendings/expirations linked to appointment/payment/campaign
 - **Loyalty reports**: issued/spent/expired, average check loyal vs new, retention by tier
 
+
+
+## Implementation plan
+
+- `apps/api/src/loyalty/loyalty.module.ts` — Domain: LoyaltyProgram, LoyaltyAccount (clientId, programId, pointsBalance, cashbackBalance, tier, tierProgress), LoyaltyTransaction (type: EARN/SPEND/EXPIRE/ADJUST, amount, source, appointmentId, campaignId).
+- `apps/api/src/loyalty/loyalty.service.ts` — Rules engine: JSON logic for earning/spending, rule versioning.
+- `apps/api/src/crm/domain/loyalty-events.ts` — Tier calculation: scheduled job daily recalculates tier based on the last year.
+- `apps/api/src/loyalty/application/loyalty-tier.spec.ts` — Proves: Domain: LoyaltyProgram, LoyaltyAccount (clientId, programId, pointsBalance, cashbackBalance, tier, tierProgress), LoyaltyTransaction (type:….
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/loyalty/application/loyalty-tier.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/loyalty/application/loyalty-tier.spec.ts` exit 0
+
 ## Why
 
 Flexible retention system adapting to business goals. Current T-140 is only "7th visit free".

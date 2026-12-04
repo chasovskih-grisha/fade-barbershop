@@ -14,6 +14,12 @@ export interface EmptyStateProps extends HTMLAttributes<HTMLDivElement> {
   size?: 'sm' | 'md' | 'lg';
 }
 
+const SIZES = {
+  sm: { box: 'p-6 gap-2', container: 'h-10 w-10', glyph: 16 as const },
+  md: { box: 'p-8 gap-3', container: 'h-12 w-12', glyph: 24 as const },
+  lg: { box: 'p-12 gap-4', container: 'h-16 w-16', glyph: 24 as const },
+};
+
 export function EmptyState({
   title,
   description,
@@ -26,62 +32,41 @@ export function EmptyState({
   'aria-label': ariaLabel,
   ...rest
 }: EmptyStateProps) {
-  const sizeStyles = {
-    sm: 'p-6 gap-2',
-    md: 'p-8 gap-3',
-    lg: 'p-12 gap-4',
-  };
-
-  const iconSizes = {
-    sm: { container: 'h-10 w-10', iconSize: 16 as const },
-    md: { container: 'h-12 w-12', iconSize: 24 as const },
-    lg: { container: 'h-16 w-16', iconSize: 24 as const },
-  };
-
-  const currentSize = iconSizes[size];
+  const { box, container, glyph } = SIZES[size];
+  const iconNode = icon ?? (iconName ? <Icon name={iconName} size={glyph} /> : null);
 
   return (
     <div
       role={role}
       aria-label={ariaLabel || title}
       className={cn(
-        'flex flex-col items-center rounded-card border border-line bg-surface-raised text-center shadow-subtle transition-all duration-200',
-        sizeStyles[size],
+        'flex flex-col items-center rounded-card border border-line bg-surface-raised text-center shadow-subtle',
+        box,
         className
       )}
       {...rest}
     >
-      {icon ? (
+      {iconNode ? (
         <div
           className={cn(
-            'flex items-center justify-center rounded-full bg-surface text-fg-muted border border-line mb-1 shadow-xs',
-            currentSize.container
+            'mb-1 flex items-center justify-center rounded-full border border-line bg-surface-sunken text-fg-muted',
+            container
           )}
           aria-hidden="true"
         >
-          {icon}
-        </div>
-      ) : iconName ? (
-        <div
-          className={cn(
-            'flex items-center justify-center rounded-full bg-surface text-fg-muted border border-line mb-1 shadow-xs',
-            currentSize.container
-          )}
-          aria-hidden="true"
-        >
-          <Icon name={iconName} size={currentSize.iconSize} />
+          {iconNode}
         </div>
       ) : null}
       <p
         className={cn(
           'font-display text-fg',
-          size === 'lg' ? 'text-h3' : size === 'sm' ? 'text-body-lg font-semibold' : 'text-h4'
+          size === 'lg' ? 'text-h3' : size === 'sm' ? 'text-bodyLg font-semibold' : 'text-h4'
         )}
       >
         {title}
       </p>
       {description ? (
-        <p className={cn('text-fg-muted max-w-sm', size === 'lg' ? 'text-body-lg' : 'text-body')}>
+        <p className={cn('text-fg-muted max-w-sm', size === 'lg' ? 'text-bodyLg' : 'text-body')}>
           {description}
         </p>
       ) : null}

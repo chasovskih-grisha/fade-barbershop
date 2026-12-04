@@ -18,17 +18,12 @@ export const SMS_PROVIDERS: readonly SmsProviderName[] = ['mailpit', 'twilio'];
 export class SmsSenderFactory {
   build(env: NodeJS.ProcessEnv = process.env): SmsSender {
     const provider = (env.SMS_PROVIDER ?? 'mailpit') as SmsProviderName;
-    const isProd = env.NODE_ENV === 'production';
-    if (isProd && provider === 'mailpit') {
-      throw new Error("SMS_PROVIDER обов'язковий у PRODUCTION. Встановіть SMS_PROVIDER=twilio");
-    }
     if (provider === 'mailpit') {
       return new MailpitSmsSender(env.MAILPIT_URL ?? 'http://localhost:19096');
     }
     if (provider === 'twilio') return new TwilioSmsGateway(twilioConfigFromEnv(env));
-    if (isProd) {
-      throw new Error('SMS_PROVIDER=' + provider + ' невідомий у PRODUCTION (allowed: mailpit, twilio)');
-    }
-    throw new Error('SMS_PROVIDER=' + provider + ' невідомий (allowed: mailpit, twilio)');
+    throw new Error(
+      `SMS_PROVIDER=${provider} невідомий (allowed: ${SMS_PROVIDERS.join(', ')})`
+    );
   }
 }

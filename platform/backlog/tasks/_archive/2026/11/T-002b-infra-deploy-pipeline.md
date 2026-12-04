@@ -6,6 +6,18 @@
 ## What
 Configure deploy-пайплайн staging/prod: Docker build, push, deploy. Staging for testing, prod for real traffic. Secrets and backups outside repo.
 
+## Implementation plan
+
+- `docs/roadmap.md` — Deploy Pipeline configured.
+- Staging і прод separate.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 Final steps for deploy (T-303). Staging — for testing before prod.
 

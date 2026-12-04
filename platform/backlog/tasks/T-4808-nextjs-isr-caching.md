@@ -11,6 +11,20 @@ Optimize public marketing pages, blog articles (`/blog/{slug}`), and service pri
 - On-demand revalidation webhook triggered by admin CMS updates when articles or prices change.
 - Edge caching headers and stale-while-revalidate strategies for high-traffic public landing pages.
 
+
+
+## Implementation plan
+
+- `docs/roadmap.md` — ISR configured on all public static pages and blog posts in apps/web.
+- `docs/ux-guidelines.md` — Admin CMS webhook implemented for on-demand revalidation on content updates.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 Lightning-fast page load speeds (Core Web Vitals LCP < 1.5s) and optimal SEO indexing are critical for customer acquisition and conversion rates.

@@ -7,6 +7,21 @@
 
 Tags (`CustomerTag`) on client card: free-form color tags (demo examples: VIP, beard growth champion, brought relatives), CRM list filtering by tags, saved filter combinations (T-4461). Initial segmentation without complex rules (i.e. leaving T-3000 + constructs out).
 
+
+
+## Implementation plan
+
+- Tag CRUD on card, list filtering by tags.
+- Tags survive merge — test.
+- Demo tags in CLT-01 seeds.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 Operators understand how to "attach" clients without analytics; manual tags are the fastest local way to react to workflows (noted a weak minimum → tag, call personally).

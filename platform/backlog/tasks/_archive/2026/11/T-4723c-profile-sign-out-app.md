@@ -7,6 +7,20 @@
 
 Add «Вийти» on the app profile. Confirm with the words from slice a. Confirm ends the local session and shows the sign-in form. It does not call push revoke. The push switch from T-4722c remains the only control that revokes the token.
 
+
+
+## Implementation plan
+
+- `apps/mobile/src/app/(client)/account/profile/index.tsx` — «Вийти» and the push switch are different controls.
+- `apps/mobile/src/app/(client)/account/profile/index.test.tsx` — Proves: «Вийти» and the push switch are different controls.
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest "apps/mobile/src/app/(client)/account/profile/index.test.tsx"`
+
+## QA
+
+- `pnpm --filter @fade/mobile exec jest "apps/mobile/src/app/(client)/account/profile/index.test.tsx"` exit 0
+
 ## Why
 
 Today the only exit also disables notifications.
@@ -15,23 +29,6 @@ Today the only exit also disables notifications.
 
 - T-4723a
 - `apps/mobile/src/app/(client)/account/profile/index.tsx`
-
-## Implementation plan
-
-Paths:
-
-- `apps/mobile/src/app/(client)/account/profile/index.tsx`
-- `apps/mobile/src/app/(client)/account/profile/sign-out-card.tsx`
-- `apps/mobile/src/app/(client)/account/profile/sign-out.ts`
-- `apps/mobile/src/app/(client)/account/profile/unsaved-prompt.tsx`
-- `apps/mobile/src/app/(client)/account/profile/unsaved-styles.ts`
-- `apps/mobile/src/app/index.tsx`
-- `apps/mobile/src/lib/session-store.ts`
-- `apps/mobile/src/app/(client)/account/profile/sign-out-card.test.tsx`
-
-Checks:
-
-- pnpm --filter @fade/mobile exec jest --runTestsByPath "$PWD/apps/mobile/src/app/(client)/account/profile/sign-out-card.test.tsx"
 
 ## Done
 
@@ -42,7 +39,3 @@ Checks:
 ## Risks
 
 - [ ] **Revoke-all.** This control does not call `revokeAllSessions`
-
-## QA
-
-- `pnpm --filter @fade/mobile exec jest --runTestsByPath "$PWD/apps/mobile/src/app/(client)/account/profile/sign-out-card.test.tsx"` exit 0

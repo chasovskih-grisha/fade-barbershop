@@ -15,6 +15,20 @@ Shopping cart для online shop:
 - Cart total calculation
 - Empty cart state
 
+## Implementation plan
+
+- `apps/api/src/shop/infrastructure/shop-cart.providers.ts` — Add to cart працює.
+- `apps/api/src/shop/infrastructure/shop-cart.controller.ts` — Cart sidebar працює.
+- `apps/api/src/shop/infrastructure/prisma-shop-cart.repository.ts` — Quantity adjustment працює.
+- `apps/api/src/shop/application/cart-checkout.spec.ts` — Proves: Add to cart працює.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/application/cart-checkout.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/application/cart-checkout.spec.ts` exit 0
+
 ## Sources
 
 - T-274 (cart and checkout)

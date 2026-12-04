@@ -7,6 +7,22 @@
 
 Integration of online payment gateways for the online shop (checkout payment flow, webhook handling, payment status updates, refund handling, receipt generation).
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/booking/deposit-payment.ts` — Payment gateway SDK integrated.
+- `apps/web/src/lib/analytics/analytics-shop.ts` — Checkout payment flow implemented.
+- `apps/web/src/app/booking/steps/use-deposit-payment.ts` — Webhooks for payment confirmation handled securely.
+- `apps/web/src/app/booking/__tests__/payment-step.test.tsx` — Proves: Payment gateway SDK integrated.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/payment-step.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/payment-step.test.tsx` exit 0
+
 ## Why
 
 Customers need a seamless and secure way to pay for products online during shop checkout.

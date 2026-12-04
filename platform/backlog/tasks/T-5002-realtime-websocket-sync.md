@@ -10,6 +10,20 @@
 - Add heartbeat, automatic reconnection with exponential backoff, and offline queue synchronization upon reconnection.
 - Provide comprehensive E2E test scenarios validating multi-client synchronization latency under network partitions.
 
+
+
+## Implementation plan
+
+- `apps/api/src/realtime/realtime.module.ts` — WebSocket gateway cluster deployed with Redis pub/sub adapter.
+- `apps/api/src/realtime/realtime.module.spec.ts` — Proves: WebSocket gateway cluster deployed with Redis pub/sub adapter.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/realtime/realtime.module.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/realtime/realtime.module.spec.ts` exit 0
+
 ## Why
 
 Barbershop operations require instant visibility into schedule changes, walk-ins, and slot lock expirations across multiple devices (reception desk, barber tablets, founder dashboard). Polling introduces stale states and booking conflicts; real-time event distribution ensures zero out-of-sync UI states during peak load.

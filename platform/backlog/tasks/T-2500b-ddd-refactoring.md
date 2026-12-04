@@ -6,6 +6,21 @@
 ## What
 Migrate domain logic to DDD: Create contexts `booking`, `customers`, `barbers`, `loyalty`. Add aggregates, entities, value objects, events. Clean infrastructure code from domain objects.
 
+
+
+## Implementation plan
+
+- `docs/ddd.md` — Contexts defined.
+- Aggregates created.
+- Events added.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 DDD ensures clear boundaries of responsibility. Aggregates protect invariants. Events for integration. Without DDD, code becomes tangled.
 

@@ -6,6 +6,17 @@
 ## What
 Configure CI на PR: format (prettier) + lint + типи + юніт-Tests + `design-tokens verify` (`pnpm install --frozen-lockfile`). Deploy Pipeline api/web/admin.
 
+## Implementation plan
+
+- `.github/workflows/ci.yml` — CI configured (format + lint + типи + Tests + design-tokens verify).
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 Чеклиsт v1: «Trusted Quality». CI — safeguard against regressions.
 

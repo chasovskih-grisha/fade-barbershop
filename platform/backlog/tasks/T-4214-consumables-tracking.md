@@ -6,6 +6,20 @@
 ## What
 Consumables by services: **Recipe** — color (tubes/grams), oxidant (ml), brow dye, disposable gloves, aprons, disinfectant, foil, cotton; **Write-off** — automatic on visit completion (AppointmentCompleted → write-off recipe), manual adjustment (barber specified actual consumption), loss tracking (expired/spoiled); **Cost** — service cost (materials + time), margin by service/barber/location; **Notifications** — low stock on consumables, auto-reorder (T-3400); **Reporting** — consumption by location/barber/service, trends, budgeting.
 
+
+
+## Implementation plan
+
+- `docs/consumables.md` — Consumables by services: Recipe — color (tubes/grams), oxidant (ml), brow dye, disposable gloves, aprons, disinfectant, foil, cotton; Write-off — automatic on visit completion (AppointmentCompleted → write-off….
+- `agents/roles/backend-developer/domains/shop.md` — Consumables by services: Recipe — color (tubes/grams), oxidant (ml), brow dye, disposable gloves, aprons, disinfectant, foil, cotton; Write-off — automatic on visit completion (AppointmentCompleted → write-off….
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 Accurate cost = correct pricing. Consumption control = margin. Auto-write-off = less manual work.
 

@@ -6,6 +6,21 @@
 ## What
 Verify і Fix планшети (768px–1024px): landscape/portrait, split-view на iPad, адаптивні таблиці, модалки, перекриття елементів. Hybrid touch+mouse.
 
+
+
+## Implementation plan
+
+- `docs/responsive-guidelines.md` — Portrait/landscape пройдено.
+- Split-view працює.
+- Таблиці адаптивні.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 Планшети — проміжний популярний пристрій. iPad Safari має особливості. Адаптивні таблиці критичні для адмінки.
 

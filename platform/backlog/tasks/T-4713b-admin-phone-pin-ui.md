@@ -16,6 +16,21 @@ Build the pin from slice a on the phone-booking form.
 - The create button stays at the end of the form. The pin does not submit.
 - Tokens only. No hex. The component stays under the file-size gate.
 
+
+
+## Implementation plan
+
+- `apps/admin/src/app/bookings/phone/VisitForm.tsx` — mounts the pin strip and keeps the slot grid scrollable below it.
+- `apps/admin/src/app/bookings/phone/VisitFormFields.tsx` — publishes the chosen client, location, barber and slot to the pin.
+- `apps/admin/src/app/bookings/phone/page.booking.test.tsx` — Proves: A verified client is in the pin before any select is touched.
+
+Checks:
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/bookings/phone/page.booking.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/bookings/phone/page.booking.test.tsx` exit 0
+
 ## Why
 
 The operator is reading the visit back on a call. The slot grid is too long to keep the client and the chair in view.
@@ -43,10 +58,3 @@ The operator is reading the visit back on a call. The slot grid is too long to k
 - [ ] **Location defaults to the first option in the slot query.** The pin shows a location only when the select's value is a chosen option, not because the slot hook fell back to `locations[0]`
 - [ ] **Focus moves the page under the sticky header.** The select focus target has to clear the pin
 
-## Implementation plan
-
-- `apps/admin/src/app/bookings/phone/VisitForm.tsx` — mounts the pin strip and keeps the slot grid scrollable below it.
-- `apps/admin/src/app/bookings/phone/VisitFormFields.tsx` — publishes the chosen client, location, barber and slot to the pin.
-
-Checks:
-- `pnpm --filter @fade/admin exec jest apps/admin/src/app/bookings/phone/page.booking.test.tsx`

@@ -9,6 +9,22 @@
 
 Extend the mobile type to that payload and add `fetchLocation(code)` against `GET /locations/{code}`. Do not add a field the public DTO does not have. Do not add a screen; T-4844 is the screen.
 
+
+
+## Implementation plan
+
+- `apps/mobile/src/lib/api/locations.ts` — The mobile type includes the public fields listed above.
+- `apps/api/src/locations/infrastructure/admin-locations.dto.ts` — fetchLocation returns one studio or a not-found result, and a failed response is an error, not an empty studio.
+- `apps/web/src/lib/api/locations.ts` — A test parses a payload with a null addressParts and a payload with a city.
+- `apps/mobile/src/lib/api/locations.test.ts` — Proves: The mobile type includes the public fields listed above.
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/lib/api/locations.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/lib/api/locations.test.ts` exit 0
+
 ## Why
 
 Every app layout task above needs hours, photos, and coordinates. The client currently throws them away.
@@ -33,16 +49,3 @@ Every app layout task above needs hours, photos, and coordinates. The client cur
 
 - A new API field
 - The screens that render the fields (T-4844 and the app slices)
-
-## Implementation plan
-
-Paths:
-- apps/mobile/src/lib/api/locations.ts
-- apps/mobile/src/lib/api/locations.test.ts
-
-Checks:
-- pnpm --filter @fade/mobile exec jest --runTestsByPath "$PWD/apps/mobile/src/lib/api/locations.test.ts"
-
-## QA
-
-- `pnpm --filter @fade/mobile exec jest --runTestsByPath "$PWD/apps/mobile/src/lib/api/locations.test.ts"` exit 0

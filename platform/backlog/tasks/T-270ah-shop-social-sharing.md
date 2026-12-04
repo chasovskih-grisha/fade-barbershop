@@ -14,6 +14,18 @@ Social sharing для online shop:
 - Share preview generation
 - Social analytics tracking
 
+## Implementation plan
+
+- `apps/web/src/lib/analytics/analytics-shop.ts` — Share buttons працюють.
+- `apps/web/src/lib/analytics/analytics-shop.test.ts` — Proves: Share buttons працюють.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/analytics-shop.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/analytics-shop.test.ts` exit 0
+
 ## Sources
 
 - T-053t (social sharing pattern)

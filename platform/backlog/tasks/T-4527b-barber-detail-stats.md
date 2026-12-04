@@ -6,6 +6,22 @@
 ## What
 Блок статистики барбера з проекцій T-110: візитів за період, виручка, середній чек, засадженість крісла (хвилини у робочий час), no-show rate його слотів. Розтин: таблиця «Візити» (детalizований список, картка §5.2), графік «часи пік» (коли найбільше записів), порівняння з середнім по мережі (опційно). KPI-картки з патерном T-111.
 
+
+
+## Implementation plan
+
+- `apps/web/src/lib/api/barber-onsite.ts` — Статистика з T-110 фільтром за барбером; розтин по візитах.
+- `apps/web/src/lib/api/barber-day-money.ts` — Часи пік; empty-стан; юніт на агрегації.
+- `apps/web/src/lib/api/barber-visibility.ts` — e2e; pnpm docs:validate зелений.
+- `apps/web/src/lib/api/__tests__/barbers-by-studio.test.ts` — Proves: Статистика з T-110 фільтром за барбером; розтин по візитах.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/api/__tests__/barbers-by-studio.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/api/__tests__/barbers-by-studio.test.ts` exit 0
+
 ## Why
 Власнику потрібен чіткий «хто приносить виручку, чи завантажений барбер, чи в нього багато no-show». Це основа рішень про підвищення, розклад і мотивацію. Розмежування з T-3202 (самодашборд): тут дані для власника, там — для барбера.
 

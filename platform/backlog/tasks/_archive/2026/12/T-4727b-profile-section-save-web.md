@@ -7,6 +7,20 @@
 
 Split the shared `saving` flag and the shared banner on `apps/web/src/app/account/page.tsx` into per-section state. Each card shows its own sentence from slice a. A name request in flight disables only the name button.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/account/page.tsx` — Name and preferences can be saved independently.
+- `apps/web/src/app/account/section-save-messages.test.tsx` — Proves: Name and preferences can be saved independently.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/section-save-messages.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/section-save-messages.test.tsx` exit 0
+
 ## Why
 
 The page is where the one flag lives.
@@ -24,20 +38,3 @@ The page is where the one flag lives.
 ## Risks
 
 - [ ] **Moving the requests.** The existing name and preference routes stay. This slice changes the screen state around them
-
-## Implementation plan
-
-Paths:
-- apps/web/src/app/account/section-save-message.ts
-- apps/web/src/app/account/AccountPreferencesCard.tsx
-- apps/web/src/app/account/AccountNotificationsCard.tsx
-- apps/web/src/app/account/useAccountName.ts
-- apps/web/src/app/account/section-save-messages.test.tsx
-- apps/web/src/app/account/useAccountName.test.ts
-
-Checks:
-- pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/account/section-save-messages.test.tsx" "$PWD/apps/web/src/app/account/useAccountName.test.ts"
-
-## QA
-
-- `pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/account/section-save-messages.test.tsx" "$PWD/apps/web/src/app/account/useAccountName.test.ts"` exit 0

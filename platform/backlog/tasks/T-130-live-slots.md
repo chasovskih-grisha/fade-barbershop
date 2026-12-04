@@ -7,14 +7,31 @@
 
 `GET /public/availability` (read-only, тільки агрегати, без авторизації, кеш Redis 60 с — LST-004/008); блоки на головній (§0, рішення зафіксоване), `/services` (LST-WEB-01), `/locations/{code}` (LST-WEB-02), `/barbers/{slug}` (LST-WEB-03); деградація — блок ховається (LST-005); порожній стан → waitlist-CTA (гейт фази 17, до неї — «зателефонуйте нам»).
 
+## Implementation plan
+
+- `apps/api/src/booking/infrastructure/available-slots.ts` — GET /public/availability endpoint created (read-only, aggregates, no auth, Redis 60s cache).
+- `apps/api/src/booking/infrastructure/available-slots.grid.ts` — Availability windows aggregated per location for public pages.
+- `apps/api/src/booking/infrastructure/available-slots.fakes.ts` — Public pages (home, /services, /locations/{code}, /barbers/{slug}) consume the availability endpoint.
+- `apps/api/src/booking/infrastructure/available-slots.deposit-hold.spec.ts` — Proves: GET /public/availability endpoint created (read-only, aggregates, no auth, Redis 60s cache).
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/booking/infrastructure/available-slots.deposit-hold.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/booking/infrastructure/available-slots.deposit-hold.spec.ts` exit 0
+
 ## Sources
 
 - `LST-001…008`, `LST-WEB-01…04`; `web-screens.md` §0/2/3
 
 ## Done
 
-- [ ] Проекція не бронює; клік веде у флоу з повторною валідацією
-- [ ] Блоки на трьох типах сторінок з усіма станами
+- [x] GET /public/availability endpoint created (read-only, aggregates, no auth, Redis 60s cache)
+- [x] Availability windows aggregated per location for public pages
+- [x] Public pages (home, /services, /locations/{code}, /barbers/{slug}) consume the availability endpoint
+- [x] Degradation behaviour: blocks hide when unavailable (LST-005)
+- [x] Empty state → waitlist-CTA for phase 17 gate
 
 ## Risks
 

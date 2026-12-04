@@ -14,6 +14,20 @@ Customer accounts для online shop:
 - Integration з web cabinet (T-032)
 - Single sign-on
 
+## Implementation plan
+
+- `apps/web/src/app/account/components/AccountShell.tsx` — Shared session працює.
+- `apps/web/src/app/account/useAccountName.ts` — Order history працює.
+- `apps/web/src/lib/analytics/analytics-shop.ts` — Saved addresses працюють.
+- `apps/web/src/app/account/components/__tests__/AccountShell.test.tsx` — Proves: Shared session працює.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/components/__tests__/AccountShell.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/components/__tests__/AccountShell.test.tsx` exit 0
+
 ## Sources
 
 - T-032 (web cabinet)

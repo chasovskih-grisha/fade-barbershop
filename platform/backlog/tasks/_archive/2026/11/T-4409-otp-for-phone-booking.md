@@ -25,6 +25,20 @@
 - **Три пастки, що коштували реальних проганих ітерацій** (зафіксовані в `docs/testing-guidelines.md` §1.1): `getByRole('alert')` збігається з **порожнім** alert-вузлом-обгорткою, що є на сторінці завжди; перевірка логіну через зникнення «Увійти» хибно-зелена, бо кнопка під час завантаження перейменовується на «Вхід…»; `/admin/calendar` приймає один параметр `?date=`, а не `from`/`to`.
 - **Не гейт CI.** У `ci.yml` none Playwright-job (ні web, ні admin) — Scenario потребує живого стеку; це команда рівня `pnpm e2e`.
 
+## Implementation plan
+
+- `apps/admin/src/app/clients/phone-booking-path.ts` — Адмін ініціює OTP клієнта з екрана запису; код не логується (гейт-тест: payload подій без digits; код тільки в канал — CapturingSender).
+- `apps/api/src/booking/booking.module.ts` — Верифікований номер стає phoneVerifiedAt у клієнта (ідемпотентно) + подія PhoneVerified.
+- `apps/api/src/identity/domain/otp-code.ts` — Rate limit успадкований (60s resend, 5 спроб → lock); аудит — подія PhoneVerified з actorId в outbox (файловий audit-log T-3604 — на старті відповідної задачі).
+- `apps/admin/e2e/phone-booking.spec.ts` — Proves: Адмін ініціює OTP клієнта з екрана запису; код не логується (гейт-тест: payload подій без digits; код тільки в канал — CapturingSender).
+
+Checks:
+- `pnpm --filter @fade/admin exec playwright test apps/admin/e2e/phone-booking.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/admin exec playwright test apps/admin/e2e/phone-booking.spec.ts` exit 0
+
 ## Why
 
 Клієнт дзвонить і хоче записатися без додатка; без OTP адмін діє «в повітрі» — номер не верифікований, подальші автоматріггери (нагадування, лояльність) тримаються на підтвердженому контакті.

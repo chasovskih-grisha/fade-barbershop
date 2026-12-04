@@ -11,6 +11,22 @@ Complete visit payment lifecycle (extension of T-090/091/092/093/094):
 - **Receipts**: fiscal printer integration (Checkbox T-092) with correct split items and tax groups.
 - **Refunds & adjustments**: partial refunds, tip adjustment, administrative overrides.
 
+
+
+## Implementation plan
+
+- `apps/api/src/payment/infrastructure/admin-payments.controller.ts` — Multi-method payment engine backend support.
+- `apps/api/src/payment/infrastructure/barber-payments.controller.ts` — Frontend payment modal supporting split, tips, and certificates.
+- `apps/api/src/payment/payment.module.ts` — Fiscal receipt generation for combined payments.
+- `apps/api/src/payment/infrastructure/barber-payments.controller.spec.ts` — Proves: Multi-method payment engine backend support.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/payment/infrastructure/barber-payments.controller.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/payment/infrastructure/barber-payments.controller.spec.ts` exit 0
+
 ## Why
 
 Real barbershop transactions are complex; single-method cash/card is insufficient for subscriptions, tips, and gift cards.

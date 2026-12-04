@@ -13,6 +13,18 @@
 
 **Адмін-UI.** Картка/форма барбера в `apps/admin/src/app/barbers` (сьогодні форма створення має лише «Ім'я» + «Телефон» + activate/deactivate — `BarbersManager.tsx`): секція «Фото» через `PhotoUpload` (вже є, T-004, з consent-чекбоксом), прев'ю, заміна, видалення, дата оновлення. Consent-чекбокс **не** приходить передзаповленим (вимога `docs/components/PhotoUpload.md:46`); порядок — consent → «Опублікувати».
 
+## Implementation plan
+
+- `apps/admin/src/app/barbers` — BarberPhoto + migration; інваріант «лише User.role = 'barber'» (тест).
+- `apps/mobile/src/lib/api/barbers.test.ts` — Proves: BarberPhoto + migration; інваріант «лише User.role = 'barber'» (тест).
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/lib/api/barbers.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/lib/api/barbers.test.ts` exit 0
+
 ## Why
 
 Публічна картка барбера не має фото — none ні моделі, ні завантаження, ні адмін-контролу; `BarberDto` без фото, а `Avatar` (T-4507d) — лише відмальований компонент. Тому публікація фото барбера в T-4610b була б неможливою без цієї половини.

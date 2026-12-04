@@ -29,6 +29,20 @@
 ### Custom metric
 - `booking_value` (uah, int) — сума записів за вибраними `booking_confirmed`; єдиний грошовий вимір для ROAS-звітів.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/booking/types.ts` — Усі 8 обов'язкових dimensions зареєстровані з точним збігом імені з параметром події.
+- `apps/api/src/scheduling/domain/rules/rule-types.spec.ts` — Proves: Усі 8 обов'язкових dimensions зареєстровані з точним збігом імені з параметром події.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/domain/rules/rule-types.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/domain/rules/rule-types.spec.ts` exit 0
+
 ## Why
 
 «Скільки записів і звідки» — GA4 вміє з коробки. «Яка локація, який канал, який барбер, скільки грошей» — ні: без custom dimensions звіт Says by conversion alone, і маркетинг працює навмання. Custom dimension, зареєстрована пізно, не має даних — тому реєстрація йде одразу після перших подій, а звіти — через добу.

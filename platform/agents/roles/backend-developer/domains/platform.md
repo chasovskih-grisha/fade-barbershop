@@ -22,6 +22,4 @@ owns:
   - packages/domain-shared
   - packages/migration-framework
 ---
-
-Shared API kernel, analytics, haircut AI, onboarding, realtime, assistants (ADR 0020,
-experimental), seeds, contracts, domain-shared, and migrations. Seed specs sit with the seed files.
+Shared API kernel, analytics, haircut AI, onboarding, realtime, assistants (ADR 0020, experimental), seeds, contracts, domain-shared, and migrations. Seed specs sit with the seed files.

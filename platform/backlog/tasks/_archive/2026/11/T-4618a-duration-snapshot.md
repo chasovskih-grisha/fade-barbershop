@@ -14,6 +14,18 @@ Freeze the length when the visit is booked.
 
 No backfill of historical rows beyond `end - start`. That difference is already the booked length.
 
+## Implementation plan
+
+- `apps/api/src/scheduling/application/admin-booking-detail.map.ts` — New visits persist AgreedDuration and an end derived from it.
+- `apps/api/src/scheduling/application/agreed-duration.spec.ts` — Proves: New visits persist AgreedDuration and an end derived from it.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/application/agreed-duration.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/application/agreed-duration.spec.ts` exit 0
+
 ## Why
 
 The chair graph is the business. If it follows the catalog instead of the booking, a menu edit double-books the room.

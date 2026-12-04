@@ -15,6 +15,20 @@ Analytics for online shop:
 - Revenue by product/category
 - Attribution modeling
 
+## Implementation plan
+
+- `apps/web/src/lib/analytics/analytics-shop.ts` — E-commerce tracking works.
+- `apps/web/src/lib/analytics.ts` — Product view tracking works.
+- `apps/web/scripts/launch-analytics.ts` — Add to cart tracking works.
+- `apps/web/src/lib/analytics/__tests__/utm-defaults.test.ts` — Proves: E-commerce tracking works.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/__tests__/utm-defaults.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/__tests__/utm-defaults.test.ts` exit 0
+
 ## Sources
 
 - T-110 (analytics context)

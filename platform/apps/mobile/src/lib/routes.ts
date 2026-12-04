@@ -5,18 +5,27 @@ export function homeHref(): string {
   return '/';
 }
 
-export function barbersHref(): string {
-  return '/(client)/barbers';
+/** The directory, optionally already narrowed to one studio. */
+export function barbersHref(params: { studio?: string } = {}): string {
+  return params.studio
+    ? `/(client)/barbers?studio=${encodeURIComponent(params.studio)}`
+    : '/(client)/barbers';
 }
 
 export function barberHref(id: string): string {
-  return `${barbersHref()}/${encodeURIComponent(id)}`;
+  return `/(client)/barbers/${encodeURIComponent(id)}`;
 }
 
-export function locationHref(code: string): string {
-  return `/(client)/locations/${encodeURIComponent(code)}`;
+/** `from=barbers` lets the studio screen offer a real way back to the directory. */
+export function locationHref(code: string, from?: 'barbers'): string {
+  const base = `/(client)/locations/${encodeURIComponent(code)}`;
+  return from ? `${base}?from=${from}` : base;
 }
 
 export function bookingHref(barberId: string) {
   return { pathname: '/(client)/booking' as const, params: { barberId } };
+}
+
+export function bookingAtStudioHref(locationCode: string) {
+  return { pathname: '/(client)/booking' as const, params: { locationCode } };
 }

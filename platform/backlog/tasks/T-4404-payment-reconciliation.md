@@ -12,6 +12,22 @@ Automated financial reconciliation between payment gateway provider statements (
 - Admin reconciliation interface (`/admin/finance/reconciliation`) with discrepancy list, manual match/ignore actions, and export to CSV/accounting formats.
 - Audit trail for all manual reconciliation adjustments (MNG-ADM compliance).
 
+
+
+## Implementation plan
+
+- `apps/api/src/analytics/domain/payment-reconciliation.ts` — Automated daily reconciliation job matching acquiring exports with DB payment records.
+- `apps/api/src/payment/infrastructure/refund-reconciliation.worker.ts` — Admin UI for reviewing and resolving discrepancies (match, ignore, flag).
+- `apps/api/src/payment/payment.module.ts` — Audit log of all reconciliation actions and manual overrides.
+- `apps/api/src/payment/infrastructure/payment-routes.auth.spec.ts` — Proves: Automated daily reconciliation job matching acquiring exports with DB payment records.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/payment/infrastructure/payment-routes.auth.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/payment/infrastructure/payment-routes.auth.spec.ts` exit 0
+
 ## Why
 
 Financial discrepancy between bank acquiring and system ledger is a critical operational risk at launch (M3 gate). Manual checks do not scale; automated reconciliation ensures 100% funds tracking and quick detection of stuck payouts or refunds.

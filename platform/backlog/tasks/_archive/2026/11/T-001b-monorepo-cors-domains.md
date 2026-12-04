@@ -6,6 +6,18 @@
 ## What
 Configure CORS: явний allowlist браузерних origin (fade.com.ua, admin.fade.com.ua, api.fade.com.ua, shop.fade.com.ua, media.fade.com.ua) per ADR 0017. Домени: `fade.com.ua` (showcase and `/booking`), `shop.fade.com.ua`, `admin.fade.com.ua`, `api.fade.com.ua`, `media.fade.com.ua`. Окремого origin `book.fade.com.ua` none (revision 2026-10-01).
 
+## Implementation plan
+
+- `docs/architecture.md` — CORS policy fixed (allowlist + env).
+- Domains added to allowlist.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 Чеклиsт v1: «Domain, SSL, mail». CORS потрібен для sпільної sеsії `.fade.com.ua`.
 

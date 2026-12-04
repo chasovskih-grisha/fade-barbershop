@@ -53,6 +53,22 @@
 - [ ] Referral події стріляють тільки коли phase 21 активна
 - [ ] Retention cohort в Amplitude: `client_appointment_detail_viewed` → `booking_started` (повторний запис)
 
+
+
+## Implementation plan
+
+- `apps/mobile/(client` — ClientCabinetAnalyticsProvider в apps/web/src/app/account/layout.tsx.
+- `apps/web/src/app/account/layout.tsx` — useClientAnalytics хук в apps/web/src/lib/analytics/client.ts.
+- `apps/web/src/lib/analytics/client.ts` — Profile: client_profile_viewed, client_profile_updated.
+- `apps/web/src/lib/analytics/__tests__/utm-defaults.test.ts` — Proves: ClientCabinetAnalyticsProvider в apps/web/src/app/account/layout.tsx.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/__tests__/utm-defaults.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/__tests__/utm-defaults.test.ts` exit 0
+
 ## Why
 
 Retention metrics: повторний запис, loyalty engagement, referral viral coefficient, review rate. Дані для win-back кампаній (phase 18) та KPI дашборду (ANL-009 RepeatBookingRate).

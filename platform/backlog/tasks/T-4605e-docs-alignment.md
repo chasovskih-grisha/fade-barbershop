@@ -39,6 +39,21 @@ Linter gate is a separate slice **T-4605d**.
 
 Context READMEs and code READMEs have no DTO mentions — no changes needed.
 
+
+
+## Implementation plan
+
+- `docs/admin/08-waitlist.md` — 38 mentions of type names in 11 files docs/admin/*.md fixed per table T-4605a; zero new Dto added in specs.
+- `docs/admin/05-clients.md` — Three conceptual mentions rephrased (08-waitlist.md, 05-clients.md, 16-shared.md).
+- `docs/admin/16-shared.md` — docs/ubiquitous-language.md: "Forbidden synonyms" has a line about Dto/Input/Result/Body with the three-suffix rule.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 A specification is an order for code. If `docs/admin/01-locations.md` specifies `CreateLocationDto`, then the developer writing T-4553 per this spec will create `CreateLocationDto` — and the convention spreads at a moment when no one followed it because they were taught by this very file. Documentation here is not support, but the **source** of convention.

@@ -52,6 +52,22 @@
 - [ ] Push події фіксують тип і `appointment_id` для зв'язку з дією
 - [ ] Amplitude Dashboard: "Barber Efficiency" — appointments per hour, no-show rate, walk-in %, avg service duration
 
+
+
+## Implementation plan
+
+- `apps/mobile/(barber` — BarberAnalyticsProvider в apps/mobile/(barber)/_layout.tsx.
+- `apps/mobile/(barber)/_layout.tsx` — useBarberAnalytics хук в apps/mobile/src/lib/analytics/barber.ts.
+- `apps/mobile/src/lib/analytics/barber.ts` — Calendar: barber_calendar_day_viewed, barber_calendar_week_viewed.
+- `apps/mobile/src/lib/barber-schedule.test.ts` — Proves: BarberAnalyticsProvider в apps/mobile/(barber)/_layout.tsx.
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/lib/barber-schedule.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/lib/barber-schedule.test.ts` exit 0
+
 ## Why
 
 Операційні метрики барбера: no-show rate (ANL-004), chair occupancy (ANL-002), walk-in conversion, service duration accuracy. Дані для KPI дашборду (phase 14) та performance reviews.

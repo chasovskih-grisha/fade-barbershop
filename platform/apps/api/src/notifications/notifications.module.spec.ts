@@ -7,6 +7,7 @@ import { Test } from '@nestjs/testing';
 import { NotificationsModule } from './notifications.module';
 import { SendBookingConfirmation } from './application/send-booking-confirmation';
 import { ScheduleAppointmentReminder } from './application/schedule-appointment-reminder';
+import { SendAppointmentReminder } from './application/send-appointment-reminder';
 import { SendVisitReminder } from './application/send-visit-reminder';
 import { AppointmentPushNotification } from './application/appointment-push';
 import { SendReminder } from './application/send-reminder.use-case';
@@ -23,6 +24,7 @@ describe('NotificationsModule wiring', () => {
 
     expect(moduleRef.get(SendBookingConfirmation)).toBeInstanceOf(SendBookingConfirmation);
     expect(moduleRef.get(ScheduleAppointmentReminder)).toBeInstanceOf(ScheduleAppointmentReminder);
+    expect(moduleRef.get(SendAppointmentReminder)).toBeInstanceOf(SendAppointmentReminder);
     expect(moduleRef.get(SendVisitReminder)).toBeInstanceOf(SendVisitReminder);
     expect(moduleRef.get(AppointmentPushNotification)).toBeInstanceOf(AppointmentPushNotification);
     // T-5101: нагадування резолвиться на тих самих портах, що й решта каналів.

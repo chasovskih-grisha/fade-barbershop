@@ -9,6 +9,21 @@ On the website preferences card, count lines the way the route does: trim, drop 
 
 A saved empty textarea clears the list. The hint stays.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/account/AccountPreferencesCard.tsx` — 21 lines do not call the route.
+- `apps/web/src/app/account/page.tsx` — A 101-character line shows the Ukrainian sentence.
+- `apps/web/src/app/account/preferences.test.ts` — Proves: 21 lines do not call the route.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/preferences.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/preferences.test.ts` exit 0
+
 ## Why
 
 The card already edits the note. It waits for an English 400 to explain the limit.
@@ -19,20 +34,6 @@ The card already edits the note. It waits for an English 400 to explain the limi
 - `apps/web/src/app/account/AccountPreferencesCard.tsx`
 - `apps/web/src/app/account/page.tsx`
 
-## Implementation plan
-
-Paths:
-
-- `apps/web/src/app/account/AccountPreferencesCard.tsx`
-- `apps/web/src/app/account/page.tsx`
-- `apps/web/src/app/account/preferences.ts`
-- `apps/web/src/app/account/preferences-limit.test.tsx`
-- `apps/web/src/app/account/preferences.test.ts`
-
-Checks:
-
-- pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/account/preferences-limit.test.tsx" "$PWD/apps/web/src/app/account/preferences.test.ts"
-
 ## Done
 
 - [x] 21 lines do not call the route
@@ -42,7 +43,3 @@ Checks:
 ## Risks
 
 - [ ] **Counting the raw textarea.** Blank lines the route would drop do not count toward 20
-
-## QA
-
-- `pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/account/preferences-limit.test.tsx" "$PWD/apps/web/src/app/account/preferences.test.ts"` exit 0

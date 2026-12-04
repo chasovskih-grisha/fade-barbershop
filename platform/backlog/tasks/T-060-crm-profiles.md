@@ -7,6 +7,22 @@
 
 `crm` context: client card (profile, preferences from client profile), barber/admin notes (author, visibility — not client), admin screens §6 (list with search, card with VIP field and loyalty — phase 11/13 gates).
 
+
+
+## Implementation plan
+
+- `apps/api/src/identity/infrastructure/crm-client-profiles.adapter.ts` — Client card works in admin panel.
+- `apps/api/src/crm/domain/client-profile.ts` — Notes with authorship and restricted visibility.
+- `apps/api/src/crm/domain/client-profile.repository.ts` — Notes with authorship and restricted visibility.
+- `apps/api/src/identity/infrastructure/profile-routing.module.spec.ts` — Proves: Client card works in admin panel.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/identity/infrastructure/profile-routing.module.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/identity/infrastructure/profile-routing.module.spec.ts` exit 0
+
 ## Why
 
 Core customer CRM data; foundation for visits, loyalty, and personalization.

@@ -6,6 +6,22 @@
 ## What
 Full observability stack: OpenTelemetry (tracing), Prometheus (metrics), Grafana (dashboards & alerts), Loki (logs), Tempo (distributed traces). Error tracking (Sentry), uptime checks, SLO monitoring, alerting rules for API latency, error rates, queue backpressure, and database performance.
 
+
+
+## Implementation plan
+
+- `infra/README.md` — OpenTelemetry instrumentation across API, worker, and frontend.
+- Prometheus metrics collection and Grafana dashboards configured.
+- Loki log aggregation and Tempo distributed tracing integrated.
+- Alertmanager alerts configured for error rates, latency p99, and queue depth.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 Without comprehensive observability, production incidents are detected by users rather than internal alerts. High-risk backend and infrastructure require proactive monitoring.
 

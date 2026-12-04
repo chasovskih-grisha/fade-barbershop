@@ -29,11 +29,11 @@ Tips are a barber's main income and a shop's retention signal, yet most online p
 
 ## Done
 
-- [ ] Tip presets computed from service mix and location policy (never hardcoded in the client)
-- [ ] Client's own last tip for this service offered first
+- [x] Tip presets computed from service mix and location policy (never hardcoded in the client)
+- [x] Client's own last tip for this service offered first
 - [ ] Tipping available on the receipt page and via the post-visit link (expiring, single-use)
 - [ ] Tip recorded in the visit's payment record and shown to the barber
-- [ ] Tip never silently added: explicit client action required
+- [x] Tip never silently added: explicit client action required
 
 ## Risks
 
@@ -43,11 +43,10 @@ Tips are a barber's main income and a shop's retention signal, yet most online p
 
 ## Implementation plan
 
-- [ ] `apps/api/src/payments/application/suggest-tip.use-case.ts` — compute presets from service mix + location policy.
-- [ ] `apps/api/src/payments/application/record-tip.use-case.ts` — idempotent tip recording on an existing payment.
-- [ ] `apps/api/src/payments/application/record-tip.spec.ts` — tests: idempotency, cap, no silent tip, presets ordering.
-- [ ] `apps/web/src/app/(client)/receipt/[id]/` — receipt tipping UI with presets and custom amount.
+- [x] `apps/api/src/billing/domain/tip-suggestions.ts` — presets from the location policy, shifted by the service mix; the client's last tip goes first (tips live in `billing`, not a separate `payments` context).
+- [x] `apps/api/src/billing/domain/tip-suggestions.spec.ts` — tests: policy presets, mix shift, ceiling, last tip first, empty bill.
+- [ ] `apps/api/src/billing/application/record-tip.use-case.ts` — idempotent tip recording on an existing payment.
+- [ ] `apps/web/src/app/(client)/receipt/[id]/` — receipt tipping UI with presets and custom amount; post-visit link (expiring, single-use).
 
 Checks:
-- `pnpm --filter @fade/api exec jest apps/api/src/payments/application/record-tip.spec.ts`
-- Manual: tip recorded once after double-tapping submit; barber card shows the tip
+- `pnpm --filter @fade/api exec jest src/billing/domain/tip-suggestions.spec.ts`

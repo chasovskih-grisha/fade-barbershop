@@ -6,6 +6,22 @@
 
 Approve brand name. Decision made (2026-09-16): FADE — brand/FADE_FINAL_STATUS.md, platform brand/fade-platform.md, production kit brand/fade_01_kit/.
 
+
+
+## Implementation plan
+
+- `docs/roadmap.md` — Name approved by founder (FADE, 2026-09-16) and recorded: brand/FADE_FINAL_STATUS.md.
+- TM check and filing for registration — open, high priority (decision 2026-09-21: first TM, then fade.ua).
+- Domain fade.com.ua registered by founder (2026-09-21).
+- Domain fade.ua — deliberately postponed until TM certificate (decision 2026-09-21): .UA second-level zone is registered only on the basis of a TM certificate — the registry requirement itself protects against….
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 Launch v1 checklist gate: name affects store bundle ids, domain, and styling — after starting phase 6 (mobile) changing the name becomes drastically more expensive.

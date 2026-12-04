@@ -21,6 +21,22 @@ Centralized notification infrastructure (unifying T-080, T-3100, T-4202, T-4203,
 - **Unsubscribe**: one-click (email), push permission management, landing page `/preferences`
 - **Notification history**: full log (T-4565 audit) — search by client/template/channel/status/date
 
+
+
+## Implementation plan
+
+- `apps/api/src/notifications/infrastructure/notification-journal.ts` — Domain: NotificationEvent (eventType, payload), NotificationTemplate (key, channel, subject, body, variables, version), Notification (recipientId, templateKey, channel, status, payload, sentAt, deliveredAt, error,….
+- `apps/api/src/notifications/infrastructure/admin-notifications-read.ts` — Engine: event listener → evaluate triggers → render template → enqueue per channel (BullMQ).
+- `apps/api/src/loyalty/loyalty.notification.controller.ts` — Channel adapters: SMTP (Email), SMPP/HTTP (SMS), Expo Push, Web Push, Telegram Bot API, Viber Bot API, WhatsApp Business API.
+- `apps/api/src/notifications/infrastructure/push-sender.spec.ts` — Proves: Domain: NotificationEvent (eventType, payload), NotificationTemplate (key, channel, subject, body, variables, version), Notification (recipientId,….
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/notifications/infrastructure/push-sender.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/notifications/infrastructure/push-sender.spec.ts` exit 0
+
 ## Why
 
 A single place for all notifications — no duplicated logic across features, easy addition of channels, delivery control.

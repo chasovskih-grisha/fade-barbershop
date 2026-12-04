@@ -7,6 +7,20 @@
 
 A text field on `/locations` filters the loaded cards by name and address. The match is case-insensitive and ignores surrounding spaces. The field is labeled, and the result count is a text node, not only a color.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/locations/page.tsx` — Typing a street leaves only the studios whose name or address contains it.
+- `apps/web/src/app/locations/__tests__/city-listing.test.tsx` — Proves: Typing a street leaves only the studios whose name or address contains it.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/locations/__tests__/city-listing.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/locations/__tests__/city-listing.test.tsx` exit 0
+
 ## Why
 
 The website list is short enough to filter on the client.
@@ -15,18 +29,6 @@ The website list is short enough to filter on the client.
 
 - T-4828
 - `apps/web/src/app/locations/page.tsx`
-
-## Implementation plan
-
-Paths:
-
-- `apps/web/src/app/locations/LocationFinder.tsx`
-- `apps/web/src/app/locations/LocationsExplorer.tsx`
-- `apps/web/src/app/locations/__tests__/location-finder.test.tsx`
-
-Checks:
-
-- pnpm --filter @fade/web exec jest --runTestsByPath $PWD/apps/web/src/app/locations/__tests__/location-finder.test.tsx
 
 ## Done
 
@@ -42,7 +44,3 @@ Checks:
 ## Out of scope
 
 - The app field (T-4828b)
-
-## QA
-
-- `pnpm --filter @fade/web exec jest --runTestsByPath $PWD/apps/web/src/app/locations/__tests__/location-finder.test.tsx` exit 0

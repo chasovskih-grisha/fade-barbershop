@@ -14,6 +14,18 @@ Admin inventory management для online shop:
 - Inventory reports
 - Location-specific stock
 
+## Implementation plan
+
+- `apps/web/src/lib/analytics/analytics-shop.ts` — CRUD працює.
+- `apps/web/src/lib/analytics/analytics-shop.test.ts` — Proves: CRUD працює.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/analytics-shop.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/analytics-shop.test.ts` exit 0
+
 ## Sources
 
 - T-272 (shop admin)

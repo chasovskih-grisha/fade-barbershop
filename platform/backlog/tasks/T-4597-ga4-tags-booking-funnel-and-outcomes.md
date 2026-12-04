@@ -7,6 +7,22 @@
 
 Complete booking funnel in GA4 — from first step to confirmation — plus server outcomes that physically do not exist in the browser (payment success, cancellation, no-show).
 
+
+
+## Implementation plan
+
+- `apps/mobile/src/app/(client)/booking/BookingOutcomeSteps.tsx` — Booking funnel events correctly sent from frontend.
+- `apps/web/src/app/booking/steps/DepositOutcome.tsx` — Server-side Measurement Protocol forwarding for payment and status updates.
+- `apps/web/src/app/booking/deposit/ResumeDepositOutcome.tsx` — Playwright assertions verifying zero double-counting.
+- `apps/mobile/src/app/(client)/booking/page.payment-outcomes.test.tsx` — Proves: Booking funnel events correctly sent from frontend.
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest "apps/mobile/src/app/(client)/booking/page.payment-outcomes.test.tsx"`
+
+## QA
+
+- `pnpm --filter @fade/mobile exec jest "apps/mobile/src/app/(client)/booking/page.payment-outcomes.test.tsx"` exit 0
+
 ## Why
 
 Accurate marketing attribution (ROAS) depends entirely on reliable booking conversion tracking without double-counting between browser and server.

@@ -20,6 +20,20 @@ Product Q&A for online shop:
 - community best practices
 - ux-guidelines
 
+## Implementation plan
+
+- `apps/api/src/shop/infrastructure/shop-product-row.ts` — Ask question works.
+- `apps/api/src/shop/infrastructure/shop-product-write.ts` — Submission form works.
+- `apps/api/src/shop/infrastructure/admin-shop-products.controller.ts` — Customer answers work.
+- `apps/api/src/shop/infrastructure/shop-product-row.spec.ts` — Proves: Ask question works.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/infrastructure/shop-product-row.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/infrastructure/shop-product-row.spec.ts` exit 0
+
 ## Done
 
 - [ ] Ask question works

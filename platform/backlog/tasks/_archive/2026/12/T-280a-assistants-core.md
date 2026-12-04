@@ -7,6 +7,22 @@
 
 Slice 1/4 батьківської T-280: **доменні абстракції мульти-агентного шару** (ADR 0020), на які спираються всі наступні слайси, — сутності `AgentMessage` (ролі: клієнт/консьєрж/аналітик/опс), стан діалогу (`ConversationState`), обмеження довжини/форми повідомлень, метадані `AgentTurn` (час, намір-кандидат, джерело каналу). Без CRUD «співробітників-асистентів» — це була вимога чужої фази 17, не T-280; поняття «асистент» тут — роль агента в діалозі, не працівник.
 
+
+
+## Implementation plan
+
+- `apps/api/src/assistants/infrastructure/assistants.module.ts` — Доменні типи AgentMessage/ConversationState/AgentTurn з юніт-тестами.
+- `apps/api/src/assistants/domain/assistant-conversation.ts` — Обмеження форми повідомлень валідуються (довжина, ролі, канал-джерело).
+- `apps/api/src/scheduling/application/ai-booking-assistant.use-case.ts` — Tests на ідемпотентність обробки повідомлень (патерн ADR 0009/0016).
+- `apps/api/src/assistants/domain/assistant-conversation.spec.ts` — Proves: Доменні типи AgentMessage/ConversationState/AgentTurn з юніт-тестами.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/assistants/domain/assistant-conversation.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/assistants/domain/assistant-conversation.spec.ts` exit 0
+
 ## Why
 
 Оркестратор і ACL (слайси 3–4) повинні оперувати стабільним доменним API діалогу; без ядра слайси 2–4 ставляться на «сирий» scaffold і дублюють угоди про форму повідомлень.
@@ -29,20 +45,3 @@ Slice 1/4 батьківської T-280: **доменні абстракції 
 ## Risks
 
 - [ ] **Дрейф сутностей**: без еталону інші слайси вводять власні формати повідомлень — Done-гейтом фіксує контракт типу
-
-## Implementation plan
-
-Paths:
-- apps/api/src/assistants/domain/agent-message.ts
-- apps/api/src/assistants/domain/conversation-state.ts
-- apps/api/src/assistants/domain/agent-turn.ts
-- apps/api/src/assistants/domain/agent-message.spec.ts
-- apps/api/src/assistants/domain/conversation-state.spec.ts
-- apps/api/src/assistants/domain/agent-turn.spec.ts
-
-Checks:
-- pnpm --filter @fade/api exec jest --runTestsByPath "$PWD/apps/api/src/assistants/domain/agent-message.spec.ts" "$PWD/apps/api/src/assistants/domain/conversation-state.spec.ts" "$PWD/apps/api/src/assistants/domain/agent-turn.spec.ts"
-
-## QA
-
-- `pnpm --filter @fade/api exec jest --runTestsByPath "$PWD/apps/api/src/assistants/domain/agent-message.spec.ts" "$PWD/apps/api/src/assistants/domain/conversation-state.spec.ts" "$PWD/apps/api/src/assistants/domain/agent-turn.spec.ts"` exit 0

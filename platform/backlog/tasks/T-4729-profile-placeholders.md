@@ -11,6 +11,21 @@ Remove the three empty cards. Replace the referrals card with a link «Рефе�
 
 The app profile does not gain those four cards. The app has no referrals route, so it does not gain a referrals link either.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/account/page.tsx` — profile body stops rendering the four empty cards.
+- `apps/web/src/app/account/MyReviewsSection.tsx` — reviews section renders only when it has data; referrals stay a link.
+- `apps/web/src/app/account/__tests__/profile-placeholders.test.tsx` — Proves: The website profile has no empty reviews, loyalty, or certificates card.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/__tests__/profile-placeholders.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/__tests__/profile-placeholders.test.tsx` exit 0
+
 ## Why
 
 Four dead cards tell the client the programs exist and then offer nothing. One of them hides a page that already works.
@@ -39,10 +54,3 @@ Four dead cards tell the client the programs exist and then offer nothing. One o
 - The next-visit card (T-4716)
 - Referral program rules
 
-## Implementation plan
-
-- `apps/web/src/app/account/page.tsx` — profile body stops rendering the four empty cards.
-- `apps/web/src/app/account/MyReviewsSection.tsx` — reviews section renders only when it has data; referrals stay a link.
-
-Checks:
-- `pnpm --filter @fade/web exec jest apps/web/src/app/account/__tests__/profile-placeholders.test.tsx`

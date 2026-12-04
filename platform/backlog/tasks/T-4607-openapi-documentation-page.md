@@ -11,6 +11,21 @@
 - Всі ендпоінти з валідними контрактами мають бути видимі в обох місцях
 - Кожен ендпоінт має мати релевантний і валідний контракт (request/response схем, помилки, приклади)
 
+
+
+## Implementation plan
+
+- `apps/api/src/main.ts` — SwaggerModule setup в apps/api/src/main.ts:.
+- `packages/contracts/openapi/openapi.json` — Маршрути:.
+- `apps/api/src/shared/openapi/openapi.spec.ts` — Proves: SwaggerModule setup в apps/api/src/main.ts:.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/shared/openapi/openapi.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/shared/openapi/openapi.spec.ts` exit 0
+
 ## Why
 
 - Дозволити розробникам/партнерам досліджувати API без зовнішніх інструментів

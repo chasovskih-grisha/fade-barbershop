@@ -24,6 +24,22 @@
 - Перший `page_view` на шляху, що починається з `/booking`, читає цей контекст, додає `entry_point` і **видаляє** запис (одноразово). Прямий вхід без кліку → `entry_point = 'direct'`.
 - Окремого cross-domain linking none: вітрина і запис — один хост, одна GA4-сесія. `session_id` лишається в `sessionStorage` лише для `entry_point` (T-4602).
 
+
+
+## Implementation plan
+
+- `docs/products.md` — Одна навігація = рівно один page_view (Playwright: лічильник пушів, T-4602).
+- Dev-режим (StrictMode) не дає двох page_view на одному шляху.
+- Послідовний дубль шляху ігнорується; hash не потрапляє в page_location.
+- /login?code=123456 → у page_location none code; дозволені utm_* зберігаються.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 Перехід на `/booking` — звичайна навігація того самого хоста. Без `entry_point` і UTM на візиті не видно, звідки прийшов запис. History Change тригер у GTM разом із власним пушем дає подвійний `page_view` на кожному переході — найпоширеніша помилка SPA-аналітики.

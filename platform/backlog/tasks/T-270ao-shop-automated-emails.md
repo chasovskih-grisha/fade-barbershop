@@ -14,6 +14,19 @@ Automated emails for online shop:
 - Newsletter subscription
 - Email templates management
 
+## Implementation plan
+
+- `apps/web/src/lib/analytics/analytics-shop.ts` — Confirmation email works.
+- `apps/api/src/notifications/infrastructure/user-emails.ts` — Shipping notification works.
+- `apps/api/src/notifications/infrastructure/email-template-tokens.spec.ts` — Proves: Confirmation email works.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/notifications/infrastructure/email-template-tokens.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/notifications/infrastructure/email-template-tokens.spec.ts` exit 0
+
 ## Sources
 
 - T-4434 (electronic receipts)

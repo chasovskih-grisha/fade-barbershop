@@ -8,12 +8,12 @@ import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import { join } from 'node:path';
 import { AppModule } from './app.module';
-import { DailyConsoleLogger } from './shared/logging/daily-console.logger';
+import { DailyFileLogger } from './shared/logging/daily-file.logger';
 import { SESSION_COOKIE_NAME } from './identity/infrastructure/session-cookie';
 import { setupOpenApi } from './shared/openapi/openapi';
 import { securityHeaders } from './shared/security/security-headers';
 
-const logger = new DailyConsoleLogger(join(process.cwd(), 'var', 'logs'));
+const logger = new DailyFileLogger(join(process.cwd(), 'var', 'logs'));
 
 async function bootstrap() {
   // rawBody (T-091/PAY-006): підпис еквайрингу звіряється з байтами запиту,

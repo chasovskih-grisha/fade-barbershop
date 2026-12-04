@@ -12,6 +12,18 @@ Move working code from `apps/api/src/services/` to `apps/api/src/catalog/` so th
 - Catalog README describes files that actually reside nearby, not a neighboring module.
 - Imports from `scheduling` and admin point to `catalog`. Pricing behavior is not changed by this slice.
 
+## Implementation plan
+
+- `apps/api/src/services` — No second Service class outside catalog.
+- `apps/admin/src/app/services/page.test.tsx` — Proves: No second Service class outside catalog.
+
+Checks:
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/services/page.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/services/page.test.tsx` exit 0
+
 ## Why
 
 An empty `catalog` and an active `services` folder are two places where a future price change might land in only one. While they are split, ADR 0006 has nothing to attach to in the catalog code.

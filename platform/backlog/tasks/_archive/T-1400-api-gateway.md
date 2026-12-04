@@ -16,3 +16,15 @@
 ## Залежності
 - T-1400a (конфігурація)
 - T-1400b (автентифікація)
+
+## Implementation plan
+
+- `docs/api-gateway.md` — Carry out the work this task describes.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+

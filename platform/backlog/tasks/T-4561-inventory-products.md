@@ -18,6 +18,22 @@ Full inventory and store (shop-lite → full shop):
 - **Inventory reports**: turnover, product margin, ABC analysis, dead stock, inventory value
 - **Product profitability**: revenue - purchase - operating costs (barber commission for sale T-4549)
 
+
+
+## Implementation plan
+
+- `apps/api/src/shop/application/list-products.ts` — Domain: Product, StockLevel (productId, locationId, quantity, reservedQuantity), StockMovement (type: RECEIPT/SALE/CONSUMPTION/WRITE_OFF/TRANSFER/ADJUSTMENT, quantity, reason, referenceId).
+- `apps/api/src/shop/infrastructure/admin-shop-products.controller.ts` — Consumable norms: ServiceConsumable (serviceId, productId, quantity, unit).
+- `apps/api/src/shop/infrastructure/admin-shop-products.dto.ts` — Auto write-off: AppointmentCompleted → loop ServiceConsumable → decrement StockLevel → create StockMovement.
+- `apps/api/src/catalog/domain/inventory.spec.ts` — Proves: Domain: Product, StockLevel (productId, locationId, quantity, reservedQuantity), StockMovement (type:….
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/catalog/domain/inventory.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/catalog/domain/inventory.spec.ts` exit 0
+
 ## Why
 
 Material cost control, retail sales (shop), theft/loss prevention, P&L by products.

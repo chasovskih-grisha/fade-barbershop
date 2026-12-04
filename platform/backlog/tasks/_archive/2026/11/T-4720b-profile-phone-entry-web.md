@@ -11,6 +11,21 @@ Wrong code stays on the code step. `PhoneTaken` shows that the number cannot be 
 
 The phone input on the card stays read-only.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/account/AccountProfileCard.tsx` — The support sentence is gone.
+- `apps/api/src/identity/infrastructure/change-phone.controller.ts` — Wrong code, collision, and success match slice a.
+- `apps/web/src/app/account/__tests__/profile-doors.test.tsx` — Proves: The support sentence is gone.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/__tests__/profile-doors.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/__tests__/profile-doors.test.tsx` exit 0
+
 ## Why
 
 The card is the account section clients actually open, and it still refuses the change.
@@ -21,22 +36,6 @@ The card is the account section clients actually open, and it still refuses the 
 - `apps/web/src/app/account/AccountProfileCard.tsx`
 - `apps/api/src/identity/infrastructure/change-phone.controller.ts`
 
-## Implementation plan
-
-Paths:
-
-- `apps/web/src/app/account/AccountProfileCard.tsx`
-- `apps/web/src/app/account/PhoneChangeDialog.tsx`
-- `apps/web/src/app/account/page.tsx`
-- `apps/web/src/app/account/usePhoneChange.ts`
-- `apps/web/src/lib/api/phone-change.ts`
-- `apps/web/src/app/account/phone-change.test.tsx`
-- `apps/web/src/app/account/usePhoneChange.test.ts`
-
-Checks:
-
-- pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/account/phone-change.test.tsx" "$PWD/apps/web/src/app/account/usePhoneChange.test.ts"
-
 ## Done
 
 - [ ] The support sentence is gone
@@ -46,7 +45,3 @@ Checks:
 ## Risks
 
 - [ ] **Sending the login OTP.** Login OTP and phone-change OTP are different purposes. This screen uses `identity/phone/change`
-
-## QA
-
-- `pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/account/phone-change.test.tsx" "$PWD/apps/web/src/app/account/usePhoneChange.test.ts"` exit 0

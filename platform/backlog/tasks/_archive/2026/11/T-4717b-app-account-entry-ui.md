@@ -12,6 +12,20 @@ Change the "Login" control in `apps/mobile/src/app/index.tsx` to follow slice a.
 - Signed in: label "Account", accessible name includes the client name when the session has one, and the press opens `/(client)/account/appointments`.
 - "Home" and "My visits" stay.
 
+
+
+## Implementation plan
+
+- `apps/mobile/src/app/index.tsx` — After a successful sign-in the control no longer reads "Login".
+- `apps/mobile/src/app/index-account-entry.test.tsx` — Proves: After a successful sign-in the control no longer reads "Login".
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/app/index-account-entry.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/app/index-account-entry.test.tsx` exit 0
+
 ## Why
 
 The home is the screen a client opens. The label has to match the session that screen already holds.
@@ -20,17 +34,6 @@ The home is the screen a client opens. The label has to match the session that s
 
 - T-4717a
 - `apps/mobile/src/app/index.tsx`
-
-## Implementation plan
-
-Paths:
-
-- `apps/mobile/src/app/index.tsx`
-- `apps/mobile/src/app/index-account-entry.test.tsx`
-
-Checks:
-
-- pnpm --filter @fade/mobile exec jest --runTestsByPath "$PWD/apps/mobile/src/app/index-account-entry.test.tsx"
 
 ## Done
 
@@ -41,7 +44,3 @@ Checks:
 ## Risks
 
 - [ ] **The session is only in component state.** Read that state. Do not invent a persistent session for this slice
-
-## QA
-
-- `pnpm --filter @fade/mobile exec jest --runTestsByPath "$PWD/apps/mobile/src/app/index-account-entry.test.tsx"` exit 0

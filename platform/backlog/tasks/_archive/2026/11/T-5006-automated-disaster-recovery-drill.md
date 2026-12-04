@@ -10,6 +10,18 @@
 - Create automated runbooks and pager alerts for backup verification failures or replication lag spikes.
 - Provide a Grafana disaster recovery status dashboard tracking RPO (Recovery Point Objective) and RTO (Recovery Time Objective) metrics.
 
+## Implementation plan
+
+- `apps/api/src/shared/resilience/disaster-recovery.ts` — Automated daily backup restoration cron job configured in CI/CD pipeline.
+- `apps/api/src/shared/resilience/disaster-recovery.spec.ts` — Proves: Automated daily backup restoration cron job configured in CI/CD pipeline.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/shared/resilience/disaster-recovery.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/shared/resilience/disaster-recovery.spec.ts` exit 0
+
 ## Why
 
 Unplanned outages or data corruption incidents require bulletproof recovery guarantees. Automated continuous testing of backups ensures RPO < 5 minutes and RTO < 30 minutes in production.

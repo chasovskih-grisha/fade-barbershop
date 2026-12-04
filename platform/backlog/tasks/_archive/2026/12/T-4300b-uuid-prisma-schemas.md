@@ -7,6 +7,22 @@
 
 Перевести Prisma-схеми всіх контекстів на `String` PK (UUID v7): `@id @db.Uuid`, дефолт — не в DB, а в коді (`uuidv7()` у конструкторах агрегатів). FK-колонки — теж UUID. migration дев-бази (дані ще тестові — можна `migrate reset`), без expand/contract на проді (прода ще none).
 
+
+
+## Implementation plan
+
+- `apps/api/src/prisma.ts` — Усі schema.prisma (identity + майбутні контексти): PK/FK — UUID v7, без autoincrement.
+- `apps/api/src/lib/uuid.ts` — Міграції дев-бази застосовані; smoke T-010 (OTP-флоу) зелений після переводу.
+- `apps/api/src/crm/uuid-id-generator.ts` — Дефолт ID генерується в коді агрегатів, не @@default в Prisma.
+- `apps/api/src/identity/infrastructure/prisma-login-audit.spec.ts` — Proves: Усі schema.prisma (identity + майбутні контексти): PK/FK — UUID v7, без autoincrement.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/identity/infrastructure/prisma-login-audit.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/identity/infrastructure/prisma-login-audit.spec.ts` exit 0
+
 ## Why
 
 Схема — контракт для всіх майбутніх фаз; після M1 змінювати PK дорожче з кожним тижнем. Робити до старту Identity (T-010 done — таблиці identity першими).

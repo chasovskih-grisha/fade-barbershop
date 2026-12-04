@@ -13,6 +13,19 @@
 
 Запис, сайт і адмінка мають читати один `Service` і одну `ServicePrice`. JSON-файл перестає бути джерелом меню.
 
+## Implementation plan
+
+- `apps/api/src/services` — Слайси a і b у статусі done.
+- `apps/api/src/booking/data/services.json` — У репозиторії один агрегат Service. Другого меню в JSON none.
+- `apps/admin/src/app/services/page.test.tsx` — Proves: Слайси a і b у статусі done.
+
+Checks:
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/services/page.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/services/page.test.tsx` exit 0
+
 ## Why
 
 Гість може побачити послугу, якої в адмінці вже none, або ціну, якої локація не ставить. Два каталоги неможливо узгодити зміною прайсу. Поки папка `catalog` порожня, матриця покриття описує план, а не код.

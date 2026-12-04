@@ -1,17 +1,16 @@
-/** Формат ціни: ₴, тисячі — нерозривний пробіл (design-system.md). */
-const formatters = new Map<string, Intl.NumberFormat>();
+/** Формат ціни: ₴, тисячі — нерозривний пробіл (design-system.md).
+ *  Рядок зібраний вручну, щоб сервер і браузер віддавали той самий текст. */
+
+const NBSP = '\u00A0';
+
+function grouped(amount: number): string {
+  const sign = amount < 0 ? '-' : '';
+  const digits = Math.abs(Math.round(amount)).toString();
+  const body = digits.replace(/\B(?=(\d{3})+(?!\d))/g, NBSP);
+  return `${sign}${body}`;
+}
 
 export function formatMoney(amount: number, locale = 'uk'): string {
-  const localeKey = locale === 'en' ? 'en-US' : locale === 'es' ? 'es-ES' : 'uk-UA';
-  let formatter = formatters.get(localeKey);
-  if (!formatter) {
-    formatter = new Intl.NumberFormat(localeKey, {
-      style: 'currency',
-      currency: 'UAH',
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
-    });
-    formatters.set(localeKey, formatter);
-  }
-  return formatter.format(amount);
+  const code = locale === 'uk' ? '₴' : 'UAH';
+  return `${grouped(amount)}${NBSP}${code}`;
 }

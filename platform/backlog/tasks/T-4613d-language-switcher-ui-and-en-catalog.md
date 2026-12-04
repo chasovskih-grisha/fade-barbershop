@@ -19,6 +19,20 @@
 
 **(4) Tests and verification.** Unit: `LocaleSwitcher` (long language list, current language, missing language). E2e: switch to `/services` → `/en/services` → back; switch to `/booking` → step is preserved; e2e booking **in `en`** (all validation, API errors via `errors.<code>`); `fade.com.ua/en/booking/{location-code}` reaches the service step. Browser verification mandatory (AGENTS.md): switcher in mobile menu, long `en` strings do not break buttons/cards.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/components/shell/SiteHeader.tsx` — en catalog populated for all uk keys (no omissions — CI green).
+- `apps/web/src/lib/api/__tests__/catalog.test.ts` — Proves: en catalog populated for all uk keys (no omissions — CI green).
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/api/__tests__/catalog.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/api/__tests__/catalog.test.ts` exit 0
+
 ## Why
 
 This is the part the client sees. Without it, T-4613a/c is infrastructure without a user, while with it `uk`/`en` becomes a visible feature rather than internal hygiene.

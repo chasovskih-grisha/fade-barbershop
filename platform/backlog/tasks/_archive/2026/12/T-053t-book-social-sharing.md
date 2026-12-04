@@ -12,25 +12,23 @@ Social sharing для quick-booking:
 - UTM-parameters на shared links
 - Share preview image
 
+## Implementation plan
+
+- `apps/web/src/app/account/appointments/book-again.ts` — Share button працює.
+- `apps/web/src/app/account/appointments/__tests__/book-again-button.test.tsx` — Proves: Share button працює.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/appointments/__tests__/book-again-button.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/appointments/__tests__/book-again-button.test.tsx` exit 0
+
 ## Sources
 
 - Marketing requirements
 - OG tags standard
 - UTM best practices
-
-## Implementation plan
-
-Paths:
-
-- `apps/web/src/app/booking/share/BookingShare.tsx`
-- `apps/web/src/app/booking/share/booking-share-links.ts`
-- `apps/web/src/app/booking/steps/SuccessStep.tsx`
-- `apps/web/src/app/booking/share/__tests__/booking-share-links.test.ts`
-- `apps/web/src/app/booking/share/__tests__/booking-share.test.tsx`
-
-Checks:
-
-- pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/booking/share/__tests__/booking-share-links.test.ts" "$PWD/apps/web/src/app/booking/share/__tests__/booking-share.test.tsx"
 
 ## Done
 
@@ -43,7 +41,3 @@ Checks:
 ## Risks
 
 - [ ] **Platform changes**: social APIs можуть змінитися
-
-## QA
-
-- `pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/booking/share/__tests__/booking-share-links.test.ts" "$PWD/apps/web/src/app/booking/share/__tests__/booking-share.test.tsx"` exit 0

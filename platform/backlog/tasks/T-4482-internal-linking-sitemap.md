@@ -7,6 +7,21 @@
 
 Systemic internal linking: related pages (services/locations/blog, tag-based 'adjacent' pages) with auto-blocks, dynamic sitemap.xml (all public URLs: services, locations, articles, landing pages T-4468) with event-driven updates and priorities, robots. Not just breadcrumbs — actual cross-linking between publications.
 
+
+
+## Implementation plan
+
+- Auto-blocks of adjacent pages on public surfaces.
+- Dynamic sitemap.xml (all public URLs; priorities; lastmod).
+- Validation (with T-2600a linter): links do not lead to 404.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 SEO structure without linking is a dead end; sitemap ensures indexing of generated pages (T-2600).

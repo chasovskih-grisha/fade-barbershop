@@ -7,6 +7,20 @@
 
 Senior-ядро батьківської T-040: конфлікти між барберами (інваріант 2 крісел − тривалість послуги), транзакційні блокування, race-condition-Tests на подвійне бронювання, ідемпотентність повторних запитів.
 
+
+
+## Implementation plan
+
+- `scripts/benchmark-scheduling.ts` — Інваріант 2 крісел захищений на рівні DB/транзакції, не тільки валідатором.
+- `scripts/benchmark-scheduling.test.ts` — Proves: Інваріант 2 крісел захищений на рівні DB/транзакції, не тільки валідатором.
+
+Checks:
+- `node --test scripts/benchmark-scheduling.test.ts`
+
+## QA
+
+- `node --test scripts/benchmark-scheduling.test.ts` exit 0
+
 ## Why
 
 Без нього система бреше клієнту. Senior-рішення — не «написати валідатор», а вибрати механізм конкурентності (SELECT FOR UPDATE vs optimistic locking з retry) і захистити його тестами.

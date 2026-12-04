@@ -27,6 +27,19 @@ This task implements Next.js Incremental Static Regeneration (ISR) with Cloudfla
 - **Cache Invalidation Webhook**: Event-driven cache purging via Redis Pub/Sub whenever admin staff update prices, working hours, or add new barbers.
 - **Core Web Vitals Optimization**: Ensuring 99th percentile LCP < 1.8s and INP < 100ms across all public surfaces.
 
+## Implementation plan
+
+- `docs/architecture.md` — Next.js ISR and on-demand revalidation API (/api/revalidate) configured and tested.
+- `docs/ux-guidelines.md` — Edge caching headers and stale-while-revalidate strategies in place across public surfaces.
+- `apps/web/src/app/api/revalidate/__tests__/route.test.ts` — Proves: Next.js ISR and on-demand revalidation API (/api/revalidate) configured and tested.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Acceptance Criteria
 
 1. Global Time to First Byte (TTFB) drops below 150ms across all public marketing and portfolio pages.

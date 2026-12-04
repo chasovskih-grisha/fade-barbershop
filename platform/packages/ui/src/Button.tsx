@@ -1,8 +1,7 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
-import { cn } from './cn';
+import { buttonClass, type ButtonSize, type ButtonVariant } from './button-classes';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'destructive';
-export type ButtonSize = 'sm' | 'md' | 'lg';
+export type { ButtonSize, ButtonVariant };
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
@@ -10,19 +9,6 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   loading?: boolean;
   children: ReactNode;
 }
-
-const VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'bg-accent text-accent-fg hover:bg-fg-secondary active:bg-fg-muted',
-  secondary: 'bg-interactive text-fg hover:bg-interactive-hover active:bg-interactive-active',
-  ghost: 'bg-transparent text-fg hover:bg-interactive active:bg-interactive-hover',
-  destructive: 'bg-semantic-danger text-accent-fg hover:opacity-90',
-};
-
-const SIZES: Record<ButtonSize, string> = {
-  sm: 'h-8 px-3 text-sm',
-  md: 'h-11 px-4 text-body',
-  lg: 'h-12 px-5 text-bodyLg',
-};
 
 export function Button({
   variant = 'primary',
@@ -36,14 +22,7 @@ export function Button({
   return (
     <button
       type="button"
-      className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-input font-text font-medium transition-colors duration-150',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base',
-        'disabled:pointer-events-none disabled:opacity-50',
-        VARIANTS[variant],
-        SIZES[size],
-        className
-      )}
+      className={buttonClass({ variant, size, className })}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       {...rest}

@@ -10,6 +10,22 @@
 - Provide admin dispute review workspace (`platform/backlog/tasks/T-4525.md` extension) with one-click evidence submission and financial reconciliation ledger entries.
 - Add automated alerts for founder and finance manager when dispute win rates drop or liability shifts occur.
 
+
+
+## Implementation plan
+
+- `docs/slo.md` — Payment gateway dispute webhook handlers implemented and idempotency verified.
+- Evidence bundle compilation service aggregating audit logs and verification tokens built.
+- Admin dispute management UI and notification triggers deployed.
+- Financial ledger reconciliation rules for won/lost disputes verified against Z-reports.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 Digital bookings and deposits are subject to chargebacks and fraudulent disputes. Automating evidence gathering and lifecycle tracking minimizes revenue loss and protects merchant standing with payment processors.

@@ -69,21 +69,14 @@ export class ReviewRevaluationService {
   }): Promise<ReviewRevaluation> {
     const existing = await this.repository.find(input.reviewId);
     if (existing) return existing;
-    const openInput: {
-      reviewId: string;
-      rating: number;
-      text: string;
-      at?: Date;
-    } = {
+    const openRevalInput: { reviewId: string; rating: number; text: string; at?: Date } = {
       reviewId: input.reviewId,
       rating: input.rating,
       text: input.text,
     };
-    if (input.at) {
-      openInput.at = input.at;
-    }
+    if (input.at) openRevalInput.at = input.at;
     const state = {
-      ...openRevaluation(openInput),
+      ...openRevaluation(openRevalInput as { reviewId: string; rating: number; text: string; at?: Date }),
       consentGiven: input.consentGiven ?? false,
     };
     await this.repository.save(state);
@@ -99,16 +92,14 @@ export class ReviewRevaluationService {
     input: { rating: number; text: string; consentGiven?: boolean; at?: Date }
   ): Promise<ReviewRevaluation> {
     const existing = await this.repository.find(reviewId);
-    const openInput2: { reviewId: string; rating: number; text: string; at?: Date } = {
+    const openRevalInput: { reviewId: string; rating: number; text: string; at?: Date } = {
       reviewId,
       rating: input.rating,
       text: input.text,
     };
-    if (input.at) {
-      openInput2.at = input.at;
-    }
+    if (input.at) openRevalInput.at = input.at;
     const state = existing ?? {
-      ...openRevaluation(openInput2),
+      ...openRevaluation(openRevalInput as { reviewId: string; rating: number; text: string; at?: Date }),
       consentGiven: input.consentGiven ?? false,
     };
     if (!existing) {

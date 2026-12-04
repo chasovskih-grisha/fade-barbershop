@@ -9,6 +9,20 @@ The public mapper sets `active: true` on everyone it returns. A deactivated barb
 
 The directory omits inactive barbers. A direct open of an inactive person names them, says they are not taking bookings, and links back to `/barbers`. There is no book control. Slices: website (T-4865a), app (T-4865b).
 
+
+
+## Implementation plan
+
+- `apps/web/src/lib/api/staff.ts` — T-4865a and T-4865b are done.
+- `apps/web/src/lib/api/__tests__/location-staff.test.ts` — Proves: T-4865a and T-4865b are done.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/api/__tests__/location-staff.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/api/__tests__/location-staff.test.ts` exit 0
+
 ## Why
 
 A book button on someone who no longer works is a booking for the wrong chair.

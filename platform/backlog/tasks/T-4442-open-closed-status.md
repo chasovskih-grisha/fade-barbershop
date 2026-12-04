@@ -7,6 +7,22 @@
 
 Displaying "open/closed now" on public surfaces (web header, location card, date picker) based on schedule (T-023) and exceptions (T-4414): server-side calculation with location local time, update without full reload; "undefined" in case of missing data.
 
+
+
+## Implementation plan
+
+- `apps/api/src/locations/domain/open-status.ts` — Server-side status calculation from schedule + exceptions (UTC → local time).
+- `apps/api/src/scheduling/domain/payment-status.ts` — Render in header and card; auto-update on day transition.
+- `apps/api/src/scheduling/domain/waitlist-status.ts` — Test "exception today → closed".
+- `apps/api/src/locations/domain/open-status.spec.ts` — Proves: Server-side status calculation from schedule + exceptions (UTC → local time).
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/locations/domain/open-status.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/locations/domain/open-status.spec.ts` exit 0
+
 ## Why
 
 Client chooses a location: status "closed at 18:00" prevents attempting to book on a closed day (fewer errors per T-040).

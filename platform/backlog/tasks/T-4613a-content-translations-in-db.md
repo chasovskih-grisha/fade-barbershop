@@ -34,6 +34,22 @@ Translation(id UUID, entityType String, entityId UUID, locale String, values Jso
 
 **Не перекладається:** `User.name` (ім'я барбера, `schema.prisma:16` — персональні дані людини), адреси, телефони, `Article.slug` (у URL, лишається латиницею). Правило з ADR 0053 §5, дублюється в code-review чекліст, а не вгадується.
 
+
+
+## Implementation plan
+
+- `apps/api/src/content/application/content.fakes.ts` — migration: одна таблиця Translation з @@unique([entityType, entityId, locale]); locale — String, не enum.
+- `apps/api/src/content/application/content-errors.ts` — entityType і zod-схеми values — у packages/contracts; клієнти не тягнуть DTO з API.
+- `apps/api/src/content/domain/marketing-content-plan.ts` — entityId без FK (поліморфний) — документовано, репозиторій приймає тільки існуючі сутності свого контексту.
+- `apps/api/src/content/application/content.spec.ts` — Proves: migration: одна таблиця Translation з @@unique([entityType, entityId, locale]); locale — String, не enum.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/content/application/content.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/content/application/content.spec.ts` exit 0
+
 ## Why
 
 Блог (`T-031`) — головний organic-канал для іноземних клієнтів; без перекладу статті english-версії не існує фізично. Каталог послуг — те, що порівнюють перед записом. Це сховище, а не UI: воно визначає, чи зможе перемикач (T-4613d) показати щось інше, крім українського. Вимога засновника «не обмежені мовами» — саме про це: зараз `en`, але `pl`, `de` чи RTL не мають вимагати міграції.

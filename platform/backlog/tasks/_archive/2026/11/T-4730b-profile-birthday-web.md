@@ -7,6 +7,18 @@
 
 Add day and month selectors to the website profile. Persist them on the client profile. "Clear" removes them. There is no year selector. Saving does not call a campaign or notification API.
 
+## Implementation plan
+
+- `apps/web/src/app/account/page.tsx` — A saved day and month reload as "12 November" for 12 November.
+- `apps/web/src/app/account/__tests__/birthday.test.ts` — Proves: A saved day and month reload as "12 November" for 12 November.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/__tests__/birthday.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/__tests__/birthday.test.ts` exit 0
+
 ## Why
 
 The website profile is the account form.

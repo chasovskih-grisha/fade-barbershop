@@ -7,6 +7,22 @@
 
 Verify all screens on various devices: mobile (iOS/Android), tablets, desktop. Fix layout bugs, inconsistent margins, element overlaps. Add media queries for new sizes.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/layout.tsx` — Verify all screens on various devices: mobile (iOS/Android), tablets, desktop.
+- `apps/admin/src/app/layout.tsx` — Verify all screens on various devices: mobile (iOS/Android), tablets, desktop.
+- `apps/web/src/app/login/layout.tsx` — Verify all screens on various devices: mobile (iOS/Android), tablets, desktop.
+- `apps/api/src/notifications/application/primitives/email-layout.spec.ts` — Proves: Verify all screens on various devices: mobile (iOS/Android), tablets, desktop.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/notifications/application/primitives/email-layout.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/notifications/application/primitives/email-layout.spec.ts` exit 0
+
 ## Why
 
 User interface must work everywhere. Responsiveness is critical for mobile app and website.

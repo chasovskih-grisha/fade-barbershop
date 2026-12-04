@@ -9,6 +9,19 @@ The card covers the photo with a gradient at `opacity-90` and a blue glow, then 
 
 The card and the profile share one portrait: the 4/5 crop, the photo when T-4610b has one, initials when it does not. No gradient veil. `prefers-reduced-motion` does not scale the image. Slices: website (T-4871a), app (T-4871b).
 
+## Implementation plan
+
+- `apps/web/src/app/barbers/BarberCard.tsx` — T-4871a and T-4871b are done.
+- `apps/web/src/app/barbers/[slug]/BarberDetailContent.tsx` — The portrait is not covered by a gradient.
+- `apps/web/src/app/barbers/__tests__/BarberPortrait.test.tsx` — Proves: T-4871a and T-4871b are done.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/barbers/__tests__/BarberPortrait.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/barbers/__tests__/BarberPortrait.test.tsx` exit 0
+
 ## Why
 
 A directory of people that hides the photograph has nothing left but the invented badges.

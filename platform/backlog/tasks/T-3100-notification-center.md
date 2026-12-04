@@ -6,6 +6,22 @@
 ## What
 Unified notification center: email (SMTP/SendGrid), SMS (Twilio/RetailCRM), push (FCM/APNs), in-app. Templates with i18n, admin editing periods, queue with retry/backoff, delivery tracking, unsubscribe/preferences.
 
+
+
+## Implementation plan
+
+- `apps/api/src/loyalty/loyalty.notification.controller.ts` — Unified notification center: email (SMTP/SendGrid), SMS (Twilio/RetailCRM), push (FCM/APNs), in-app.
+- `apps/api/src/notifications/application/loyalty-notification.ts` — Unified notification center: email (SMTP/SendGrid), SMS (Twilio/RetailCRM), push (FCM/APNs), in-app.
+- `apps/api/src/loyalty/application/loyalty-notification-policy.ts` — Unified notification center: email (SMTP/SendGrid), SMS (Twilio/RetailCRM), push (FCM/APNs), in-app.
+- `apps/api/src/notifications/application/loyalty-notification.spec.ts` — Proves: Unified notification center: email (SMTP/SendGrid), SMS (Twilio/RetailCRM), push (FCM/APNs), in-app.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/notifications/application/loyalty-notification.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/notifications/application/loyalty-notification.spec.ts` exit 0
+
 ## Why
 All channels in one place. Consistent UX. Admin manages templates without code. Delivery tracking for analytics.
 

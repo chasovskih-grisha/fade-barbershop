@@ -13,6 +13,21 @@ Build the card from slice a on `apps/web/src/app/account/page.tsx`, above `Accou
 - The profile cards render in the same cases they render today, including while the card is loading and when the visits request fails.
 - Tokens only. The card stays under the file-size gate. If the page file would cross it, the card is its own component.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/account/page.tsx` — An upcoming visit appears above the name field, with "Details".
+- `apps/web/src/app/account/appointments/useAppointmentsPage.ts` — No upcoming visit shows the empty line and "Book".
+- `apps/web/src/app/account/next-visit.test.ts` — Proves: An upcoming visit appears above the name field, with "Details".
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/next-visit.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/next-visit.test.ts` exit 0
+
 ## Why
 
 The profile is the page `/account` actually renders.
@@ -23,21 +38,6 @@ The profile is the page `/account` actually renders.
 - `apps/web/src/app/account/page.tsx`
 - `apps/web/src/app/account/appointments/useAppointmentsPage.ts`
 
-## Implementation plan
-
-Paths:
-
-- `apps/web/src/app/account/NextVisitCard.tsx`
-- `apps/web/src/app/account/NextVisitSection.tsx`
-- `apps/web/src/app/account/next-visit.ts`
-- `apps/web/src/app/account/page.tsx`
-- `apps/web/src/app/account/NextVisitCard.test.tsx`
-- `apps/web/src/app/account/next-visit.test.ts`
-
-Checks:
-
-- pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/account/NextVisitCard.test.tsx" "$PWD/apps/web/src/app/account/next-visit.test.ts"
-
 ## Done
 
 - [ ] An upcoming visit appears above the name field, with "Details"
@@ -47,7 +47,3 @@ Checks:
 ## Risks
 
 - [ ] **The profile page is already a client form.** The card joins that page. It does not become a second layout around the cabinet
-
-## QA
-
-- `pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/account/NextVisitCard.test.tsx" "$PWD/apps/web/src/app/account/next-visit.test.ts"` exit 0

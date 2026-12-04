@@ -10,6 +10,18 @@ Consolidated icon set across web, admin, and mobile (Expo/NativeWind):
 - Icon component with size, color, and stroke weight variants.
 - Documentation in `docs/design-system.md` regarding icon usage rules (sizes, touch targets, monochrome vs colored).
 
+## Implementation plan
+
+- `packages/ui/src/icons` — Icon + iconPaths exist in @fade/ui and are consumed by web/admin.
+- `packages/ui/src/Icon.test.tsx` — Proves: Icon + iconPaths exist in @fade/ui and are consumed by web/admin.
+
+Checks:
+- `pnpm --filter @fade/ui exec jest packages/ui/src/Icon.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/ui exec jest packages/ui/src/Icon.test.tsx` exit 0
+
 ## Why
 
 Consistent iconography across all platforms prevents visual clutter and aligns with brand guidelines (`fade-brand-book.md`).

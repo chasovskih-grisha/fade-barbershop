@@ -9,6 +9,19 @@ The app visit row prints `app.status` (`upcoming`, `confirmed`, `completed`, `ca
 
 Status text is the Ukrainian label the website cabinet uses for the same status. Colors come from the app theme, not hex and not `accent.blue` as a fill. The empty line does not contain the path `/booking`. The header does not say «переносите» until T-4740 adds that action.
 
+## Implementation plan
+
+- `apps/mobile/src/app/(client)/account/appointments/list-item.tsx` — Each status renders a Ukrainian word.
+- `apps/mobile/src/app/(client)/account/appointments/visits-body.tsx` — The row file has no hex color.
+- `apps/mobile/src/app/(client)/account/appointments/visit-status.test.tsx` — Proves: Each status renders a Ukrainian word.
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest "apps/mobile/src/app/(client)/account/appointments/visit-status.test.tsx"`
+
+## QA
+
+- `pnpm --filter @fade/mobile exec jest "apps/mobile/src/app/(client)/account/appointments/visit-status.test.tsx"` exit 0
+
 ## Why
 
 The visit list is the client's record. An English enum and a route path are not a status and not an instruction.

@@ -7,6 +7,22 @@
 
 Звіт рівня мережі: порівняння локацій (заповненість, запис, no-show, чеки, лояльність) на одному екрані поверх звітів T-3200; сумарні агрегати і розбивка по локаціях з рангом і динамікою за період.
 
+
+
+## Implementation plan
+
+- `apps/api/scripts/seed/service-location.ts` — Порівняльний звіт по локаціях (сумарно + ранг); агрегати з подій.
+- `apps/api/src/locations/domain/location.ts` — Період/крітерії налаштовуються без зміни коду.
+- `apps/api/src/locations/location.service.ts` — Доступ обмежений (role network_admin, патерн T-4486).
+- `apps/api/src/locations/domain/address.spec.ts` — Proves: Порівняльний звіт по локаціях (сумарно + ранг); агрегати з подій.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/locations/domain/address.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/locations/domain/address.spec.ts` exit 0
+
 ## Why
 
 Операційно: яка локація запа дає прибуток, яка втрачає відгук/броні — видно лише при зіставленні.

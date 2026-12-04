@@ -14,6 +14,18 @@ Return and exchange for online shop:
 - Refund processing (T-094)
 - Return tracking
 
+## Implementation plan
+
+- `apps/web/src/lib/analytics/analytics-shop.ts` — Return request works.
+- `apps/web/src/lib/analytics/analytics-shop.test.ts` — Proves: Return request works.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/analytics-shop.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/analytics-shop.test.ts` exit 0
+
 ## Sources
 
 - T-4470 (return/exchange)

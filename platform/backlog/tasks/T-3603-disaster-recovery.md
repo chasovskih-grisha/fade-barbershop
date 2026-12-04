@@ -6,6 +6,20 @@
 ## What
 Disaster Recovery: RPO < 1 hour (Postgres PITR), RTO < 4 hours (multi-region restoration), quarterly restore drills, restoration runbook, chaos engineering to verify resilience.
 
+
+
+## Implementation plan
+
+- `apps/api/src/shared/resilience/disaster-recovery.ts` — Disaster Recovery: RPO < 1 hour (Postgres PITR), RTO < 4 hours (multi-region restoration), quarterly restore drills, restoration runbook, chaos engineering to verify resilience.
+- `apps/api/src/shared/resilience/disaster-recovery.spec.ts` — Proves: Disaster Recovery: RPO < 1 hour (Postgres PITR), RTO < 4 hours (multi-region restoration), quarterly restore drills, restoration runbook, chaos engineering….
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/shared/resilience/disaster-recovery.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/shared/resilience/disaster-recovery.spec.ts` exit 0
+
 ## Why
 Bounce-back after a disaster within agreed timeframes. Loss of barbershop data (appointments, payments) — direct losses and network reputational risks.
 

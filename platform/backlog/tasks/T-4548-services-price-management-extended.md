@@ -15,6 +15,20 @@ Catalog extension (T-024) for operational service management:
 - **Temporary price changes**: `PriceOverride` with from/to dates (seasonal promos, holiday prices) — does not change base price, logic in `catalog` when calculating `AgreedPrice`
 - **Promotions for services**: connection with `discounts` (T-152/153) — automatic rule application
 
+
+
+## Implementation plan
+
+- `scripts/agent-gate.mjs` — Prisma: extend Service with isAddon, packageItems[], cleanupMinutes, resourceIds[], commissionPercent, consumableItems[].
+- `scripts/agent-gate-followups.spec.mjs` — Proves: Prisma: extend Service with isAddon, packageItems[], cleanupMinutes, resourceIds[], commissionPercent, consumableItems[].
+
+Checks:
+- `node --test scripts/agent-gate-followups.spec.mjs`
+
+## QA
+
+- `node --test scripts/agent-gate-followups.spec.mjs` exit 0
+
 ## Why
 
 Flexible pricing, packages, upsells, material cost control — foundation for revenue.

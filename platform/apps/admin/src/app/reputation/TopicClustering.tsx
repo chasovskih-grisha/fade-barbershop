@@ -12,7 +12,7 @@ export default function TopicClustering({
   topicAnalysis: ReputationAnalytics['topicAnalysis'];
 }) {
   return (
-    <div className="bg-white rounded-card border border-line shadow-sm p-6 space-y-4">
+    <div className="bg-surface-raised rounded-card border border-line shadow-sm p-6 space-y-4">
       <div>
         <h2 className="text-h4 font-bold text-fg">
           🧠 Sentiment Topic Clustering &amp; Actionable Drivers

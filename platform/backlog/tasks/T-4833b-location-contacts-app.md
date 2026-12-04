@@ -7,6 +7,22 @@
 
 The app studio screen shows the phone once and the other channels as a row, using the same “one number” rule as the website. Tapping the phone opens the system dialer. Tapping another channel opens that URL.
 
+
+
+## Implementation plan
+
+- `apps/api/src/notifications/infrastructure/location-contacts.ts` — One stored number produces one control.
+- `apps/api/src/notifications/infrastructure/client-contacts.ts` — A non-phone channel opens its URL and is not presented as a phone.
+- `apps/web/src/lib/api/location-staff.ts` — Empty channels omit the row.
+- `apps/web/src/lib/api/__tests__/location-staff.test.ts` — Proves: One stored number produces one control.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/api/__tests__/location-staff.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/api/__tests__/location-staff.test.ts` exit 0
+
 ## Why
 
 The app is the surface where a tap should dial, and it currently has no contacts.

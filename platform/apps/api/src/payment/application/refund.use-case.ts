@@ -391,11 +391,11 @@ export class T094Refund {
           ? `cash_${refundId}_${payment.id}`
           : (
               await this.acquiring!.refundPayment({
-                providerSessionId: payment.id,
+                providerSessionId: payment.id!,
                 amount: portion,
                 reason: booking.refundReason ?? 'refund',
                 traceId: refundId,
-                idempotencyKey: `${refundId}:${payment.id}`,
+                idempotencyKey: `${refundId}:${payment.id}!`,
               })
             ).refundId;
         payment.initiateRefund(booking.refundReason ?? 'refund', portion);

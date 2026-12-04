@@ -16,6 +16,19 @@ Connecting Amplitude SDK across all client applications and setting up server-si
 - Server-side event forwarding (Amplitude HTTP v2 API) for critical business events (payment, booking confirmation)
 - Device/session correlation
 
+
+
+## Implementation plan
+
+- `infra/.env.example` — Amplitude SDK integrated in Web and Mobile.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 Unified product analytics and user journey attribution across all touchpoints.

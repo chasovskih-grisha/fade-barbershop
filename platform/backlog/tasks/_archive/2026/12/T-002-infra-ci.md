@@ -10,6 +10,23 @@
 - CI: format (prettier) + lint + types + unit tests + `design-tokens verify` on PR (`pnpm install --frozen-lockfile`); deploy pipeline api/web/admin.
 - Domains and SSL per **ADR 0017** (revision 2026-10-01): `fade.com.ua` (showcase and `/booking`), `shop.fade.com.ua`, `admin.fade.com.ua`, `api.fade.com.ua`, `media.fade.com.ua`; CORS api: web hosts. No separate `book` host.
 
+
+
+## Implementation plan
+
+- `infra/.env.docker.example` — Dependency dev stack starts with a single command (deps profile); apps profile starts api/web/admin.
+- `infra/docker-compose.yml` — CORS policy fixed (explicit allowlist; docs/architecture.md, CORS_ALLOWED_ORIGINS).
+- `infra/.env.docker` — Buckets created with privacy policies (mc anonymous set none; verified by mc anonymous get).
+- `.github/workflows/ci.yml` — CI: format + lint + types + tests + design-tokens verify on PR (.github/workflows/ci.yml).
+- `infra/docker-compose.test.mjs` — Proves: Dependency dev stack starts with a single command (deps profile); apps profile starts api/web/admin.
+
+Checks:
+- `node --test infra/docker-compose.test.mjs`
+
+## QA
+
+- `node --test infra/docker-compose.test.mjs` exit 0
+
 ## Why
 
 v1 checklist (phase 0): "monorepo and contexts, infra up; domain, SSL, mail". Buckets needed from phase 10 (AI photos) — create from day 1 per ADR 0008 pattern (separate, with lifecycle).

@@ -7,6 +7,8 @@ export interface PostVisitReviewData {
   barberName?: string;
   feedbackUrl?: string;
   googleReviewUrl?: string;
+  yelpReviewUrl?: string;
+  facebookReviewUrl?: string;
   brand?: string;
 }
 
@@ -18,6 +20,8 @@ function view(data: PostVisitReviewData, brand: string): Record<string, unknown>
     barberName: data.barberName ?? '',
     feedbackUrl: httpUrl(data.feedbackUrl),
     googleReviewUrl: httpUrl(data.googleReviewUrl),
+    yelpReviewUrl: httpUrl(data.yelpReviewUrl),
+    facebookReviewUrl: httpUrl(data.facebookReviewUrl),
   };
 }
 

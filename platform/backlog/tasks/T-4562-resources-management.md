@@ -17,6 +17,24 @@
 - **Resource blocking**: тимчасове виведення з експлуатації (зламаний фен, ремонт кабінки) — статус INACTIVE, автоматичне виключення з доступності
 - **Booth rental integration**: T-4213 — ресурс TYPE=BOOTH, прив'язка до договору оренди, автоматичне блокування для не-орендаря
 
+
+
+## Implementation plan
+
+- Domain: Resource (id, type, locationId, name, capacity, status: ACTIVE/INACTIVE, metadata), ResourceAssignment (resourceId, serviceId?/appointmentId?, type: SERVICE_REQUIREMENT/APPOINTMENT_ALLOCATION/BLOCK).
+- Availability engine: розширення Availability з resource constraints — слот вільний якщо ∃ resource для кожного wymaganого типу.
+- Allocation algorithm: при букінгу — greedy allocation вільних ресурсів, детерміноване (по id) для відтворюваності.
+- Conflict detection: валідація в bookAppointment / rescheduleAppointment — resource double-booking = error.
+- Admin UI: Resources CRUD, календар ресурсу (як T-045 але по ресурсах), bulk block/unblock.
+- Service config: UI для прив'язки ресурсів до послуг.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 Фізичні обмеження: 2 крісла (T-040c) — це ресурси. Кабінки для спрінгу, обладнання для фарбування — теж. Без ресурсів — конфлікти.

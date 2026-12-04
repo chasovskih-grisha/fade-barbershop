@@ -9,6 +9,21 @@ While a client changes an existing visit on the website, the visit itself stays 
 
 The reschedule form and the reference editor both open over the visit. Today the service and barber are a sentence above the inputs. Scroll, or a long photo step, and it is no longer obvious which visit is being changed.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/account/appointments/RescheduleForm.tsx` — pinned visit facts stay visible above the form and the new time is labelled.
+- `apps/web/src/app/account/appointments/ReferenceEditForm.tsx` — the reference editor keeps the same pinned header.
+- `apps/web/src/app/account/appointments/visit-pin.test.tsx` — Proves: On reschedule, the booked visit stays visible above the new date and time.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/appointments/visit-pin.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/appointments/visit-pin.test.tsx` exit 0
+
 ## Why
 
 Moving the wrong visit, or uploading a reference onto the wrong one, is worse than a slow form. The pin is the identity of the visit. The form underneath is only the change.
@@ -40,10 +55,3 @@ Moving the wrong visit, or uploading a reference onto the wrong one, is worse th
 - Cancel and pay actions. They keep their own confirms
 
 
-## Implementation plan
-
-- `apps/web/src/app/account/appointments/RescheduleForm.tsx` — pinned visit facts stay visible above the form and the new time is labelled.
-- `apps/web/src/app/account/appointments/ReferenceEditForm.tsx` — the reference editor keeps the same pinned header.
-
-Checks:
-- `pnpm --filter @fade/web exec jest apps/web/src/app/account/appointments/visit-pin.test.tsx`

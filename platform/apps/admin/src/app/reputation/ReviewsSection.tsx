@@ -5,9 +5,9 @@ import type { ReputationAnalytics } from './reputation-analytics';
 export type ReviewFilter = 'all' | 'positive' | 'negative';
 
 const FILTERS: Array<{ value: ReviewFilter; label: string; active: string }> = [
-  { value: 'all', label: 'All Reviews', active: 'bg-surface-base text-white' },
-  { value: 'positive', label: 'Positive', active: 'bg-emerald-600 text-white' },
-  { value: 'negative', label: 'Needs Attention', active: 'bg-rose-600 text-white' },
+  { value: 'all', label: 'All Reviews', active: 'bg-accent text-accent-fg' },
+  { value: 'positive', label: 'Positive', active: 'bg-semantic-success/15 text-semantic-success' },
+  { value: 'negative', label: 'Needs Attention', active: 'bg-semantic-danger text-accent-fg' },
 ];
 
 export default function ReviewsSection({
@@ -40,7 +40,7 @@ export default function ReviewsSection({
   onSendReply: (id: string) => void;
 }) {
   return (
-    <div className="bg-white rounded-card border border-line shadow-sm overflow-hidden">
+    <div className="overflow-hidden rounded-card border border-line bg-surface-raised">
       <div className="p-4 border-b border-line flex justify-between items-center bg-surface-sunken">
         <h3 className="font-semibold text-fg">
           Customer Feedback &amp; Sentiment Stream ({reviews.length})
@@ -53,7 +53,7 @@ export default function ReviewsSection({
               className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors ${
                 filter === option.value
                   ? option.active
-                  : 'bg-white text-fg-secondary border border-line hover:bg-interactive-hover'
+                  : 'border border-line bg-surface-base text-fg-secondary hover:bg-interactive-hover'
               }`}
             >
               {option.label}

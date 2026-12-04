@@ -7,6 +7,22 @@
 
 Зв'язок «який барбер виконує які послуги» на рівні локації: `BarberService` (barberId, serviceId, locationId; фільтри за категоріями — «всі послуги розділу»). Впливає на: (1) доступність — слоти барбера генеруються лише для його послуг; (2) booking-flow крок 2 — барбери, що не роблять обрану послугу, не показуються у виборі; (3) адмінка — інтерфейс «які послуги робить барбер» (форми T-4507: Select/Toggle). Дефолт «все» для простого барбершопу; матриця — опційна розширюваність.
 
+
+
+## Implementation plan
+
+- `apps/admin/src/app/barbers/use-barber-matrix.ts` — BarberService у catalog: модель, валідації, дефолт «всі».
+- `apps/admin/src/app/barbers/barber-matrix-data.ts` — Availability фільтрує слоти за матрицею; крок 2 показує лише релевантних барберів.
+- `apps/admin/src/app/barbers/barber-matrix-categories.ts` — Адмін-UI матриці (Select/Toggle з T-4507), без hex.
+- `apps/admin/src/app/barbers/barber-matrix-data.test.ts` — Proves: BarberService у catalog: модель, валідації, дефолт «всі».
+
+Checks:
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/barbers/barber-matrix-data.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/barbers/barber-matrix-data.test.ts` exit 0
+
 ## Why
 
 Зараз будь-який активний барбер локації показується для будь-якої послуги (`MNG-ADM-05` — лише «деактивований»). Реальні барбершопи мають спеціалізацію (не всі роблять бороду/фарбу), і клієнт бачить слот барбера, який послугу не виконує. Без матриці гнучкість маршрутизації запису обмежена «будь-яким» або ручними комбо.

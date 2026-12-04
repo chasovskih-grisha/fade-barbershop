@@ -6,6 +6,19 @@
 ## What
 Lobby kiosk screen for walk-in: QR-join to live queue, estimated time arrival (ETA) display, self-service service selection, admin queue management from admin panel, synchronization with waitlist (FIFO, soft-hold).
 
+
+
+## Implementation plan
+
+- `docs/walkin-kiosk.md` — Lobby kiosk screen for walk-in: QR-join to live queue, estimated time arrival (ETA) display, self-service service selection, admin queue management from admin panel, synchronization with waitlist (FIFO, soft-hold).
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 Walk-in is a separate channel (AC 09). Kiosk unloads the barber: the client joins the queue themselves and sees ETA, while admin manages the flow from a tablet.
 

@@ -14,6 +14,20 @@ To build:
 - **Scheduled publishing.** Editor sets `publishAt` in the future. Article remains a draft until then. API process calls `PublishArticle` once a minute for matured rows. Subsequent tick does not publish twice (first publish date already set). No separate queue engine (ADR 0048) introduced. Process failure: article published on next tick, not lost.
 - **Revisions.** Each successful save appends a snapshot (title, lead, body, cover, alt, SEO, tags). List of last 20. Restoration writes a new snapshot from old content without erasing history. No branching or co-authorship.
 
+
+
+## Implementation plan
+
+- `apps/admin/src/app/blog/ArticleForm.tsx` — Forms create and save all slice a fields; published article on site displays them accurately.
+- `apps/admin/src/app/blog/blog-filter.test.tsx` — Proves: Forms create and save all slice a fields; published article on site displays them accurately.
+
+Checks:
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/blog/blog-filter.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/blog/blog-filter.test.tsx` exit 0
+
 ## Why
 
 Currently, the only way to "view an article" is to publish it. For the editorial team, this is a defect: guests see drafts, and unpublishing does not restore the previous paragraph. Deferred Friday morning publication does not require a separate task engine.

@@ -170,6 +170,6 @@ export class ClientBookingsController {
   private buildHandler(prepared: ServicePreparation, hours: OpeningHours, dto: ClientBookingDto): BookAppointment {
     const d = this.deps;
     // prettier-ignore
-    return new BookAppointment({ bookingRepo: d.bookingRepo, scheduleRepo: d.scheduleRepo, openingHours: hours, serviceDuration: prepared.duration, appointmentRepo: d.appointmentRepo, depositPolicy: d.depositPolicy, ...(d.dayOffs ? { dayOffs: d.dayOffs } : {}), ...(d.surge ? { surge: d.surge } : {}), ...(d.depositHolds ? { depositHolds: d.depositHolds } : {}), ...(d.unavailable ? { unavailable: d.unavailable } : {}), ...(prepared.snapshot ? { serviceSnapshot: prepared.snapshot } : {}), ...(dto.reference ? { reference: dto.reference } : {}), origin: { source: 'web', ...(dto.clientId ? { clientId: dto.clientId } : {}) } });
+    return new BookAppointment({ bookingRepo: d.bookingRepo, scheduleRepo: d.scheduleRepo, openingHours: hours, serviceDuration: prepared.duration, appointmentRepo: d.appointmentRepo, depositPolicy: d.depositPolicy, ...(d.dayOffs ? { dayOffs: d.dayOffs } : {}), ...(d.surge ? { surge: d.surge } : {}), ...(d.depositHolds ? { depositHolds: d.depositHolds } : {}), ...(d.unavailable ? { unavailable: d.unavailable } : {}), ...(prepared.snapshot ? { serviceSnapshot: prepared.snapshot } : {}), ...(dto.reference ? { reference: dto.reference } : {}), ...(dto.promoCode ? { promoCode: dto.promoCode } : {}), origin: { source: 'web', ...(dto.clientId ? { clientId: dto.clientId } : {}) } });
   }
 }

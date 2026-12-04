@@ -1,48 +1,30 @@
 import React from 'react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import BarbersDirectoryScreen from './page';
-import * as locationsApi from '../../../lib/api/locations';
-import * as barbersApi from '../../../lib/api/barbers';
-import type { LocationDto } from '../../../lib/api/locations';
-
-// T-4857b: поле звужує картки майстрів. Промах — речення, а не «майстрів немає»,
-// і очищене поле повертає весь список. Тест рендерить справжній екран.
-
-const locationFixture = (): LocationDto => ({
-  id: 'loc-1',
-  code: 'clt-01',
-  name: 'FADE Central',
-  address: 'Тепла, 5',
-  addressParts: null,
-  lat: 50.44,
-  lng: 30.49,
-  phone: null,
-  email: null,
-  active: true,
-  hours: [],
-  chairs: [],
-  channels: [],
-  photos: [],
-  logo: null,
-});
+import * as rosterApi from '../../../lib/api/studio-roster';
 
 jest.mock('expo-router', () => ({
   useRouter: () => ({ push: jest.fn() }),
+  useLocalSearchParams: () => ({}),
 }));
 
-jest.mock('../../../lib/api/locations');
-jest.mock('../../../lib/api/barbers', () => {
-  const actual = jest.requireActual('../../../lib/api/barbers');
-  return { ...actual, fetchBarbers: jest.fn(), fetchBarberById: jest.fn() };
+jest.mock('../../../lib/api/studio-roster', () => {
+  const actual = jest.requireActual('../../../lib/api/studio-roster');
+  return { ...actual, fetchBarbersByStudio: jest.fn() };
 });
 
-const roster = () => {
-  jest.spyOn(locationsApi, 'fetchLocations').mockResolvedValueOnce([locationFixture()]);
-  jest.spyOn(barbersApi, 'fetchBarbers').mockResolvedValueOnce([
-    { id: 'alex', name: 'Олександр', locationName: 'FADE Central' },
-    { id: 'maksym', name: 'Максим', locationName: 'FADE Central' },
+const roster = () =>
+  jest.spyOn(rosterApi, 'fetchBarbersByStudio').mockResolvedValueOnce([
+    {
+      code: 'clt-01',
+      name: 'FADE Central',
+      city: null,
+      barbers: [
+        { id: 'alex', name: 'Олександр', locationName: 'FADE Central' },
+        { id: 'maksym', name: 'Максим', locationName: 'FADE Central' },
+      ],
+    },
   ]);
-};
 
 describe('BarbersDirectoryScreen name field (T-4857b)', () => {
   beforeEach(() => jest.clearAllMocks());

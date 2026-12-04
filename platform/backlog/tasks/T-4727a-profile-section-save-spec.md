@@ -7,6 +7,20 @@
 
 Add the three result sentences to `docs/web-cabinet-screens.md` §2 and point `docs/client-screens.md` §5 at them. State that a save in one section does not disable or rewrite another.
 
+
+
+## Implementation plan
+
+- `docs/web-cabinet-screens.md` — §2 lists the three success sentences and the three failures.
+- `docs/client-screens.md` — §5 points at §2.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 §2 says saving confirms inline. The page implements one shared banner, so "inline" is not specific enough.

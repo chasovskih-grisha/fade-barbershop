@@ -6,6 +6,21 @@
 ## What
 Контроль запасів: min/max/reorder point по SKU/локації, alerts (email/push), терміни придатності (FIFO/FEFO), списання (злом/протерміновано/промо), інвентаризація (повна/циклічна), звіти збитків/маржі, серійні номери для професійної хімії.
 
+
+
+## Implementation plan
+
+- `apps/api/src/catalog/domain/inventory.ts` — Контроль запасів: min/max/reorder point по SKU/локації, alerts (email/push), терміни придатності (FIFO/FEFO), списання (злом/протерміновано/промо), інвентаризація (повна/циклічна), звіти збитків/маржі, серійні номери….
+- `apps/api/src/catalog/domain/inventory-forecast.ts` — Контроль запасів: min/max/reorder point по SKU/локації, alerts (email/push), терміни придатності (FIFO/FEFO), списання (злом/протерміновано/промо), інвентаризація (повна/циклічна), звіти збитків/маржі, серійні номери….
+- `apps/api/src/catalog/domain/inventory.spec.ts` — Proves: Контроль запасів: min/max/reorder point по SKU/локації, alerts (email/push), терміни придатності (FIFO/FEFO), списання (злом/протерміновано/промо),….
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/catalog/domain/inventory.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/catalog/domain/inventory.spec.ts` exit 0
+
 ## Why
 Зменшення збитків. Якість сервісу (свіжий продукт). Фінансова точність. Комплаєнс.
 

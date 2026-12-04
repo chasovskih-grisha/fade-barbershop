@@ -7,6 +7,20 @@
 
 A control in the studio action row copies the page URL. Where the browser offers a share sheet, the control uses it with the studio name and that URL. After a copy, the control says the link was copied, then returns to its label.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/locations/[code]/LocationDetail.tsx` — The copied text is the absolute URL of /locations/{code}.
+- `apps/web/src/app/locations/[code]/loading.test.tsx` — Proves: The copied text is the absolute URL of /locations/{code}.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/locations/[code]/loading.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/locations/[code]/loading.test.tsx` exit 0
+
 ## Why
 
 Desktop browsers often have no share sheet. The copy has to be the reliable path.
@@ -16,17 +30,6 @@ Desktop browsers often have no share sheet. The copy has to be the reliable path
 - T-4840
 - `apps/web/src/app/locations/[code]/LocationDetail.tsx`
 
-## Implementation plan
-
-Paths:
-
-- `apps/web/src/app/locations/[code]/LocationDetail.tsx`
-- `apps/web/src/app/locations/[code]/LocationShare.tsx`
-- `apps/web/src/app/locations/[code]/LocationShare.test.tsx`
-
-Checks:
-
-- pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/locations/[code]/LocationShare.test.tsx"
 ## Done
 
 - [x] The copied text is the absolute URL of `/locations/{code}`
@@ -40,7 +43,3 @@ Checks:
 ## Out of scope
 
 - The app share sheet (T-4840b)
-
-## QA
-
-- `pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/locations/[code]/LocationShare.test.tsx"` exit 0

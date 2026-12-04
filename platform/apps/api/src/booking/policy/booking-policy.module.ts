@@ -2,9 +2,6 @@
 // чисті правила, передполітна перевірка й адмін-PUT. Експортує
 // EvaluateOnlineBooking для шляху створення запису (ClientBookingsController).
 import { Module } from '@nestjs/common';
-import { AdminSessionGuard } from '../../identity/infrastructure/admin-session.guard';
-import { PrismaUserRepository } from '../../identity/infrastructure/prisma-adapters';
-import { PrismaSessionRepository } from '../../identity/infrastructure/prisma-session-repository';
 import { PrismaService } from '../../shared/prisma/prisma.service';
 import { PrismaOnlineBookingStore } from './prisma-booking-policy.store';
 import { EvaluateOnlineBooking } from './evaluate-online-booking';
@@ -24,10 +21,6 @@ import {
       useFactory: (store) => new EvaluateOnlineBooking({ store }),
       inject: [ONLINE_BOOKING_STORE],
     },
-    PrismaSessionRepository,
-    PrismaUserRepository,
-    // AdminSessionGuard реєструється як APP_GUARD для захисту /admin/* маршрутів
-    { provide: AdminSessionGuard, useClass: AdminSessionGuard },
   ],
   controllers: [BookingPolicyController, AdminOnlineBookingPolicyController],
   exports: [EvaluateOnlineBooking],

@@ -11,6 +11,21 @@ Add two optional fields on both profiles: a location and a barber, chosen from t
 
 The fields show the chosen names. A location or barber that is no longer bookable shows «Більше не доступно» and can be cleared. It is not silently replaced.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/account/page.tsx` — A choice saved on the site is the choice on the app.
+- `apps/mobile/src/app/(client)/account/profile/index.tsx` — Empty stays empty, including when the catalog has rows.
+- `apps/mobile/src/app/(client)/account/profile/index.test.tsx` — Proves: A choice saved on the site is the choice on the app.
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest "apps/mobile/src/app/(client)/account/profile/index.test.tsx"`
+
+## QA
+
+- `pnpm --filter @fade/mobile exec jest "apps/mobile/src/app/(client)/account/profile/index.test.tsx"` exit 0
+
 ## Why
 
 Repeat clients already know the chair. The account, which is where they would set that, cannot remember it.

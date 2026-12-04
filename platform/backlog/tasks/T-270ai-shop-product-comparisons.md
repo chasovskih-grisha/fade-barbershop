@@ -14,6 +14,20 @@ Product comparisons for online shop:
 - Share comparison
 - Comparison analytics
 
+## Implementation plan
+
+- `apps/api/src/shop/infrastructure/shop-product-row.ts` — Side-by-side works.
+- `apps/api/src/shop/infrastructure/shop-product-write.ts` — Feature table works.
+- `apps/api/src/shop/infrastructure/admin-shop-products.controller.ts` — Price comparison works.
+- `apps/api/src/shop/infrastructure/shop-product-row.spec.ts` — Proves: Side-by-side works.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/infrastructure/shop-product-row.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/infrastructure/shop-product-row.spec.ts` exit 0
+
 ## Sources
 
 - T-270y (product recommendations)

@@ -7,6 +7,22 @@
 
 CW надався токенів у діалогах асистента (T-280): жодні персональні дані (телефон, адреси, платіжі) не передаються в LLM без мінімізації (маска) і згоди; журнал діалогів зберігається з політикою TTL (T-4490), відкликання (Delete діалог) працює, інструменти виконують тільки дозволені доменні use cases через ACL (ADR 0020).
 
+
+
+## Implementation plan
+
+- `apps/api/src/shared/security/security-headers.ts` — Маскування/мінімізація PII перед LLM; журнал без сирих даних.
+- `apps/api/src/assistants/domain/assistant-conversation.ts` — Видалення діалогу Implemented (правова вимога).
+- `apps/api/src/notifications/application/security-alert.ts` — ACL-перевірка інструментів у класифікації (тест негативного наміру).
+- `apps/api/src/assistants/domain/assistant-conversation.spec.ts` — Proves: Маскування/мінімізація PII перед LLM; журнал без сирих даних.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/assistants/domain/assistant-conversation.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/assistants/domain/assistant-conversation.spec.ts` exit 0
+
 ## Why
 
 Асистент без security-шару = дамба для персональних даних у промпт; це експериментальна поверхня, ризик критичний.

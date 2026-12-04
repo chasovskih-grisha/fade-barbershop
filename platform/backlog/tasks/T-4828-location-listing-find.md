@@ -7,6 +7,21 @@
 
 Neither the website listing nor the app home can narrow the studios. The guest types a street or a name and the cards filter. No match is a sentence on that list, not the catalog empty state («Локацій ще немає»). Clearing the query restores the full list. Slices: website (T-4828a), app (T-4828b).
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/locations/page.tsx` — T-4828a and T-4828b are done.
+- `apps/mobile/src/app/index-home.tsx` — The no-match sentence is not the empty-catalog empty state.
+- `apps/web/src/app/locations/__tests__/city-listing.test.tsx` — Proves: T-4828a and T-4828b are done.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/locations/__tests__/city-listing.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/locations/__tests__/city-listing.test.tsx` exit 0
+
 ## Why
 
 With Kyiv and Lviv on one page, scrolling is the only way to find a street the guest already knows.

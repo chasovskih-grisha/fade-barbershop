@@ -11,6 +11,21 @@
 - Login already routes to `nextUrl`. Do not add a second redirect after OTP.
 - Cover the devices path: signed out, the login URL contains `next=/account/devices`. A value `safeNextPath` rejects does not appear in the URL.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/account/components/AccountShell.tsx` — A signed-out visit to /account/devices opens /login?next=/account/devices.
+- `apps/web/src/app/login/useLoginActions.ts` — The same is true for /account, /account/appointments, and /account/referrals.
+- `apps/web/src/app/login/phoneFormat.test.ts` — Proves: A signed-out visit to /account/devices opens /login?next=/account/devices.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/login/phoneFormat.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/login/phoneFormat.test.ts` exit 0
+
 ## Why
 
 The helper and the login page already agree. The guard is the piece that drops the path.
@@ -30,16 +45,3 @@ The helper and the login page already agree. The guard is the piece that drops t
 ## Risks
 
 - [ ] **The guard runs before the session resolves.** It already waits for `isLoading`. Keep that. A slow `/api/auth/me` must not bounce a signed-in client
-
-## Implementation plan
-
-Paths:
-- apps/web/src/app/account/components/AccountShell.tsx
-- apps/web/src/app/account/components/__tests__/AccountShell.test.tsx
-
-Checks:
-- pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/account/components/__tests__/AccountShell.test.tsx"
-
-## QA
-
-- `pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/account/components/__tests__/AccountShell.test.tsx"` exit 0

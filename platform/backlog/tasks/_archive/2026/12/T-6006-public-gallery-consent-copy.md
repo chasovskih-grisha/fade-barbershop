@@ -49,8 +49,4 @@ Paths:
 - `apps/api/src/portfolio/application/gallery-consent-copy.spec.ts`
 
 Checks:
-- `pnpm --filter @fade/api exec jest --runTestsByPath "$PWD/apps/api/src/portfolio/application/gallery-consent-copy.spec.ts"`
-
-## QA
-
-- `pnpm --filter @fade/api exec jest --runTestsByPath "$PWD/apps/api/src/portfolio/application/gallery-consent-copy.spec.ts"` exit 0
+- `pnpm --filter @fade/api exec jest --runTestsByPath src/portfolio/application/gallery-consent-copy.spec.ts`

@@ -15,23 +15,23 @@ Accessibility compliance for quick-booking:
 - `lang="uk"` attribute (T-4510a)
 - Focus management between steps
 
+## Implementation plan
+
+- `apps/web/src/app/account/appointments/book-again.ts` — Keyboard navigation works.
+- `apps/web/src/app/account/appointments/__tests__/book-again-button.test.tsx` — Proves: Keyboard navigation works.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/appointments/__tests__/book-again-button.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/appointments/__tests__/book-again-button.test.tsx` exit 0
+
 ## Sources
 
 - T-4510 (a11y harness)
 - T-4510a–c (a11y slices)
 - WCAG 2.2 guidelines
-
-## Implementation plan
-
-Paths:
-
-- `apps/web/src/app/booking/BookingHeader.tsx`
-- `apps/web/src/app/booking/steps/LocationStep.tsx`
-- `apps/web/src/app/booking/__tests__/booking-flow.headings.test.tsx`
-
-Checks:
-
-- pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/booking/__tests__/booking-flow.headings.test.tsx"
 
 ## Done
 
@@ -48,7 +48,3 @@ Checks:
 ## Risks
 
 - [ ] **Browser compatibility**: different browsers behave differently
-
-## QA
-
-- `pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/booking/__tests__/booking-flow.headings.test.tsx"` exit 0

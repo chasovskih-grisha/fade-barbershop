@@ -12,6 +12,18 @@ Voice search for online shop:
 - Product catalog matching
 - Fallback handling for unrecognized speech
 
+## Implementation plan
+
+- `apps/web/src/lib/analytics/analytics-shop.ts` — Voice input works.
+- `apps/web/src/lib/analytics/analytics-shop.test.ts` — Proves: Voice input works.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/analytics-shop.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/analytics-shop.test.ts` exit 0
+
 ## Sources
 
 - T-053s (quick-booking voice search)

@@ -6,6 +6,20 @@
 ## What
 Update документацію дизайн-системи: токени, компоненти, патерни, do/don't, migration guide. Add приклади використання для кожного компонента. Storybook з контрольними прикладами.
 
+
+
+## Implementation plan
+
+- `packages/ui/stories` — Documentation оновлена.
+- `packages/ui/stories/stories.spec.ts` — Proves: Documentation оновлена.
+
+Checks:
+- `pnpm --filter @fade/ui exec jest packages/ui/stories/stories.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/ui exec jest packages/ui/stories/stories.spec.ts` exit 0
+
 ## Why
 Команда має єдине джерело правди. Documentation прискорює онбордінг. Storybook — для візуального рев'ю.
 

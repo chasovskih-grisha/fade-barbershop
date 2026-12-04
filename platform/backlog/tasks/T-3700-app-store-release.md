@@ -6,6 +6,19 @@
 ## What
 Release in App Store (iOS) / Play Store (Android): certificates and provisioning, App Store Connect / Play Console setup, metadata (title, description, keywords, screenshots, preview video), privacy manifest, ATT prompt, age rating, In-App Purchases configuration, testing via TestFlight/internal testing, staged rollout (1%→10%→100%), monitoring (Crashlytics/Sentry), review guidelines compliance.
 
+
+
+## Implementation plan
+
+- `docs/app-store-release.md` — Release in App Store (iOS) / Play Store (Android): certificates and provisioning, App Store Connect / Play Console setup, metadata (title, description, keywords, screenshots, preview video), privacy manifest, ATT….
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 Mobile app publication. First impression in stores. Store page conversion → install. Fast fix via staged rollout.
 

@@ -16,3 +16,15 @@
 ## Залежності
 - T-900a (email-інтеграція)
 - T-900b (SMS-інтеграція)
+
+## Implementation plan
+
+- Carry out the work this task describes.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+

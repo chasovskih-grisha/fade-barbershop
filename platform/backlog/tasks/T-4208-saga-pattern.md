@@ -6,6 +6,19 @@
 ## What
 Saga orchestrator for distributed transactions: appointment creation → payment authorization → notification → loyalty update. Choreography (via events) vs Orchestration (central coordinator). Compensating transactions (cancel appointment → refund payment → cancel notification → rollback loyalty). State machine (pending → running → completed/compensating → failed). Persistence (event store), idempotency, timeout handling, manual intervention queue.
 
+
+
+## Implementation plan
+
+- Saga orchestrator for distributed transactions: appointment creation → payment authorization → notification → loyalty update.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 Appointment + payment + notification must be atomic. Partial failure = inconsistency. Saga = eventual consistency with guarantees.
 

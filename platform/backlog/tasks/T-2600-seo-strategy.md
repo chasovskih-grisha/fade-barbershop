@@ -6,6 +6,19 @@
 ## What
 Розробити SEO-стратегію: ключові слова, мета-tags, schema.org, sitemap, robots.txt. Optimize всі сторінки для пошукових систем. Інтеграція з аналітикою для відстеження.
 
+
+
+## Implementation plan
+
+- Розробити SEO-стратегію: ключові слова, мета-tags, schema.org, sitemap, robots.txt.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 Пошукова видимість — основний канал клієнтів. SEO забезпечує органічний трафік. Стратегія — для систематичної роботи.
 

@@ -7,6 +7,20 @@
 
 Канал критичних алертів засновнику (T-4431 канали, окремий номер-токен): падіння API, нуль зарм оплат за день (T-4404), timeout ф-платежів, рекордна кількість помилок 5xx (T-4204). Ліміт частоти (не спам), ескалація ланцюга (якщо не відповіді). Налаштування в адмінці/конфізі.
 
+
+
+## Implementation plan
+
+- `packages/domain-shared/src/reputation/sentiment-alerts.ts` — Канал ескалації (SMS/месенджер) для критичних сигналів.
+- `packages/domain-shared/src/reputation/__tests__/alerts.test.ts` — Proves: Канал ескалації (SMS/месенджер) для критичних сигналів.
+
+Checks:
+- `pnpm --filter @fade/domain-shared exec jest packages/domain-shared/src/reputation/__tests__/alerts.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/domain-shared exec jest packages/domain-shared/src/reputation/__tests__/alerts.test.ts` exit 0
+
 ## Why
 
 Дрібниця типу «не працює оплата» могла б чекати ранку — але втрачений день покупок; засновник бачить операційну життєздатність одразу.

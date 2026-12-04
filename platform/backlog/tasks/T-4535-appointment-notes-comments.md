@@ -12,6 +12,22 @@ Three types of notes on a booking:
 
 CRUD for each type, access rights, display in admin, barber mobile, web cabinet.
 
+
+
+## Implementation plan
+
+- `apps/api/src/booking/domain/appointment-note.ts` — Schema: AppointmentNote (type: INTERNAL | CLIENT_VISIBLE | COMMENT), author, content, createdAt.
+- `apps/api/src/crm/infrastructure/admin-client-notes.controller.ts` — API: Note CRUD, filter by type.
+- `apps/api/src/scheduling/domain/appointment.data.ts` — Admin: notes block on visit card with type separation.
+- `apps/api/src/booking/domain/appointment-note.spec.ts` — Proves: Schema: AppointmentNote (type: INTERNAL | CLIENT_VISIBLE | COMMENT), author, content, createdAt.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/booking/domain/appointment-note.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/booking/domain/appointment-note.spec.ts` exit 0
+
 ## Why
 
 Communication of visit context without duplicating in chat. Internal notes are an operational necessity (dye allergy, likes quiet).

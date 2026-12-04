@@ -6,6 +6,20 @@
 ## What
 Блок статистики клієнта: візитів усього, сума витрат (LTV-наближення з billing/проекцій), середній чек, частота (візитів/місяць), середній інтервал між візитами, кількість no-show і скасувань, улюблений барбер і послуга (топ з історії), останній візит. Всі значення — з наявних даних CRM+analytics (без нових проекцій). Секційна картка з KPI-патерном T-111.
 
+
+
+## Implementation plan
+
+- `apps/admin/src/app/services/use-service-detail.ts` — Статистика клієнта з CRM+analytics (витрати, чек, частота, no-show, улюблені).
+- `apps/admin/src/app/services/use-service-detail.test.ts` — Proves: Статистика клієнта з CRM+analytics (витрати, чек, частота, no-show, улюблені).
+
+Checks:
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/services/use-service-detail.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/services/use-service-detail.test.ts` exit 0
+
 ## Why
 Дає відповідь «наскільки цінний клієнт»: хто генирить виручку, хто часто no-show (під обмеження). Вихідні дані для сегментації win-back (M4) і повного LTV-модуля (T-3201, M6). Власник бачить клієнта не як рядок в CRM, а як економічну одиницю.
 

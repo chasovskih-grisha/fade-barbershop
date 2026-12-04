@@ -7,6 +7,19 @@
 
 Add one sentence to the service and barber screens in `docs/booking-flow.md`: the chosen card uses the same bone fill and night text as a chosen slot, and `aria-pressed` is true only on that card. Unselected cards keep their resting style.
 
+
+
+## Implementation plan
+
+- `docs/booking-flow.md` — Both screens point at the slot's selected style.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 The slot rule is written for slots. The other two steps were left to a ring.
@@ -26,10 +39,3 @@ The slot rule is written for slots. The other two steps were left to a ring.
 
 - [ ] **A second token.** The sentence names the slot style. It does not introduce a color
 
-## Implementation plan
-
-- `apps/web/src/app/booking/steps/BarberCard.tsx` — chosen card uses the slot fill/night text and carries aria-pressed only when chosen.
-- `apps/web/src/app/booking/steps/ServiceStep.tsx` — service cards follow the same chosen state.
-
-Checks:
-- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/booking-flow.test.tsx`

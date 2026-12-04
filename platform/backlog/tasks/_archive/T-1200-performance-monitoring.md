@@ -17,3 +17,15 @@
 - T-1200a (Prometheus)
 - T-1200b (Grafana)
 - T-1200c (алерти)
+
+## Implementation plan
+
+- `docs/monitoring.md` — Carry out the work this task describes.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+

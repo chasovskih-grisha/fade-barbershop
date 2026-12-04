@@ -14,6 +14,20 @@ Empty states for quick-booking:
 - Network error state
 - Call-to-action buttons in empty states
 
+## Implementation plan
+
+- `apps/mobile/src/app/home-section-states.tsx` — No services empty state works.
+- `apps/web/src/app/account/appointments/book-again.ts` — No barbers empty state works.
+- `apps/mobile/src/app/(client)/blog/article-states.tsx` — No slots empty state works.
+- `apps/mobile/src/app/index-home.states.test.tsx` — Proves: No services empty state works.
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/app/index-home.states.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/app/index-home.states.test.tsx` exit 0
+
 ## Sources
 
 - T-053c (5-step flow)
@@ -52,3 +66,5 @@ Checked via code, tests, and live run in Chromium: `booking-flow.empty.test.tsx`
 ## Risks
 
 - [ ] **User confusion**: poor empty states can confuse users
+
+**Re-verified 2026-12-03:** every data step now keeps the guest in place on a read failure: `ServiceStep`/`BarberStep`/`SlotStep` render the error text with a «Спробувати ще раз» button wired to `retryServices`/`retryBarbers`/`retrySlots` (was locations-only on 2026-11-10). Scoped jest `booking-flow.empty` + `booking-flow.loading` → 9/9 green. Index row moved `todo` → `review`.

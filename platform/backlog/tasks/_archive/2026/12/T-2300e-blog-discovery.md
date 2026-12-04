@@ -16,6 +16,20 @@
 - **Архів тегу.** `/blog/tag/{tag}`: заголовок = назва тегу, ті самі картки, що й стрічка. Тег, якого none в жодної опублікованої статті, — 404, щоб порожні архіви не індексувалися. Тег зі статтями індексується, canonical — ця адреса.
 - Чернетки не потрапляють ні в пошук, ні в архів. Це гарантує запит, не фільтр у компоненті.
 
+
+
+## Implementation plan
+
+- `apps/api/scripts/seed/data-blog.ts` — Пошук знаходить слово із заголовка, анонсу і тіла опублікованої статті і не знаходить слово лише з чернетки.
+- `apps/api/scripts/seed/data-blog.spec.ts` — Proves: Пошук знаходить слово із заголовка, анонсу і тіла опублікованої статті і не знаходить слово лише з чернетки.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/scripts/seed/data-blog.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/scripts/seed/data-blog.spec.ts` exit 0
+
 ## Why
 
 tags вже стоять на картках і нічого не роблять. Без архіву і пошуку блог з десятка есеїв ще гортається, а з тридцяти — ні. Окрема таблиця тегів і рушій пошуку для цього обсягу лише додають те, що треба синхронізувати.
@@ -46,17 +60,3 @@ tags вже стоять на картках і нічого не роблять
 - Вигляд картки і блок схожих — **T-2300b**
 - Sitemap архіву тегу і скидання його кешу — **T-2300c**
 - Категорії — none, див. T-2300
-
-## Implementation plan
-
-Paths:
-- apps/web/src/app/blog/feed-page.ts
-- apps/web/src/app/blog/BlogPagination.tsx
-- apps/web/src/app/blog/__tests__/pagination.test.tsx
-
-Checks:
-- pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/blog/__tests__/pagination.test.tsx"
-
-## QA
-
-- `pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/blog/__tests__/pagination.test.tsx"` exit 0

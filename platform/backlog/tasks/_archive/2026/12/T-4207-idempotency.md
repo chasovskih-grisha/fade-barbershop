@@ -20,16 +20,11 @@
 ## Implementation plan
 
 Paths:
-- apps/api/src/shared/idempotency/idempotency.ts
-- apps/api/src/shared/idempotency/idempotency.store.ts
-- apps/api/src/shared/idempotency/prisma-idempotency.store.ts
-- apps/api/src/shared/idempotency/idempotency.interceptor.ts
-- apps/api/src/shared/idempotency/idempotency.module.ts
-- apps/api/src/shared/idempotency/idempotency.spec.ts
-- apps/api/src/shared/idempotency/idempotency.interceptor.spec.ts
+- apps/api/src/shared/idempotency/
+- apps/api/prisma/
 
 Checks:
-- `pnpm --filter @fade/api exec jest --runTestsByPath "$PWD/apps/api/src/shared/idempotency/idempotency.spec.ts" "$PWD/apps/api/src/shared/idempotency/idempotency.interceptor.spec.ts"`
+- `pnpm --filter @fade/api exec jest src/shared/idempotency`
 
 ## Implementation notes
 
@@ -60,6 +55,3 @@ Checks:
 - `cd apps/api && npx prisma validate` — schema valid.
 - `cd apps/web && npx tsc --noEmit` — exit 0 after removing the dead `waitlist-analytics` route.
 
-## QA
-
-- `pnpm --filter @fade/api exec jest --runTestsByPath "$PWD/apps/api/src/shared/idempotency/idempotency.spec.ts" "$PWD/apps/api/src/shared/idempotency/idempotency.interceptor.spec.ts"` exit 0

@@ -14,6 +14,20 @@ Add the four switches to `docs/web-cabinet-screens.md` §2 and point `docs/clien
 - The app does not display a push token.
 - The website sentence under push says the browser, not the phone. The app sentence says the phone. The switch is the same boolean.
 
+
+
+## Implementation plan
+
+- `docs/web-cabinet-screens.md` — Both docs name the four switches, the defaults, and the two separations.
+- `docs/client-screens.md` — SMS reminders, email about the visit, push, marketing.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 §5 says the profile has personal push switches and leaves them to a later phase. The website already drew four switches that do not persist. The spec has to name those four, not a new set.
@@ -34,10 +48,3 @@ Add the four switches to `docs/web-cabinet-screens.md` §2 and point `docs/clien
 
 - [ ] **New channels.** No fifth switch in this slice
 
-## Implementation plan
-
-- `apps/web/src/app/account/notification-preferences.ts` — the four switches (sms, email, push, marketing) with defaults sms/email on, push/marketing off.
-- `apps/web/src/app/account/AccountNotificationsCard.tsx` — renders the four switches from stored values instead of local initial state.
-
-Checks:
-- `pnpm --filter @fade/web exec jest apps/web/src/app/account/notification-preferences.test.ts`

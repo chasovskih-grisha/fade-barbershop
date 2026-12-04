@@ -11,6 +11,20 @@ Create monorepo and application scaffolds according to ADR 0003 (TypeScript: Nes
 - `apps/web` — Next.js (SSR), `apps/admin` — Next.js, `apps/mobile` — Expo (single binary, client/barber roles — ADR 0004).
 - Shared packages (types, lint config) — `packages/`; inter-context events — outbox infrastructure in `apps/api`.
 
+
+
+## Implementation plan
+
+- `apps/api/src` — 4 application scaffolds start locally with a single command (pnpm dev).
+- `apps/api/src/src.spec.ts` — Proves: 4 application scaffolds start locally with a single command (pnpm dev).
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/src.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/src.spec.ts` exit 0
+
 ## Why
 
 Foundation of all phases; context convention documented in `apps/api/src/*` README and checked from day one, not post-facto.

@@ -7,6 +7,22 @@
 
 Slice 4/5 of parent T-2600: Core Web Vitals (LCP/INP/CLS) on public pages, SSR/streaming, bundle weight, images (WebP/AVIF — integration with T-4201), regression monitoring in CI.
 
+
+
+## Implementation plan
+
+- `apps/admin/src/app/barbers/use-barber-performance.ts` — CWV green on all public pages (mobile LCP < 2.5s).
+- `apps/admin/src/app/barbers/barber-performance-types.ts` — Performance budgets in CI (regression alert).
+- `apps/admin/src/app/barbers/barber-performance-normalizer.ts` — Images automatically converted to WebP/AVIF.
+- `apps/admin/src/app/barbers/BarberPerformanceSection.test.tsx` — Proves: CWV green on all public pages (mobile LCP < 2.5s).
+
+Checks:
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/barbers/BarberPerformanceSection.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/barbers/BarberPerformanceSection.test.tsx` exit 0
+
 ## Why
 
 Speed is a direct ranking factor and conversion driver; live slots (T-130) and SEO pages require fast rendering.

@@ -7,6 +7,19 @@
 
 On `CommentStep`, above the comment field, show location, service, duration, price, barber, and slot from the booking state. Price uses the service the client selected, formatted as on the service card (`N ₴`). The line under the facts is «Оплата на місці». The confirm button does not move to a payment call. Pass the values in from the page. Do not read them from the DOM.
 
+## Implementation plan
+
+- `apps/web/src/app/booking/steps/CommentStep.tsx` — The price on this step matches the service card the client picked.
+- `apps/web/src/app/booking/page.tsx` — No promo input and no pay button.
+- `apps/web/src/app/booking/__tests__/booking-url.test.ts` — Proves: The price on this step matches the service card the client picked.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/booking-url.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/booking-url.test.ts` exit 0
+
 ## Why
 
 The comment step is the last screen before `submitBooking`.

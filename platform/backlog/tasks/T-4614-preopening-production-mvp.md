@@ -20,6 +20,20 @@ Bring `apps/web`, `apps/admin` and `apps/api` to production **before first locat
 
 Infra stand (VPS, DNS, SSL, backups) remains in **T-303** and **T-4531**. Payment, FPRPO, battle SMS, GA4 and mobile stores this gate doesn't block: they needed when first location opens records.
 
+
+
+## Implementation plan
+
+- T-4614a…f closed.
+- On staging in browser: home, locations, barbers, services, booking, admin login and empty lists — on base without demo seed.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 Before CLT-01 opening `fade.com.ua` already must stand. Prod with current start either shows fake network from seed, or invites guest to record that can't be completed.

@@ -17,3 +17,15 @@
 - T-1000a (база знань)
 - T-1000b (пошук)
 - T-1000c (чати)
+
+## Implementation plan
+
+- `docs/help-center.md` — Carry out the work this task describes.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+

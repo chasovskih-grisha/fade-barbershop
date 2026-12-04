@@ -17,6 +17,20 @@
 
 Доступність: крок 2 має явно показати, що барбер **уже вибраний** (не лише «перша картка у фбокусі»), і залишати можливість змінити вибір.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/booking/useBookingFlow.ts` — CTA на сторінці барбера веде у /booking з параметром барбера (напис «Записатися до цього барбера»).
+- `apps/web/src/app/booking/__tests__/barber-param.test.ts` — Proves: CTA на сторінці барбера веде у /booking з параметром барбера (напис «Записатися до цього барбера»).
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/barber-param.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/barber-param.test.ts` exit 0
+
 ## Why
 
 `PRT-WEB-02` прямо вимагає «кнопка "Записатися до цього барбера" → booking flow, крок 2 з предвибраним барбером». Зараз намір клієнта знецінюється на переході: він прийшов за конкретним майстром і мусить обирати знову — на екрані, де затримка коштує найбільше.

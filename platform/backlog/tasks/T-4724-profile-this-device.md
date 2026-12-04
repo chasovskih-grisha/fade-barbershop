@@ -9,6 +9,21 @@ The site has `/account/devices` and the app has `(client)/account/devices`. Both
 
 Add one row on each profile: the current session's channel, the words «Цей пристрій», and a link to the devices screen that already exists. If other sessions exist, the row adds «Ще {N}». The row does not list them and does not revoke them. Failure to load sessions hides the count and still links to the devices screen.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/account/devices/page.tsx` — Each profile links to its existing devices screen.
+- `apps/mobile/src/app/(client)/account/devices/page.tsx` — The row does not grow a second device list.
+- `apps/web/src/app/account/devices/devices.test.tsx` — Proves: Each profile links to its existing devices screen.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/devices/devices.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/devices/devices.test.tsx` exit 0
+
 ## Why
 
 Sign-out of other phones already exists one navigation away. The profile, which is where the client looks for account safety, does not point at it.

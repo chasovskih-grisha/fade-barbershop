@@ -13,6 +13,20 @@ Reorder products for online shop:
 - Reorder analytics
 - Automatic replenishment suggestions
 
+## Implementation plan
+
+- `apps/api/src/shop/infrastructure/admin-shop-products.controller.ts` — Reorder button works.
+- `apps/api/src/shop/application/list-products.ts` — Quick reorder works.
+- `apps/api/src/shop/infrastructure/admin-shop-products.dto.ts` — Batch reorder works.
+- `apps/api/src/shop/infrastructure/admin-shop-products.controller.spec.ts` — Proves: Reorder button works.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/infrastructure/admin-shop-products.controller.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/infrastructure/admin-shop-products.controller.spec.ts` exit 0
+
 ## Sources
 
 - T-4471 (wishlist and reorder)

@@ -11,6 +11,20 @@ Suspicious referrals review (RFR-ADM-03 from `docs/admin-screens.md` §13.3):
 - Referral revocation with mandatory log (RFR-005) and reason.
 - Loyalty integration to detect repeat abuse attempts.
 
+
+
+## Implementation plan
+
+- `docs/admin-screens.md` — Suspicious patterns: shared phones of referrer/referral, registration series from the same device (if available), referral no-show series.
+- `docs/referrals.md` — Manual list review with filters by location, period, suspicion type.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 Protection of the referral program against fraud and fake referrals.

@@ -14,6 +14,20 @@ Admin dashboard для online shop:
 - Performance metrics
 - Integration з analytics (T-110)
 
+## Implementation plan
+
+- `apps/admin/src/app/dashboard-kpi.tsx` — Sales overview працює.
+- `apps/admin/src/app/dashboard-view.tsx` — Top products працюють.
+- `apps/admin/src/app/dashboard-visits.tsx` — Low stock alerts працюють.
+- `apps/admin/src/app/dashboard-visits.test.tsx` — Proves: Sales overview працює.
+
+Checks:
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/dashboard-visits.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/dashboard-visits.test.tsx` exit 0
+
 ## Sources
 
 - T-020 (admin shell)

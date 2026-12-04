@@ -6,6 +6,22 @@
 ## What
 Performance Engineering: CWV-бюджети (LCP/INP/CLS) у CI, k6 load/soak Tests API, synthetic + RUM моніторинг, алерти на регресії в CI, профілювання гарячих шляхів (запис, слоти, оплата).
 
+
+
+## Implementation plan
+
+- `apps/admin/src/app/barbers/use-barber-performance.ts` — Performance Engineering: CWV-бюджети (LCP/INP/CLS) у CI, k6 load/soak Tests API, synthetic + RUM моніторинг, алерти на регресії в CI, профілювання гарячих шляхів (запис, слоти, оплата).
+- `apps/admin/src/app/barbers/barber-performance-types.ts` — Performance Engineering: CWV-бюджети (LCP/INP/CLS) у CI, k6 load/soak Tests API, synthetic + RUM моніторинг, алерти на регресії в CI, профілювання гарячих шляхів (запис, слоти, оплата).
+- `apps/admin/src/app/barbers/barber-performance-normalizer.ts` — Performance Engineering: CWV-бюджети (LCP/INP/CLS) у CI, k6 load/soak Tests API, synthetic + RUM моніторинг, алерти на регресії в CI, профілювання гарячих шляхів (запис, слоти, оплата).
+- `apps/admin/src/app/barbers/BarberPerformanceSection.test.tsx` — Proves: Performance Engineering: CWV-бюджети (LCP/INP/CLS) у CI, k6 load/soak Tests API, synthetic + RUM моніторинг, алерти на регресії в CI, профілювання гарячих….
+
+Checks:
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/barbers/BarberPerformanceSection.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/barbers/BarberPerformanceSection.test.tsx` exit 0
+
 ## Why
 Швидкість — конверсія запису. Цілі quick-booking (LCP < 1.5 с на 3G) неможливо утримати без бюджетів у CI і RUM-факту.
 

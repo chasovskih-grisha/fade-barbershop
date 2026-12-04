@@ -15,6 +15,20 @@ Performance optimization for online shop:
 - Caching strategy
 - Bundle size optimization
 
+## Implementation plan
+
+- `apps/web/src/lib/analytics/analytics-shop.ts` — LCP < 2.5 s.
+- `apps/admin/src/app/barbers/use-barber-performance.ts` — Code splitting working.
+- `apps/admin/src/app/barbers/barber-performance-types.ts` — Lazy loading working.
+- `apps/admin/src/app/barbers/BarberPerformanceSection.test.tsx` — Proves: LCP < 2.5 s.
+
+Checks:
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/barbers/BarberPerformanceSection.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/barbers/BarberPerformanceSection.test.tsx` exit 0
+
 ## Sources
 
 - T-053d (performance pattern)

@@ -20,6 +20,21 @@ describe('CRM use cases', () => {
     ).rejects.toBeInstanceOf(ClientProfileNotFoundError);
   });
 
+  it('тип і текстура волосся зберігаються окремо; порожнє очищає поле', async () => {
+    const { ctx } = crmHandlersSetup();
+    await new UpdateClientProfileHandler(ctx).handle({
+      clientId: 'p-1',
+      hairType: '  curly ',
+      hairTexture: 'thin',
+    });
+    let profile = await ctx.profiles.findById('p-1' as never);
+    expect(profile?.hair).toEqual({ type: 'curly', texture: 'thin' });
+
+    await new UpdateClientProfileHandler(ctx).handle({ clientId: 'p-1', hairType: '' });
+    profile = await ctx.profiles.findById('p-1' as never);
+    expect(profile?.hair).toEqual({ type: null, texture: 'thin' });
+  });
+
   it('нотатка додається з подією crm.note.added; видалення чужої — NoteNotFoundError', async () => {
     const { ctx, events } = crmHandlersSetup();
     const out = await new AddNoteHandler(ctx).handle({

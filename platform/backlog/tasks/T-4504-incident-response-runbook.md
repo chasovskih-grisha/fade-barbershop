@@ -7,6 +7,20 @@
 
 Written incident plan: roles (oncall/communicator/owner), channels (status.fade T-4487, alerts T-4204), severity matrix, recovery procedures (backup T-300, masks, rollback), compliance notifications; periodic tabletop (simulation review). Contacts/schedule in repo and accessible to all.
 
+
+
+## Implementation plan
+
+- `scripts/agent-gate.mjs` — Incident plan (roles/severity/steps) in repo; accessible to everyone.
+- `scripts/agent-gate-followups.spec.mjs` — Proves: Incident plan (roles/severity/steps) in repo; accessible to everyone.
+
+Checks:
+- `node --test scripts/agent-gate-followups.spec.mjs`
+
+## QA
+
+- `node --test scripts/agent-gate-followups.spec.mjs` exit 0
+
 ## Why
 
 First incident without a plan = chaos and wasted time; a practiced scenario (restore/review) is cheaper than a real outage.

@@ -11,6 +11,21 @@ Refuse empty and whitespace before the request. The message is «Enter your name
 
 The name field and the preferences field no longer share one lock if that lock is what blocks the heading from updating. Section locking itself is T-4727. This slice only has to refresh the name.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/account/page.tsx` — After save, the aside heading matches the field.
+- `apps/web/src/app/components/auth/AuthProvider.tsx` — Submitting spaces does not call the route and does not clear the stored name.
+- `apps/web/src/app/account/__tests__/profile-doors.test.tsx` — Proves: After save, the aside heading matches the field.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/__tests__/profile-doors.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/__tests__/profile-doors.test.tsx` exit 0
+
 ## Why
 
 The route already stores the name. The screen is the piece that keeps the old one.
@@ -21,19 +36,6 @@ The route already stores the name. The screen is the piece that keeps the old on
 - `apps/web/src/app/account/page.tsx`
 - `apps/web/src/app/components/auth/AuthProvider.tsx`
 
-## Implementation plan
-
-Paths:
-
-- `apps/web/src/app/account/AccountProfileCard.tsx`
-- `apps/web/src/app/account/page.tsx`
-- `apps/web/src/app/account/useAccountName.ts`
-- `apps/web/src/app/account/useAccountName.test.ts`
-
-Checks:
-
-- pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/account/useAccountName.test.ts"
-
 ## Done
 
 - [ ] After save, the aside heading matches the field
@@ -43,7 +45,3 @@ Checks:
 ## Risks
 
 - [ ] **refreshUser races a second edit.** Apply the response the client just saved. Do not overwrite a newer keystroke with an older response
-
-## QA
-
-- `pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/account/useAccountName.test.ts"` exit 0

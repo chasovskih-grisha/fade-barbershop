@@ -14,6 +14,20 @@ Booking integration for online shop:
 - Cross-sell opportunities
 - Integration with scheduling context
 
+## Implementation plan
+
+- `apps/web/src/app/booking/bookingApi.ts` — CTA works.
+- `apps/web/src/app/booking/booking-url.ts` — Pre-selection works.
+- `apps/web/src/lib/booking-availability.ts` — Redirect works.
+- `apps/web/src/app/booking/__tests__/booking-url.test.ts` — Proves: CTA works.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/booking-url.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/booking-url.test.ts` exit 0
+
 ## Sources
 
 - T-041 (booking flow)

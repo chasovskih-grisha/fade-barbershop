@@ -14,6 +14,20 @@ Quantity discounts для online shop:
 - Volume purchase incentives
 - Analytics on discount usage
 
+## Implementation plan
+
+- `apps/api/src/discounts-admin/discounts-admin.service.ts` — Tiered discounts працюють.
+- `apps/api/src/discounts-admin/discounts-admin.controller.ts` — Real-time calculation працює.
+- `apps/web/src/lib/analytics/analytics-shop.ts` — Badges працюють.
+- `apps/api/src/scheduling/application/book-appointment-discounts.spec.ts` — Proves: Tiered discounts працюють.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/application/book-appointment-discounts.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/application/book-appointment-discounts.spec.ts` exit 0
+
 ## Sources
 
 - T-152 (discounts mechanics)

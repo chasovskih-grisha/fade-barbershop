@@ -23,6 +23,22 @@
 - **Admin UI**: Audit Explorer — пошук, фільтри, детальний перегляд before/after (diff), експорт CSV
 - **Integrity checks**: T-4496 — щоденні перевірки (рядків в audit = очікувані події, none пропусків в correlationId)
 
+
+
+## Implementation plan
+
+- `apps/api/src/identity/application/list-login-audit.ts` — Domain: AuditLog (partitioned), AuditEntry interface, correlationId generator (UUID v7).
+- `apps/api/src/identity/infrastructure/prisma-login-audit.ts` — Interceptor/Aspect: автоматичне логування в use cases / controllers (декоратор @Audited(entityType, action)).
+- `apps/api/src/identity/application/admin-login.audit.fakes.ts` — Before/After capture: для update — завантаження старого стану перед зміною.
+- `apps/api/src/identity/application/admin-login.audit.spec.ts` — Proves: Domain: AuditLog (partitioned), AuditEntry interface, correlationId generator (UUID v7).
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/identity/application/admin-login.audit.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/identity/application/admin-login.audit.spec.ts` exit 0
+
 ## Why
 
 Безпека, розслідування інцидентів, комплаєнс (GDPR, фінанси), довіра даним.

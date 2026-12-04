@@ -7,6 +7,18 @@
 
 `content` context (Article: draft/published, tags), CMS screens in admin (MNG-ADM-17), feed and article on the site (`/blog`, `/blog/{slug}` — unique URLs, sitemap, OG). Reading without login; same articles in mobile (phase 6).
 
+## Implementation plan
+
+- `packages/contracts/src/content.ts` — Article published in admin and appears on the site.
+- `apps/api/src/content/domain/article.spec.ts` — Proves: Article published in admin and appears on the site.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/content/domain/article.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/content/domain/article.spec.ts` exit 0
+
 ## Sources
 
 - `MNG-ADM-17`; `products.md` §1 (blog rules); roadmap checklist v1 (phase 3)

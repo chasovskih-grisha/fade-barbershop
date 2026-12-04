@@ -23,6 +23,18 @@ T-011 описує прод-домен і не згадує стейдж. T-4531
 
 Профіль стейджа ставить клієнтську і адмінську сесію host-only (без атрибута `Domain`). Прод лишає `Domain=.fade.com.ua` для клієнта і `admin.fade.com.ua` для адміна (ADR 0017).
 
+## Implementation plan
+
+- `apps/api/src/identity/infrastructure/session-cookie.ts` — При stage Set-Cookie клієнта і адміна без Domain.
+- `apps/api/src/identity/infrastructure/session-cookie.spec.ts` — Proves: При stage Set-Cookie клієнта і адміна без Domain.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/identity/infrastructure/session-cookie.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/identity/infrastructure/session-cookie.spec.ts` exit 0
+
 ## Done
 
 - [x] При `stage` `Set-Cookie` клієнта і адміна без `Domain`

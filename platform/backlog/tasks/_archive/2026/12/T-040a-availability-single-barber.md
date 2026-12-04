@@ -6,6 +6,22 @@
 ## What
 Implement validator for a single barber: `Availability` + `OpeningHours` − service duration. The booking flow can already be tested on a single chair. Pure validator logic without concurrency.
 
+
+
+## Implementation plan
+
+- `apps/api/src/scheduling/domain/barber-unavailability.ts` — Validator for single barber works.
+- `apps/api/src/scheduling/domain/any-barber-availability.ts` — Unit Tests for edge cases.
+- `apps/api/src/scheduling/infrastructure/barber-unavailability.providers.ts` — Unit Tests for edge cases.
+- `apps/api/src/scheduling/domain/barber-self-service.spec.ts` — Proves: Validator for single barber works.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/domain/barber-self-service.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/domain/barber-self-service.spec.ts` exit 0
+
 ## Why
 Slice 1/3 — parallel start from day one; middle developer under supervision.
 
@@ -20,16 +36,3 @@ Slice 1/3 — parallel start from day one; middle developer under supervision.
 ## dependencies
 - T-040b (any barber)
 - T-040c (concurrency)
-
-## Implementation plan
-
-Paths:
-- apps/api/src/scheduling/domain/slot-validator.ts
-- apps/api/src/scheduling/application/any-barber-availability.spec.ts
-
-Checks:
-- pnpm --filter @fade/api exec jest --runTestsByPath "$PWD/apps/api/src/scheduling/application/any-barber-availability.spec.ts"
-
-## QA
-
-- `pnpm --filter @fade/api exec jest --runTestsByPath "$PWD/apps/api/src/scheduling/application/any-barber-availability.spec.ts"` exit 0

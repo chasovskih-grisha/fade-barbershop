@@ -6,6 +6,20 @@
 ## What
 Постачальники: CRUD, договори, прайс-листи, лід-тайми, MOQ. Замовлення: PO (purchase orders), сканування штрих-кодів, партії, терміни поставки. Переміщення між локаціями: передано/отримано, інвентаризація в процесі. Тригери автозамовлення при min stock.
 
+
+
+## Implementation plan
+
+- `docs/supply-chain.md` — Постачальники: CRUD, договори, прайс-листи, лід-тайми, MOQ.
+- `agents/roles/backend-developer/domains/shop.md` — Постачальники: CRUD, договори, прайс-листи, лід-тайми, MOQ.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 Уникнення out-of-stock. Оптимізація закупівлей. Контроль маржі. Мульти-локація.
 

@@ -7,6 +7,19 @@
 
 Change `SuccessStep` to the note in slice a. Pass location as well as service, barber, and time from the booking page. Remove the chip widget, the stars, the reminder button, the «Нагадування активні» badge, the Telegram link, and the Google Calendar URL. Keep «Мої візити» and «На головну». Use design-system tokens. No `text-amber-500` and no `bg-action-primary`.
 
+## Implementation plan
+
+- `apps/web/src/app/booking/steps/SuccessStep.tsx` — A visit with no reference shows the four facts.
+- `apps/web/src/app/booking/page.tsx` — The removed controls are absent, including the dateless calendar URL.
+- `apps/web/src/app/booking/__tests__/success-step.test.tsx` — Proves: A visit with no reference shows the four facts.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/success-step.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/success-step.test.tsx` exit 0
+
 ## Why
 
 The component is the screen clients see after `submitBooking` returns.

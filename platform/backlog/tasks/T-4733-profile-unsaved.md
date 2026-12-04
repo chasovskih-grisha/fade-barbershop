@@ -11,6 +11,21 @@ When the name or the note differs from the last saved value, leaving the profile
 
 Sign-out does not use this prompt. T-4723 owns sign-out. Notification switches are saved with their own button and are not part of this prompt.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/account/page.tsx` — A dirty name or note asks before a move to visits or devices.
+- `apps/mobile/src/app/(client)/account/profile/index.tsx` — A clean profile does not ask.
+- `apps/mobile/src/app/(client)/account/profile/index.test.tsx` — Proves: A dirty name or note asks before a move to visits or devices.
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest "apps/mobile/src/app/(client)/account/profile/index.test.tsx"`
+
+## QA
+
+- `pnpm --filter @fade/mobile exec jest "apps/mobile/src/app/(client)/account/profile/index.test.tsx"` exit 0
+
 ## Why
 
 The preference note is the text the barber will read. Losing a paragraph because the client opened visits is a bad surprise.

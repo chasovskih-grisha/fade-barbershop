@@ -14,6 +14,18 @@ Customer segments for online shop:
 - Integration with customer tags (T-4424)
 - CRM integration (T-060)
 
+## Implementation plan
+
+- `apps/web/src/lib/analytics/analytics-shop.ts` — Dynamic segments work.
+- `apps/web/src/lib/analytics/analytics-shop.test.ts` — Proves: Dynamic segments work.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/analytics-shop.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/analytics-shop.test.ts` exit 0
+
 ## Sources
 
 - T-4424 (customer tags)

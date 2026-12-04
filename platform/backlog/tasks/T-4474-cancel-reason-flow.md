@@ -7,6 +7,22 @@
 
 У флоюскасування адміном: обов'язкова причина (клієнт просить / салон / графік / технічне), шаблон повідомлення з позначенням причини (T-4418 стиль), підтвердження перед дією. Логи причин — у звіт «аналіз скасувань» (T-112 споживач).
 
+
+
+## Implementation plan
+
+- `apps/api/src/scheduling/infrastructure/prisma-cancellation-reason.repository.ts` — Причина скасування обов'язкова для адміна; шаблон повідомлення.
+- `apps/api/src/payment/application/barber-cancel-settlement.ports.ts` — Логи причин у події, розділ «аналіз».
+- `apps/api/src/scheduling/infrastructure/client-cancel.controller.ts` — Юніт-тест статусів і зворотних дій.
+- `apps/api/src/scheduling/infrastructure/prisma-cancellation-reason.repository.spec.ts` — Proves: Причина скасування обов'язкова для адміна; шаблон повідомлення.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/infrastructure/prisma-cancellation-reason.repository.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/infrastructure/prisma-cancellation-reason.repository.spec.ts` exit 0
+
 ## Why
 
 «Чому скасували» — ключова метрика; без причини запис скасовано довільно, і аналітика не побачить закономірність.

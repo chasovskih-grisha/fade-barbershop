@@ -13,6 +13,20 @@ Expanding the existing localization to a third+ language (specifically `pl`, `de
 - **RTL-ready architecture** — checks that UI is not bound to `left`/`right` (logical properties), otherwise the first `ar`/`he` will require rewriting all screens;
 - **fallback chains** (`pl` → `uk`) — rule that a missing locale does not crash, but shows `uk` with a fair indicator (like T-4613a for content).
 
+
+
+## Implementation plan
+
+- `docs/design-system.md` — pl and de: interface catalogs, content translations as rows in the same Translation table, hreflang expands dynamically (list of locales, not hardcoded uk/en);.
+- `docs/roadmap.md` — plugin dictionaries — translation of external terms (Stripe, Checkbox) without leaking into the interface;.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 `uk` + `en` cover the foreign client request (2026-09-29 decision). The rest is market preparation where clients and employees with other languages might appear, and for OEM firms working with Polish/German clients. This is **not** a v1 blocker and should not be one.

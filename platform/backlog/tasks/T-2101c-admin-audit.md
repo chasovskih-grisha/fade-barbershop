@@ -7,6 +7,21 @@
 
 Comprehensive audit of admin panel screens against design specifications and accessibility guidelines. Refinement of UI components, form validations, and error states.
 
+
+
+## Implementation plan
+
+- `apps/admin/src/app/layout.tsx` — admin shell: navigation, empty/error states and a11y structure audited.
+- `apps/admin/src/app/clients/page.tsx` — clients screen audited against the design spec and error states.
+- `apps/admin/src/app/clients/page.states.test.tsx` — Proves: Admin screens audited against specs.
+
+Checks:
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/clients/page.states.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/clients/page.states.test.tsx` exit 0
+
 ## Why
 
 Ensures the admin panel provides a polished, consistent, and efficient user experience for staff and managers.
@@ -36,10 +51,3 @@ Ensures the admin panel provides a polished, consistent, and efficient user expe
   controls instead of `packages/ui` (T-4507). No screen was opened in a browser and no
   fix was made — this slice is the audit, not the polish.
 
-## Implementation plan
-
-- `apps/admin/src/app/layout.tsx` — admin shell: navigation, empty/error states and a11y structure audited.
-- `apps/admin/src/app/clients/page.tsx` — clients screen audited against the design spec and error states.
-
-Checks:
-- `pnpm --filter @fade/admin exec jest apps/admin/src/app/clients/page.states.test.tsx`

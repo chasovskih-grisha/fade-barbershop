@@ -7,6 +7,22 @@
 
 Unified configuration for loyalty rules (T-140/141): accrual scheme (percentage or points per currency unit, rounding), minimum threshold for participation, expiration limits, redemption rules (spending), with per-location overrides.
 
+
+
+## Implementation plan
+
+- `apps/api/src/loyalty/loyalty.module.ts` — Loyalty settings schema and API/admin CRUD.
+- `apps/api/src/loyalty/loyalty.service.ts` — Engine reads active configuration during accrual and redemption.
+- `apps/api/src/crm/domain/loyalty-events.ts` — Tests covering rounding, thresholds, and expiration.
+- `apps/api/src/loyalty/application/loyalty-tier.spec.ts` — Proves: Loyalty settings schema and API/admin CRUD.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/loyalty/application/loyalty-tier.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/loyalty/application/loyalty-tier.spec.ts` exit 0
+
 ## Why
 
 Flexibility for different studios and promotional campaigns without hardcoded constants.

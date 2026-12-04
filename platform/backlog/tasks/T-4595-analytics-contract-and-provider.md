@@ -21,6 +21,21 @@
 - `AnalyticsProvider.tsx` — клієнтський компонент у `RootLayout`; **замінює** пряму ініціалізацію Amplitude у layout з T-4575.
 - Середовище: `debug_mode` додається тільки для `staging`/Preview.
 
+
+
+## Implementation plan
+
+- `packages/contracts/src/analytics` — EventName/EventDef у @fade/contracts збігаються з T-4576; розбіжності (напр. booking_failed) зафіксовані як back-port у T-4576.
+- `apps/web/src/lib/analytics` — Кожна подія має emission і прапорець ga4.send — жодної події «за замовчуванням».
+- `packages/contracts/src/__tests__/uuid.spec.ts` — Proves: EventName/EventDef у @fade/contracts збігаються з T-4576; розбіжності (напр. booking_failed) зафіксовані як back-port у T-4576.
+
+Checks:
+- `pnpm --filter @fade/contracts exec jest packages/contracts/src/__tests__/uuid.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/contracts exec jest packages/contracts/src/__tests__/uuid.spec.ts` exit 0
+
 ## Why
 
 Два незалежні вимірювання змагаються за одні й ті самі моменти. Якщо web-подія йде в GA4 напряму з компонента, а в Amplitude — з хука, то через місяць вони розходяться в 3–5 разів, і ніхто не знає, які цифри правильні. Один контракт + один push змушує обидва напрями бачити ту саму подію з тими самими id — це і робить звірювання з DB можливим (T-4603).

@@ -11,6 +11,19 @@ GBP-ADM-03: Print QR in admin dashboard — location choice leads to PNG/SVG `Gb
 
 - `GBP-ADM-03`; `20-gbp-integration.md`
 
+## Implementation plan
+
+- `apps/api/prisma/schema.prisma` — Admin can select location and download branded QR code (PNG/SVG) pointing to GbpReviewUrl.
+- `apps/api/src/locations` — Admin can select location and download branded QR code (PNG/SVG) pointing to GbpReviewUrl.
+- `apps/mobile/src/lib/api/locations.test.ts` — Proves: Admin can select location and download branded QR code (PNG/SVG) pointing to GbpReviewUrl.
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/lib/api/locations.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/lib/api/locations.test.ts` exit 0
+
 ## Done
 
 - [ ] Admin can select location and download branded QR code (PNG/SVG) pointing to `GbpReviewUrl`

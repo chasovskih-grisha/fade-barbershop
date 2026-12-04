@@ -14,6 +14,19 @@ Stock management для online shop:
 - Bulk stock updates
 - Stock history tracking
 
+## Implementation plan
+
+- `apps/api/src/shop/application/set-stock.ts` — Stock levels працюють.
+- `apps/web/src/lib/analytics/analytics-shop.ts` — Low stock alerts працюють.
+- `apps/api/src/shop/application/shop-variants-stock.spec.ts` — Proves: Stock levels працюють.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/application/shop-variants-stock.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/application/shop-variants-stock.spec.ts` exit 0
+
 ## Sources
 
 - T-270 (shop context)

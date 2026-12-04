@@ -13,6 +13,21 @@ Build the account control from slice a in `SiteHeader` and `MobileNav`.
 - The mobile row uses the same href and the visible words from slice a.
 - Update `PublicShell` tests. With no session the link is «Увійти». With a user named «Олексій Коваль» the link is «Кабінет, Олексій Коваль» and points at `/account`.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/components/shell/SiteHeader.tsx` — Signed out, desktop and the mobile menu offer «Увійти».
+- `apps/web/src/app/components/shell/MobileNav.tsx` — Signed in, both show the initials and open /account.
+- `apps/web/src/app/components/shell/__tests__/PublicShell.test.tsx` — Proves: Signed out, desktop and the mobile menu offer «Увійти».
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/components/shell/__tests__/PublicShell.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/components/shell/__tests__/PublicShell.test.tsx` exit 0
+
 ## Why
 
 The spec is no use while every page still shows one icon.
@@ -24,24 +39,6 @@ The spec is no use while every page still shows one icon.
 - `apps/web/src/app/components/shell/MobileNav.tsx`
 - `apps/web/src/app/components/shell/__tests__/PublicShell.test.tsx`
 
-## Implementation plan
-
-Paths:
-
-- `apps/web/src/app/components/shell/HeaderAccountLink.tsx`
-- `apps/web/src/app/components/shell/MobileNav.tsx`
-- `apps/web/src/app/components/shell/SiteHeader.tsx`
-- `apps/web/src/app/components/shell/account-href.ts`
-- `apps/web/src/app/components/shell/nav-items.ts`
-- `apps/web/src/app/components/shell/useAccountControl.ts`
-- `apps/web/src/app/components/shell/__tests__/HeaderAccountLink.test.tsx`
-- `apps/web/src/app/components/shell/__tests__/PublicShell.test.tsx`
-- `apps/web/src/app/components/shell/__tests__/account-href.test.ts`
-
-Checks:
-
-- pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/components/shell/__tests__/HeaderAccountLink.test.tsx" "$PWD/apps/web/src/app/components/shell/__tests__/PublicShell.test.tsx" "$PWD/apps/web/src/app/components/shell/__tests__/account-href.test.ts"
-
 ## Done
 
 - [ ] Signed out, desktop and the mobile menu offer «Увійти»
@@ -52,7 +49,3 @@ Checks:
 ## Risks
 
 - [ ] **The header becomes a client component.** Only the account control needs the session. Phone and nav stay server-rendered
-
-## QA
-
-- `pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/components/shell/__tests__/HeaderAccountLink.test.tsx" "$PWD/apps/web/src/app/components/shell/__tests__/PublicShell.test.tsx" "$PWD/apps/web/src/app/components/shell/__tests__/account-href.test.ts"` exit 0

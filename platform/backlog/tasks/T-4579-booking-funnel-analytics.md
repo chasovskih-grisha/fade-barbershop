@@ -56,6 +56,21 @@
 - [ ] Payment події (`*_initiated/succeeded/failed`) стріляють коректно
 - [ ] Funnel в Amplitude показує drop-off по кроках з сегментацією
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/booking` — BookingAnalyticsProvider + useBookingAnalytics в apps/web/src/app/booking/.
+- `apps/mobile/(client)/booking` — Інтеграція в ServiceStep, BarberStep, SlotStep, CommentStep, SuccessStep (web).
+- `apps/admin/e2e/phone-booking.spec.ts` — Proves: BookingAnalyticsProvider + useBookingAnalytics в apps/web/src/app/booking/.
+
+Checks:
+- `pnpm --filter @fade/admin exec playwright test apps/admin/e2e/phone-booking.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/admin exec playwright test apps/admin/e2e/phone-booking.spec.ts` exit 0
+
 ## Why
 
 Booking funnel — головна конверсійна воронка бізнесу. Drop-off анализ по кроках → UX покращення. Сегментація по `entry_point` → marketing ROI.

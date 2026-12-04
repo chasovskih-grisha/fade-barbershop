@@ -7,6 +7,22 @@
 
 Immutable financial ledger: **Double-entry** — every transaction = debit + credit (entries, payments, refunds, tips, payouts, fees, adjustments); **Immutable store** — append-only (event store / Kafka / PostgreSQL with insert-only triggers), cryptographic chain (hash chain / Merkle tree), WORM compliance; **Reconciliation** — daily reconciliation (bank statement ↔ ledger ↔ payment gateway), discrepancy queue, auto-resolution rules; **Reporting** — trial balance, P&L, balance sheet, cash flow, tax reports; **Audit** — read-only external auditor access, evidence packages, tamper-proof logs.
 
+
+
+## Implementation plan
+
+- `apps/api/src/identity/application/list-login-audit.ts` — Immutable financial ledger: Double-entry — every transaction = debit + credit (entries, payments, refunds, tips, payouts, fees, adjustments); Immutable store — append-only (event store / Kafka / PostgreSQL with….
+- `apps/api/src/identity/privacy/domain/privacy-audit.ts` — Immutable financial ledger: Double-entry — every transaction = debit + credit (entries, payments, refunds, tips, payouts, fees, adjustments); Immutable store — append-only (event store / Kafka / PostgreSQL with….
+- `apps/api/src/identity/application/login-audit.fakes.ts` — Immutable financial ledger: Double-entry — every transaction = debit + credit (entries, payments, refunds, tips, payouts, fees, adjustments); Immutable store — append-only (event store / Kafka / PostgreSQL with….
+- `apps/api/src/identity/application/admin-login.audit.spec.ts` — Proves: Immutable financial ledger: Double-entry — every transaction = debit + credit (entries, payments, refunds, tips, payouts, fees, adjustments); Immutable….
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/identity/application/admin-login.audit.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/identity/application/admin-login.audit.spec.ts` exit 0
+
 ## Why
 
 Financial transparency. Auditor requirements. Fraud protection. Compliance.

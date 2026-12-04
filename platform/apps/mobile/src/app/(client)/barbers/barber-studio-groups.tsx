@@ -5,6 +5,7 @@ import { BarberCard } from '../../../components/BarberCard';
 import { styles } from '../../index.styles';
 import { BarberDirectoryEmpty, BarberDirectoryNoMatch } from './barber-directory-states';
 import { filterRostersByNames } from './filter-rosters-by-name';
+import { listedBarbers } from '../../../lib/api/barbers';
 
 /** Групи довідника: заголовок студії, під ним її люди (T-4852b). */
 export function BarberStudioGroups({
@@ -36,7 +37,7 @@ export function BarberStudioGroups({
           <Text style={styles.sectionTitle} testID={`studio-${studio.code}`}>
             {studio.name}
           </Text>
-          {studio.barbers.map((barber) => (
+          {listedBarbers(studio.barbers).map((barber) => (
             <BarberCard
               key={barber.id}
               barber={barber}

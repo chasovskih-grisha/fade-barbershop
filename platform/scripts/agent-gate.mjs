@@ -179,7 +179,7 @@ const WORKSPACE_ROOT = /^(?:apps|packages)\/[^/]+\/?$/;
 
 export function parsePlan(text) {
   const body = sectionBody(text, 'Implementation plan');
-  const paths = [...body.matchAll(/(?:platform\/?)?(?:apps|packages|infra|scripts|docs|\.github)\/[A-Za-z0-9_./[\]()-]+/g)].map((match) => match[0]);
+  const paths = [...body.matchAll(/(?:platform\/?)?(?:apps|packages|infra|scripts|docs|\.github|mcp)\/[A-Za-z0-9_./[\]()-]+/g)].map((match) => match[0]);
   const checks = body.split(/^Checks:\s*$/m)[1]?.split(/^## /m)[0] ?? '';
   const commands = checks
     .split('\n')
@@ -203,7 +203,7 @@ export const isFileAt = (root, file) => {
 export function declaredOwns(text) {
   const line = text.match(/\*\*Owns\*\*:\s*(.*)/);
   if (!line) return [];
-  return [...line[1].matchAll(/(?:platform\/?)?(?:apps|packages|infra|scripts|docs|\.github)\/[A-Za-z0-9_./[\]()-]+/g)].map(
+  return [...line[1].matchAll(/(?:platform\/?)?(?:apps|packages|infra|scripts|docs|\.github|mcp)\/[A-Za-z0-9_./[\]()-]+/g)].map(
     (match) => match[0]
   );
 }
@@ -1182,9 +1182,7 @@ export function failsWithoutProduct(root, review, files, command) {
 
 export function qaTask(root, taskId, { push = true } = {}) {
   const row = rowById(root, taskId);
-  // qa is re-runnable: the evidence names the content it proved, so a fix made
-  // after the first qa has to be able to replace it. Status stays qa.
-  if (row.status !== 'review' && row.status !== 'qa') throw new Error(`${taskId} is ${row.status}`);
+  if (row.status !== 'review') throw new Error(`${taskId} is ${row.status}`);
   const text = taskText(root, row);
   const commands = parsePlan(text).commands;
   if (commands.length === 0) throw new Error(`${taskId} implementation plan names no check`);

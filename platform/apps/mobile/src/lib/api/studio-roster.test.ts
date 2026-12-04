@@ -1,61 +1,52 @@
 import { fetchBarbersByStudio } from './studio-roster';
-import { fetchBarbers } from './barbers';
-import { fetchLocations } from './locations';
-import { barber, location } from './studio-roster.fixtures';
 
-jest.mock('./barbers', () => {
-  const actual = jest.requireActual('./barbers');
-  return { ...actual, fetchBarbers: jest.fn() };
+const mockFetch = jest.fn();
+
+const reply = (body: unknown, ok = true) =>
+  mockFetch.mockResolvedValueOnce({ ok, json: async () => body });
+
+const barber = (id: string, name: string, extra: Record<string, unknown> = {}) => ({
+  id,
+  name,
+  ...extra,
 });
-jest.mock('./locations', () => ({ fetchLocations: jest.fn() }));
 
 describe('fetchBarbersByStudio (T-4852b)', () => {
-  beforeEach(() => jest.clearAllMocks());
+  beforeEach(() => {
+    mockFetch.mockReset();
+    global.fetch = mockFetch as unknown as typeof fetch;
+  });
 
-  it('renders two studios as two groups and a shared barber once', async () => {
-    (fetchLocations as jest.Mock).mockResolvedValueOnce([
-      location('loc-kyiv', 'Fade Kyiv'),
-      location('loc-lviv', 'Fade Lviv'),
+  it('reads the whole network in one request and keeps a shared barber in both studios', async () => {
+    reply([
+      { code: 'KYI-01', name: 'Fade Kyiv', city: 'Київ', barbers: [barber('b1', 'Тарас'), barber('b2', 'Іван')] },
+      { code: 'LVI-01', name: 'Fade Lviv', city: 'Львів', barbers: [barber('b1', 'Тарас'), barber('b3', 'Олег')] },
     ]);
-    (fetchBarbers as jest.Mock)
-      .mockResolvedValueOnce([barber('b1', 'Тарас'), barber('b2', 'Іван')])
-      .mockResolvedValueOnce([barber('b1', 'Тарас'), barber('b3', 'Олег')]);
 
     const result = await fetchBarbersByStudio();
 
-    expect((fetchBarbers as jest.Mock).mock.calls.map((call) => call[0])).toEqual([
-      'loc-kyiv',
-      'loc-lviv',
-    ]);
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+    expect(String(mockFetch.mock.calls[0]?.[0])).toContain('/booking/roster');
     expect(result.map((studio) => studio.name)).toEqual(['Fade Kyiv', 'Fade Lviv']);
     expect(result[0]?.barbers.map((b) => b.name)).toEqual(['Тарас', 'Іван']);
-    expect(result[1]?.barbers.map((b) => b.name)).toEqual(['Олег']);
+    expect(result[1]?.barbers.map((b) => b.name)).toEqual(['Тарас', 'Олег']);
   });
 
-  it('drops a studio with no listed barbers and an inactive master', async () => {
-    (fetchLocations as jest.Mock).mockResolvedValueOnce([
-      location('loc-kyiv', 'Fade Kyiv'),
-      location('loc-lviv', 'Fade Lviv'),
+  it('drops a studio with no listed barbers, an inactive master and the "any" option', async () => {
+    reply([
+      { code: 'KYI-01', name: 'Fade Kyiv', city: null, barbers: [barber('b4', 'Петро', { active: false }), barber('', 'Будь-який', { any: true })] },
+      { code: 'LVI-01', name: 'Fade Lviv', city: null, barbers: [barber('b3', 'Олег')] },
     ]);
-    (fetchBarbers as jest.Mock)
-      .mockResolvedValueOnce([barber('b4', 'Петро', { active: false })])
-      .mockResolvedValueOnce([barber('b3', 'Олег')]);
 
     const result = await fetchBarbersByStudio();
 
     expect(result.map((studio) => studio.name)).toEqual(['Fade Lviv']);
+    expect(result[0]?.barbers.map((b) => b.id)).toEqual(['b3']);
   });
 
-  it('skips an inactive location', async () => {
-    (fetchLocations as jest.Mock).mockResolvedValueOnce([
-      location('loc-kyiv', 'Fade Kyiv', false),
-      location('loc-lviv', 'Fade Lviv'),
-    ]);
-    (fetchBarbers as jest.Mock).mockResolvedValueOnce([barber('b3', 'Олег')]);
+  it('fails loudly when the roster cannot be loaded', async () => {
+    reply({}, false);
 
-    const result = await fetchBarbersByStudio();
-
-    expect(fetchBarbers).toHaveBeenCalledTimes(1);
-    expect(result.map((studio) => studio.name)).toEqual(['Fade Lviv']);
+    await expect(fetchBarbersByStudio()).rejects.toThrow('Failed to fetch roster');
   });
 });

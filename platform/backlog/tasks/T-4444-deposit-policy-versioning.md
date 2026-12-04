@@ -7,6 +7,22 @@
 
 Deposit policy (T-4402) — `DepositPolicy` with version number, effective date, and terms text; client consent is recorded with the version (audit report: "who accepted which version"), and rule updates for new bookings do not break previously signed agreements.
 
+
+
+## Implementation plan
+
+- `apps/api/src/scheduling/application/deposit-policy.ts` — Policy versions are stored (row per change: terms, version, author, timestamp).
+- `apps/api/src/scheduling/domain/deposit-policy-settings.ts` — Acceptance records (user, version, timestamp) are stored — open until the consent screen.
+- `apps/api/src/scheduling/infrastructure/deposit-policy.provider.ts` — Consent screen displays exact text version at the moment of acceptance.
+- `apps/api/src/scheduling/application/book-appointment-deposit-policy.spec.ts` — Proves: Policy versions are stored (row per change: terms, version, author, timestamp).
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/application/book-appointment-deposit-policy.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/application/book-appointment-deposit-policy.spec.ts` exit 0
+
 ## Why
 
 Rules (deposit amount, cancellation refund) change manually; without versioning, consent is legally unproven.

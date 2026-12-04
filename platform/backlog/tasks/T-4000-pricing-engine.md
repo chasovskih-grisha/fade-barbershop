@@ -6,6 +6,22 @@
 ## What
 Динамічне ціноутворення: time-based (ранок/вечір, будні/вихідні), demand-based (завантаженість > 80% = +10%), segment-based (VIP/новий/студент), service-combo (послуга+послуга = -15%), early-bird/last-minute, A/B Tests цін, цінові правила по локації/барберу, історія змін, аудит.
 
+
+
+## Implementation plan
+
+- `apps/api/src/pricing/pricing.module.ts` — Динамічне ціноутворення: time-based (ранок/вечір, будні/вихідні), demand-based (завантаженість > 80% = +10%), segment-based (VIP/новий/студент), service-combo (послуга+послуга = -15%), early-bird/last-minute, A/B….
+- `packages/domain-shared/src/pricing/engine.ts` — Динамічне ціноутворення: time-based (ранок/вечір, будні/вихідні), demand-based (завантаженість > 80% = +10%), segment-based (VIP/новий/студент), service-combo (послуга+послуга = -15%), early-bird/last-minute, A/B….
+- `apps/api/src/catalog/domain/vip-contract-pricing.ts` — Динамічне ціноутворення: time-based (ранок/вечір, будні/вихідні), demand-based (завантаженість > 80% = +10%), segment-based (VIP/новий/студент), service-combo (послуга+послуга = -15%), early-bird/last-minute, A/B….
+- `packages/domain-shared/src/pricing/__tests__/engine.test.ts` — Proves: Динамічне ціноутворення: time-based (ранок/вечір, будні/вихідні), demand-based (завантаженість > 80% = +10%), segment-based (VIP/новий/студент),….
+
+Checks:
+- `pnpm --filter @fade/domain-shared exec jest packages/domain-shared/src/pricing/__tests__/engine.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/domain-shared exec jest packages/domain-shared/src/pricing/__tests__/engine.test.ts` exit 0
+
 ## Why
 Максимізація виручки. Автоматизація yield management. Конкурентність. Дані для рішень.
 

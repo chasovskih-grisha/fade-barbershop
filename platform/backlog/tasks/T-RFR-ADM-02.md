@@ -10,6 +10,20 @@ Referral list (RFR-ADM-02 from `docs/admin-screens.md` §13.2):
 - Filters: by reward status (all / pending / accrued / revoked), by period, by location.
 - Referral revocation: confirmation with reason, mandatory log (RFR-005).
 
+
+
+## Implementation plan
+
+- `docs/admin-screens.md` — Table: Friend | Referrer | Registration Date | Status (booked / completed visit) | Reward (status, accrual date) | Actions.
+- `docs/referrals.md` — Filters: by reward status (all / pending / accrued / revoked), by period, by location.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 Allows admin to track referral effectiveness and revoke suspicious or outdated entries.

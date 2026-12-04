@@ -7,6 +7,22 @@
 
 On visit creation (`scheduling.appointment.booked` in outbox) `notifications` context sends confirmation email via common `EmailSender` (T-4408: console/mailpit/smtp by `EMAIL_PROVIDER`). First `notifications` context code (README: "Push / SMS / email by other contexts' events").
 
+
+
+## Implementation plan
+
+- `apps/api/src/notifications/application/booking-confirmation-sms.ts` — booked event → email via EmailSender; idempotency by log (14 unit specs: consumer ×7, dispatcher ×6, wiring ×1).
+- `apps/api/src/notifications/domain/booking-confirmation-settings.ts` — Retry semantics: send failure not written to log; skipped for locations without email.
+- `apps/api/src/notifications/application/send-booking-confirmation.ts` — Live verification: event in outbox → email in Mailpit (podil@fade.dev, "FADE: visit recorded (October 5, 2026 at 13:00)"), repeated run — no duplicate.
+- `apps/api/src/notifications/application/send-booking-confirmation.spec.ts` — Proves: booked event → email via EmailSender; idempotency by log (14 unit specs: consumer ×7, dispatcher ×6, wiring ×1).
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/notifications/application/send-booking-confirmation.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/notifications/application/send-booking-confirmation.spec.ts` exit 0
+
 ## Why
 
 Client must have booking confirmation outside screen; notifications context gets first consumer and verified pattern for reminders (T-080), receipts (T-4434), win-back (T-4454). Also closes "who reads outbox" question: before this no one consumed events (in dev DB accumulated 233 unread `booked` events).

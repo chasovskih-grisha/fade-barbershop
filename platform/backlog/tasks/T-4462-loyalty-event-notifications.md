@@ -7,6 +7,20 @@
 
 Пуш/сповіщення на кожну значущу подію лояльності: нараховано бали (після візиту), досягнуто рівня, скоро згорить (за 7 днів), використано бали. Конфігурація каналу (T-4431) і «не спамити» (дедуп + тихі години). Читаємо дані подій баланису (T-141).
 
+
+
+## Implementation plan
+
+- `apps/api/src/loyalty/application/loyalty-notifications.ts` — loyalty events (free visit granted/used, tier change) mapped to client notifications.
+- `apps/api/src/loyalty/application/loyalty-notifications.spec.ts` — Proves: loyalty events (free visit granted/used, tier change) mapped to client notifications.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/loyalty/application/loyalty-notifications.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/loyalty/application/loyalty-notifications.spec.ts` exit 0
+
 ## Why
 
 Бали без сповіщення відчуваються як «вигадані»; push на кожне нарахування посилює програму (T-140 мета: утримання).
@@ -34,9 +48,3 @@
 
 - [x] **Спам**: 3 події за день → батч-пуш (правило макс. 1/день на клієнта) — `maxPerDay` + `batched` digest у `planLoyaltyNotifications`
 
-## Implementation plan
-
-- `apps/api/src/loyalty/application/loyalty-notifications.ts` — loyalty events (free visit granted/used, tier change) mapped to client notifications.
-
-Checks:
-- `pnpm --filter @fade/api exec jest apps/api/src/loyalty/application/loyalty-notifications.spec.ts`

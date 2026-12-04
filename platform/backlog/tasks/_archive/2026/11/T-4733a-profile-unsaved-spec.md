@@ -12,6 +12,20 @@ Add the prompt to `docs/web-cabinet-screens.md` §2 and point `docs/client-scree
 - Failed save stays.
 - Does not trigger for notification switches, sign-out, or a clean form.
 
+
+
+## Implementation plan
+
+- `docs/web-cabinet-screens.md` — §2 names the three answers and the cases that do not ask.
+- `docs/client-screens.md` — §5 points at §2.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 The docs say the fields save with a button. They do not say what a navigation in the middle of typing does.
@@ -30,17 +44,3 @@ The docs say the fields save with a button. They do not say what a navigation in
 ## Risks
 
 - [ ] **A browser beforeunload essay.** The spec is the in-product prompt. It does not require a custom browser dialog
-
-## Implementation plan
-
-Paths:
-- apps/mobile/src/app/(client)/account/profile/use-unsaved-leave.ts
-- apps/mobile/src/app/(client)/account/profile/unsaved-guard.ts
-- apps/mobile/src/app/(client)/account/profile/use-unsaved-leave.test.tsx
-
-Checks:
-- pnpm --filter @fade/mobile exec jest --runTestsByPath "$PWD/apps/mobile/src/app/(client)/account/profile/use-unsaved-leave.test.tsx"
-
-## QA
-
-- `pnpm --filter @fade/mobile exec jest --runTestsByPath "$PWD/apps/mobile/src/app/(client)/account/profile/use-unsaved-leave.test.tsx"` exit 0

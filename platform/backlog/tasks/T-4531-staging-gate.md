@@ -15,6 +15,22 @@ Separate staging environment on **`stage.fade.com.ua`**, which **necessarily pre
 - **Cookie-isolation staging**: `.com.ua` — public suffix (PSL), so `Domain=.fade.com.ua` (ADR 0017 §3) **reaches `stage.fade.com.ua` too** — staging session has no right to live on parent domain. Solution: staging profile sets session host-only cookie (without `Domain` attribute) — prod and staging never share session; check in test T-011 (interceptor of admin and client sessions).
 - **Staging-prod parity**: same code version that goes to prod; production integrations (Checkbox, acquiring, SMS) — on test/mock providers per test cash register limit (V1-checkpoint 11.2); full test pass (T-132) executed on staging before prod.
 
+
+
+## Implementation plan
+
+- `docs/architecture.md` — Staging domains + SSL work (*.stage.fade.com.ua + apex stage.fade.com.ua).
+- Push to stage deploys staging, Release PR to main deploys prod (ADR 0052); DB/secrets staging separate; migrations first there.
+- CORS-allowlist staging validated (web/admin read api.stage; prod-origins not mixed).
+- On live stage session host-only (code — T-4614d); prod and staging sessions don't intersect, admin isolated (ADR 0017 §3).
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 Launch without staging = first prod-deploy tested in production: migration errors, CORS, cookie and SSL caught on live money and live clients. Earlier T-303 practiced "staging on final steps"; founder decision: **staging mandatory before prod**, separate gate task, not fragment of T-303.

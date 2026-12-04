@@ -14,6 +14,20 @@ Slice 2/5 епіка T-4605. Механічне перейменування в 
 
 Рішення щодо папки (`dto/` → `api/`) і винесення інлайнових типів з контролерів — за T-4605a, питання 5. Якщо винесення вирішено — воно йде **окремим комітом після** механічного перейменування, щоб диф перейменування залишався рев'юшним.
 
+
+
+## Implementation plan
+
+- `apps/api/src` — rg -i '\bdto\b' apps/api/src — порожньо (окрім імен файлів, які теж перейменовано).
+- `apps/api/src/src.spec.ts` — Proves: rg -i '\bdto\b' apps/api/src — порожньо (окрім імен файлів, які теж перейменовано).
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/src.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/src.spec.ts` exit 0
+
 ## Why
 
 API — джерело істини для решти monorepo: web копіює ці типи вручну, contracts їх експортує. Поки в `apps/api` живуть `Dto`, узгодженість з ключовими випадками T-4605c none — перейменування доводиться робити двічі.

@@ -6,6 +6,20 @@
 ## What
 Extended client cabinet: favorite barbers/services/times, history with photos/notes/ratings, profile management (allergies, preferences), notifications (email/push/sms), loyalty dashboard, referral code, certificates, packages. Re-booking from a visit is **T-4617**, not this task.
 
+
+
+## Implementation plan
+
+- `docs/client-portal.md` — Extended client cabinet: favorite barbers/services/times, history with photos/notes/ratings, profile management (allergies, preferences), notifications (email/push/sms), loyalty dashboard, referral code,….
+- `docs/web-cabinet-screens.md` — Extended client cabinet: favorite barbers/services/times, history with photos/notes/ratings, profile management (allergies, preferences), notifications (email/push/sms), loyalty dashboard, referral code,….
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 Self-service reduces load on the admin. Personalization = loyalty. Full history = better service.
 

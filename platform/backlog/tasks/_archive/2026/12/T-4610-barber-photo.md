@@ -23,6 +23,20 @@
 
 **Reuse медіа-конвеєра.** Публічні зображення — не персональні дані за адресою URL, але згода — персональний аспект. Картинки лежать у тому ж публічному медиа-конвеєрі, що й логотип (**T-4609a**), тому T-4610a залежить від нього і не створює другого `PhotoStorage`-аналога.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/booking/types.ts` — BarberPhoto (unique на userId) + migration; доменне правило: User.role має бути barber.
+- `apps/web/src/app/booking/__tests__/barber-step.photo.test.tsx` — Proves: BarberPhoto (unique на userId) + migration; доменне правило: User.role має бути barber.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/barber-step.photo.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/barber-step.photo.test.tsx` exit 0
+
 ## Why
 
 Екран 2 бронювання — конверсійний екран (вибір барбера = половина шляху до запису), а спека вже вимагає фото, і реалізація спеці не відповідає. Практично: клієнт обирає «Будь-який барбер» (id `''`), бо **порівнювати нікого** — картки однакові, лише ім'я. Фото — те, що робить вибір реальним (ADR 0005: оптимізація конверсії через зменшення тертя). Плюс «Будь-який барбер» повинна лишатися першою опцією, але не першою і єдиною.
@@ -69,17 +83,3 @@
 
 1. **T-4610a · Модель фото барбера, consent і завантаження в адмінці** *(middle, 5 SP)* — схема, use case, `PhotoUpload` + consent у картці барбера.
 2. **T-4610b · Фото в публічних картках з фолбеком на ініціали** *(junior, 3 SP)* — `photo` у публічному API, картки (бронювання, локація), `Avatar`-фолбек.
-
-## Implementation plan
-
-Paths:
-- apps/admin/src/app/barbers/BarberPhotoSection.tsx
-- apps/admin/src/app/barbers/use-barbers-directory.ts
-- apps/admin/src/app/barbers/BarberPhotoSection.test.tsx
-
-Checks:
-- pnpm --filter @fade/admin exec jest --runTestsByPath "$PWD/apps/admin/src/app/barbers/BarberPhotoSection.test.tsx"
-
-## QA
-
-- `pnpm --filter @fade/admin exec jest --runTestsByPath "$PWD/apps/admin/src/app/barbers/BarberPhotoSection.test.tsx"` exit 0

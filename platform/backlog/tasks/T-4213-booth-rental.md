@@ -6,6 +6,20 @@
 ## What
 Booth rental: **Contracts** — fixed rent (monthly/weekly), utilities split (electricity/water/wifi by meters/area), revenue sharing % (optional), deposit, notice period, early termination; **Billing** — automated invoicing, payment tracking, late fees, prorate for partial month; **Tenant Portal** — barber sees contract, payments, utilities consumption, maintenance requests; **Admin** — contract management, financial overview, eviction/relocation, recalculation on tariff changes.
 
+
+
+## Implementation plan
+
+- `docs/booth-rental.md` — Booth rental: Contracts — fixed rent (monthly/weekly), utilities split (electricity/water/wifi by meters/area), revenue sharing % (optional), deposit, notice period, early termination; Billing — automated invoicing,….
+- `docs/hr.md` — Booth rental: Contracts — fixed rent (monthly/weekly), utilities split (electricity/water/wifi by meters/area), revenue sharing % (optional), deposit, notice period, early termination; Billing — automated invoicing,….
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 Alternative model: barber = entrepreneur. Fewer HR risks. Flexibility for experienced masters.
 

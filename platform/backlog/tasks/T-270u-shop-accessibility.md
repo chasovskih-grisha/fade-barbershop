@@ -15,6 +15,18 @@ Accessibility для online shop:
 - `lang="uk"` attribute (T-4510a)
 - Alt text for images
 
+## Implementation plan
+
+- `apps/web/src/lib/analytics/analytics-shop.ts` — Keyboard navigation працює.
+- `apps/web/src/lib/analytics/analytics-shop.test.ts` — Proves: Keyboard navigation працює.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/analytics-shop.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/analytics-shop.test.ts` exit 0
+
 ## Sources
 
 - T-4510 (a11y harness)

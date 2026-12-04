@@ -14,6 +14,20 @@ SMS provider integration для quick-booking:
 - Integration з notifications context (T-080)
 - Cost tracking
 
+## Implementation plan
+
+- `apps/api/src/notifications/application/sms-messages.ts` — Provider selected.
+- `apps/api/src/scheduling/application/book-again-intent.ts` — OTP generation працює.
+- `apps/api/src/notifications/application/send-sms.use-case.ts` — SMS sending працює.
+- `apps/api/src/scheduling/application/book-again-intent.spec.ts` — Proves: Provider selected.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/application/book-again-intent.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/application/book-again-intent.spec.ts` exit 0
+
 ## Sources
 
 - T-080 (notifications context)

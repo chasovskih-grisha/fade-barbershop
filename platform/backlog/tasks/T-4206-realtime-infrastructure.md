@@ -6,6 +6,20 @@
 ## What
 WebSocket-платформа: Socket.io / uWebSockets.js / GraphQL subscriptions (Yoga/Pothos), connection manager (auth, heartbeat, reconnect, backoff), presence (онлайн/офлайн/друкує), pub/sub через Redis adapter (горизонтальне масштабування), rooms/namespaces (per локація/барбер/запис), події життєвого циклу з'єднань, метрики (з'єднання, повідомлень/сек, latency), load testing (10k одночасних), graceful degradation (fallback на polling/SSE).
 
+
+
+## Implementation plan
+
+- `apps/api/src/realtime/realtime.module.ts` — WebSocket-платформа: Socket.io / uWebSockets.js / GraphQL subscriptions (Yoga/Pothos), connection manager (auth, heartbeat, reconnect, backoff), presence (онлайн/офлайн/друкує), pub/sub через Redis adapter….
+- `apps/api/src/realtime/realtime.module.spec.ts` — Proves: WebSocket-платформа: Socket.io / uWebSockets.js / GraphQL subscriptions (Yoga/Pothos), connection manager (auth, heartbeat, reconnect, backoff), presence….
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/realtime/realtime.module.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/realtime/realtime.module.spec.ts` exit 0
+
 ## Why
 Живі слоти, чат, сповіщення — потребують real-time. Polling не масштабується. Presence = UX.
 

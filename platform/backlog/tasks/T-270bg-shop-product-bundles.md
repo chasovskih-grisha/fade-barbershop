@@ -20,6 +20,20 @@ Product bundles for online shop:
 - T-270y (product recommendations)
 - e-commerce best practices
 
+## Implementation plan
+
+- `apps/api/src/shop/infrastructure/shop-product-row.ts` — Bundle creation works.
+- `apps/api/src/shop/infrastructure/shop-product-write.ts` — Bundle pricing works.
+- `apps/api/src/shop/infrastructure/admin-shop-products.controller.ts` — Components display works.
+- `apps/api/src/shop/application/bundles.spec.ts` — Proves: Bundle creation works.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/application/bundles.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/application/bundles.spec.ts` exit 0
+
 ## Done
 
 - [ ] Bundle creation works

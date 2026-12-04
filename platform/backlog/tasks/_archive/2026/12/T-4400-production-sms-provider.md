@@ -13,6 +13,22 @@ Real implementation of the `SmsSender` port for production — a "separate task"
 - Delivery monitoring (delivery rate, provider errors) — metric in T-4204.
 - Load testing: Saturday booking peak (OTP spike) does not hit provider rate limits.
 
+
+
+## Implementation plan
+
+- `apps/api/src/notifications/application/sms-messages.ts` — Prod provider connected via SmsSender port; FADE alpha-name works.
+- `apps/api/src/notifications/application/send-sms.use-case.ts` — Fallback provider configured; primary degradation → alert, not login failure.
+- `apps/api/src/crm/infrastructure/client-activity.provider.ts` — Secrets in secret manager; balance and limits with alerts.
+- `apps/api/src/notifications/application/sms-notifications.spec.ts` — Proves: Prod provider connected via SmsSender port; FADE alpha-name works.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/notifications/application/sms-notifications.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/notifications/application/sms-notifications.spec.ts` exit 0
+
 ## Why
 
 v1 launch checklist gate: "OTP SMS provider works" (roadmap, "Data and operational readiness"). Without this task, system login is impossible in production: T-010 provides only console sender, T-4301 provides only mock for dev/test/stage.
@@ -35,23 +51,3 @@ v1 launch checklist gate: "OTP SMS provider works" (roadmap, "Data and operation
 
 - [ ] **Alpha-name registration** takes weeks with providers — start early, before launch gate
 - [ ] **Cost/limits**: OTP spike during attack on `/identity/otp/request` — rate limit T-010 + budget alert
-
-## Implementation plan
-
-Paths:
-- apps/api/src/identity/infrastructure/fallback-otp-sender.ts
-- apps/api/src/identity/infrastructure/http-otp-sender.ts
-- apps/api/src/identity/infrastructure/mailpit-otp-sender.ts
-- apps/api/src/identity/infrastructure/otp-message.ts
-- apps/api/src/identity/infrastructure/otp-sender.factory.ts
-- apps/api/src/identity/infrastructure/fallback-otp-sender.spec.ts
-- apps/api/src/identity/infrastructure/http-otp-sender.spec.ts
-- apps/api/src/identity/infrastructure/otp-sender.factory.spec.ts
-- apps/api/src/identity/infrastructure/profile-routing.module.spec.ts
-
-Checks:
-- pnpm --filter @fade/api exec jest --runTestsByPath "$PWD/apps/api/src/identity/infrastructure/fallback-otp-sender.spec.ts" "$PWD/apps/api/src/identity/infrastructure/http-otp-sender.spec.ts" "$PWD/apps/api/src/identity/infrastructure/otp-sender.factory.spec.ts" "$PWD/apps/api/src/identity/infrastructure/profile-routing.module.spec.ts"
-
-## QA
-
-- `pnpm --filter @fade/api exec jest --runTestsByPath "$PWD/apps/api/src/identity/infrastructure/fallback-otp-sender.spec.ts" "$PWD/apps/api/src/identity/infrastructure/http-otp-sender.spec.ts" "$PWD/apps/api/src/identity/infrastructure/otp-sender.factory.spec.ts" "$PWD/apps/api/src/identity/infrastructure/profile-routing.module.spec.ts"` exit 0

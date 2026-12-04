@@ -6,6 +6,21 @@
 ## What
 Page `/admin/day/{yyyy-mm-dd}`: visit timeline by barbers (real slots: total durations/buffer from T-4520b/T-4522 if active), location filter, previous/next day ribbon. Display special dates (T-4414: closed/shortened) and time-blocks (T-4420) without slots. Visit cards (§5.2) with navigation to full details and to T-4524 (reschedule/bulk).
 
+
+
+## Implementation plan
+
+- `apps/web/src/lib/api/barber-day-money.ts` — Timeline by barbers with location filter; previous/next day.
+- `apps/admin/src/app/services/use-service-detail.ts` — Special dates/time-blocks visible without slots.
+- `apps/api/src/payment/application/barber-day-money.spec.ts` — Proves: Timeline by barbers with location filter; previous/next day.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/payment/application/barber-day-money.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/payment/application/barber-day-money.spec.ts` exit 0
+
 ## Why
 Operational basis of the day: the owner sees the schedule by barbers, including closures/blocks. Extracted separately — this is purely reading the existing calendar; statistics are added separately (T-4529b).
 

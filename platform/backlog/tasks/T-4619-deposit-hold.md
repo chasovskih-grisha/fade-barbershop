@@ -18,6 +18,22 @@ Rules:
 - A second click and a late webhook must not capture money onto an already expired visit, and must not create a second visit (PAY-WEB-03, PAY-006).
 - After expiry the client starts again through the normal booking flow. That is a new hold, not a resurrection of the expired one.
 
+
+
+## Implementation plan
+
+- `apps/api/src/scheduling/domain/deposit-hold.ts` — An unpaid visit older than 15 minutes is not occupying a chair.
+- `apps/api/src/scheduling/application/deposit-hold.service.ts` — A captured payment still confirms the visit.
+- `apps/api/src/scheduling/infrastructure/deposit-hold-nudge.worker.ts` — Creating the visit starts a DepositHold of 15 minutes.
+- `apps/api/src/scheduling/domain/deposit-terms.spec.ts` — Proves: An unpaid visit older than 15 minutes is not occupying a chair.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/domain/deposit-terms.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/domain/deposit-terms.spec.ts` exit 0
+
 ## Why
 
 The slot was never paid for. Leaving it blocked punishes the next guest. Charging a no-show fee for a checkout they abandoned is a different policy and is not this task.

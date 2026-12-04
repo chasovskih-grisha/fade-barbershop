@@ -7,6 +7,20 @@
 
 SCH-001…008: based on the permission flag, the barber edits weekly windows and one-off days off in mobile (`barber-screens.md` §5); windows strictly within `OpeningHours`; conflicts with booked slots — saving blocked, "Notify admin" (rescheduling clients is admin-only, SCH-004); second writer to `Availability` per policy; `AvailabilityChanged` event with source; change log (SCH-ADM-01…03).
 
+## Implementation plan
+
+- `apps/mobile/src/lib/api/barber-self-schedule.ts` — Editor works with conflict blocking.
+- `apps/api/src/scheduling/domain/schedule-conflicts.ts` — Change log in the admin panel.
+- `apps/api/src/scheduling/domain/barber-self-service.ts` — Change log in the admin panel.
+- `apps/mobile/src/lib/api/barber-self-schedule.test.ts` — Proves: Editor works with conflict blocking.
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/lib/api/barber-self-schedule.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/lib/api/barber-self-schedule.test.ts` exit 0
+
 ## Sources
 
 - `SCH-001…008`, `SCH-BAR/ADM-*`; `barber-screens.md` §5; scheduling README (schedule — two writers)

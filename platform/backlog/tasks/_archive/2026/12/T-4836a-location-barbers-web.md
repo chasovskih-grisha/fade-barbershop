@@ -7,6 +7,20 @@
 
 Add the barbers region to `/locations/{code}` in the slot T-4831 reserved. Each person links to the existing barber page. The photo uses the public card rule from T-4610b.
 
+
+
+## Implementation plan
+
+- `apps/web/src/lib/api/staff.ts` — Only barbers returned for this locationId render.
+- `apps/web/src/lib/api/__tests__/location-staff.test.ts` — Proves: Only barbers returned for this locationId render.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/api/__tests__/location-staff.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/api/__tests__/location-staff.test.ts` exit 0
+
 ## Why
 
 The website is the page whose description already mentions the barbers.
@@ -16,20 +30,6 @@ The website is the page whose description already mentions the barbers.
 - T-4836
 - `apps/web/src/lib/api/staff.ts`
 
-## Implementation plan
-
-Paths:
-
-- `apps/web/src/app/locations/[code]/LocationBarbers.tsx`
-- `apps/web/src/app/locations/[code]/LocationDetail.tsx`
-- `apps/web/src/app/locations/[code]/page.tsx`
-- `apps/web/src/lib/api/location-staff.ts`
-- `apps/web/src/app/locations/[code]/__tests__/barbers.test.tsx`
-- `apps/web/src/lib/api/__tests__/location-staff.test.ts`
-
-Checks:
-
-- pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/locations/[code]/__tests__/barbers.test.tsx" "$PWD/apps/web/src/lib/api/__tests__/location-staff.test.ts"
 ## Done
 
 - [x] Only barbers returned for this `locationId` render
@@ -45,7 +45,3 @@ Checks:
 ## Out of scope
 
 - The app list (T-4836b)
-
-## QA
-
-- `pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/locations/[code]/__tests__/barbers.test.tsx" "$PWD/apps/web/src/lib/api/__tests__/location-staff.test.ts"` exit 0

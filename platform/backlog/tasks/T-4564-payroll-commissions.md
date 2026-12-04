@@ -23,6 +23,22 @@
 - **Commission history**: повний лог нарахувань по барберу/послузі/періоду для аудиту (T-4216)
 - **Versioning**: правила комісій версіонуються (T-4556), зміна правил не впливає на вже розраховані періоди
 
+
+
+## Implementation plan
+
+- `apps/api/src/billing/domain/commission-payroll.ts` — Domain: CompensationRule (barberId, type: FIXED/PERCENTAGE/TIERED/REVENUE_BASED, config, validFrom, validTo, version), PayrollPeriod (from, to, status: OPEN/CALCULATING/FINALIZED/PAID), Payslip (barberId, periodId,….
+- `apps/api/src/billing/domain/commission-calculator.ts` — Calculation engine: scheduled job на кінець періоду → збирає події (AppointmentCompleted, ProductSale, ReferralQualified, FeedbackReceived, NoShow) → apply CompensationRule → create Payslip (DRAFT).
+- `apps/api/src/scheduling/domain/barber-commission-tier.ts` — Review workflow: адмін переглядає DRAFT payslips → коректирує (manual adjustments) → FINALIZE → PAID.
+- `apps/api/src/billing/domain/commission.spec.ts` — Proves: Domain: CompensationRule (barberId, type: FIXED/PERCENTAGE/TIERED/REVENUE_BASED, config, validFrom, validTo, version), PayrollPeriod (from, to, status:….
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/billing/domain/commission.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/billing/domain/commission.spec.ts` exit 0
+
 ## Why
 
 Прозора, автоматизована зарплата — задоволені барбери, менше помилок, комплаєнс з Законом про працю.

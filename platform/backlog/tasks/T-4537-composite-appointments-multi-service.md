@@ -14,6 +14,22 @@
 - **Changing services/barber after booking**: reschedule з зміною складу послуг/барберів (T-4533)
 - **Appointment duplication / repeat booking**: "записати так само" (клонування композиції)
 
+
+
+## Implementation plan
+
+- `apps/api/scripts/seed/appointments.ts` — Домен: Appointment містить positions: AppointmentPosition[] (service, barber, duration, price, status).
+- `apps/api/scripts/seed-appointments.ts` — Валідація: сума тривалостей ≤ слот, наявність барберів у вільні слоти, матриця спеціалізацій.
+- `apps/api/src/scheduling/application/client-appointments-row.ts` — Booking flow (web/mobile): multi-select послуг, автовибір "any barber" або ручний по послугах.
+- `apps/api/src/scheduling/application/list-client-appointments.spec.ts` — Proves: Домен: Appointment містить positions: AppointmentPosition[] (service, barber, duration, price, status).
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/application/list-client-appointments.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/application/list-client-appointments.spec.ts` exit 0
+
 ## Why
 
 Реальні кейси барбершопу: комплексні послуги, командна робота, пакети. Без цього — обхідні шляхи (кілька записів) що ламають інваріант крісел і аналітику.

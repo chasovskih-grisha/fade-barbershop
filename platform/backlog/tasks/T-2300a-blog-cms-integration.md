@@ -24,6 +24,20 @@ Reading time is not a column: calculated from the block text in the query.
 
 `Tag` table: none. tags remain a normalized array of strings.
 
+
+
+## Implementation plan
+
+- `packages/contracts/src/content.ts` — Subset parser covered by tests: paragraph, h2/h3, lists, blockquote, image with alt, rejected HTML, rejected image without alt, rejected javascript: link.
+- `apps/api/src/content/domain/article.spec.ts` — Proves: Subset parser covered by tests: paragraph, h2/h3, lists, blockquote, image with alt, rejected HTML, rejected image without alt, rejected javascript: link.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/content/domain/article.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/content/domain/article.spec.ts` exit 0
+
 ## Why
 
 Without blocks, each client either shows a wall of paragraphs or starts executing HTML. The latter is already forbidden by test T-031 and breaks trust in the public page. Without redirect, fixing a slug after indexing breaks the URL. Without a single featured article, the feed has no starting point.

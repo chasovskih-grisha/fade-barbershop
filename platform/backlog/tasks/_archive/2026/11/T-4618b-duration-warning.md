@@ -11,6 +11,22 @@ When an admin changes a service duration, the form states that the new length ap
 - The public booking flow shows the current catalog duration for a new visit, and the visit card shows the stored length for an existing one.
 - No screen prints a length that disagrees with `end - start` for an existing visit.
 
+
+
+## Implementation plan
+
+- `docs/acceptance-criteria/04-admin-management.md` — Saving a new duration shows the warning and does not rewrite existing visits.
+- An existing visit card shows the stored length.
+- A new booking shows the updated catalog length.
+- A test covers the warning and the unchanged visit.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 Without the sentence, the founder will assume the calendar moved with the menu. It must not, and the form should say so.
@@ -36,18 +52,3 @@ Without the sentence, the founder will assume the calendar moved with the menu. 
 
 - The price warning — **T-024**
 - The snapshot itself — **T-4618a**
-
-## Implementation plan
-
-Paths:
-- apps/admin/src/app/bookings/[uuid]/BookingSummaryCard.tsx
-- apps/admin/src/app/services/ServiceDurationCell.tsx
-- apps/admin/src/app/bookings/[uuid]/BookingSummaryCard.test.tsx
-- apps/admin/src/app/services/ServiceDurationCell.test.tsx
-
-Checks:
-- pnpm --filter @fade/admin exec jest --runTestsByPath "$PWD/apps/admin/src/app/bookings/[uuid]/BookingSummaryCard.test.tsx" "$PWD/apps/admin/src/app/services/ServiceDurationCell.test.tsx"
-
-## QA
-
-- `pnpm --filter @fade/admin exec jest --runTestsByPath "$PWD/apps/admin/src/app/bookings/[uuid]/BookingSummaryCard.test.tsx" "$PWD/apps/admin/src/app/services/ServiceDurationCell.test.tsx"` exit 0

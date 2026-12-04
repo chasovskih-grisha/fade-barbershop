@@ -7,6 +7,22 @@
 
 Генерація платіжного посилання на конкретну суму/запис (з T-093 тип і контекст: запис, магазин, депозит): публічна сторінка оплати без входу на `fade.com.ua`, безпека суми/токена (не замінюється на вході), тайм-аут на посилання, повторний запит у кабінеті.
 
+
+
+## Implementation plan
+
+- `apps/api/src/billing/application/generate-payment-link.use-case.ts` — Посилання з підписаною сумою і контекстом; сторінка без авторизації.
+- `apps/api/src/payment/payment.module.ts` — Тайм-аут і одноразовість; сума не змінюється клієнтом (тест).
+- `apps/api/src/payment/payment.tokens.ts` — Підтвердження оплати повертає на дію (флоу запису/замовлення).
+- `apps/api/src/billing/application/refund-payment.spec.ts` — Proves: Посилання з підписаною сумою і контекстом; сторінка без авторизації.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/billing/application/refund-payment.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/billing/application/refund-payment.spec.ts` exit 0
+
 ## Why
 
 Клієнт дзвонить «записати, заплатити пізніше» — оператор шле посилання в SMS/месенджер; без лінка доводиться примушувати кабінет/OTP, а for offline-оплат — касового апарату.

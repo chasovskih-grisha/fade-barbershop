@@ -13,6 +13,10 @@ import {
   type ScheduleReminderDeps,
 } from './application/schedule-appointment-reminder';
 import {
+  SendAppointmentReminder,
+  type SendAppointmentReminderDeps,
+} from './application/send-appointment-reminder';
+import {
   SendVisitReminder,
   type SendVisitReminderDeps,
 } from './application/send-visit-reminder';
@@ -34,7 +38,29 @@ export const ScheduleReminderProvider = {
   inject: [PrismaNotificationJournal, PrismaReminderSchedule, PrismaAppointmentReminderSettings],
 };
 
-/*
+/** Надсилає SMS, коли релей побачив відкладену подію у доступний час. */
+export const SendReminderProvider = {
+  provide: SendAppointmentReminder,
+  useFactory: (...deps: unknown[]) => {
+    const [sms, journal, clients, locations, settings] = deps as [
+      SendAppointmentReminderDeps['sms'],
+      SendAppointmentReminderDeps['journal'],
+      SendAppointmentReminderDeps['clients'],
+      SendAppointmentReminderDeps['locations'],
+      SendAppointmentReminderDeps['settings'],
+    ];
+    return new SendAppointmentReminder({ sms, journal, clients, locations, settings });
+  },
+  inject: [
+    SMS_SENDER,
+    PrismaNotificationJournal,
+    PrismaClientContacts,
+    PrismaLocationContacts,
+    PrismaAppointmentReminderSettings,
+  ],
+};
+
+/**
  * Автоматичне нагадування про візит (T-5101). Транспорти — ті самі токени, що й
  * у решти каналів: SMS_SENDER (mailpit/twilio за SMS_PROVIDER) і EMAIL_SENDER
  * (console/mailpit/smtp/sendgrid за EMAIL_PROVIDER). Своїх клієнтів провайдерів
@@ -96,6 +122,7 @@ export const appointmentReminderProviders = [
   PrismaReminderPreferences,
   PrismaReminderJournal,
   ScheduleReminderProvider,
+  SendReminderProvider,
   SendVisitReminderProvider,
   SendVisitReminderConsumerProvider,
 ];

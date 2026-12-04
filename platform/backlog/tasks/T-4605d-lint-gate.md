@@ -11,6 +11,21 @@ Slice 4/5 епіка T-4605. Активувати правило, яке заб�
 
 Правка специфікацій — окремий Slice **T-4605e**.
 
+
+
+## Implementation plan
+
+- `apps/web/scripts/copy-lint.mjs` — Тестовий файл FooDto і файл foo.dto.ts падають на pnpm lint; перевірено на CI-job, не лише локально.
+- `apps/web/src/app/barber/barber-auth-gate.tsx` — Гейт поширений на apps/api, apps/web, apps/admin, apps/mobile і packages/contracts (усі 5 конфігурацій).
+- `apps/web/src/app/barber/barber-auth-gate.test.tsx` — Proves: Тестовий файл FooDto і файл foo.dto.ts падають на pnpm lint; перевірено на CI-job, не лише локально.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/barber/barber-auth-gate.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/barber/barber-auth-gate.test.tsx` exit 0
+
 ## Why
 
 Без гейту це не Refactor, а косметика: конвенція живе доти, доки її тримає пам'ять автора. Наступний ендпоінт (T-250, T-4553, T-4558) поверне `Dto` без жодного конфлікту — просто тому, що ніхто не підкаже.

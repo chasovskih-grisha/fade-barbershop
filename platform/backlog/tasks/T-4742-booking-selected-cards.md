@@ -9,6 +9,22 @@ A chosen slot is a bone tile: bone fill, night text, `aria-pressed`. A chosen se
 
 The selected service card and the selected barber card use the same bone fill, night text, and pressed state as the selected slot. Unselected cards stay as they are. The ring does not remain on the selected card. This does not change what the click stores.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/booking/steps/ServiceStep.tsx` — The selected service and the selected barber use the bone fill and night text.
+- `apps/web/src/app/booking/steps/BarberStep.tsx` — A card that is not selected does not.
+- `packages/ui/src/SlotPicker.tsx` — A card that is not selected does not.
+- `packages/ui/src/SlotPicker.test.tsx` — Proves: The selected service and the selected barber use the bone fill and night text.
+
+Checks:
+- `pnpm --filter @fade/ui exec jest packages/ui/src/SlotPicker.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/ui exec jest packages/ui/src/SlotPicker.test.tsx` exit 0
+
 ## Why
 
 The client can leave the service step unsure which card will be booked. The slot step already answered that question for time.

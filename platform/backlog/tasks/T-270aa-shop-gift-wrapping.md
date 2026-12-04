@@ -13,6 +13,18 @@ Gift wrapping for online shop:
 - Gift note on receipt
 - Gift wrapping inventory
 
+## Implementation plan
+
+- `apps/web/src/lib/analytics/analytics-shop.ts` — Option works.
+- `apps/web/src/gift/__tests__/gift-card.spec.tsx` — Proves: Option works.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/gift/__tests__/gift-card.spec.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/gift/__tests__/gift-card.spec.tsx` exit 0
+
 ## Sources
 
 - T-270 (shop context)

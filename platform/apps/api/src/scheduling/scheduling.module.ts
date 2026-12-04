@@ -25,6 +25,7 @@ import { DepositHoldNudgeWorker } from './infrastructure/deposit-hold-nudge.work
 import { NudgeExpiringHolds } from './application/nudge-expiring-holds';
 import { PrismaExpiringHoldNotice } from './infrastructure/prisma-expiring-hold-notice';
 import { AdminCalendar } from './application/admin-calendar';
+import { AdminCalendarController } from './infrastructure/admin-calendar.controller';
 import { ListClientAppointments } from './application/list-client-appointments';
 import { REFERENCE_PHOTO_URLS, type ReferencePhotoUrls } from './application/reference-photo-urls';
 import { HaircutAiReferencePhotoUrls } from './infrastructure/reference-photo-urls.adapter';
@@ -69,7 +70,9 @@ import {
     NoShowStagedResponseController,
     ExportController,
  
-    CalendarExportController,   AdminBookingsController,
+    CalendarExportController,
+    AdminCalendarController,
+    AdminBookingsController,
     AdminAppointmentsController,
     AdminAppointmentRescheduleController,
     AdminAppointmentReferenceController,

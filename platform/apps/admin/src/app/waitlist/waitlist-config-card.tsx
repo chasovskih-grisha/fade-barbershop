@@ -24,20 +24,26 @@ const ROWS: Array<{ label: string; value: (config: WaitlistConfiguration) => str
 
 export default function WaitlistConfigCard({ config }: { config: WaitlistConfiguration | null }) {
   return (
-    <div className="p-4">
+    <Card>
+      <p className="text-caption font-semibold uppercase tracking-wider text-fg-muted">
+        Waitlist
+      </p>
       <h2 className="text-h4 text-fg">Waitlist configuration</h2>
       {config ? (
-        <div className="mt-3 flex flex-col gap-2">
+        <dl className="mt-4 flex flex-col">
           {ROWS.map((row) => (
-            <div key={row.label}>
-              <span className="text-fg-secondary">{row.label}:</span>{' '}
-              <span className="text-fg">{row.value(config)}</span>
+            <div
+              key={row.label}
+              className="flex items-center justify-between gap-3 border-b border-line py-2 last:border-b-0"
+            >
+              <dt className="text-fg-secondary">{row.label}</dt>
+              <dd className="text-right font-medium text-fg">{row.value(config)}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       ) : (
-        <p className="text-fg-muted">Loading configuration...</p>
+        <p className="mt-3 text-fg-muted">Loading configuration...</p>
       )}
-    </div>
+    </Card>
   );
 }

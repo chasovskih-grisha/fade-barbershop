@@ -7,6 +7,20 @@
 
 Оновлення в реальному часі між поверхнями (веб адміна/кабінет, додатки, календар барбера T-083): чанжений розклад/знижка/статус запису розсинхронізовані без refresh. Підписка через T-4206 (realtime-канал), зі страховкою-поллінгом для падіння, оновлення від подій (T-042/T-045), а не періодичного а нерелевантного запиту.
 
+
+
+## Implementation plan
+
+- `apps/api/src/realtime/realtime.module.ts` — Чанги статусів/слотів підтягуються через realtime + поллінг-фallback.
+- `apps/api/src/realtime/realtime.module.spec.ts` — Proves: Чанги статусів/слотів підтягуються через realtime + поллінг-фallback.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/realtime/realtime.module.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/realtime/realtime.module.spec.ts` exit 0
+
 ## Why
 
 Один бронює час, інший бачить слот зайнятий лише після reload — операційний конфлікт CLT-01.

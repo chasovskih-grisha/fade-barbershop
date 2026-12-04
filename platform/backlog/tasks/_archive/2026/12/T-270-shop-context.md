@@ -7,6 +7,18 @@
 
 `shop` у моноліті (без нового сервісу — ADR 0002): Product (опис, бренд, категорія, фото в `media.fade.com.ua` — SHOP-003), ProductVariant (об'єм/колір, окремі ціна і сток), StockItem по локаціях; **не змішується з `catalog` послуг** (SHOP-002); вимкнений товар зникає негайно. Події `ShopReservation*`, `Order*` — у плані контексту.
 
+## Implementation plan
+
+- `apps/api/src/shop` — Модель і адмін-CRUD працюють.
+- `apps/api/src/shop/application/shop-catalog.spec.ts` — Proves: Модель і адмін-CRUD працюють.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/application/shop-catalog.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/application/shop-catalog.spec.ts` exit 0
+
 ## Sources
 
 - `SHOP-002/003`; `docs/online-shop.md` (каталог і склад); ADR 0017 (media, CORS)
@@ -20,72 +32,10 @@
 
 - [ ] **Межа магазину**: замовлення не рахуються у 7-й візит (SHOP-024)
 
-## Implementation plan
+## Re-verified at d92ff74d
 
-Paths:
-
-- apps/api/src/shop/domain/product.ts
-- apps/api/src/shop/domain/product-types.ts
-- apps/api/src/shop/domain/product-rules.ts
-- apps/api/src/shop/domain/variant.ts
-- apps/api/src/shop/domain/ports.ts
-- apps/api/src/shop/application/create-product.ts
-- apps/api/src/shop/application/update-product.ts
-- apps/api/src/shop/application/set-product-active.ts
-- apps/api/src/shop/application/add-variant.ts
-- apps/api/src/shop/application/load-product.ts
-- apps/api/src/shop/application/set-stock.ts
-- apps/api/src/shop/application/list-products.ts
-- apps/api/src/shop/application/upload-product-photo.ts
-- apps/api/src/shop/application/shop-errors.ts
-- apps/api/src/shop/application/shop.fakes.ts
-- apps/api/src/shop/application/shop.spec.setup.ts
-- apps/api/src/shop/infrastructure/shop-product-row.ts
-- apps/api/src/shop/infrastructure/prisma-shop-product.repository.ts
-- apps/api/src/shop/infrastructure/admin-shop-products.dto.ts
-- apps/api/src/shop/infrastructure/admin-shop-products.controller.ts
-- apps/api/src/shop/infrastructure/admin-shop-variants.controller.ts
-- apps/api/src/shop/infrastructure/shop.module.ts
-- apps/api/src/shop/application/shop-catalog.spec.ts
-- apps/api/src/shop/application/shop-variants-stock.spec.ts
-- apps/api/src/app.module.ts
-- apps/api/src/catalog/infrastructure/services.module.ts
-- apps/api/prisma/migrations/20261231000000_shop_catalog/migration.sql
-- apps/api/prisma/migrations/20261231000000_shop_catalog/rollback.sql
-
-Checks:
-
-- pnpm --filter @fade/api exec jest --runTestsByPath "$PWD/apps/api/src/shop/application/shop-catalog.spec.ts" "$PWD/apps/api/src/shop/application/shop-variants-stock.spec.ts"
-
-## Implementation notes
-
-- apps/api/prisma/migrations/20261231000000_shop_catalog/migration.sql
-- apps/api/prisma/migrations/20261231000000_shop_catalog/rollback.sql
-- apps/api/src/shop/application/add-variant.ts
-- apps/api/src/shop/application/create-product.ts
-- apps/api/src/shop/application/list-products.ts
-- apps/api/src/shop/application/load-product.ts
-- apps/api/src/shop/application/set-product-active.ts
-- apps/api/src/shop/application/set-stock.ts
-- apps/api/src/shop/application/shop-catalog.spec.ts
-- apps/api/src/shop/application/shop-errors.ts
-- apps/api/src/shop/application/shop-variants-stock.spec.ts
-- apps/api/src/shop/application/shop.fakes.ts
-- apps/api/src/shop/application/shop.spec.setup.ts
-- apps/api/src/shop/application/update-product.ts
-- apps/api/src/shop/application/upload-product-photo.ts
-- apps/api/src/shop/domain/ports.ts
-- apps/api/src/shop/domain/product-rules.ts
-- apps/api/src/shop/domain/product-types.ts
-- apps/api/src/shop/domain/product.ts
-- apps/api/src/shop/domain/variant.ts
-- apps/api/src/shop/infrastructure/admin-shop-products.controller.ts
-- apps/api/src/shop/infrastructure/admin-shop-products.dto.ts
-- apps/api/src/shop/infrastructure/admin-shop-variants.controller.ts
-- apps/api/src/shop/infrastructure/prisma-shop-product.repository.ts
-- apps/api/src/shop/infrastructure/shop-product-row.ts
-- apps/api/src/shop/infrastructure/shop.module.ts
-
-## QA
-
-- `pnpm --filter @fade/api exec jest --runTestsByPath "$PWD/apps/api/src/shop/application/shop-catalog.spec.ts" "$PWD/apps/api/src/shop/application/shop-variants-stock.spec.ts"` exit 0
+At `d92ff74d` there is no `shop` context: `apps/api/src/shop` does not exist and `prisma/schema.prisma`
+has no `ShopProduct`/`ProductVariant`/`StockItem` model. The review commit `e9c2a38c` instead extended
+`catalog` (`domain/product.ts`, `admin-products.controller.ts`, `prisma-product.repository.ts`), which
+SHOP-002 explicitly forbids («не змішується з `catalog` послуг»). «Фото в media-бакеті з CDN» also has
+no bucket in the repo. Unblocks when the `shop` context and its models are created as their own rows.

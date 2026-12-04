@@ -6,6 +6,22 @@
 ## What
 Marketing automation платформа: сегмент-будівельник (RFM, LTV, behavior, custom), кампанії (email/SMS/push/in-app), дріп-послідовності (trigger → wait → action → condition → action), A/B Tests (subject, content, timing, channel), персоналізація (merge tags, dynamic content, product recommendations), автоматизація життєвого циклу (onboarding → activation → retention → win-back), ROI трекінг (open/click/conversion/revenue), GDPR compliance (unsubscribe, preference center).
 
+
+
+## Implementation plan
+
+- `apps/api/src/content/domain/marketing-content-plan.ts` — Marketing automation платформа: сегмент-будівельник (RFM, LTV, behavior, custom), кампанії (email/SMS/push/in-app), дріп-послідовності (trigger → wait → action → condition → action), A/B Tests (subject, content,….
+- `apps/api/src/content/domain/marketing-content-caption.ts` — Marketing automation платформа: сегмент-будівельник (RFM, LTV, behavior, custom), кампанії (email/SMS/push/in-app), дріп-послідовності (trigger → wait → action → condition → action), A/B Tests (subject, content,….
+- `apps/api/src/content/domain/marketing-content-selection.ts` — Marketing automation платформа: сегмент-будівельник (RFM, LTV, behavior, custom), кампанії (email/SMS/push/in-app), дріп-послідовності (trigger → wait → action → condition → action), A/B Tests (subject, content,….
+- `apps/api/src/content/domain/marketing-content-plan.spec.ts` — Proves: Marketing automation платформа: сегмент-будівельник (RFM, LTV, behavior, custom), кампанії (email/SMS/push/in-app), дріп-послідовності (trigger → wait →….
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/content/domain/marketing-content-plan.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/content/domain/marketing-content-plan.spec.ts` exit 0
+
 ## Why
 Масштабування маркетингу. Персоналізація = конверсія. Життєвий цикл клієнта автоматизовано. Дані для оптимізації.
 

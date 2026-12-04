@@ -15,6 +15,24 @@
 - **Payment history**: список оплат, чеки (PDF), статус депозитів/решт
 - **Notifications preferences**: канали (push/SMS/email/Viber/Telegram), типи повідомлень (транзакційні/маркетингові)
 
+
+
+## Implementation plan
+
+- Web: /account/appointments (tabs: upcoming/past), /account/loyalty, /account/memberships, /account/gift-cards, /account/payments, /account/settings.
+- Mobile: аналогічні екрани в Expo, push-навігація.
+- API: BFF endpoints для кабінету (агрегація з scheduling, loyalty, gift-certificates, billing).
+- Reschedule/Cancel/Repeat actions з валідацією політик.
+- PDF чеки: генерація через billing, скачування в кабінеті.
+- Accessibility: a11y, responsive.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 Клієнт сам керує своими записами, бачить бонуси, абонементи — знімає навантаження з рецепції, підвищує LTV.

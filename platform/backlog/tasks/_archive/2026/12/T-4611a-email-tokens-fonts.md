@@ -12,6 +12,20 @@ Slice email.* in packages/design-tokens/tokens.json: bg (paper), surface, text.p
 
 Font Rule (fixed in design-system.md §Typography and packages/design-tokens/README.md): Fixel Display / Fixel Text are not used in emails — webfont is stripped in Gmail and unsupported in Outlook. Email = system stack, fixed by token email.fontStack, rather than a string in each template. Plus size restriction: body ≥ 14px (fontSize.body), captions ≥ 12 (fontSize.caption).
 
+
+
+## Implementation plan
+
+- `packages/design-tokens/tokens.json` — email.* in tokens.json: bg, surface, text.primary, text.secondary, border, accent, radius, spacing, fontStack.
+- `packages/design-tokens/email-contrast.test.mjs` — Proves: email.* in tokens.json: bg, surface, text.primary, text.secondary, border, accent, radius, spacing, fontStack.
+
+Checks:
+- `node --test packages/design-tokens/email-contrast.test.mjs`
+
+## QA
+
+- `node --test packages/design-tokens/email-contrast.test.mjs` exit 0
+
 ## Why
 
 In template T-4608 colors are hardcoded manually: color:#666 and color:#111 (booking-confirmation-template.ts:68,69). #111 coincidentally matches ink, while #666 is not a token at all; the next template will simply copy these two values along with the font. Without tokens, "email design system" is just a phrase in README.
@@ -37,17 +51,3 @@ In template T-4608 colors are hardcoded manually: color:#666 and color:#111 (boo
 - [ ] **Contrast "by eye"** — cured only by automated CI check, not review
 - [ ] **System stack "just instead of Fixel"** — must be fixed as a rule with a reason, otherwise every subsequent email will argue again
 - [ ] **fontSize in pt vs px** — Outlook behaves differently; fix in README
-
-## Implementation plan
-
-Paths:
-- packages/design-tokens/email-contrast.mjs
-- packages/design-tokens/contrast.mjs
-- packages/design-tokens/email-contrast.test.mjs
-
-Checks:
-- node --test packages/design-tokens/email-contrast.test.mjs
-
-## QA
-
-- `node --test packages/design-tokens/email-contrast.test.mjs` exit 0

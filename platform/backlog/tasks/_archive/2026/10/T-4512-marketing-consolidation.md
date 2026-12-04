@@ -11,6 +11,18 @@
 
 Choose option, fix decision, execute. `backlog/coverage-matrix.md` already got row for marketing surface 2026-09-24; after implementation row updated (or marked "merged into web").
 
+## Implementation plan
+
+- `docs/design-system.md` — Option chosen and documented (A/B).
+- `docs/roadmap.md` — Marketing content moved to web (A) or fixed separate showroom boundaries (B).
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 Double public surface outside CI creates untestable third "truth" about how product looks on market. Design system must have one canonical surface per role; mirrors spread. Before v1 promotion decision needed in advance (before M4).

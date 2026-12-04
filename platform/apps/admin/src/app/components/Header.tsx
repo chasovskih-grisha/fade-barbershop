@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Button, Icon } from '@fade/ui';
+import { Button, IconButton } from '@fade/ui';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 
@@ -57,15 +57,12 @@ export default function Header({ onMobileMenuToggle, showBurger = true }: Header
         {/* Burger — лише нижче `lg`; на широких екранах текст залишається
          *   у хедері, меню розгортається з боку (сайдбар). */}
         {showBurger ? (
-          <button
-            type="button"
+          <IconButton
+            name="menu"
+            label="Відкрити меню навігації"
+            className="lg:hidden"
             onClick={onMobileMenuToggle}
-            aria-label="Відкрити меню навігації"
-            aria-expanded={undefined}
-            className="rounded-micro p-1.5 text-fg-muted transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue lg:hidden"
-          >
-            <Icon name="menu" size={24} />
-          </button>
+          />
         ) : null}
         <span className="text-body text-fg-secondary">Панель керування мережею</span>
       </div>

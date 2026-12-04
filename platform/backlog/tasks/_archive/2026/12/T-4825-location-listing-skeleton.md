@@ -9,6 +9,21 @@
 
 The skeleton uses the same width, hero block, and card grid as the loaded listing, including a photo-shaped block once T-4822 has one. It does not reuse the detail-page skeleton.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/locations/loading.tsx` — The loading route and the loaded route share one max width.
+- `apps/web/src/app/components/states/LocationListSkeleton.tsx` — The skeleton shows a card grid, not a single text column.
+- `apps/web/src/app/components/states/__tests__/LocationListSkeleton.test.tsx` — Proves: The loading route and the loaded route share one max width.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/components/states/__tests__/LocationListSkeleton.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/components/states/__tests__/LocationListSkeleton.test.tsx` exit 0
+
 ## Why
 
 T-4513 shipped a skeleton for the old column. The listing has since grown a different shape, and the jump is back.
@@ -19,17 +34,6 @@ T-4513 shipped a skeleton for the old column. The listing has since grown a diff
 - `apps/web/src/app/components/states/LocationListSkeleton.tsx`
 - T-4513 (the original states, already done)
 
-## Implementation plan
-
-Paths:
-
-- `apps/web/src/app/components/states/LocationListSkeleton.tsx`
-- `apps/web/src/app/locations/loading.tsx`
-- `apps/web/src/app/components/states/__tests__/LocationListSkeleton.test.tsx`
-
-Checks:
-
-- pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/components/states/__tests__/LocationListSkeleton.test.tsx"
 ## Done
 
 - [ ] The loading route and the loaded route share one max width
@@ -44,7 +48,3 @@ Checks:
 
 - Empty and error copy (T-4513 and T-4614e already own those states)
 - The detail skeleton (T-4838)
-
-## QA
-
-- `pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/components/states/__tests__/LocationListSkeleton.test.tsx"` exit 0

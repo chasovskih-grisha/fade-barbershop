@@ -33,7 +33,7 @@ Paths:
 - apps/api/src/messaging/infrastructure/messaging-stream.controller.spec.ts
 
 Checks:
-- pnpm --filter @fade/api exec jest --runTestsByPath "$PWD/apps/api/src/messaging/infrastructure/messaging-stream.controller.spec.ts"
+- pnpm --filter @fade/api exec jest apps/api/src/messaging/infrastructure/messaging-stream.controller.spec.ts
 
 ## Risks
 
@@ -47,7 +47,3 @@ Checks:
 - Контракт події — `ChatStreamEvent` (`messaging.dto.ts`): `id`, `senderRole`, `body`, `createdAt`, `clientMessageId`; імʼя SSE-події `message`.
 - Реплей офлайн-черги не дублює стрім: повтор із тим самим `clientMessageId` повертає `duplicate` і не публікує другу подію.
 - Покриття: `messaging-stream.controller.spec.ts` (4) — доставка іншому учаснику, 403 до відкриття потоку, реплей, закриття кімнати після відписки. `jest src/messaging` 13/13; ESLint зачеплених файлів — 0 errors.
-
-## QA
-
-- `pnpm --filter @fade/api exec jest --runTestsByPath "$PWD/apps/api/src/messaging/infrastructure/messaging-stream.controller.spec.ts"` exit 0

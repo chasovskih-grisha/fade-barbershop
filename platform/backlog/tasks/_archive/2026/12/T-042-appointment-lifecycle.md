@@ -7,6 +7,22 @@
 
 Aggregate `Appointment` and states `booked → confirmed → in_progress → completed` (+ no_show/cancelled); events `AppointmentBooked/Confirmed/Rescheduled/Cancelled/Completed/NoShowed` via **outbox** (at-least-once, idempotent handlers). Rescheduling and cancellation are done by client/admin (not barber); statuses do not roll back.
 
+
+
+## Implementation plan
+
+- `apps/api/src/scheduling/application/appointment-lifecycle.fakes.ts` — Events go through outbox; redelivery does not duplicate effects.
+- `apps/api/src/scheduling/application/appointment-lifecycle.use-case.ts` — Lifecycle matches README (Tests).
+- `apps/api/src/booking/domain/appointment-note.ts` — Lifecycle matches README (Tests).
+- `apps/api/src/scheduling/application/appointment-lifecycle.use-case.spec.ts` — Proves: Events go through outbox; redelivery does not duplicate effects.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/application/appointment-lifecycle.use-case.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/application/appointment-lifecycle.use-case.spec.ts` exit 0
+
 ## Why
 
 Outbox is the infrastructure for all future subscribers (loyalty, reviews, waitlist, analytics).

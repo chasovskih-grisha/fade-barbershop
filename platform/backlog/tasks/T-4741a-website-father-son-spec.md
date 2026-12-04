@@ -13,6 +13,22 @@ Point screen 1b in `docs/booking-flow.md` at the website flow that exists today.
 - The client must be signed in before submit. If they are not, the commit step sends them through the existing login and returns to this booking. It does not use the admin route.
 - The 90-versus-95 note in T-044 is not decided here.
 
+
+
+## Implementation plan
+
+- `docs/booking-flow.md` — The section states opt-in, the fields, the client session, and the untouched duration question.
+- The step is opt-in. Skipping it leaves a single visit.
+- Fields: mode, son's name, one barber or two different barbers.
+- The slot that follows uses the duration the party API already books.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 Screen 1b is written as if the website has it. The website does not, and the only route is an admin route.
@@ -33,9 +49,3 @@ Screen 1b is written as if the website has it. The website does not, and the onl
 
 - [ ] **A new party design.** The section follows ADR 0011 and the use case T-044 shipped
 
-## Implementation plan
-
-- `apps/web/src/app/booking/steps/PartyModeStep.tsx` — opt-in party step: mode, son name, one or two barbers.
-
-Checks:
-- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/booking-flow.test.tsx`

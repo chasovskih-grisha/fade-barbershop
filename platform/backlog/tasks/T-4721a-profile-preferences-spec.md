@@ -13,6 +13,20 @@ Record the existing limit in `docs/web-cabinet-screens.md` §2, and point `docs/
 - The hint «Цей текст побачить ваш майстер перед візитом» is part of the section on both surfaces.
 - Empty note is allowed. It clears the stored lines.
 
+
+
+## Implementation plan
+
+- `docs/web-cabinet-screens.md` — §2 states the limit, the Ukrainian refusal, and the hint — docs/web-cabinet-screens.md §2 «Вподобання»: 20 непорожніх рядків, 100 символів після триму, відмова «Не більше 20 рядків, до 100 символів у рядку», підказка….
+- `docs/client-screens.md` — §5 points at §2 — docs/client-screens.md §5 «Вподобання» cites web-cabinet-screens.md §2 for the limit and refusal.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 The route enforces the limit and the screen docs do not mention it, so the app has nothing to copy.
@@ -33,11 +47,3 @@ The route enforces the limit and the screen docs do not mention it, so the app h
 
 - [x] **Changing the storage.** The note remains the current string array. This slice does not add a new column — `apps/web/src/app/api/account/preferences/route.ts` validates `preferences: string[]` with `.max(20)`, each `.max(100)`, then `.trim()`
 
-## Implementation plan
-
-- `apps/web/src/app/account/AccountPreferencesCard.tsx` — preferences card that renders and edits the shared note.
-- `apps/web/src/app/account/preferences.ts` — preferences handler that stores and reads the note.
-- `apps/web/src/app/account/preferences-limit.test.tsx` — unit test extended with the 20-line / 100-character limit and the empty-note reset.
-
-Checks:
-- `pnpm --filter @fade/web exec jest apps/web/src/app/account/preferences-limit.test.tsx`

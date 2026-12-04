@@ -11,6 +11,22 @@ Separation of two calendar integration scenarios:
 
 Task: **fix boundaries** — ICS in v1, OAuth in M5/M6 with separate ADR. Remove/not implement OAuth in v1.
 
+
+
+## Implementation plan
+
+- `apps/api/src/scheduling/application/admin-calendar.ts` — ADR 00XX: Calendar Integration Strategy (ICS v1, OAuth post-v1).
+- `apps/api/src/scheduling/infrastructure/calendar-ics.ts` — ICS endpoint: RFC 5545 generation, 5 min caching, access token (no authorization, but unguessable).
+- `apps/api/src/scheduling/application/admin-calendar.view.ts` — Documentation for barber: "How to add FADE calendar to Google Calendar".
+- `apps/api/src/scheduling/application/admin-calendar.reference.spec.ts` — Proves: ADR 00XX: Calendar Integration Strategy (ICS v1, OAuth post-v1).
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/application/admin-calendar.reference.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/application/admin-calendar.reference.spec.ts` exit 0
+
 ## Why
 
 Avoid scope creep: T-4446 (add to calendar) implemented ICS; T-3102 (integrations) plans OAuth. Need clear decision: OAuth doesn't block v1.
@@ -31,16 +47,3 @@ Avoid scope creep: T-4446 (add to calendar) implemented ICS; T-3102 (integration
 
 - [ ] **Barbers expect two-way sync** — clear communication: "read-only in v1, two-way later"
 - [ ] **ICS doesn't update in real time** — 5 min cache + push updates (optional) acceptable for v1
-
-## Implementation plan
-
-Paths:
-- apps/api/src/scheduling/infrastructure/calendar-ics.ts
-- apps/api/src/scheduling/infrastructure/client-appointment-calendar.controller.spec.ts
-
-Checks:
-- pnpm --filter @fade/api exec jest --runTestsByPath "$PWD/apps/api/src/scheduling/infrastructure/client-appointment-calendar.controller.spec.ts"
-
-## QA
-
-- `pnpm --filter @fade/api exec jest --runTestsByPath "$PWD/apps/api/src/scheduling/infrastructure/client-appointment-calendar.controller.spec.ts"` exit 0

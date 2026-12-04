@@ -7,6 +7,22 @@
 
 За запитом T-240 (демо на вітрині) — покращення: генерація посилання на Місця Google (дія запиту відгуку через T-260, яка веде до Google), короткий ланцюг — «оцініть на Google, якщо залишили 5★ у нас» з правилом privacy (не «сам закачуємо оцінки»). Вимірювання переходів на Google.
 
+
+
+## Implementation plan
+
+- `apps/api/src/reputation/domain/verified-review.ts` — Посилання на Google Review з підтвердженого контексту (локація).
+- `apps/api/src/locations/infrastructure/google-geocoder.ts` — Ланцюг «після 5★ — запрошення на Google» без примусу.
+- `apps/api/src/feedback-surfaces/review-processing.policy.ts` — Лог переходів (метрика) без передачі особистих даних платформі.
+- `apps/api/src/reputation/domain/verified-review-submission.spec.ts` — Proves: Посилання на Google Review з підтвердженого контексту (локація).
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/reputation/domain/verified-review-submission.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/reputation/domain/verified-review-submission.spec.ts` exit 0
+
 ## Why
 
 Кількість відгуків на Google — головний ранк-фактор локального SEO (T-2600a); внутрішні зірки не замінюють зовнішні.

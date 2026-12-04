@@ -6,6 +6,18 @@
 ## What
 Пакет `packages/test-utils` (`@fade/test-utils`) — єдине джерело правди e2e-фікстур: `testPhone`, `seedTestLocation`/`cleanupTestLocation` (FK-впорядковане піддерево), `seedBarberUser`/`assignBarber` (примітиви розділені: чужолокаційному барберу віконце не потрібне), `seedServiceWithPrices`, `seedRawBooking`/`walkInWindow`, `postWithRetry`/`patchWithRetry`. Споживання через workspace-мепер (jest `moduleNameMapper` + tsconfig `paths` → `src`), як contracts/domain-shared.
 
+## Implementation plan
+
+- `apps/api/src/shared/testing` — Пакет packages/test-utils (@fade/test-utils) — єдине джерело правди e2e-фікстур: testPhone, seedTestLocation/cleanupTestLocation (FK-впорядковане піддерево), seedBarberUser/assignBarber (примітиви розділені:….
+- `apps/api/src/shared/deposit-resume-token.spec.ts` — Proves: Пакет packages/test-utils (@fade/test-utils) — єдине джерело правди e2e-фікстур: testPhone, seedTestLocation/cleanupTestLocation (FK-впорядковане….
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/shared/deposit-resume-token.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/shared/deposit-resume-token.spec.ts` exit 0
+
 ## Why
 Дублі фіксур розповзалися по сюїтах (барбер-тріо ×4, service+price ×2, сирий Booking-рядок ×3, retry-цикл ×4) — копії відхилялися: різні ліміти спроб, забутий outbox при чистці. Пакет тримає інваріанти ADR 0019 (валідні телефони, FK-порядок) в одному місці і задає правило «нова e2e-сюїта бере фікстури звідси».
 

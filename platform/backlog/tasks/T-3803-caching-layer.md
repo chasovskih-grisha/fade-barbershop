@@ -7,6 +7,19 @@
 
 Redis caching: L1 (in-memory) + L2 (Redis Cluster), strategies: cache-aside, read-through, write-through, TTL by data types, tag/event invalidation (outbox), cache warming on startup, circuit breaker, metrics (hit ratio, latency, memory), fallback to DB.
 
+
+
+## Implementation plan
+
+- `docs/caching.md` — Redis caching: L1 (in-memory) + L2 (Redis Cluster), strategies: cache-aside, read-through, write-through, TTL by data types, tag/event invalidation (outbox), cache warming on startup, circuit breaker, metrics (hit….
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 Performance under load. Reduced database load. Peak stability.

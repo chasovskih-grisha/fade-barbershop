@@ -7,6 +7,21 @@
 
 `pageMetadata` accepts an `image`. The studio page does not pass one, so a shared link has no preview of the room. When the gallery has a photo, `og:image` is the first photo by `sortOrder`. When it does not, the tag is omitted. The Schema.org `logo` stays the mark from T-4609b.
 
+
+
+## Implementation plan
+
+- `apps/web/src/lib/metadata.ts` — A studio with photos sets og:image to the first photo.
+- `apps/web/src/app/locations/[code]/page.tsx` — A studio without photos does not invent an image URL.
+- `apps/web/src/app/locations/[code]/loading.test.tsx` — Proves: A studio with photos sets og:image to the first photo.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/locations/[code]/loading.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/locations/[code]/loading.test.tsx` exit 0
+
 ## Why
 
 A message with the link currently previews the site default, not the studio the sender meant.
@@ -17,16 +32,6 @@ A message with the link currently previews the site default, not the studio the 
 - `apps/web/src/app/locations/[code]/page.tsx`
 - T-4609b (schema logo)
 
-## Implementation plan
-
-Paths:
-
-- `apps/web/src/app/locations/[code]/page.tsx`
-- `apps/web/src/app/locations/[code]/__tests__/metadata-og.test.tsx`
-
-Checks:
-
-- pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/locations/[code]/__tests__/metadata-og.test.tsx"
 ## Done
 
 - [ ] A studio with photos sets `og:image` to the first photo
@@ -42,7 +47,3 @@ Checks:
 
 - The share control (T-4840)
 - Rebuilding the logo (T-4609b)
-
-## QA
-
-- `pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/locations/[code]/__tests__/metadata-og.test.tsx"` exit 0

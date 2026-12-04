@@ -13,6 +13,22 @@ Public legal pages and consent touchpoints — mandatory for launching a public 
 - Consent checkboxes where required: OTP registration (consent to phone processing), public review (publication of name/text — PUB-001), gallery (PRT-001) — record consent fact (who, when, text version).
 - Entry disclaimer (web-cabinet-screens §1) — remnant of T-300 "entry disclaimers".
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/page.tsx` — /terms, /privacy, /cookies published and accessible from footer everywhere.
+- `apps/admin/src/app/page.tsx` — Cookie banner: analytics does not load until consent; rejection works.
+- `apps/web/src/app/blog/page.tsx` — Consent fact is recorded (user, date, text version) for registration/review/gallery.
+- `apps/web/src/app/blog/__tests__/pages.test.tsx` — Proves: /terms, /privacy, /cookies published and accessible from footer everywhere.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/blog/__tests__/pages.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/blog/__tests__/pages.test.tsx` exit 0
+
 ## Why
 
 A public site with registration without offer and privacy policy is a legal risk and grounds for rejection in GBP/App Store. Consent for trackers is a GDPR/ePrivacy requirement for analytics (T-4403).

@@ -20,6 +20,18 @@ Delivery integration for online shop:
 - SHOP-023
 - online-shop.md
 
+## Implementation plan
+
+- `apps/web/src/lib/analytics/analytics-shop.ts` — Nova Poshta API works.
+- `apps/web/src/lib/analytics/analytics-shop.test.ts` — Proves: Nova Poshta API works.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/analytics-shop.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/analytics-shop.test.ts` exit 0
+
 ## Done
 
 - [ ] Nova Poshta API works

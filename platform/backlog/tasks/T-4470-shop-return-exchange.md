@@ -7,6 +7,22 @@
 
 Флоу повернення товару: заява (причина/стан), перевірка прав (термін, чек), повернення оплати — на картку або StoreCredit (T-4465), обмін на інший SKU, журнал повернень із чек-ревоми. Інтеграція з T-094 (оплати) та зі складом (T-4469).
 
+
+
+## Implementation plan
+
+- `apps/api/src/shop/domain/shop-events.ts` — Повернення з правом (термін, стан) → варіанти відшкодування.
+- `apps/api/src/shop/application/shop.fakes.ts` — Обмін лагає через склад (TTL не порушує); чек-ревома.
+- `apps/api/src/shop/application/shop-errors.ts` — Журнал повернень для бухгалтерії (payroll.md).
+- `apps/api/src/shop/application/shop-catalog.spec.ts` — Proves: Повернення з правом (термін, стан) → варіанти відшкодування.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/application/shop-catalog.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/application/shop-catalog.spec.ts` exit 0
+
 ## Why
 
 Повернення в магазині — юридична частина торгівлі (онлайн-торгівля закон) і гнучкість CLT-01; без формальної схеми бухгалтер вирішує самовільно.

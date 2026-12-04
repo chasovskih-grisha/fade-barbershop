@@ -9,6 +9,19 @@ The service step shows duration and price. The last step, `CommentStep`, asks fo
 
 Until those exist, the commit step repeats the facts the client already decided: location, service name, duration, the catalog price in ₴ with no kopecks, barber, and the slot. Under them, one line: "Payment on site". It does not print a 30% deposit, a promo field, or a card form.
 
+## Implementation plan
+
+- `apps/web/src/app/booking/steps/CommentStep.tsx` — "Confirm booking" sits under the service price and the slot.
+- `apps/web/src/app/booking/steps/ServiceStep.tsx` — The step does not add a promo field or a payment button.
+- `apps/web/src/lib/api/booking-readiness.test.ts` — Proves: "Confirm booking" sits under the service price and the slot.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/api/booking-readiness.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/api/booking-readiness.test.ts` exit 0
+
 ## Why
 
 The price is on an earlier step and gone at the moment of commitment. A client can confirm a visit without seeing what it costs.

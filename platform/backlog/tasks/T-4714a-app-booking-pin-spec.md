@@ -33,6 +33,22 @@ Facts, omission rules, «Будь-який барбер» only after the barber 
 └──────────────────────────────┘
 ```
 
+
+
+## Implementation plan
+
+- `docs/booking-flow.md` — The mobile section points at the T-4711a fact rules and lists only the app differences.
+- The wireframe shows the pin under the progress and the button at the bottom.
+- The pin sits under the step progress, inside the safe area, above the screen title.
+- One row. If it would wrap past two lines, collapse to location · service · barber and keep the chosen time on its own line. «Деталі» expands the rest. No horizontal scroller that clips a fact.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 A copied website spec misses the safe area, the back gesture, and the bottom button. A rewritten fact table will drift from the site.
@@ -54,11 +70,3 @@ A copied website spec misses the safe area, the back gesture, and the bottom but
 
 - [ ] **Two contracts.** If a fact rule changes, it changes in T-4711a. This slice does not restate it in different words
 
-## Implementation plan
-
-- `apps/web/src/app/booking/steps/SlotStep.tsx` — slot step renders the pin under the progress indicator inside the safe area.
-- `apps/web/src/app/booking/steps/EmptySlotsState.tsx` — empty-slots state keeps the same pin above the screen title.
-- `apps/web/src/app/booking/__tests__/booking-flow.slots.test.tsx` — slots test extended with the pin layout and its single-line collapse.
-
-Checks:
-- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/booking-flow.slots.test.tsx`

@@ -24,6 +24,16 @@ describe('admin CSP middleware (T-4806)', () => {
 
     expect(scriptSrc).toBe("script-src 'self' 'nonce-n1' 'strict-dynamic'");
     expect(scriptSrc).not.toContain('https:');
+    expect(scriptSrc).not.toContain('unsafe-eval');
+  });
+
+  it('у dev дозволяє eval і websocket для гідрації Next', () => {
+    const csp = buildCsp('n1', 'development');
+    const scriptSrc = csp.split('; ').find((directive) => directive.startsWith('script-src')) ?? '';
+
+    expect(scriptSrc).toContain("'unsafe-eval'");
+    expect(scriptSrc).not.toContain('https:');
+    expect(csp).toContain("connect-src 'self' ws:");
   });
 
   it('matcher знімає політику лише зі статики Next', () => {

@@ -32,6 +32,21 @@ Mechanical (not "remember") PII ban in analytics + procedures needed when data d
 - `scripts/check-analytics-pii.mjs`: scans `apps/web/src/lib/analytics` and `pushEvent` calls for banned keys (`phone`, `email`, `code`, `token`, `comment`, `name`) and direct `dataLayer.push` outside contract.
 - Test fails on CI — "banned name" doesn't pass review accidentally.
 
+
+
+## Implementation plan
+
+- `scripts/check-analytics-pii.mjs` — dataLayer accepts only contract parameters; direct dataLayer.push outside pushEvent — test fail.
+- `apps/web/src/lib/analytics` — scripts/check-analytics-pii.mjs in CI: blocks phone|email|code|token|comment|name in analytics.
+- `scripts/check-analytics-pii.test.mjs` — Proves: dataLayer accepts only contract parameters; direct dataLayer.push outside pushEvent — test fail.
+
+Checks:
+- `node --test scripts/check-analytics-pii.test.mjs`
+
+## QA
+
+- `node --test scripts/check-analytics-pii.test.mjs` exit 0
+
 ## Why
 
 Most expensive analytics mistake — not missing event, but event with personal data: it irreversible (data already in Google), legally sensitive and costs longer than any "not all events arrived" loss. Mechanical rules cheaper than review.

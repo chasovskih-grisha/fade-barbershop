@@ -12,6 +12,20 @@ Add the name rule to `docs/web-cabinet-screens.md` §2 and point `docs/client-sc
 - After a successful save the open screen shows the stored name, including the cabinet heading on the site.
 - The client never sees the English validation string from the web route.
 
+
+
+## Implementation plan
+
+- `docs/web-cabinet-screens.md` — Both docs describe one name and the empty-name refusal.
+- `docs/client-screens.md` — The app section points at the cabinet rule instead of restating it.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 The two screen docs already mention an editable name. They do not say that a save has to show up, or that an empty value is not a clear.
@@ -32,10 +46,3 @@ The two screen docs already mention an editable name. They do not say that a sav
 
 - [ ] **Two contracts.** A later change to the name rule lands in §2. §5 only points at it
 
-## Implementation plan
-
-- `apps/web/src/app/account/useAccountName.ts` — one name for site and app, trimmed on save, empty-after-trim refused with «Вкажіть ім'я».
-- `apps/web/src/app/account/AccountProfileCard.tsx` — shows the stored name after a successful save, including the cabinet heading.
-
-Checks:
-- `pnpm --filter @fade/web exec jest apps/web/src/app/account/useAccountName.test.ts`

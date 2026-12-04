@@ -6,6 +6,22 @@
 ## What
 Implement base queue: FIFO, soft-hold, offer cascade. Support statuses and events. Interface for admin panel.
 
+
+
+## Implementation plan
+
+- `apps/api/src/waitlist/waitlist.domain.ts` — FIFO queue works.
+- `apps/api/src/waitlist/waitlist.service.ts` — Soft-hold and cascade implemented.
+- `apps/api/src/waitlist/waitlist.controller.ts` — Events and statuses.
+- `apps/api/src/waitlist/admin-waitlist-entry.service.spec.ts` — Proves: FIFO queue works.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/waitlist/admin-waitlist-entry.service.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/waitlist/admin-waitlist-entry.service.spec.ts` exit 0
+
 ## Why
 Core waitlist logic before frontend and automation. Subscribers: loyalty, reviews, analytics.
 

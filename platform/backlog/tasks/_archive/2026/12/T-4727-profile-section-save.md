@@ -11,6 +11,20 @@ Each section has its own pending state and its own result. Success is «Ім'я 
 
 The app profile uses the same three sentences for the sections it has.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/account/page.tsx` — Saving the name leaves the preference button usable.
+- `apps/web/src/app/account/section-save-messages.test.tsx` — Proves: Saving the name leaves the preference button usable.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/section-save-messages.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/section-save-messages.test.tsx` exit 0
+
 ## Why
 
 A single banner makes a failed preference save look like the name was lost, and it freezes the rest of the form.

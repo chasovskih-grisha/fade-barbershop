@@ -25,7 +25,7 @@ export default function HoldOfferCard({
       <Text style={wipStyles.metricValue}>Залишилось: {remaining} с</Text>
       <View style={wipStyles.tabs}>
         <MobileButton title="Прийняти" onPress={onAccept} />
-        <MobileButton title="Відхилити" onPress={onDecline} />
+        <MobileButton title="Відхилити" variant="ghost" onPress={onDecline} />
       </View>
     </MobileCard>
   );

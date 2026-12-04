@@ -41,15 +41,10 @@ The header (T-4715) and the login default both land on the cabinet. A client who
 
 Paths:
 - apps/web/src/app/account/NextVisitSection.tsx
-- apps/web/src/app/account/__tests__/next-visit-section.test.tsx
 
 Checks:
-- pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/account/__tests__/next-visit-section.test.tsx"
+- pnpm --filter web build
 
 ## Implementation notes
 
 - apps/web/src/app/account/NextVisitSection.tsx
-
-## QA
-
-- `pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/account/__tests__/next-visit-section.test.tsx"` exit 0

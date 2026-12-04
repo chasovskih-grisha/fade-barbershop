@@ -17,6 +17,20 @@
 
 **(5) SEO.** `alternates.languages` (`uk`, `en`) і `canonical` на свою мову — у `pageMetadata` (`apps/web/src/lib/metadata.ts`) через SEO-хелпери `next-intl`, `og:locale` з локалі, sitemap з обома мовами, `lang` на `<html>` динамічний, а не жорстко `uk`.
 
+
+
+## Implementation plan
+
+- `apps/web/src/lib/metadata.ts` — uk — канонічний /..., en — /en/...; наявні URL не змінились, 404 на невідомий префікс.
+- `apps/web/src/lib/__tests__/metadata.test.ts` — Proves: uk — канонічний /..., en — /en/...; наявні URL не змінились, 404 на невідомий префікс.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/__tests__/metadata.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/__tests__/metadata.test.ts` exit 0
+
 ## Why
 
 T-3500 і T-053r відкладали другу мову на M6 під час того, коли в `apps/web` було 122+ українських рядки. Якщо до запуску не буде перемикача, то english-контент (статті, назви послуг) доведеться перекладати й підганяти під URL вже після індексації — найдорожчий порядок робіт. Плюс практично: барбершоп у центрі міста з іноземними клієнтами втрачає їх на вході в сайт, якщо все українською. Вимога «не обмежені мовами» додатково означає, що коли з'явиться запит на `pl`/`de`/`ar`, це має бути заповнення каталогу й рядків, а не серія міграцій.

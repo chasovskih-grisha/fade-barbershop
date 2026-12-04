@@ -9,6 +9,21 @@
 
 Both invented blocks are removed. The directions region is the stored address, the coordinates, and a map of that one pin on the night surface. «Відкрити в картах» remains a text link built from `lat` and `lng`. If the map does not load, the address and the link remain. There is no minute estimate and no amenity the record does not have. Slices: website (T-4835a), app (T-4835b).
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/locations/[code]/LocationDirections.tsx` — T-4835a and T-4835b are done.
+- `apps/web/src/app/locations/[code]/LocationDetail.tsx` — The strings about the metro, free parking, and coffee are gone from the studio route.
+- `apps/web/src/app/locations/[code]/__tests__/directions.test.tsx` — Proves: T-4835a and T-4835b are done.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/locations/[code]/__tests__/directions.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/locations/[code]/__tests__/directions.test.tsx` exit 0
+
 ## Why
 
 LVI-01’s page currently gives walking directions that were not written for LVI-01.

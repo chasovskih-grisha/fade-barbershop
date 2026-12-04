@@ -7,6 +7,22 @@
 
 Барбер може погасити сертифікат (T-210) зі свого додатка: показ коду сертифіката або сканування OCR у ридері, перевірка балансу/терміну, списання суми на послугу («сертифікат покриває частину»), відмітка про використання, чек (T-4434) з джерелом «сертифікат». Не відриваючись від крісла.
 
+
+
+## Implementation plan
+
+- `apps/api/src/gift-certificates/application/barber-certificate-redemption.service.ts` — Погашення зі сканом/введенням коду; баланс і термін перевіряються.
+- `apps/api/src/gift-certificates/domain/certificate-redemption.ts` — Списання частини/повного покриття; чек з джерелом.
+- `apps/api/src/gift-certificates/infrastructure/barber-certificate.controller.ts` — Історія погашень сертифіката в адмінці.
+- `apps/api/src/gift-certificates/application/barber-certificate-redemption.spec.ts` — Proves: Погашення зі сканом/введенням коду; баланс і термін перевіряються.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/gift-certificates/application/barber-certificate-redemption.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/gift-certificates/application/barber-certificate-redemption.spec.ts` exit 0
+
 ## Why
 
 Сертифікат, який не закривається операцією в місці надання, — ризик помилки балансу на касі; сканером закриваємо час у приймальні.

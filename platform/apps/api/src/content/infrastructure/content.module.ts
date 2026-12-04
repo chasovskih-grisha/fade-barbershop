@@ -2,9 +2,6 @@
 // Prisma, годинником, ID і outbox. Транзакція = один use case.
 
 import { Module } from '@nestjs/common';
-import { AdminSessionGuard } from '../../identity/infrastructure/admin-session.guard';
-import { PrismaUserRepository } from '../../identity/infrastructure/prisma-adapters';
-import { PrismaSessionRepository } from '../../identity/infrastructure/prisma-session-repository';
 import { PrismaClient } from '@prisma/client';
 import { PrismaService } from '../../shared/prisma/prisma.service';
 import { PrismaUnitOfWork } from '../../shared/prisma/prisma-context';
@@ -43,10 +40,6 @@ import { contentUseCaseProviders } from './content-use-case.providers';
     UuidIdGenerator,
     GetSeoBlockUseCase,
     UpdateSeoBlockUseCase,
-    PrismaSessionRepository,
-    PrismaUserRepository,
-    // AdminSessionGuard реєструється як APP_GUARD для захисту /admin/* маршрутів
-    { provide: AdminSessionGuard, useClass: AdminSessionGuard },
     ...contentUseCaseProviders,
   ],
   exports: [PrismaArticleRepository, PrismaSeoBlockRepository],

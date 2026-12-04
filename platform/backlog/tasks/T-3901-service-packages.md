@@ -6,6 +6,20 @@
 ## What
 Пакетні пропозиції: абонементи (5/10/20 візитів), підписки (місячна/річна), аддони (миття + стайлінг + маска), prepaid bundles (батько+син), корпоративні пакети, auto-renewal, pause/cancel policy, перехід між пакетами, PRORATE розрахунки, чеки.
 
+
+
+## Implementation plan
+
+- `docs/service-packages.md` — Пакетні пропозиції: абонементи (5/10/20 візитів), підписки (місячна/річна), аддони (миття + стайлінг + маска), prepaid bundles (батько+син), корпоративні пакети, auto-renewal, pause/cancel policy, перехід між….
+- `agents/roles/backend-developer/domains/shop.md` — Пакетні пропозиції: абонементи (5/10/20 візитів), підписки (місячна/річна), аддони (миття + стайлінг + маска), prepaid bundles (батько+син), корпоративні пакети, auto-renewal, pause/cancel policy, перехід між….
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 Підвищення LTV. Продаж заздалегідь. Забезпечення завантаженості. Гнучкість для клієнта.
 

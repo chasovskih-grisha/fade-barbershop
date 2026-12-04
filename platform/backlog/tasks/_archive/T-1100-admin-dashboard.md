@@ -17,3 +17,15 @@
 - T-1100a (аналітика)
 - T-1100b (користувачі)
 - T-1100c (локації)
+
+## Implementation plan
+
+- `docs/admin-screens.md` — Carry out the work this task describes.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+

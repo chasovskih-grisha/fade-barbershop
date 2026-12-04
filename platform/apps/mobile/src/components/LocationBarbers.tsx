@@ -8,6 +8,9 @@ import { styles } from '../app/index.styles';
 // сайті (T-4836a). Список приходить із locationId студії, а не з першої
 // локації; вимкнений майстер не показується, порожній список не лишає
 // заголовка без людей.
+//
+// A failed request is not an empty studio: the section says so and offers a
+// retry, so support can tell "no assignments" from "the roster is down".
 
 export function LocationBarbers({
   locationId,
@@ -17,23 +20,46 @@ export function LocationBarbers({
   onOpen: (id: string) => void;
 }) {
   const [barbers, setBarbers] = useState<BarberDto[]>([]);
+  const [state, setState] = useState<'loading' | 'ok' | 'error'>('loading');
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let mounted = true;
+    setState('loading');
     setBarbers([]);
     fetchBarbers(locationId)
       .then((people) => {
-        if (mounted) setBarbers(listedBarbers(people));
+        if (!mounted) return;
+        setBarbers(listedBarbers(people));
+        setState('ok');
       })
       .catch(() => {
-        if (mounted) setBarbers([]);
+        if (mounted) setState('error');
       });
     return () => {
       mounted = false;
     };
-  }, [locationId]);
+  }, [locationId, attempt]);
 
-  if (barbers.length === 0) return null;
+  if (state === 'error') {
+    return (
+      <View style={{ marginTop: 24, gap: 8 }} testID="location-barbers-error">
+        <Text style={styles.sectionTitle}>Майстри</Text>
+        <Text style={styles.cardMuted}>Не вдалося завантажити майстрів студії.</Text>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Спробувати завантажити майстрів ще раз"
+          testID="location-barbers-retry"
+          style={styles.cta}
+          onPress={() => setAttempt((value) => value + 1)}
+        >
+          <Text style={styles.ctaLabel}>Спробувати ще раз</Text>
+        </Pressable>
+      </View>
+    );
+  }
+
+  if (state === 'loading' || barbers.length === 0) return null;
 
   return (
     <View style={{ marginTop: 24, gap: 8 }}>

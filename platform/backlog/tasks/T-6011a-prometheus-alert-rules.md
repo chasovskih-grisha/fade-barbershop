@@ -9,6 +9,21 @@
 латентність) з перевіркою `infra/prometheus/check-alerts.sh`, що валить складання на синтаксично
 некоректному правилі або алерті без `for`/`severity`.
 
+
+
+## Implementation plan
+
+- `infra/prometheus/alerts.yml` — alert rules for api, web and admin: error rate, latency, availability.
+- `infra/alertmanager/alertmanager.yml` — routing for those rules.
+- `packages/domain-shared/src/reputation/__tests__/alerts.test.ts` — Proves: Правила для api, web, admin з for і severity.
+
+Checks:
+- `pnpm --filter @fade/domain-shared exec jest packages/domain-shared/src/reputation/__tests__/alerts.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/domain-shared exec jest packages/domain-shared/src/reputation/__tests__/alerts.test.ts` exit 0
+
 ## Why
 
 T-300 закривав «алерти працюють» без конфігурації в репозиторії, тому його план не міг назвати
@@ -36,10 +51,3 @@ T-300 закривав «алерти працюють» без конфігур
 - Прогін задокументовано в `docs/observability.md` (розділ про алерти).
 - **Відкрито до `done`:** у `prometheus.yml` є лише scrape-job `fade-api`; `up{job="fade-web"}`/`fade-admin` поки не існує, тож ці два алерти оживуть лише з появою job-ів (окремий devops-крок). Валідатор не ввімкнений у CI — підключити до workflow поруч з іншими `scripts/check-*`.
 
-## Implementation plan
-
-- `infra/prometheus/alerts.yml` — alert rules for api, web and admin: error rate, latency, availability.
-- `infra/alertmanager/alertmanager.yml` — routing for those rules.
-
-Checks:
-- `node --test infra/pitr/restore-drill.test.mjs`

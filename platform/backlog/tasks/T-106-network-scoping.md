@@ -7,6 +7,20 @@
 
 Complete location scoping, established by the admin header filter: location-based analytics (ANL-ADM filters), location calendar and queues (Verify), campaigns/segments with location breakdown, manager CRM visibility (clients of their own location), "Payments" reports by location. **API scope check on every command** (UI hides, API checks — §16), including direct URLs (403).
 
+
+
+## Implementation plan
+
+- `docs/admin-screens.md` — Manager sees only their location across all surfaces (verified on API).
+- Founder sees the network and each location individually.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 UI filter is not security; without server-side scoping, manager role is a hole in personal data and network finances.

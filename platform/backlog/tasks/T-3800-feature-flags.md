@@ -6,6 +6,19 @@
 ## What
 Feature flags system: boolean/multivariate, targeting (user/segment/role/geo/% rollout), kill switches, scheduled rollout, change audit log, admin UI, client SDK (React/React Native), server-side evaluation, default values, emergency shutdown.
 
+
+
+## Implementation plan
+
+- `docs/feature-flags.md` — Feature flags system: boolean/multivariate, targeting (user/segment/role/geo/% rollout), kill switches, scheduled rollout, change audit log, admin UI, client SDK (React/React Native), server-side evaluation, default….
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 Safe deployment. Progressive rollout. A/B tests. Instant rollback. Deployment decoupled from release.
 

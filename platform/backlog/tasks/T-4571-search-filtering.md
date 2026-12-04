@@ -21,6 +21,24 @@
 - **Search API**: `POST /search/{entity}` з DSL (JSON: query, filters[], sort[], page, size, highlight)
 - **Admin UI**: Universal Search Bar (global cmd+K), Entity List Views з filter builder, saved filters sidebar, bulk toolbar
 
+
+
+## Implementation plan
+
+- Search module: SearchService з DSL parser, Postgres full-text + trigram індекси.
+- Entity-specific search configs: searchable fields, filterable fields, sortable fields, highlight fields.
+- Saved filters/segments: CRUD, sharing (personal/team), versioning.
+- Bulk action framework: BulkActionExecutor (transactional, progress tracking, partial failure report).
+- Admin UI: Filter Builder (visual), Search Bar (cmd+K), List View з колонками/сортуванням/виділенням.
+- Performance: індекси, materialized views для складних фільтрів, кешування популярних запитів.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 Швидке знаходження будь-чого, масова обробка, повторювані звіти/кампанії.

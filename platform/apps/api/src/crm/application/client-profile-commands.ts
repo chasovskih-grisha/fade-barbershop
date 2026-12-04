@@ -9,6 +9,8 @@ export interface UpdateClientProfileInput {
   clientId: string;
   name?: string | null;
   phone?: string;
+  hairType?: string | null;
+  hairTexture?: string | null;
 }
 
 export interface UpdateClientProfileOutput {
@@ -25,6 +27,15 @@ export class UpdateClientProfileHandler {
 
       if (input.name !== undefined) profile.updateName(input.name ?? null, this.ctx.clock);
       if (input.phone !== undefined) profile.updatePhone(input.phone, this.ctx.clock);
+      if (input.hairType !== undefined || input.hairTexture !== undefined) {
+        profile.setHair(
+          {
+            type: input.hairType !== undefined ? input.hairType : profile.hair.type,
+            texture: input.hairTexture !== undefined ? input.hairTexture : profile.hair.texture,
+          },
+          this.ctx.clock
+        );
+      }
 
       await this.ctx.profiles.save(profile);
       return { client: profile };

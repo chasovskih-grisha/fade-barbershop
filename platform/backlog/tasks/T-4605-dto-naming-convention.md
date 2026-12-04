@@ -15,6 +15,21 @@
 
 Перейменовуються **файли, типи, Tests, імпорти, мапери й Documentation** — у всьому monorepo: `apps/api` (11 файлів, 27 декларацій), `apps/web` (9 типів), `packages/contracts` (`*Input`/`*Result` → `*Request`/`*Response`), `apps/admin`, `apps/mobile`. Глобально, не по контекстах «де встигли» — інакше в коді одночасно живуть три різні конвенції імені.
 
+
+
+## Implementation plan
+
+- `apps/web/src/lib/api/locations.ts` — Жодного Dto/DTO в ідентифікаторах і іменах файлів у apps/ і packages/ (перевірка — rg -i '\bdto\b').
+- `apps/web/src/app/booking/types.ts` — packages/contracts на одній конвенції з додатками (*Request/*Response замість *Input/*Result).
+- `apps/mobile/src/lib/api/locations.test.ts` — Proves: Жодного Dto/DTO в ідентифікаторах і іменах файлів у apps/ і packages/ (перевірка — rg -i '\bdto\b').
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/lib/api/locations.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/lib/api/locations.test.ts` exit 0
+
 ## Why
 
 `Dto` — порожнє слово: воно не каже, **з боку** прийшли дані, **кому** і **в якому напрямку** рухаються. Наслідки:

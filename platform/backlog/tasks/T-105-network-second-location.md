@@ -10,6 +10,22 @@
 - `location_manager` role in `identity`: `Role` extension, assignment scope, screens per access matrix §16 (staff, prices, campaigns, settings — not delegated).
 - PRRO/cash register of the new point (operationally — T-131 semantics for CLT-02).
 
+
+
+## Implementation plan
+
+- `apps/api/scripts/seed/service-location.ts` — Second location accepts bookings and money on its own register.
+- `apps/api/src/locations/domain/location.ts` — Manager manages their point without access to network settings.
+- `apps/api/src/locations/location.service.ts` — Creation of CLT-02 in admin: location, chairs, hours, services with location-based prices (model MNG-ADM-11 already supports); enable SRV-002 — service page variants by location.
+- `apps/api/src/locations/domain/address.spec.ts` — Proves: Second location accepts bookings and money on its own register.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/locations/domain/address.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/locations/domain/address.spec.ts` exit 0
+
 ## Why
 
 Second location is the first test of unit economics scaling (goal of the entire project); delegation removes the founder's admin bottleneck.

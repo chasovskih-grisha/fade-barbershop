@@ -7,6 +7,20 @@
 
 The app profile uses the same prompt above the name field from T-4719c, under the same empty rule.
 
+
+
+## Implementation plan
+
+- `apps/mobile/src/app/(client)/account/profile/index.tsx` — The prompt matches the site and hides after a name is stored.
+- `apps/mobile/src/app/(client)/account/profile/index.test.tsx` — Proves: The prompt matches the site and hides after a name is stored.
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest "apps/mobile/src/app/(client)/account/profile/index.test.tsx"`
+
+## QA
+
+- `pnpm --filter @fade/mobile exec jest "apps/mobile/src/app/(client)/account/profile/index.test.tsx"` exit 0
+
 ## Why
 
 The app is the other place the client meets their account.
@@ -16,21 +30,6 @@ The app is the other place the client meets their account.
 - T-4726a
 - `apps/mobile/src/app/(client)/account/profile/index.tsx`
 
-## Implementation plan
-
-Paths:
-
-- `apps/mobile/src/app/(client)/account/profile/index.tsx`
-- `apps/mobile/src/app/(client)/account/profile/name-card.tsx`
-- `apps/mobile/src/app/(client)/account/profile/name-prompt.tsx`
-- `apps/mobile/src/app/(client)/account/profile/profile-styles.ts`
-- `apps/mobile/src/app/(client)/account/profile/use-name-draft.ts`
-- `apps/mobile/src/app/(client)/account/profile/name-prompt.test.tsx`
-
-Checks:
-
-- pnpm --filter @fade/mobile exec jest --runTestsByPath "$PWD/apps/mobile/src/app/(client)/account/profile/name-prompt.test.tsx"
-
 ## Done
 
 - [ ] The prompt matches the site and hides after a name is stored
@@ -38,7 +37,3 @@ Checks:
 ## Risks
 
 - [ ] **A launch modal.** The prompt is part of the profile screen
-
-## QA
-
-- `pnpm --filter @fade/mobile exec jest --runTestsByPath "$PWD/apps/mobile/src/app/(client)/account/profile/name-prompt.test.tsx"` exit 0

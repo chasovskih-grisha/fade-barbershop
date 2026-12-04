@@ -14,6 +14,20 @@ Group booking for quick-booking:
 - Group contact info
 - Integration with booking context (T-041)
 
+## Implementation plan
+
+- `apps/mobile/src/app/(client)/waitlist/group-booking-card.tsx` — Multiple slots work.
+- `apps/web/src/lib/analytics/analytics-booking.ts` — Group form works.
+- `apps/admin/src/app/clients/phone-booking-path.ts` — Same time works.
+- `apps/web/src/lib/__tests__/analytics-booking.test.ts` — Proves: Multiple slots work.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/__tests__/analytics-booking.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/__tests__/analytics-booking.test.ts` exit 0
+
 ## Sources
 
 - T-041 (booking flow)

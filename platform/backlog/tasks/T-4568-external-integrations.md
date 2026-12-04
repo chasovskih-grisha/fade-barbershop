@@ -18,6 +18,24 @@ Single external integrations factory (post-v1; each — by business trigger):
 
 Rules for all: port in domain + adapter (engineering-principles.md), circuit breaker, provider rate-limit, health-check, state sync, observability (T-4204), no fake adapters in prod.
 
+
+
+## Implementation plan
+
+- IntegrationRegistry: integrations registry, state (enabled/disabled/error), config with secret manager.
+- Channel adapters by common MessagingChannel port: SMS, Email, Telegram, Viber, WhatsApp, Push, In-app.
+- Google Calendar sync: conflict detection, single-writer rule.
+- Meta webhook + Messenger inbox in admin.
+- WhatsApp Business adapter with template registry and delivery status.
+- Accounting export: checks/journal, format by provider, reconciliation.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 Don't write integration in every feature: common channel gateway, single point for retries, fallback and monitoring.

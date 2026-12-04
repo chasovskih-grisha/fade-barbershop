@@ -12,6 +12,20 @@ Add the line to `docs/web-cabinet-screens.md` §2 under the account section, and
 - Load failure hides the line.
 - It is not a list and not the next-visit card.
 
+
+
+## Implementation plan
+
+- `docs/web-cabinet-screens.md` — §2 states the sentence, zero, and the error.
+- `docs/client-screens.md` — §5 points at §2.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 A count without the zero rule gets hidden for new clients, and a count without the error rule shows a confident zero when the request failed.
@@ -31,9 +45,3 @@ A count without the zero rule gets hidden for new clients, and a count without t
 
 - [ ] **Counting upcoming visits.** N is past visits only
 
-## Implementation plan
-
-- `apps/web/src/app/account/AccountProfileCard.tsx` — «Візитів: N» from past visits; zero stays visible, load failure hides the line.
-
-Checks:
-- `pnpm --filter @fade/web exec jest apps/web/src/app/account/visit-count.test.tsx`

@@ -7,6 +7,21 @@
 
 On the website account section, add the row from slice a. The link is `/account/devices`. Use the sessions hook the devices page already uses. Do not duplicate the list.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/account/AccountProfileCard.tsx` — The row shows «Цей пристрій» and links to /account/devices.
+- `apps/web/src/app/account/devices/useDevicesPage.ts` — «Ще N» appears only for a loaded count above zero.
+- `apps/web/src/app/account/__tests__/profile-doors.test.tsx` — Proves: The row shows «Цей пристрій» and links to /account/devices.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/__tests__/profile-doors.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/__tests__/profile-doors.test.tsx` exit 0
+
 ## Why
 
 The aside links to devices by name only. The account card, where the phone is, never says which device this is.
@@ -17,24 +32,6 @@ The aside links to devices by name only. The account card, where the phone is, n
 - `apps/web/src/app/account/AccountProfileCard.tsx`
 - `apps/web/src/app/account/devices/useDevicesPage.ts`
 
-## Implementation plan
-
-Paths:
-
-- `apps/web/src/app/account/AccountProfileCard.tsx`
-- `apps/web/src/app/account/ThisDeviceRow.tsx`
-- `apps/web/src/app/account/devices/DeviceList.tsx`
-- `apps/web/src/app/account/devices/labels.ts`
-- `apps/web/src/app/account/devices/useClientSessions.ts`
-- `apps/web/src/app/account/devices/useDevicesPage.ts`
-- `apps/web/src/app/account/page.tsx`
-- `apps/web/src/app/account/useThisDevice.ts`
-- `apps/web/src/app/account/this-device.test.tsx`
-
-Checks:
-
-- pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/account/this-device.test.tsx"
-
 ## Done
 
 - [x] The row shows «Цей пристрій» and links to `/account/devices`
@@ -44,7 +41,3 @@ Checks:
 ## Risks
 
 - [x] **A second fetch shape.** Read the same session list the devices page reads
-
-## QA
-
-- `pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/account/this-device.test.tsx"` exit 0

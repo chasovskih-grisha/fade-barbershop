@@ -6,6 +6,22 @@
 ## What
 Audit log: admin panel actions (CRUD, role changes, exports), data access (PII viewing), authorization events (login, MFA, password change), API calls (sensitive endpoints), immutable storage (append-only), 7-year retention, SIEM integration (Elastic/Splunk), anomaly alerts.
 
+
+
+## Implementation plan
+
+- `apps/api/src/identity/application/list-login-audit.ts` — Audit log: admin panel actions (CRUD, role changes, exports), data access (PII viewing), authorization events (login, MFA, password change), API calls (sensitive endpoints), immutable storage (append-only), 7-year….
+- `apps/api/src/identity/privacy/domain/privacy-audit.ts` — Audit log: admin panel actions (CRUD, role changes, exports), data access (PII viewing), authorization events (login, MFA, password change), API calls (sensitive endpoints), immutable storage (append-only), 7-year….
+- `apps/api/src/identity/application/login-audit.fakes.ts` — Audit log: admin panel actions (CRUD, role changes, exports), data access (PII viewing), authorization events (login, MFA, password change), API calls (sensitive endpoints), immutable storage (append-only), 7-year….
+- `apps/api/src/identity/application/admin-login.audit.spec.ts` — Proves: Audit log: admin panel actions (CRUD, role changes, exports), data access (PII viewing), authorization events (login, MFA, password change), API calls….
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/identity/application/admin-login.audit.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/identity/application/admin-login.audit.spec.ts` exit 0
+
 ## Why
 Forensics. Compliance. Internal threat detection. Incident investigation.
 

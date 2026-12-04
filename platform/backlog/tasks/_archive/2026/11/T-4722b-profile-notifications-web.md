@@ -31,22 +31,14 @@ The card already looks finished. The handler does not store anything.
 
 ## Implementation plan
 
-Paths:
-
-- `apps/web/src/app/account/AccountNotificationsCard.tsx`
-- `apps/web/src/app/account/account-notifications.harness.tsx`
-- `apps/web/src/app/account/notification-preferences.ts`
-- `apps/web/src/app/account/page.tsx`
-- `apps/web/src/app/account/useNotificationPreferences.ts`
-- `apps/web/src/app/api/account/notifications/route.ts`
-- `apps/web/src/app/account/account-notifications-save.test.tsx`
-- `apps/web/src/app/account/account-notifications.test.tsx`
-- `apps/web/src/app/account/notification-preferences.test.ts`
+- `apps/web/src/app/api/account/notifications/route.ts` — GET/PATCH proxy: resolve the client id via
+  `GET /identity/profile`, then read or upsert `/client/notifications/preferences/:clientId`.
+- `apps/web/src/app/account/notification-preferences.ts` — the four card switches, API field mapping
+  (`marketingOffers` ↔ inverted `loyaltyOptOut`) and defaults for missing fields.
+- `apps/web/src/app/account/useNotificationPreferences.ts` — loads on mount, keeps switches disabled
+  until loaded, saves on demand and restores the last saved values on failure.
+- Tests: `apps/web/src/app/account/account-notifications.test.tsx`,
+  `apps/web/src/app/account/notification-preferences.test.ts`.
 
 Checks:
-
-- pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/account/account-notifications-save.test.tsx" "$PWD/apps/web/src/app/account/account-notifications.test.tsx" "$PWD/apps/web/src/app/account/notification-preferences.test.ts"
-
-## QA
-
-- `pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/account/account-notifications-save.test.tsx" "$PWD/apps/web/src/app/account/account-notifications.test.tsx" "$PWD/apps/web/src/app/account/notification-preferences.test.ts"` exit 0
+- `pnpm --filter @fade/web exec jest src/app/account/account-notifications.test.tsx src/app/account/notification-preferences.test.ts`

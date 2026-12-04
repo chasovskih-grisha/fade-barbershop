@@ -7,6 +7,20 @@
 
 Після T-013 (адмін-вхід за username+password) — життєвий цикл обліковки: зміна власного пароля, примусове скидання (адмін → адмін), деактивація/блокування акаунта (наприклад, при звільненні), журнал останніх входів і невдалих спроб (споживає T-3604).
 
+## Implementation plan
+
+- `apps/api/src/identity/domain/password.ts` — Зміна/скидання/блокування пароля працюють (з блокуванням активних сесій).
+- `apps/api/src/identity/application/reset-admin-password.ts` — Невдалі входи логуються і видно адміну (GET /admin/admins/:id/logins).
+- `apps/api/src/scheduling/application/appointment-lifecycle.fakes.ts` — Юніт-Tests на сценарії обліковки.
+- `apps/api/src/scheduling/application/appointment-lifecycle.use-case.spec.ts` — Proves: Зміна/скидання/блокування пароля працюють (з блокуванням активних сесій).
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/application/appointment-lifecycle.use-case.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/application/appointment-lifecycle.use-case.spec.ts` exit 0
+
 ## Why
 
 Без скидання пароля і блокування обліковка = «назавжди»; журнал входів — перша марка після підозри на компрометацію.

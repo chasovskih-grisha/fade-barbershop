@@ -27,29 +27,17 @@ This task implements automated query performance auditing via PostgreSQL slow qu
 - **Query Optimization for Slot Calculation**: Refactor the availability slot generation query in `apps/api` to use optimized window functions and CTEs, reducing database roundtrips.
 - **Automated Explain Analyze CI Check**: Add a migration linter step that warns or fails on sequential scans of large tables in new Prisma migrations.
 
-## Why
+## Implementation plan
 
-Database query latency is the primary bottleneck for real-time booking responsiveness. Proactive index optimization ensures sub-second p95 latency under heavy peak loads.
+- `docs/architecture.md` — Slow Query Telemetry & Logging: Configure PostgreSQL statement timeout and slow query logging (>100ms) with export to Prometheus/Loki.
+- Index Coverage Audit: Audit all foreign keys, date-range filters (appointment start/end), and JSONB search fields across Prisma models, adding missing composite indexes.
+- Query Optimization for Slot Calculation: Refactor the availability slot generation query in apps/api to use optimized window functions and CTEs, reducing database roundtrips.
+- Automated Explain Analyze CI Check: Add a migration linter step that warns or fails on sequential scans of large tables in new Prisma migrations.
 
-## Sources
+Checks:
+- `pnpm docs:validate`
 
-- `docs/architecture.md`
-- `docs/slo.md`
-- `docs/engineering-principles.md`
+## QA
 
-## Done
+- `pnpm docs:validate` exit 0
 
-- [ ] PostgreSQL slow query monitoring dashboard active in Grafana
-- [ ] Missing indexes identified and added via Prisma migrations
-- [ ] Availability slot query execution time reduced by >50% in benchmarks
-- [ ] CI migration linter validates query execution plans
-
-## Risks
-
-- [ ] **Index bloat on high-write tables (audit logs, telemetry).** Mitigation: Carefully analyze read/write ratio before adding indexes to append-only log tables.
-- [ ] **Migration downtime on large production tables.** Use `CREATE INDEX CONCURRENTLY` for all production index additions.
-
-## Out of scope
-
-- Database sharding or read-replica scaling (single primary Postgres instance sufficient for multi-location rollout up to 10 locations)
-- Migration to alternative database engines

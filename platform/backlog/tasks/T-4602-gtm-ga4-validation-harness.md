@@ -34,6 +34,19 @@ Repeated verification of "counting exactly what we think" — automated (E2E ass
 - Jest part — in regular `pnpm --filter @fade/web test` immediately.
 - Playwright — locally first (separate script `pnpm --filter @fade/web test:e2e`); integration into CI — as a separate step after T-002 (CI), since e2e CI infrastructure does not exist yet.
 
+
+
+## Implementation plan
+
+- `apps/web/package.json` — Playwright installed in apps/web, 8 assertions from Done criteria are green.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 The most frequent analytics defect is not an accidentally added event, but an event that was **counted twice**. Manual browser verification does not catch this (DebugView does not show a duplicate `page_view` if the event is identical with the same name and params — they are only visible in the raw dataLayer). Assertions on `window.dataLayer` are the only check providing real guarantee.

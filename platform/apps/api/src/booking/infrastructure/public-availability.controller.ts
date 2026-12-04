@@ -21,7 +21,7 @@ export class PublicAvailabilityController {
 
   @Get()
   list(@Query() query: Record<string, unknown>): Promise<AvailableSlotDto[]> {
-    return this.slots.handle(parsePublicAvailabilityQuery(query) as unknown as SlotRequestDto);
+    return this.slots.handle(parsePublicAvailabilityQuery(query) as SlotRequestDto);
   }
 }
 

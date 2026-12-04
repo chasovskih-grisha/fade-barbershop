@@ -3,15 +3,12 @@ seat: backend-developer
 domain: relationship
 tag: backend
 owns:
-  - apps/api/src/crm
-  - apps/api/src/messaging
-  - apps/api/src/notifications
-  - apps/api/src/campaigns
-  - apps/api/src/retention
-  - apps/api/src/feedback
-  - apps/api/src/support
-  - apps/api/src/referrals
-  - apps/api/src/reputation
+  - apps/api/src/scheduling
+  - apps/api/src/scheduling/application
+  - apps/api/src/scheduling/domain
+  - apps/api/src/scheduling/infrastructure
+  - apps/web/src/app/booking
+  - apps/web/src/app/booking/page.tsx
+  - apps/web/src/app/booking/steps
 ---
-
-CRM, messaging, notifications, campaigns, retention, feedback, support, referrals, and reputation.
+Scheduling, appointments, and relationship management between barbers, clients, and services.

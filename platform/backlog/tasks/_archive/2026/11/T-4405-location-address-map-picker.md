@@ -17,6 +17,20 @@
 - Бібліотека: **Leaflet + OpenStreetMap** — рішення зафіксоване в **ADR 0022** (безкоштовно, без API-ключа, працює в Україні); геокодер — за портом `Geocoder` (fake у dev/тестах, Nominatim-адаптер за замовчуванням; Google Maps — затверджений фолбек за ADR 0022). Заміна провайдера — новий адаптер + компонент карти, домен і use cases не змінюються.
 - Міні-прев'ю карти локації в списку локацій (§1.1) і споживачі: сторінка локації на сайті, крок вибору локації у флоу запису (T-041), `LocalBusiness` schema.org (T-2600a), GBP-профіль (T-260).
 
+## Implementation plan
+
+- `apps/web/src/app/locations/use-locations-map.ts` — Geocoder порт + fake + Nominatim-адаптер реалізовані (найближчі локації, 2026-09-23, за ADR 0022) — ця задача лише пере-використовує порт.
+- `apps/web/src/lib/api/location-staff.ts` — Address VO з валідацією; координати перевіряються в домені (Tests на межі/сміття).
+- `apps/web/src/lib/api/location-prices.ts` — migration expand/contract виконана; існуючі локації без втрати даних; сід оновлений.
+- `apps/web/src/app/locations/__tests__/map.test.tsx` — Proves: Geocoder порт + fake + Nominatim-адаптер реалізовані (найближчі локації, 2026-09-23, за ADR 0022) — ця задача лише пере-використовує порт.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/locations/__tests__/map.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/locations/__tests__/map.test.tsx` exit 0
+
 ## Why
 
 Адмін має ставити точку очима (пін на карті), а не молитися на ручні lat/lng, і адреса має бути структурованою: навігація клієнта, GBP, LocalBusiness-SEO і майбутні фільтри по місту працюють тільки зі структурою. Дешевше зробити зараз (одна тестова локація в даних), ніж після запуску з реальними точками.

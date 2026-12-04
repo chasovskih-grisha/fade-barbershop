@@ -12,6 +12,22 @@ The account screen on the site and the profile screen in the app let the signed-
 - Success ends the session and returns the client to sign-in. The next sign-in uses the new number.
 - The two products call the same command. The app does not store a second phone field locally.
 
+
+
+## Implementation plan
+
+- `apps/web/src/lib/api/phone-change.ts` — Site account and app profile both start the flow.
+- `apps/mobile/src/lib/api/phone-change.ts` — A collision does not reveal the other account.
+- `apps/mobile/src/app/(client)/account/profile/use-phone-change.ts` — Success lands on sign-in, and the new number works.
+- `apps/mobile/src/app/(client)/account/profile/phone-card.test.tsx` — Proves: Site account and app profile both start the flow.
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest "apps/mobile/src/app/(client)/account/profile/phone-card.test.tsx"`
+
+## QA
+
+- `pnpm --filter @fade/mobile exec jest "apps/mobile/src/app/(client)/account/profile/phone-card.test.tsx"` exit 0
+
 ## Why
 
 The command is useless if the only place it exists is the API. Both clients of the same user have to offer it, or one of them will look like the account was lost.

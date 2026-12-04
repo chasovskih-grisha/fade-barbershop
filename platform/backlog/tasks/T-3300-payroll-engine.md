@@ -6,6 +6,22 @@
 ## What
 Payroll calculation: base + % from services + % from sales + tips + bonuses - fines (no-show). Flexible commission schemes by roles/services/locations. Payouts: cash/card/transfer, schedule (weekly/monthly), slips, taxes, social contributions.
 
+
+
+## Implementation plan
+
+- `apps/api/src/billing/domain/commission-payroll.ts` — Payroll calculation: base + % from services + % from sales + tips + bonuses - fines (no-show).
+- `apps/api/src/automation/domain/workflow-rule-engine.ts` — Payroll calculation: base + % from services + % from sales + tips + bonuses - fines (no-show).
+- `apps/api/src/retention/domain/win-back-engine.entity.ts` — Payroll calculation: base + % from services + % from sales + tips + bonuses - fines (no-show).
+- `apps/api/src/automation/domain/workflow-rule-engine.spec.ts` — Proves: Payroll calculation: base + % from services + % from sales + tips + bonuses - fines (no-show).
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/automation/domain/workflow-rule-engine.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/automation/domain/workflow-rule-engine.spec.ts` exit 0
+
 ## Why
 HR/finance automation. Transparency for barbers. Labor code compliance. Fewer errors.
 

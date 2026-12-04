@@ -12,6 +12,22 @@ Events:
 - `auth_otp_verified` (success / error code)
 - `auth_session_established`
 
+
+
+## Implementation plan
+
+- `apps/web/src/lib/analytics/analytics-auth.ts` — Auth events tracked in Web and Mobile.
+- `apps/web/src/lib/analytics.ts` — Funnel analysis visible in analytics.
+- `apps/web/scripts/launch-analytics.ts` — Tests verify event emission on correct actions.
+- `apps/web/src/lib/analytics/__tests__/utm-defaults.test.ts` — Proves: Auth events tracked in Web and Mobile.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/__tests__/utm-defaults.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/__tests__/utm-defaults.test.ts` exit 0
+
 ## Why
 
 Knowing drop-offs during login/registration ensures smoother onboarding.

@@ -14,6 +14,18 @@ A/B testing для online shop:
 - Integration з analytics (T-110)
 - Statistical significance analysis
 
+## Implementation plan
+
+- `apps/web/src/lib/analytics/analytics-shop.ts` — Framework Implemented.
+- `apps/web/src/lib/analytics/analytics-shop.test.ts` — Proves: Framework Implemented.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/analytics-shop.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/analytics-shop.test.ts` exit 0
+
 ## Sources
 
 - T-110 (analytics context)

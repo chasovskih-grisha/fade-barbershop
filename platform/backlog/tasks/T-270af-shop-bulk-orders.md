@@ -14,6 +14,20 @@ Bulk orders for online shop:
 - Inventory allocation
 - Integration with admin
 
+## Implementation plan
+
+- `apps/api/src/shop/infrastructure/shop-orders.controller.ts` — Bulk form works.
+- `apps/api/src/shop/infrastructure/prisma-shop-order.repository.ts` — Volume discounts work.
+- `apps/api/src/shop/domain/order.ts` — Pricing tiers work.
+- `apps/api/src/shop/application/order.spec.ts` — Proves: Bulk form works.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/application/order.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/application/order.spec.ts` exit 0
+
 ## Sources
 
 - T-270 (shop context)

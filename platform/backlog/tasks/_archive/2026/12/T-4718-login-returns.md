@@ -9,6 +9,21 @@ The cabinet guard sends every signed-out visit to `/login` and drops the path. L
 
 `safeNextPath` already accepts an internal path and rejects an external one. The guard should pass the cabinet path the client asked for. Login already follows `next`.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/account/components/AccountShell.tsx` — Opening /account/devices while signed out returns there after OTP.
+- `apps/web/src/app/login/useLoginActions.ts` — A next that is not an internal path is ignored.
+- `apps/web/src/app/login/phoneFormat.test.ts` — Proves: Opening /account/devices while signed out returns there after OTP.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/login/phoneFormat.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/login/phoneFormat.test.ts` exit 0
+
 ## Why
 
 The visits page spec already says `/login?next=/account/appointments`. The guard does not do that, and it treats devices and referrals the same way: the client loses the page.
@@ -36,16 +51,3 @@ The visits page spec already says `/login?next=/account/appointments`. The guard
 - The header mark and which public pages pass `next` (T-4715)
 - Restoring a half-finished booking
 - Admin sign-in. The admin header already names the operator
-
-## Implementation plan
-
-Paths:
-- apps/web/src/app/account/components/AccountShell.tsx
-- apps/web/src/app/account/components/__tests__/AccountShell.test.tsx
-
-Checks:
-- pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/account/components/__tests__/AccountShell.test.tsx"
-
-## QA
-
-- `pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/account/components/__tests__/AccountShell.test.tsx"` exit 0

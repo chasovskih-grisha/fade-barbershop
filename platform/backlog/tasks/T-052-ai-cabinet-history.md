@@ -7,6 +7,18 @@
 
 "AI Selection" section in cabinet/profile (history with statuses, "This variant", "Generate again"), attaching variant to booking (REF-WEB-02 — source "From AI Selection" on screen 4), deleting photo/results anytime (AI-WEB-07), offline/errors — banner (AI-WEB-08).
 
+## Implementation plan
+
+- `apps/api/src/haircut-ai` — Variant is attached to booking and visible to barber (together with T-100).
+- `apps/api/src/haircut-ai/domain/source-photo.spec.ts` — Proves: Variant is attached to booking and visible to barber (together with T-100).
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/haircut-ai/domain/source-photo.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/haircut-ai/domain/source-photo.spec.ts` exit 0
+
 ## Sources
 
 - `AI-WEB-04…08`, `REF-WEB-02`; `web-cabinet-screens.md` §2, `client-screens.md` §5

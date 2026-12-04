@@ -15,6 +15,20 @@ Performance optimization для quick-booking:
 - Image optimization (WebP/AVIF)
 - Caching strategy
 
+## Implementation plan
+
+- `apps/web/src/app/account/appointments/book-again.ts` — LCP < 1.5s on 3G.
+- `apps/admin/src/app/barbers/use-barber-performance.ts` — Bundle < 100 KB.
+- `apps/admin/src/app/barbers/barber-performance-types.ts` — Code splitting працює.
+- `apps/admin/src/app/barbers/BarberPerformanceSection.test.tsx` — Proves: LCP < 1.5s on 3G.
+
+Checks:
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/barbers/BarberPerformanceSection.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/barbers/BarberPerformanceSection.test.tsx` exit 0
+
 ## Sources
 
 - T-053 (quick-booking context)

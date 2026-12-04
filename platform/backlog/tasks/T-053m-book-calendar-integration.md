@@ -14,6 +14,20 @@ Calendar integration for quick-booking:
 - Calendar event details (service, barber, time, location)
 - Reminder pre-configuration
 
+## Implementation plan
+
+- `apps/web/src/lib/calendar-links.ts` — Add-to-calendar works.
+- `apps/admin/src/app/calendar/CalendarToolbar.tsx` — iCal generation works.
+- `apps/admin/src/app/calendar/useAdminCalendar.ts` — Google Calendar works.
+- `apps/web/src/lib/__tests__/calendar-links.test.ts` — Proves: Add-to-calendar works.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/__tests__/calendar-links.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/__tests__/calendar-links.test.ts` exit 0
+
 ## Sources
 
 - T-053 (quick-booking context)

@@ -15,6 +15,22 @@ Two-address mechanics established in ADR 0053 §2–§4. `apps/web` serves `fade
 
 **(4) SEO in one place.** `pageMetadata` (`apps/web/src/lib/metadata.ts`) sets `alternates.canonical` (for page language) + `alternates.languages` (`uk`, `en`) via `next-intl` SEO helpers, `og:locale` from locale instead of string `'uk_UA'` (`:33`), dynamic `<html lang>` instead of hardcoded `uk` (`layout.tsx:34`), sitemap with both languages, `x-default` pointing to `uk`. `hreflang` must be **mutual**: `uk` page links to `en` and vice versa — asymmetry destroys the signal.
 
+
+
+## Implementation plan
+
+- `apps/web/src/lib/metadata.ts` — i18n.ts: defaultLocale: 'uk', localePrefix: 'as-needed', locale list in config.
+- `apps/web/src/app/layout.tsx` — middleware.ts from next-intl; unknown "locale-like" segment → 404.
+- `apps/web/src/app/components/shell/nav-items.ts` — Tree migration: 12 page.tsx, layout.tsx and client components under app/[locale]/; no duplicate pages.
+- `apps/web/src/lib/__tests__/metadata.test.ts` — Proves: i18n.ts: defaultLocale: 'uk', localePrefix: 'as-needed', locale list in config.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/__tests__/metadata.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/__tests__/metadata.test.ts` exit 0
+
 ## Why
 
 This is a task that cannot be done "later": `hreflang` and canonical URLs must be served from the first indexing, and changing the address scheme afterwards = 301 migration with ranking loss. Therefore it sits in M1 along with the toggle, not in M6. Context that added 3 SP: the decision on `app/[locale]/` was initially avoided as "duplicating the tree", but it eliminates four custom subsystems that would otherwise have to be maintained.

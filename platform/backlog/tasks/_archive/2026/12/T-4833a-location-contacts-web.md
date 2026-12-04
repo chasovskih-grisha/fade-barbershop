@@ -7,6 +7,20 @@
 
 Rebuild the contacts region of the studio page. Phone is one control in the action row. Remaining channels are a row; each has a visible name and hits the existing `channelHref`. The listing card keeps its phone link and does not grow a channel row.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/locations/[code]/LocationChannels.tsx` — One phone number produces one tel: control.
+- `apps/web/src/app/locations/[code]/loading.test.tsx` — Proves: One phone number produces one tel: control.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/locations/[code]/loading.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/locations/[code]/loading.test.tsx` exit 0
+
 ## Why
 
 The studio page is where the guest decides to call or to open Instagram.
@@ -16,18 +30,6 @@ The studio page is where the guest decides to call or to open Instagram.
 - T-4833
 - `apps/web/src/app/locations/[code]/LocationChannels.tsx`
 
-## Implementation plan
-
-Paths:
-
-- `apps/web/src/app/locations/[code]/LocationChannels.tsx`
-- `apps/web/src/app/locations/[code]/LocationDetail.tsx`
-- `apps/web/src/app/locations/[code]/LocationPhoneLink.tsx`
-- `apps/web/src/app/locations/[code]/__tests__/channels.test.tsx`
-
-Checks:
-
-- pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/locations/[code]/__tests__/channels.test.tsx"
 ## Done
 
 - [x] One phone number produces one `tel:` control
@@ -44,7 +46,3 @@ Checks:
 
 - The app row (T-4833b)
 - A new icon set (T-4506 is done; use those icons)
-
-## QA
-
-- `pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/locations/[code]/__tests__/channels.test.tsx"` exit 0

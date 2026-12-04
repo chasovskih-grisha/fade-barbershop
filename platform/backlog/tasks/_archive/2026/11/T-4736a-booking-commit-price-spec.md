@@ -9,6 +9,18 @@ Add a paragraph to screen 5 in `docs/booking-flow.md`, ahead of the discount lin
 
 Until `FinalPrice` exists, the commit step shows the chosen service's catalog price, duration, location, barber, and slot, then «Оплата на місці». The comment field stays. The button stays «Підтвердити запис». Promo entry and the deposit rows are unchanged and still belong to T-090 and T-091. They are not drawn as zeros.
 
+## Implementation plan
+
+- `docs/booking-flow.md` — The paragraph names the catalog price and «Оплата на місці».
+- It does not replace the later discount and deposit rows.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 Screen 5 currently assumes the payment panel. The step that is live has neither the panel nor the price.

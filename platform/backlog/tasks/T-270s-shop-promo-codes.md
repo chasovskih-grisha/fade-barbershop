@@ -15,6 +15,19 @@ Promo codes for online shop:
 - Expiration dates
 - Integration with discounts context (T-152)
 
+## Implementation plan
+
+- `apps/api/src/discounts/domain/promo-code.ts` — Input field works.
+- `apps/web/src/lib/analytics/analytics-shop.ts` — Validation works.
+- `apps/api/src/discounts/domain/promotion.entity.spec.ts` — Proves: Input field works.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/discounts/domain/promotion.entity.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/discounts/domain/promotion.entity.spec.ts` exit 0
+
 ## Sources
 
 - T-152 (discounts mechanics)

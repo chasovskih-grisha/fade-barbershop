@@ -27,6 +27,20 @@
 - `debug_mode: true` додається у події лише для `staging` і GTM Preview (через DLV `environment`) — GA4 виключає такі події зі стандартних звітів.
 - Перевірка: GA4 **DebugView** (streaming, ~1–3 с) + **Realtime** (до 30 с).
 
+
+
+## Implementation plan
+
+- `docs/roadmap.md` — Створено властивість Fade Web + один Web data stream на fade.com.ua і www.fade.com.ua.
+- `docs/products.md` — Reporting time zone Europe/Kyiv, currency UAH, retention 14 місяці.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 Тег GA4 Configuration — це точка, де зазвичай помиляються двічі: увімкнений «Send page view» дає подвоєні перегляди, а вимкнений Enhanced Measurement «на всяк випадок» додає третій дубль. Один тег, чітко описаний, дає передбачувані цифри, з якими можна звіритись із DB на запуску (T-4603).

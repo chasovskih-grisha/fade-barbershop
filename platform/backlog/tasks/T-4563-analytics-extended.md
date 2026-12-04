@@ -15,6 +15,22 @@
 - **Role-based access**: founder (все), admin (операційні), barber (власні KPI), location_manager (локація)
 - **Real-time vs batch**: KPI дашборд — real-time (read model projections), глибока аналітика — batch (щоденний ETL в OLAP/ClickHouse або materialized views)
 
+
+
+## Implementation plan
+
+- `apps/api/src/analytics/infrastructure/analytics.module.ts` — Read models: projections на подіях (scheduling, billing, loyalty, gift-certificates, referrals, inventory) → materialized views в Postgres або ClickHouse.
+- `apps/api/src/scheduling/domain/barber-turnover-analytics.ts` — API: GET /analytics/{dashboard}?metrics=&dimensions=&filters=&period= з кешуванням.
+- `apps/api/src/analytics/application/forward-analytics-events.ts` — Report Builder UI: drag&drop metrics/dimensions, filters, visualizations, save/share, schedule.
+- `apps/api/src/analytics/infrastructure/amplitude-http.transport.spec.ts` — Proves: Read models: projections на подіях (scheduling, billing, loyalty, gift-certificates, referrals, inventory) → materialized views в Postgres або ClickHouse.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/analytics/infrastructure/amplitude-http.transport.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/analytics/infrastructure/amplitude-http.transport.spec.ts` exit 0
+
 ## Why
 
 Data-driven decisions: цінові політики, маркетинг, завантаження, утримання. Поточний T-110 — базовий KPI.

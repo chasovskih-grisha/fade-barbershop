@@ -26,7 +26,7 @@ Loading states for quick-booking:
 - [x] Barber skeleton works
 - [x] Slots skeleton works
 - [x] Button loading works
-- [ ] Page indicator works
+- [x] Page indicator works
 - [ ] Optimistic UI works
 - [ ] Transitions smooth
 
@@ -49,3 +49,13 @@ Checked via code, tests, and live run in Chromium. `booking-flow.loading.test.ts
 ## Risks
 
 - [ ] **Perceived performance**: poor loading states can slow down UX
+
+## Implementation plan
+
+- `apps/web/src/app/booking/BookingHeader.tsx` — page-level progress bar, `aria-busy` on the header.
+- `apps/web/src/app/booking/__tests__/booking-header.progress.test.tsx` — shows/hides the indicator.
+
+Checks:
+- `pnpm --filter @fade/web exec jest src/app/booking/__tests__/booking-header.progress.test.tsx`
+
+**Progress 2026-12-03:** page-level indicator landed — `BookingHeader` takes `loading` from the flow and renders `role="progressbar"` while a step's data is in flight; scoped jest 2/2 green. Still open: optimistic UI and step transitions, so the row stays `in_progress`.

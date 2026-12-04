@@ -13,6 +13,20 @@
 - Домашня іконка і splash — PNG. Expo не бере svg. Файл — `app-icon-1024.png` з `brand/logo/system/` (квадрат, без сквірклу; маску ставить система). Його додають у sync `packages/brand-assets` (зараз у пакеті лише svg) і кладуть у `apps/mobile/assets/`. Текстові заглушки `icon.png`, `splash.png`, `favicon.png` замінюються цим зображенням.
 - Splash — той самий нічний знак на полі night, не окрема ілюстрація.
 
+## Implementation plan
+
+- `apps/mobile/src/app/index.tsx` — app-icon-1024.png входить у sync @fade/brand-assets і збігається checksum із brand/logo/system/.
+- `apps/mobile/app.json` — apps/mobile/assets/icon.png, splash.png, favicon.png — растрові зображення знака, не текстові заглушки.
+- `apps/mobile/assets/icon.png` — app.json має назву FADE і посилання icon / splash / web favicon на ці файли; bundle id без змін.
+- `apps/mobile/src/app/index-account-entry.test.tsx` — Proves: app-icon-1024.png входить у sync @fade/brand-assets і збігається checksum із brand/logo/system/.
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/app/index-account-entry.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/app/index-account-entry.test.tsx` exit 0
+
 ## Why
 
 `app.json` називає application Barbershop і не має іконки. Файли в `assets/` — це коментарі з розширенням `.png`. Головна набирає «Fade» жирним текстом. Кіт уже містить `app-icon-1024.png` і нічний lockup; application їх не підключив.

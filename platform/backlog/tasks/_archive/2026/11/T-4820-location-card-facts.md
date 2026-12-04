@@ -9,6 +9,21 @@ The listing at `/locations` (`apps/web/src/app/locations/page.tsx`) stamps the s
 
 The card shows the studio name, the address, the phone when the record has one, and today's open interval from `hours` (or «Вихідний» when today is closed). It does not invent amenities, a rank, or a clock.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/locations/page.tsx` — No card renders «Флагманська студія», a fixed 09:00–21:00, «Парковка», or «Wi-Fi».
+- `apps/web/src/lib/api/locations.ts` — Today’s row comes from that location’s hours; a closed day says «Вихідний»; missing hours omit the row.
+- `apps/web/src/app/locations/__tests__/location-card-facts.test.tsx` — Proves: No card renders «Флагманська студія», a fixed 09:00–21:00, «Парковка», or «Wi-Fi».
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/locations/__tests__/location-card-facts.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/locations/__tests__/location-card-facts.test.tsx` exit 0
+
 ## Why
 
 A guest comparing studios is choosing a place to travel to. A card that is the same sentence for every code is not a listing.
@@ -20,17 +35,6 @@ A guest comparing studios is choosing a place to travel to. A card that is the s
 - `docs/design-system.md` (the card is a fact, not a poster)
 - T-022 (hours), T-030 (the page already exists)
 
-## Implementation plan
-
-Paths:
-
-- `apps/web/src/app/locations/LocationCard.tsx`
-- `apps/web/src/app/locations/location-today.ts`
-- `apps/web/src/app/locations/__tests__/location-card-facts.test.tsx`
-
-Checks:
-
-- pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/locations/__tests__/location-card-facts.test.tsx"
 ## Done
 
 - [ ] No card renders «Флагманська студія», a fixed 09:00–21:00, «Парковка», or «Wi-Fi»
@@ -49,7 +53,3 @@ Checks:
 - The book URL (T-4532). The card may keep `/booking`
 - Live free slots (T-130)
 - City grouping and the Kyiv headline (T-4821)
-
-## QA
-
-- `pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/locations/__tests__/location-card-facts.test.tsx"` exit 0

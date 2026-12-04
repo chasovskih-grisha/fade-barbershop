@@ -14,6 +14,18 @@ Screen reader support для quick-booking:
 - Step progress announcements
 - alt text on images
 
+## Implementation plan
+
+- `apps/web/src` — ARIA labels присутні.
+- `apps/web/src/app/booking/__tests__/book-again-prefill.test.ts` — Proves: ARIA labels присутні.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/book-again-prefill.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/book-again-prefill.test.ts` exit 0
+
 ## Sources
 
 - T-053e (accessibility compliance)

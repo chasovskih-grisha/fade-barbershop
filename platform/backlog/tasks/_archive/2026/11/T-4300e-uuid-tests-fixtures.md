@@ -7,6 +7,20 @@
 
 Update test fixtures (T-2104 future seed and current identity tests): ID generation via `uuidv7()`, without hardcoded `1, 2, 3`. Verify that tests do not depend on autoincrement order. Smoke test OTP flow on new IDs.
 
+## Implementation plan
+
+- `scripts/validate-docs/test/fixtures.mjs` — Fixtures and identity tests generate UUID v7.
+- `apps/web/src/app/blog/blog-rss-fixtures.ts` — No Int IDs and insert order expectations in test code.
+- `apps/web/src/app/blog/blog-test-fixtures.ts` — Entire test pyramid is green (unit + functional + smoke).
+- `apps/api/src/booking/e2e/booking-flow-gwt.fixtures.ts` — Proves: Fixtures and identity tests generate UUID v7.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/booking/e2e/booking-flow-gwt.fixtures.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/booking/e2e/booking-flow-gwt.fixtures.ts` exit 0
+
 ## Why
 
 Tests on Int fixtures mask unperformed migration; the first e2e (T-301) will catch this expensively.

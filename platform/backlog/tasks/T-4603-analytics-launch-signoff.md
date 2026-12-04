@@ -28,6 +28,22 @@
 ### Форма підписання
 Лист у самій задачі: дата, версія GTM, ім'я підписанта, 3–5 скриншотів (DebugView, звіт Key events, зріз за локаціями, Realtime, звіряння з DB). Без скриншотів гейт не закритий.
 
+
+
+## Implementation plan
+
+- `apps/web/scripts/launch-analytics.ts` — Усі 14 пунктів чек-листа — «так», докази в задачі.
+- `apps/web/src/lib/analytics.ts` — Звіряння GA4 ↔ DB Done й розбіжність записана як очікувана (GA4 не є фінансовим джерелом).
+- `scripts/check-analytics-pii.mjs` — Відкат GTM перевірено на практиці: версія опублікована, потім відкочена.
+- `apps/web/src/lib/__tests__/analytics-acquisition.test.ts` — Proves: Усі 14 пунктів чек-листа — «так», докази в задачі.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/__tests__/analytics-acquisition.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/__tests__/analytics-acquisition.test.ts` exit 0
+
 ## Why
 
 Публічна аналітика — це основа, на якій згодом будують оптимізацію бюджету. Один раз не перевіривши, що `booking_confirmed` приходить і рахується один раз, ми ризикуємо тиждень реклами, витраченої за сигналом, який не існує. Гейт дешевий: 30 хвилин перевірок.

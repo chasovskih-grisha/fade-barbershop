@@ -17,6 +17,22 @@ ADR 0053: українська без префікса, англійська з 
 - Якщо редактор T-4613b уже вміє довге текстове поле за схемою — окремий екран перекладу статті не робити. Якщо не вміє тіло — Add поле тіла в той редактор, не новий розділ адмінки.
 - `blocks` для англійської сторінки парсяться з перекладеного `body` тим самим парсером. Сирий HTML в перекладі відхиляється так само, як в оригіналі.
 
+
+
+## Implementation plan
+
+- `apps/admin/src/app/blog/blog-api.ts` — Схема статті в Translation покриває перелічені поля і відхиляє невідомі ключі.
+- `apps/web/src/app/blog/blog-rss-fixtures.ts` — /en/blog/{slug} показує перекладені заголовок, тіло і alt, коли вони є.
+- `apps/web/src/app/blog/blog-test-fixtures.ts` — Без перекладу сторінка показує український оригінал і не відповідає 404.
+- `apps/admin/src/app/blog/blog-filter.test.tsx` — Proves: Схема статті в Translation покриває перелічені поля і відхиляє невідомі ключі.
+
+Checks:
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/blog/blog-filter.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/blog/blog-filter.test.tsx` exit 0
+
 ## Why
 
 Стаття українською на `/en/blog/…` — це не друга мова, а та сама сторінка з іншим префіксом. Пошук отримає дубль. Поля треба назвати зараз, разом із моделлю a, інакше T-4613b збере переклад послуги і не знатиме, що робити з тілом статті.

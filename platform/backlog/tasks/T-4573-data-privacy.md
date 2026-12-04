@@ -17,6 +17,21 @@ GDPR/Ukrainian law compliance (розширення T-3601/4217/4417/4448/4449):
 - **Data retention rules**: конфігурований TTL по категоріях (appointment history: 7 years, marketing logs: 2 years, analytics events: 3 years, audit log: 7 years), автоматичне архівування/або анонімізація по cron
 - **Breach notification plan**: процедура виявлення/оцінки/повідомлення (72г) — документ, не код (T-4504 incident response)
 
+
+
+## Implementation plan
+
+- `apps/api/src/identity/privacy/privacy.module.ts` — Consent model: ConsentRecord (clientId, purpose: MARKETING/ANALYTICS/TRANSACTIONAL/THIRD_PARTY, status: GRANTED/WITHDRAWN, version, grantedAt, withdrawnAt, ip, userAgent).
+- `apps/api/src/identity/privacy/domain/privacy-audit.ts` — Privacy API: POST /privacy/consent, GET /privacy/export, DELETE /privacy/me (z DPO approval workflow).
+- `apps/api/src/identity/privacy/domain/privacy.spec.ts` — Proves: Consent model: ConsentRecord (clientId, purpose: MARKETING/ANALYTICS/TRANSACTIONAL/THIRD_PARTY, status: GRANTED/WITHDRAWN, version, grantedAt, withdrawnAt,….
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/identity/privacy/domain/privacy.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/identity/privacy/domain/privacy.spec.ts` exit 0
+
 ## Why
 
 Юридична відповідальність, довіра клієнтів, уникнення штрафів (GDPR до 4% обертів).

@@ -16,6 +16,22 @@ Unified priority action queue for operators (P1 from Canvas) — combines:
 
 **Operator UI**: Unified "Priority Actions" inbox in admin (real-time, WebSocket), filters by type, bulk acknowledge, execute action → redirection to the corresponding screen with prefilled context
 
+
+
+## Implementation plan
+
+- `apps/api/src/scheduling/domain/waitlist-queue.ts` — Domain: PriorityQueueItem (type, priority, context, status, operatorId), PriorityQueueRule (trigger, condition, action, priority).
+- `apps/api/src/scheduling/domain/walk-in-queue-assignment.ts` — Engine: event-driven — domain events → evaluate rules → create queue items.
+- `apps/api/src/scheduling/domain/barber-walkin-queue-optimizer.ts` — Rules: waitlist slot freed → WAITLIST_OFFER (priority by T-4453), utilization < 30% → WEAK_HOUR_ACTION (priority by revenue impact), API down → ALERT (priority 10), barber sick → BULK_RESCHEDULE (priority 8).
+- `apps/api/src/scheduling/domain/waitlist-queue.spec.ts` — Proves: Domain: PriorityQueueItem (type, priority, context, status, operatorId), PriorityQueueRule (trigger, condition, action, priority).
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/domain/waitlist-queue.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/domain/waitlist-queue.spec.ts` exit 0
+
 ## Why
 
 Operators no longer switch between screens — a single priority action inbox. Canvas: "Join waitlist priority, weak-hour suggestions, founder alerts, and bulk calendar actions without making backlog status the runtime model."

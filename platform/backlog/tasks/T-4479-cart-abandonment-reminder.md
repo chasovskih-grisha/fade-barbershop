@@ -7,6 +7,22 @@
 
 Кошик, залишений без оформлення (T-276): подія «закинутий» через N хвилин/днів, одне нагадування (канал пріоритезації T-4431, ДКЗ згода), без спаму, з посиланням на кошик (deep link T-4427). Якщо клієнт повернувся або відписався — не шлемо.
 
+
+
+## Implementation plan
+
+- `apps/api/src/shop/domain/cart.ts` — Подія «кошик закинутий» і одне нагадування (канали конфіг).
+- `apps/api/src/shop/application/cart.ts` — Відписка і повернення обривають кампанію (тест).
+- `apps/api/src/shop/infrastructure/shop-cart.providers.ts` — Метрика конверсії нагадування.
+- `apps/api/src/shop/application/cart-checkout.spec.ts` — Proves: Подія «кошик закинутий» і одне нагадування (канали конфіг).
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/application/cart-checkout.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/application/cart-checkout.spec.ts` exit 0
+
 ## Why
 
 Покинутий кошик у шопі — 70% втрата; одне ввічливе нагадування повертає значну частку без «спаму».

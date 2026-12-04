@@ -7,6 +7,22 @@
 
 Founder's assistant: natural-language questions about KPIs (chair utilization, revenue, no-show rate, conversion) — **read-only** via `analytics` (OHS read-model, ANL-*), agent never changes data. Periodic reports (daily/weekly) on events + schedule, delivery through the same channel as notifications; frequency and format — admin configuration. Admin: daily limits, `AgentLog` log, enable/disable.
 
+
+
+## Implementation plan
+
+- `apps/api/src/assistants/domain/agent-log.ts` — NL KPI questions return answers from analytics read-models, without any write path (ASSIST-ADM-01).
+- `apps/api/src/assistants/domain/agent-turn.ts` — Periodic reports on schedule + events with admin configuration (ASSIST-ADM-02).
+- `apps/api/src/assistants/domain/agent-message.ts` — Admin: toggles, limits, AgentLog with dialog monitoring (ASSIST-ADM-03).
+- `apps/api/src/assistants/domain/agent-log.spec.ts` — Proves: NL KPI questions return answers from analytics read-models, without any write path (ASSIST-ADM-01).
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/assistants/domain/agent-log.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/assistants/domain/agent-log.spec.ts` exit 0
+
 ## Why
 
 Founders need answers without opening reports and SQL. Conversational analytics uncovers bottlenecks.

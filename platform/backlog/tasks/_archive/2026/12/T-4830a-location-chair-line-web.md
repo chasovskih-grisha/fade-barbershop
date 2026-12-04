@@ -7,6 +7,21 @@
 
 Replace both chair badges with one line: the count of active chairs, plus a chair name when `name` is set. Same component on the card and on the studio page.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/locations/page.tsx` — Listing and detail use one component.
+- `apps/web/src/app/locations/[code]/LocationDetail.tsx` — A named chair shows the name; an unnamed chair shows only the count.
+- `apps/web/src/app/locations/__tests__/chair-line.test.tsx` — Proves: Listing and detail use one component.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/locations/__tests__/chair-line.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/locations/__tests__/chair-line.test.tsx` exit 0
+
 ## Why
 
 The two pages currently describe the same chairs with two different marketing lines.
@@ -17,18 +32,6 @@ The two pages currently describe the same chairs with two different marketing li
 - `apps/web/src/app/locations/page.tsx`
 - `apps/web/src/app/locations/[code]/LocationDetail.tsx`
 
-## Implementation plan
-
-Paths:
-
-- `apps/web/src/app/locations/LocationCard.tsx`
-- `apps/web/src/app/locations/LocationChairLine.tsx`
-- `apps/web/src/app/locations/[code]/LocationDetail.tsx`
-- `apps/web/src/app/locations/__tests__/chair-line.test.tsx`
-
-Checks:
-
-- pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/locations/__tests__/chair-line.test.tsx"
 ## Done
 
 - [ ] Listing and detail use one component
@@ -43,7 +46,3 @@ Checks:
 ## Out of scope
 
 - The app line (T-4830b)
-
-## QA
-
-- `pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/locations/__tests__/chair-line.test.tsx"` exit 0

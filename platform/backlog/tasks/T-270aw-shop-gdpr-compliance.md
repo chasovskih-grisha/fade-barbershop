@@ -14,6 +14,20 @@ GDPR compliance для online shop:
 - Consent management
 - Right to be forgotten
 
+## Implementation plan
+
+- `apps/api/src/retention/domain/gdpr-compliance.service.ts` — Cookie banner працює.
+- `apps/api/src/shop/domain/shop-events.ts` — Data access працює.
+- `apps/api/src/shop/application/shop.fakes.ts` — Data deletion працює.
+- `apps/api/src/retention/gdpr-compliance.spec.ts` — Proves: Cookie banner працює.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/retention/gdpr-compliance.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/retention/gdpr-compliance.spec.ts` exit 0
+
 ## Sources
 
 - T-053n (GDPR pattern)

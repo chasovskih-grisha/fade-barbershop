@@ -15,6 +15,22 @@ Build the pin from slice a on the client booking screens in `apps/mobile`.
 - Tokens only, through the app theme. No raw colors in the screen. The component stays under the file-size gate.
 - If a booking step from T-071 is not on a screen yet, do not invent the step. Pin the summary on the screens that exist and record the missing step in the task note.
 
+
+
+## Implementation plan
+
+- `apps/mobile/src/lib/api/booking.ts` — Slot screen shows location, service, and barber while the list scrolls.
+- `apps/mobile/src/lib/booking-date.ts` — Choosing a slot shows the time; changing the date clears it.
+- `apps/mobile/src/lib/booking-contract.ts` — A chip and the back gesture open the same screen and drop the same later facts.
+- `apps/mobile/src/lib/api/booking.test.ts` — Proves: Slot screen shows location, service, and barber while the list scrolls.
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/lib/api/booking.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/lib/api/booking.test.ts` exit 0
+
 ## Why
 
 The contract is no use on a website the client is not holding. This slice is the app screen.

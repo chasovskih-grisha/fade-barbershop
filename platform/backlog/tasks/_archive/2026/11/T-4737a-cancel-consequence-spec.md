@@ -12,6 +12,20 @@ In `docs/web-cabinet-screens.md` §3, next to the cancel action, state the three
 - Deposit and no stored window: no money sentence.
 - The dialog does not perform the refund.
 
+## Implementation plan
+
+- `docs/web-cabinet-screens.md` — The three cases are in §3.
+- No deposit on the visit: the dialog does not mention a deposit.
+- Deposit and a stored window: «Депозит повернеться» when the cancellation is outside the window, «Депозит утримується» when it is inside. The window is the one stored on the visit.
+- Deposit and no stored window: no money sentence.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 §3 already tells the dialog to explain the policy. It does not say what to do before a deposit exists.

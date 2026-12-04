@@ -63,6 +63,20 @@ Wireframe, using the markers already in `docs/booking-flow.md`:
 └──────────────────────────────┘
 ```
 
+
+
+## Implementation plan
+
+- `docs/booking-flow.md` — docs/booking-flow.md has the pinned-summary section, the fact table, the edit rules, and the wireframe.
+- The section states what is omitted: empty facts, the uninitialized date, the any-barber label before the barber step, and the price breakdown.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 The screen spec is the contract for web and, later, the app. Putting the rules in the task only means the next screen change will not know the pin exists.

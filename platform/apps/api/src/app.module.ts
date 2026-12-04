@@ -33,6 +33,7 @@ import { ArchiveModule } from './shared/archive/archive.module';
 import { PricingModule } from './pricing/pricing.module';
 import { AssistantsModule } from './assistants/infrastructure/assistants.module';
 import { PaymentModule } from './payment/payment.module';
+import { MessagingModule } from './messaging/messaging.module';
 import { IdempotencyInterceptor } from './shared/idempotency/idempotency.interceptor';
 
 // HTTP-middleware обліку (SLO SLI, docs/slo.md) вішаються першими — до guard'ів
@@ -70,6 +71,7 @@ import { IdempotencyInterceptor } from './shared/idempotency/idempotency.interce
     PricingModule,
     AssistantsModule,
     PaymentModule,
+    MessagingModule,
   ],
   providers: [
     {

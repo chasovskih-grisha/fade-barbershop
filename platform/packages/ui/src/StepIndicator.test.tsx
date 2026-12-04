@@ -11,8 +11,8 @@ describe('StepIndicator', () => {
 
   it('розрізняє виконані, поточний і майбутні кроки за новими токенами стилів', () => {
     render(<StepIndicator steps={['A', 'B', 'C']} current={1} />);
-    expect(screen.getByText('A').parentElement?.className).toContain('bg-zinc-400');
-    expect(screen.getByText('B').parentElement?.className).toContain('bg-amber-500');
-    expect(screen.getByText('C').parentElement?.className).toContain('bg-zinc-200');
+    expect(screen.getByText('A').parentElement?.className).toContain('bg-fg-muted');
+    expect(screen.getByText('B').parentElement?.className).toContain('bg-fg');
+    expect(screen.getByText('C').parentElement?.className).toContain('bg-line');
   });
 });

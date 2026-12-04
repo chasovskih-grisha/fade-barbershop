@@ -17,6 +17,22 @@ Requirement distribution:
 - GA4 + GTM as such → T-4590…T-4604; DB reconciliation and gate before ads → T-4603
 - **Meta Pixel (Meta CAPI) — out of scope.** Previous version deferred it "as needed"; no separate task in index. Create as separate task only when Meta ads require server-side events.
 
+
+
+## Implementation plan
+
+- `apps/web/src/lib/analytics.ts` — ~~GA4 connected on web and book; OTP/funnel/CTA events fire~~ → T-4591, T-4593, T-4596, T-4597.
+- `apps/web/scripts/launch-analytics.ts` — ~~Booking funnel visible broken down by utm_source/medium/content~~ → T-4579 (Amplitude) + T-4592/T-4594 (GA4 dimensions).
+- `apps/web/src/lib/analytics/analytics-auth.ts` — ~~Meta Pixel with consent; refusal = pixel not loaded~~ → out of scope, no separate task created (as needed).
+- `apps/web/src/lib/__tests__/analytics-acquisition.test.ts` — Proves: ~~GA4 connected on web and book; OTP/funnel/CTA events fire~~ → T-4591, T-4593, T-4596, T-4597.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/__tests__/analytics-acquisition.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/__tests__/analytics-acquisition.test.ts` exit 0
+
 ## Why
 
 Amplitude provides: cross-device identity merge (one User per phone), server-side event guarantee, product analytics (funnels, retention, cohorts), KPI dashboard (phase 14) — in a single tool. GA4 does not duplicate product analytics, but covers what Amplitude doesn't for marketing: ad attribution, key events, bidding audiences, Google Ads & Search Console integration (T-4598, T-4599).

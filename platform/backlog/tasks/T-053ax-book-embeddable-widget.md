@@ -14,6 +14,20 @@ Embeddable widget for quick-booking:
 - Widget analytics and telemetry
 - Mobile-responsive widget behavior
 
+## Implementation plan
+
+- `apps/web/src/components/widget/EmbeddableWidget.tsx` — iframe embed works.
+- `apps/web/public/fade-widget.js` — Size customization works.
+- `apps/web/src/app/account/appointments/book-again.ts` — Color customization works.
+- `apps/web/src/components/widget/__tests__/EmbeddableWidget.test.tsx` — Proves: iframe embed works.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/components/widget/__tests__/EmbeddableWidget.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/components/widget/__tests__/EmbeddableWidget.test.tsx` exit 0
+
 ## Sources
 
 - T-053 (quick-booking context)

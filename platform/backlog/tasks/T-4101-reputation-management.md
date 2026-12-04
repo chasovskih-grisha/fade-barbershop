@@ -7,6 +7,22 @@
 
 Reputation: review monitoring (Google Maps, Facebook, Instagram, Otzovik), aggregation in admin, sentiment analysis, template auto-replies, negative escalation to admin, review widget on site (schema.org AggregateRating), post-visit review request (T-3101), competitor analysis, alerts on new negatives.
 
+
+
+## Implementation plan
+
+- `apps/api/src/reputation/domain/reputation.entity.ts` — Reputation: review monitoring (Google Maps, Facebook, Instagram, Otzovik), aggregation in admin, sentiment analysis, template auto-replies, negative escalation to admin, review widget on site (schema.org….
+- `apps/api/src/reputation/infrastructure/reputation.module.ts` — Reputation: review monitoring (Google Maps, Facebook, Instagram, Otzovik), aggregation in admin, sentiment analysis, template auto-replies, negative escalation to admin, review widget on site (schema.org….
+- `apps/api/src/reputation/infrastructure/reputation.controller.ts` — Reputation: review monitoring (Google Maps, Facebook, Instagram, Otzovik), aggregation in admin, sentiment analysis, template auto-replies, negative escalation to admin, review widget on site (schema.org….
+- `apps/api/src/reputation/domain/review-response.spec.ts` — Proves: Reputation: review monitoring (Google Maps, Facebook, Instagram, Otzovik), aggregation in admin, sentiment analysis, template auto-replies, negative….
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/reputation/domain/review-response.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/reputation/domain/review-response.spec.ts` exit 0
+
 ## Why
 
 Reviews = local SEO + trust. Fast response = loyalty. Widget boosts conversion.

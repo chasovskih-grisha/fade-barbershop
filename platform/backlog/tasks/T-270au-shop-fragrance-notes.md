@@ -14,6 +14,20 @@ Fragrance notes for the online shop:
 - Seasonal recommendations
 - Integration with the catalog
 
+## Implementation plan
+
+- `apps/admin/src/app/clients/[id]/use-client-notes.ts` — Notes display works.
+- `apps/web/src/lib/analytics/analytics-shop.ts` — Profile visualization works.
+- `apps/api/src/crm/infrastructure/admin-client-notes.controller.ts` — Family categorization works.
+- `apps/web/src/app/account/saved-note-quote.test.tsx` — Proves: Notes display works.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/saved-note-quote.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/saved-note-quote.test.tsx` exit 0
+
 ## Sources
 
 - T-270 (shop context)

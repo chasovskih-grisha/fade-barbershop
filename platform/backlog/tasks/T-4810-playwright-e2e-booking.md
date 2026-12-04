@@ -11,6 +11,22 @@ Build an end-to-end automated test suite using Playwright covering critical clie
 - Visual regression testing for key UI screens (SlotPicker, PriceBreakdown, Admin Calendar).
 - CI integration running E2E tests against local Docker stack on every pull request.
 
+
+
+## Implementation plan
+
+- `apps/web/playwright.config.ts` — Playwright test harness configured with Docker service orchestration in CI.
+- `apps/admin/playwright.config.ts` — Test coverage for anonymous booking, OTP authentication, and reschedule/cancellation.
+- `apps/web/playwright.visual.config.ts` — Test coverage for Father-Son (AppointmentParty) simultaneous booking flow.
+- `apps/web/playwright.config.test.ts` — Proves: Playwright test harness configured with Docker service orchestration in CI.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/playwright.config.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/playwright.config.test.ts` exit 0
+
 ## Why
 
 Ensure robust functional coverage and prevent regressions in the core revenue-generating booking funnel.

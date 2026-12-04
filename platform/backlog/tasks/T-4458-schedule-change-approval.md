@@ -7,6 +7,22 @@
 
 In the T-230 flow (client requests a new time) — operator side: confirmation/rejection for early requests (T-4415) — notification to the client with the new time and confirmation, without stopping slot generation. Upon agreement — appointment change (T-042); upon rejection — alternative queue (T-4453 link).
 
+
+
+## Implementation plan
+
+- `apps/api/src/scheduling/application/schedule-change-approval.service.ts` — Change request → operator confirms/rejects (with alternative).
+- `apps/api/src/scheduling/domain/schedule-change-log.ts` — Client agreement is recorded as a new event (idempotent).
+- `apps/api/src/scheduling/domain/schedule-change-request.ts` — Test schedule and booking window conflicts.
+- `apps/api/src/scheduling/application/schedule-change-approval.spec.ts` — Proves: Change request → operator confirms/rejects (with alternative).
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/application/schedule-change-approval.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/application/schedule-change-approval.spec.ts` exit 0
+
 ## Why
 
 The schedule changes faster than client requests; the operator-approved option is the main conflict in T-230 today.

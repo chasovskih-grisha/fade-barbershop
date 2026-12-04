@@ -15,6 +15,24 @@
 - **Instance tracking**: кожен запуск = `JourneyInstance` (clientId, journeyId, version, currentNode, status: RUNNING/COMPLETED/FAILED/STOPPED, startedAt, completedAt)
 - **Analytics**: конверсія по нодах, drop-off points, revenue attribution, A/B results
 
+
+
+## Implementation plan
+
+- Domain: JourneyDefinition (nodes[], edges[], version, status), JourneyInstance (clientId, currentNode, context, status).
+- Engine: event-driven (Kafka/Redis streams) — trigger → evaluate conditions → schedule actions (delayed jobs).
+- Action executors: для кожного типу дії (notification, promotion, loyalty, task, webhook).
+- Visual builder: React Flow / Cytosave canvas, drag&drop nodes, property panel, validation (no cycles, required fields).
+- Versioning: immutable definitions, migration instances при деплої нової версії (опціонально).
+- A/B testing: split node з вагою, статистика по варіантах.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 Маркетингова автоматизація: win-back, onboarding, birthday, no-show follow-up, membership renewal — без коду.

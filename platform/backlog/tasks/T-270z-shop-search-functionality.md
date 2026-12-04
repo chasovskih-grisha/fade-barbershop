@@ -14,6 +14,18 @@ Search functionality for online shop:
 - Search analytics
 - Integration with catalog context
 
+## Implementation plan
+
+- `apps/web/src/lib/analytics/analytics-shop.ts` — Search bar works.
+- `apps/web/src/lib/analytics/analytics-shop.test.ts` — Proves: Search bar works.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/analytics-shop.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/analytics-shop.test.ts` exit 0
+
 ## Sources
 
 - T-270 (shop context)

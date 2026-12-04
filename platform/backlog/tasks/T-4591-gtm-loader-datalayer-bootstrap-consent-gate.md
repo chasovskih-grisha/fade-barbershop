@@ -23,6 +23,20 @@
 - Повторна згода/відмова не перезавантажує скрипт: після завантаження рішення йдуть через `consent_update` (T-4600), GTM-tags реагують на зміну, а не на перезавантаження.
 - Поки T-4402 не реалізований — гейт працює як no-op із типом `ConsentState`; це дозволяє мержити обидва PR без dependencies від порядку.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/barber/barber-auth-gate.tsx` — window.dataLayer ініціалізується до першого пушу; перший пуш не губиться.
+- `apps/web/src/app/barber/barber-auth-gate.test.tsx` — Proves: window.dataLayer ініціалізується до першого пушу; перший пуш не губиться.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/barber/barber-auth-gate.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/barber/barber-auth-gate.test.tsx` exit 0
+
 ## Why
 
 Три технічні пастки, кожна з яких ламає аналітику непомітно: (1) GTM без consent-гейта порушує DSAR-політику з T-4402; (2) скрипт, вантажений двічі (bootstrap + компонент), дає подвійні `page_view`; (3) dataLayer, ініціалізований після першого пушу, губить перші події. Один bootstrap з гейтом закриває всі три.

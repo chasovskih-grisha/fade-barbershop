@@ -7,6 +7,20 @@
 
 Scaffold of multi-agent layer (ADR 0020): `assistants` context in monolith — orchestrator (intent classification in domain), `LlmClient` port via ACL (fake in dev, provider-agnostic), tool mechanism = ports on **existing use cases** of other contexts, `AssistantConversation` aggregate and `AgentLog` journal. Inter-agent communication — events via Redis/outbox. Without full-fledged agents — only infrastructure and one reference tool for wiring verification.
 
+## Implementation plan
+
+- `apps/api/src/assistants/infrastructure/assistants.module.ts` — assistants context created in monolith.
+- `apps/api/src/assistants/domain/assistant-conversation.ts` — Orchestrator (intent classification in domain) works.
+- `apps/api/src/shared/prisma/prisma-context.ts` — LlmClient port via ACL Implemented (fake in dev, provider-agnostic).
+- `apps/api/src/assistants/domain/assistant-conversation.spec.ts` — Proves: assistants context created in monolith.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/assistants/domain/assistant-conversation.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/assistants/domain/assistant-conversation.spec.ts` exit 0
+
 ## Sources
 
 - ADR 0020, AC `24-assistants.md` (ASSIST-001…006), engineering-principles.md (ports, fake/real)

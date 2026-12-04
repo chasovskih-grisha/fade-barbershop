@@ -2,9 +2,6 @@
 // інфраструктурою (Prisma, годинник, ID, outbox). Транзакція = один use case.
 
 import { Module } from '@nestjs/common';
-import { AdminSessionGuard } from '../../identity/infrastructure/admin-session.guard';
-import { PrismaUserRepository } from '../../identity/infrastructure/prisma-adapters';
-import { PrismaSessionRepository } from '../../identity/infrastructure/prisma-session-repository';
 import { PrismaService } from '../../shared/prisma/prisma.service';
 import { PrismaUnitOfWork } from '../../shared/prisma/prisma-context';
 import { HealthModule } from '../../shared/health/health.module';
@@ -95,10 +92,6 @@ function wrappedGeocoder(
         'GEOCODER_GOOGLE_RAW',
       ],
     },
-    PrismaSessionRepository,
-    PrismaUserRepository,
-    // AdminSessionGuard реєструється як APP_GUARD для захисту /admin/* маршрутів
-    { provide: AdminSessionGuard, useClass: AdminSessionGuard },
     ...locationUseCaseProviders,
     ...locationHttpProviders,
   ],

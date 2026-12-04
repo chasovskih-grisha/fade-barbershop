@@ -13,6 +13,22 @@ Canonical URLs: `https://fade.com.ua/booking` (location list) and `https://fade.
 
 Design: H1 "Everything is in place.", subtitle "Booking in 60 seconds"; tokens from `packages/design-tokens` (monochrome-first), CTA — Bone/Night inversion, focus-visible — `accent.blue`. No parallel validator: UI is a thin layer over the same `scheduling`/`billing` use cases as T-041 (lesson of ADR 0020 — do not bypass domain logic).
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/booking/bookingApi.ts` — 5-step flow works: service → barber ("Any" — default and skip) → time → phone → confirmation.
+- `apps/web/src/app/booking/booking-url.ts` — Route /booking does not inherit header, menu, and showcase footer; apps/book is not created.
+- `apps/web/src/lib/booking-availability.ts` — Used use cases T-041/T-040 directly — no copies of domain logic.
+- `apps/web/src/app/booking/__tests__/booking-url.test.ts` — Proves: 5-step flow works: service → barber ("Any" — default and skip) → time → phone → confirmation.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/booking-url.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/booking-url.test.ts` exit 0
+
 ## Why
 
 Main scenarios are context-free: click from Instagram/Facebook creative, QR on business card/mirror in the shop, link in bio. Decision in 5 seconds — 4 choices needed, nothing more. Minimalism discipline — layout of the `/booking` route (heavy marketing shell does not leak). Ad conversion is read from UTM on the booking and from the `/booking` path.

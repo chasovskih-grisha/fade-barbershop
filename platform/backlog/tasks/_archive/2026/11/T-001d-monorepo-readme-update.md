@@ -6,6 +6,18 @@
 ## What
 Update README: Add `StoryPoints` columns and links to new slices in the task index. Describe the breakdown of senior tasks in considerations.
 
+## Implementation plan
+
+- StoryPoints column added to the index.
+- Breakdown considerations described.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 Task tables now contain estimates for team planning. Considerations explain the breakdown.
 

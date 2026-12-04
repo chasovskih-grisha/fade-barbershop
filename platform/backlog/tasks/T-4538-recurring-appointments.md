@@ -13,6 +13,22 @@
 - Депозит: або на кожен запис окремо, або преавторизація на серію (налаштування)
 - Пов'язані з `AppointmentSeries` агрегатом,source = `RECURRING`
 
+
+
+## Implementation plan
+
+- `apps/api/scripts/seed/appointments.ts` — Домен: AppointmentSeries (pattern: RRULE-like, startDate, endDate, exceptions[], appointments[]).
+- `apps/api/scripts/seed-appointments.ts` — Use case: CreateRecurringBooking, ModifySeries, CancelOccurrence, ExtendHorizon.
+- `apps/api/src/scheduling/application/client-appointments-row.ts` — Background job: щоденний розширінь горизонту.
+- `apps/api/src/scheduling/application/list-client-appointments.spec.ts` — Proves: Домен: AppointmentSeries (pattern: RRULE-like, startDate, endDate, exceptions[], appointments[]).
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/application/list-client-appointments.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/application/list-client-appointments.spec.ts` exit 0
+
 ## Why
 
 Постійні клієнти (тижнева стрижка, щомісячна борода) — основа стабільного навантаження. Altegio має "cykliczne rezerwacje".

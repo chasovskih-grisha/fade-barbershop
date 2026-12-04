@@ -17,6 +17,22 @@ Extension of gift certificates (T-210/211/4456) to full gift cards:
 - **Sales reporting**: cards sold, amount, redeemed, breakage, average gift card check
 - **Admin bulk actions**: generation of physical card batches, code export for printing
 
+
+
+## Implementation plan
+
+- `apps/api/src/memberships/domain/gift-membership-events.ts` — Domain: GiftCard (code, initialAmount, balance, expiresAt, status, purchaserClientId, recipientClientId?, designTemplate).
+- `apps/api/src/memberships/domain/gift-membership.entity.ts` — Purchase use case: payment → code generation → recipient notification.
+- `apps/api/src/gift-certificates/gift-certificates.module.ts` — Redemption: during visit payment — code validation, balance, validity → deduction → balance update.
+- `apps/api/src/memberships/application/gift-membership.spec.ts` — Proves: Domain: GiftCard (code, initialAmount, balance, expiresAt, status, purchaserClientId, recipientClientId?, designTemplate).
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/memberships/application/gift-membership.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/memberships/application/gift-membership.spec.ts` exit 0
+
 ## Why
 
 Gift certificates are a significant sales channel (holiday seasons). Digital + physical, partial redemption, breakage.

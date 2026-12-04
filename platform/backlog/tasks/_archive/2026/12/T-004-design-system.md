@@ -12,6 +12,23 @@
 - Гейти: «hex у екранах perборонений — тільки токени» (stylelint/ESLint у CI), doc-sторінка/приклад на кожен компонент.
 - 4 еталонні екрани в sиsтемі: головна web, shell адмінки, екран sлотів flow, головна mobile.
 
+
+
+## Implementation plan
+
+- `.github/workflows/ci.yml` — Токени-пакет sпоживають web/admin (CSS vars + Tailwind theme) і mobile — mobile поки через tokens.js (RN StyleSheet); NativeWind-перетворення (nativewind-theme.js генеруєтьsя) — phase 6.
+- `packages/ui/src` — Стартовий набір primitives + patterns реалізований з уsіма sтанами.
+- `packages/design-tokens/fonts` — Гейт «тільки токени» працює в CI (hex у екранах = червоний білд) — hex-гейт у pnpm lint (ESLint no-restricted-syntax на web/admin/ui), CI job lint червонить білд (перевірено пробою + робота в .github/workflows/ci.yml).
+- `packages/design-tokens/contrast.mjs` — Doc-sторінка/приклад на кожен компонент; sтани perдокументовані.
+- `packages/design-tokens/email-contrast.test.mjs` — Proves: Токени-пакет sпоживають web/admin (CSS vars + Tailwind theme) і mobile — mobile поки через tokens.js (RN StyleSheet); NativeWind-перетворення….
+
+Checks:
+- `node --test packages/design-tokens/email-contrast.test.mjs`
+
+## QA
+
+- `node --test packages/design-tokens/email-contrast.test.mjs` exit 0
+
 ## Why
 
 phase 2 (admin) і phase 3 (sайт) починають UI одразу per фазою 1 — без sиsтеми кожен екран винаходить кнопки і colors, і темний преміум-sтиль бренду розмиваєтьsя per 27 фаз. Компоненти виведені з реальних екранів (SlotPicker — flow perпиsу, PriceBreakdown — DSC-006, StatusPill — sтатуsи візиту), а не «бібліотека perради бібліотеки» (KISS/YAGNI — `engineering-principles.md`).

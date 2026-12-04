@@ -7,6 +7,20 @@
 
 Replace the `COLOR` map and the hex styles in the app profile with the app theme. Keep the current layout. Do not add fields in this slice. A search of the file finds no hex colors and no `accent.blue` fill.
 
+
+
+## Implementation plan
+
+- `apps/mobile/src/app/(client)/account/profile/index.tsx` — The profile file has no hex color literals.
+- `apps/mobile/src/app/(client)/account/profile/index.test.tsx` — Proves: The profile file has no hex color literals.
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest "apps/mobile/src/app/(client)/account/profile/index.test.tsx"`
+
+## QA
+
+- `pnpm --filter @fade/mobile exec jest "apps/mobile/src/app/(client)/account/profile/index.test.tsx"` exit 0
+
 ## Why
 
 The styles are local to this file, so the fix is local.
@@ -24,17 +38,3 @@ The styles are local to this file, so the fix is local.
 ## Risks
 
 - [ ] **Waiting for the other slices.** This slice themes the screen as it is. Later slices inherit the theme instead of bringing hex back
-
-## Implementation plan
-
-Paths:
-- apps/mobile/src/app/(client)/account/profile/index.tsx
-- apps/mobile/src/app/(client)/account/profile/profile-styles.ts
-- apps/mobile/src/app/(client)/account/profile/index.test.tsx
-
-Checks:
-- pnpm --filter @fade/mobile exec jest --runTestsByPath "$PWD/apps/mobile/src/app/(client)/account/profile/index.test.tsx"
-
-## QA
-
-- `pnpm --filter @fade/mobile exec jest --runTestsByPath "$PWD/apps/mobile/src/app/(client)/account/profile/index.test.tsx"` exit 0

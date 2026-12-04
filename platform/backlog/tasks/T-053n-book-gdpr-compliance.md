@@ -15,6 +15,20 @@ GDPR compliance for quick-booking:
 - Phone number privacy handling
 - Right to be forgotten
 
+## Implementation plan
+
+- `apps/api/src/retention/domain/gdpr-compliance.service.ts` — Cookie banner works.
+- `apps/api/src/scheduling/application/book-again-intent.ts` — Data access works.
+- `apps/api/src/scheduling/application/book-appointment.fakes.ts` — Data deletion works.
+- `apps/api/src/scheduling/application/book-again-intent.spec.ts` — Proves: Cookie banner works.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/application/book-again-intent.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/application/book-again-intent.spec.ts` exit 0
+
 ## Sources
 
 - GDPR guidelines

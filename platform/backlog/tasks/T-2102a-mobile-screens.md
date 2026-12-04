@@ -6,6 +6,21 @@
 ## What
 Verify and fix responsiveness on mobile devices (320px–480px): viewport, touch targets, fonts, spacing, navigation, forms, modals. iOS Safari / Chrome Android specifics.
 
+
+
+## Implementation plan
+
+- `docs/responsive-guidelines.md` — 320px/375px/414px passed.
+- Touch targets ≥48px.
+- Zero horizontal scroll.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 Most traffic is mobile. Poor mobile UX means lost clients. Touch-first approach.
 

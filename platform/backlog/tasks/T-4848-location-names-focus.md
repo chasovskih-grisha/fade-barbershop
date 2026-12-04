@@ -9,6 +9,21 @@ The listing uses `role="feed"` and `aria-label` strings that repeat the visible 
 
 After the layout tasks, every control on these surfaces has a visible name, the name is not repeated by a second label, and focus order follows the visual order. Slices: website (T-4848a), app (T-4848b).
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/locations/LocationCard.tsx` — T-4848a and T-4848b are done.
+- `apps/web/src/app/locations/[code]/LocationDetail.tsx` — T-4848a and T-4848b are done.
+- `apps/web/src/app/locations/__tests__/location-names.test.tsx` — Proves: T-4848a and T-4848b are done.
+
+Checks:
+- `pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/locations/__tests__/location-names.test.tsx"`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/locations/__tests__/location-names.test.tsx"` exit 0
+
 ## Why
 
 A directory that a keyboard and a screen reader cannot walk is a directory for one kind of guest.
@@ -18,18 +33,6 @@ A directory that a keyboard and a screen reader cannot walk is a directory for o
 - `apps/web/src/app/locations/page.tsx`
 - `apps/web/src/app/locations/[code]/LocationDetail.tsx`
 - T-4510 (the harness). This task is the names on these routes, not the CI harness
-
-## Implementation plan
-
-Paths:
-
-- `apps/web/src/app/locations/LocationCard.tsx`
-- `apps/web/src/app/locations/[code]/LocationDetail.tsx`
-- `apps/web/src/app/locations/__tests__/location-names.test.tsx`
-
-Checks:
-
-- pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/locations/__tests__/location-names.test.tsx"
 
 ## Done
 

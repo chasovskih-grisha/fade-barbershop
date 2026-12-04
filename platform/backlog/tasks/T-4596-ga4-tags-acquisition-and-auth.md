@@ -32,6 +32,21 @@
 
 **Примітка про мікро-conversion:** у GA4 «conversion» — це позначка в адмінці, тому `cta_booking_click` і `phone_click` реєструються як звичайні події з `ga4.send = true`, але **не** як key events; key event лише у T-4598.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/barber/barber-auth-gate.tsx` — Усі P1-події acquisition/auth мають GA4-тег; P2 — зареєстровані, але не блокують запуск.
+- `apps/web/src/lib/analytics/analytics-auth.ts` — Жоден GTM auto-тригер (Scroll Depth, Outbound Links, Form Submission) не використовується — інакше дублі з пушами.
+- `apps/web/src/lib/__tests__/analytics-acquisition.test.ts` — Proves: Усі P1-події acquisition/auth мають GA4-тег; P2 — зареєстровані, але не блокують запуск.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/__tests__/analytics-acquisition.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/__tests__/analytics-acquisition.test.ts` exit 0
+
 ## Why
 
 Верх воронки — це те, за що платять рекламодавці. Без `page_view` + `cta_booking_click` + `phone_click` неможливо порахувати ні вартість ліда, ні атрибуцію запису, ні «скільки людей дзвонили замість онлайн-запису» (важлива метрика для барбершопу з великим потоком трафіку). OTP-флоу — це не маркетинг, а health-check: якщо падає `auth_otp_verified`, падає запис (телефон — ідентифікатор клієнта в цій бізнес-моделі).

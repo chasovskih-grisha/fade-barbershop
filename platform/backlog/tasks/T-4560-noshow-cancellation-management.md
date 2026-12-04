@@ -17,6 +17,22 @@
 - **Automated notifications**: клієнту про no-show (нейтральний тон), адміну про high-risk клієнта
 - **No-show reporting**: експорт звіту (CSV) для бухгалтерії/аналітики
 
+
+
+## Implementation plan
+
+- `apps/api/src/scheduling/domain/cancellation-reasons.ts` — Domain: CancellationReason, NoShowReason (enum + custom), NoShowPolicy (locationId, serviceId?, freeCancelHours, depositForHighRisk, highRiskThreshold).
+- `apps/api/src/scheduling/domain/cancellation-policy-optimizer.ts` — API: reason required при cancel/no-show, stats endpoints.
+- `apps/api/src/scheduling/application/cancellation-protection.service.ts` — High-risk rule: в RuleEngine — client.noShowCount90d >= 3 → requireFullDeposit = true, blockOnlineBooking = true.
+- `apps/api/src/scheduling/domain/cancellation-policy-optimizer.spec.ts` — Proves: Domain: CancellationReason, NoShowReason (enum + custom), NoShowPolicy (locationId, serviceId?, freeCancelHours, depositForHighRisk, highRiskThreshold).
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/domain/cancellation-policy-optimizer.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/domain/cancellation-policy-optimizer.spec.ts` exit 0
+
 ## Why
 
 Дані для прийняття рішень: хто no-show, чому, які політики працюють, як захистити виручку.

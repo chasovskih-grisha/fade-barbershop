@@ -7,6 +7,22 @@
 
 SEO fields in the service form (canonical slug, description for `/services/{slug}`, FAQ pairs) — data for phase 26 (SRV-*); indexing checklist.
 
+
+
+## Implementation plan
+
+- `apps/api/src/notifications/application/letter-fields.ts` — Fields in form; data read by API for future pages.
+- `apps/api/src/content/domain/seo-block.ts` — Fields in form; data read by API for future pages.
+- `apps/admin/src/app/blog/article-fields.ts` — Fields in form; data read by API for future pages.
+- `apps/api/src/notifications/application/letter-fields.spec.ts` — Proves: Fields in form; data read by API for future pages.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/notifications/application/letter-fields.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/notifications/application/letter-fields.spec.ts` exit 0
+
 ## Why
 
 Data is added to the admin panel immediately, pages are generated in phase 26; without these fields, phase 26 would start with retroactive data entry.

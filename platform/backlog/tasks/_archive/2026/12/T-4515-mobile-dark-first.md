@@ -7,6 +7,19 @@
 
 Токени дизайн-системи — dark-first (фон темний), але `apps/mobile/app.json` стоїть `"userInterfaceStyle": "light"` — конфлікт, який видно у симуляторі: статусбар/фон ROOT світлі, поки тема NativeWind темна. Задача: привести `userInterfaceStyle` до dark (або консистентна явна політика), статусбар (dark-content/light-content) під колір фону токенів, splash-колір з токенів, перевірка у симуляторі iOS+Android.
 
+
+
+## Implementation plan
+
+- `apps/mobile/app.json` — userInterfaceStyle консистентний з токенами; явна політика зафіксована у T-4509d README.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 Audit mobile-шару зафіксував розбіжність між токенами (night-first) і `userInterfaceStyle` — це «перший кадр» при запуску: нативний сплеш/статусбар б'є по очах, доки завантажиться RN. Виправляється в момент T-4509 (NativeWind-тема), щоб ф6-екрани стартували з консистентного екрана.

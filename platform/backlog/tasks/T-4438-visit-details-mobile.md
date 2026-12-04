@@ -7,6 +7,20 @@
 
 App items screen: details of a completed visit (services, cost, discounts, stylist, T-4437 photo if confirmed), receipt (T-4434) as a document, certificates/balances (clarification: issuing from T-210, displaying certificate).
 
+
+
+## Implementation plan
+
+- `apps/api/src` — Visit details in iOS/Android: services + amount + photo (if confirmed).
+- `apps/api/src/locations/application/get-location-details.spec.ts` — Proves: Visit details in iOS/Android: services + amount + photo (if confirmed).
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/locations/application/get-location-details.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/locations/application/get-location-details.spec.ts` exit 0
+
 ## Why
 
 Visit history on mobile (T-071) requires details; without this screen, the client cannot see the breakdown of the check total or repeat the booking (T-4471 re-booking).

@@ -14,6 +14,20 @@ Customer support integration for online shop:
 - Integration with notifications (T-080)
 - Support ticket tracking
 
+## Implementation plan
+
+- `apps/web/src/app/support/SupportFaq.tsx` — Help center works.
+- `apps/web/src/app/support/SupportChat.tsx` — Live chat works.
+- `apps/web/src/app/support/SupportHero.tsx` — Contact form works.
+- `apps/web/src/app/support/__tests__/support.test.tsx` — Proves: Help center works.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/support/__tests__/support.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/support/__tests__/support.test.tsx` exit 0
+
 ## Sources
 
 - T-080 (notifications context)

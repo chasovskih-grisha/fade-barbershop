@@ -7,6 +7,20 @@
 
 The listing grid is `md:grid-cols-2`. A single active studio sits in the left cell with an empty right cell. One studio spans the row. Two or more use the two-column grid from the first breakpoint that fits two cards. Zero studios is unchanged.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/locations/page.tsx` — One studio renders a single full-width card.
+- `apps/web/src/app/locations/__tests__/city-listing.test.tsx` — Proves: One studio renders a single full-width card.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/locations/__tests__/city-listing.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/locations/__tests__/city-listing.test.tsx` exit 0
+
 ## Why
 
 The network can open on one studio. A half-empty grid looks like a missing card.
@@ -15,18 +29,6 @@ The network can open on one studio. A half-empty grid looks like a missing card.
 
 - `apps/web/src/app/locations/page.tsx`
 - T-4614e (zero studios)
-
-## Implementation plan
-
-Paths:
-
-- `apps/web/src/app/locations/location-grid.tsx`
-- `apps/web/src/app/locations/LocationCityGroups.tsx`
-- `apps/web/src/app/locations/__tests__/location-grid.test.tsx`
-
-Checks:
-
-- pnpm --filter @fade/web exec jest --runTestsByPath $PWD/apps/web/src/app/locations/__tests__/location-grid.test.tsx
 
 ## Done
 
@@ -41,13 +43,3 @@ Checks:
 ## Out of scope
 
 - The empty catalog (T-4614e)
-
-## Implementation notes
-
-- apps/web/src/app/locations/LocationCityGroups.tsx
-- apps/web/src/app/locations/__tests__/location-grid.test.tsx
-- apps/web/src/app/locations/location-grid.tsx
-
-## QA
-
-- `pnpm --filter @fade/web exec jest --runTestsByPath $PWD/apps/web/src/app/locations/__tests__/location-grid.test.tsx` exit 0

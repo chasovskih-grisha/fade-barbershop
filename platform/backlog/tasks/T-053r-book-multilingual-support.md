@@ -14,6 +14,20 @@ Multilingual support for quick-booking:
 - SEO hreflang tags
 - RTL support (if needed)
 
+## Implementation plan
+
+- `apps/web/src/app/support/SupportFaq.tsx` — Language switcher works.
+- `apps/web/src/app/support/SupportChat.tsx` — Framework integrated.
+- `apps/web/src/app/support/SupportHero.tsx` — Content translated.
+- `apps/web/src/app/support/__tests__/support.test.tsx` — Proves: Language switcher works.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/support/__tests__/support.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/support/__tests__/support.test.tsx` exit 0
+
 ## Sources
 
 - M6 phase 40 (multinationality)

@@ -59,14 +59,20 @@ describe('LocationBarbers (T-4836b)', () => {
     expect(screen.queryByTestId(/^location-barber-/)).toBeNull();
   });
 
-  it('omits the section when the list cannot be loaded', async () => {
-    jest.spyOn(barbersApi, 'fetchBarbers').mockRejectedValueOnce(new Error('offline'));
+  it('says the roster is unavailable and retries instead of looking empty', async () => {
+    jest
+      .spyOn(barbersApi, 'fetchBarbers')
+      .mockRejectedValueOnce(new Error('offline'))
+      .mockResolvedValueOnce([{ id: 'alex', name: 'Олександр' }]);
 
     render(<LocationBarbers locationId="loc-1" onOpen={jest.fn()} />);
 
-    await waitFor(() => expect(barbersApi.fetchBarbers).toHaveBeenCalledTimes(1));
-    await act(async () => {});
+    await waitFor(() => expect(screen.getByTestId('location-barbers-error')).toBeTruthy());
+    expect(screen.queryByTestId('location-barber-alex')).toBeNull();
 
-    expect(screen.queryByText('Майстри')).toBeNull();
+    fireEvent.press(screen.getByTestId('location-barbers-retry'));
+
+    await waitFor(() => expect(screen.getByTestId('location-barber-alex')).toBeTruthy());
+    expect(barbersApi.fetchBarbers).toHaveBeenCalledTimes(2);
   });
 });

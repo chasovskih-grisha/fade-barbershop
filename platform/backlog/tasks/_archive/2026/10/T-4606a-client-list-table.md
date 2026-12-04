@@ -11,6 +11,18 @@ Base of `admin-screens.md` §6.1 screen — that without which CRM section of ad
 
 **Frontend**: `apps/admin/src/app/clients/page.tsx` + "Clients" item in `Sidebar.tsx` (currently no NAV) with route `/clients`; filter bar on `Select` from T-4507 (location, loyalty status), search with debounce, table on `@fade/ui` (`Table`, `Badge`, `ProgressBar`, `StatusPill`) with clickable sorting headers, pagination, row click → `/admin/clients/{id}` (T-4528). Filter/sort/page state — in query (`useSearchParams`), without local state-duplicate.
 
+## Implementation plan
+
+- `apps/admin/src/app/clients/page.tsx` — GET /admin/clients with search/locationId/loyaltyStatus/sort/order/page/perPage.
+- `apps/admin/src/app/clients/ClientsTable.test.tsx` — Proves: GET /admin/clients with search/locationId/loyaltyStatus/sort/order/page/perPage.
+
+Checks:
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/clients/ClientsTable.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/clients/ClientsTable.test.tsx` exit 0
+
 ## Why
 
 Without list there is no working path to client card: in `apps/admin/src/app` no `clients/`, in `Sidebar` — no "Clients" item, and `/admin/clients/*` on backend knows only OTP (T-4409). List — daily owner tool ("who was today", "who wasn't 60 days") and `MNG-ADM-16` gate.

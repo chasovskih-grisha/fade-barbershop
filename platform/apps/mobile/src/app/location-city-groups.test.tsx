@@ -3,6 +3,7 @@
 import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
 import { LocationCityGroups, groupByCity, locationHref } from './location-city-groups';
+import { bookingAtStudioHref } from '../lib/routes';
 
 const mockPush = jest.fn();
 jest.mock('expo-router', () => ({ useRouter: () => ({ push: mockPush }) }));
@@ -69,6 +70,21 @@ describe('LocationCityGroups (T-4821b)', () => {
     );
     fireEvent.press(getByTestId('location-card-LVI-01'));
     expect(mockPush).toHaveBeenCalledWith(locationHref('LVI-01'));
+  });
+
+  it('веде в запис із кодом студії, не втрачаючи студію (T-4823)', () => {
+    const { getByTestId } = render(<LocationCityGroups locations={[location('a', 'Київ')]} />);
+    fireEvent.press(getByTestId('location-book-a'));
+    expect(mockPush).toHaveBeenCalledWith(bookingAtStudioHref('a'));
+  });
+
+  it('показує сьогоднішній інтервал і стан «відкрито» (T-4820)', () => {
+    const openLocation = {
+      ...location('a', 'Київ'),
+      hours: [{ dayOfWeek: new Date().getDay() === 0 ? 6 : new Date().getDay() - 1, open: '00:00', close: '23:59', closed: false }],
+    };
+    const { getByTestId } = render(<LocationCityGroups locations={[openLocation]} />);
+    expect(getByTestId('location-open-a')).toBeTruthy();
   });
 
   it('називає картку студією і містом, коли місто показане (T-4848b)', () => {

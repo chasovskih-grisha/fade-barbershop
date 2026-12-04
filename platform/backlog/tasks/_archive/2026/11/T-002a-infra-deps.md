@@ -6,6 +6,17 @@
 ## What
 Create CI-образи: `api`, `web`, `admin` з лінт/типами/теsтами, `packages/ui` компоненти. Configure `design-tokens verify` на PR. Підняти CI pipeline на GitHub Actions.
 
+## Implementation plan
+
+- `.github/workflows/ci.yml` — CI images created.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 Чеклиsт v1: «Trusted Quality». CI — safeguard against regressions перед деплоєм.
 

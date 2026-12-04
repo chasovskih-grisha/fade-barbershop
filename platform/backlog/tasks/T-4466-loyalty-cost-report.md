@@ -7,6 +7,22 @@
 
 Monthly "loyalty cost" financial report: amount of awarded points in currency equivalent, used points, value of unused points (reserve), breakdown by locations and sources; forecast "issuing points faster than redeeming". The report is built on accrual/redemption events (T-141), linked to the calendar.
 
+
+
+## Implementation plan
+
+- `apps/api/src/loyalty/application/calculate-loyalty-cost-report.use-case.ts` — Report by months/locations (awarded-redeemed-reserve).
+- `apps/api/src/loyalty/loyalty.module.ts` — "Growing reserve" forecast visible to the operator.
+- `apps/api/src/loyalty/loyalty.service.ts` — CSV export with event log.
+- `apps/api/src/loyalty/application/calculate-loyalty-cost-report.spec.ts` — Proves: Report by months/locations (awarded-redeemed-reserve).
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/loyalty/application/calculate-loyalty-cost-report.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/loyalty/application/calculate-loyalty-cost-report.spec.ts` exit 0
+
 ## Why
 
 Points without value are a hidden financial liability; the report shows whether the program pays off (T-140 ≠ an end in itself).

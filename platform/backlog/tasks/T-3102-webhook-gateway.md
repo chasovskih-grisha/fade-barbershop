@@ -6,6 +6,22 @@
 ## What
 Webhook система для 3rd-party: календар (Google/Outlook), бухгалтерія (QuickBooks/Xero), CRM (HubSpot/Pipedrive), analytics (GA4/Mixpanel). HMAC підпис, retry policy, dead-letter queue, адмін UI для підписок/фільтрів, тестовий режим.
 
+
+
+## Implementation plan
+
+- `apps/api/src/shared/api-gateway/gateway.ts` — Webhook система для 3rd-party: календар (Google/Outlook), бухгалтерія (QuickBooks/Xero), CRM (HubSpot/Pipedrive), analytics (GA4/Mixpanel).
+- `apps/api/src/billing/domain/fiscal.gateway.interface.ts` — Webhook система для 3rd-party: календар (Google/Outlook), бухгалтерія (QuickBooks/Xero), CRM (HubSpot/Pipedrive), analytics (GA4/Mixpanel).
+- `apps/api/src/billing/domain/acquiring.gateway.interface.ts` — Webhook система для 3rd-party: календар (Google/Outlook), бухгалтерія (QuickBooks/Xero), CRM (HubSpot/Pipedrive), analytics (GA4/Mixpanel).
+- `apps/api/src/shared/api-gateway/gateway.spec.ts` — Proves: Webhook система для 3rd-party: календар (Google/Outlook), бухгалтерія (QuickBooks/Xero), CRM (HubSpot/Pipedrive), analytics (GA4/Mixpanel).
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/shared/api-gateway/gateway.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/shared/api-gateway/gateway.spec.ts` exit 0
+
 ## Why
 Інтеграції без polling. Реальний час для зовнішніх систем. Стандартизований контракт.
 

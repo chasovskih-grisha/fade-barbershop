@@ -16,3 +16,15 @@
 ## Залежності
 - T-1700a (бали)
 - T-1700b (партнерство)
+
+## Implementation plan
+
+- Carry out the work this task describes.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+

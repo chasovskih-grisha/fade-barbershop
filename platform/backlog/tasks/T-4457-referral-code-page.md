@@ -7,6 +7,22 @@
 
 Розділ у клієнтських поверхнях: мій рефер-код, посилання/QR шерінгу, статус запрошених (прийшов/не прийшов), бали за запрошення (T-142), ліміти програми (скільки за місяць). Копіювання посилання і share sheet.
 
+
+
+## Implementation plan
+
+- `apps/api/src/referrals/domain/referral-code-page.ts` — Код + посилання + QR у кабінеті/dодатку; share працює.
+- `apps/api/src/referrals/application/referral-code-page.service.ts` — Статуси запрошених (без особистих даних про них).
+- `apps/api/src/loyalty/application/generate-referral-code.use-case.ts` — Індикатор «залишилось N місць» за лімітом.
+- `apps/api/src/referrals/domain/referral-state.spec.ts` — Proves: Код + посилання + QR у кабінеті/dодатку; share працює.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/referrals/domain/referral-state.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/referrals/domain/referral-state.spec.ts` exit 0
+
 ## Why
 
 Реферальний механізм (T-220) сповільнюється, якщо клієнт не знає, як поділитись; видимий код і статус — найкращий нагадувач вступити в програму.

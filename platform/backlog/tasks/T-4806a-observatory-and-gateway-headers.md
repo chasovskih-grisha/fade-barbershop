@@ -9,6 +9,20 @@
 публічному домені, зокрема для статики, яку Next не обробляє; (2) скан Mozilla Observatory на
 публічному URL дає A+ і його результат збережено в документації релізу.
 
+
+
+## Implementation plan
+
+- `apps/api/src/shared/security/security-headers.ts` — Публічний домен віддає HSTS (≥ 6 місяців, includeSubDomains, preload) і X-Content-Type-Options на всіх відповідях, включно зі статикою.
+- `apps/api/src/shared/security/security-headers.spec.ts` — Proves: Публічний домен віддає HSTS (≥ 6 місяців, includeSubDomains, preload) і X-Content-Type-Options на всіх відповідях, включно зі статикою.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/shared/security/security-headers.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/shared/security/security-headers.spec.ts` exit 0
+
 ## Why
 
 T-4806 закриває CSP із nonce у `apps/web`/`apps/admin`. Але «A+ в Observatory» і «заголовки на

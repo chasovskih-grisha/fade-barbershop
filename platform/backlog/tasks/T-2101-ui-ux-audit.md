@@ -6,6 +6,20 @@
 ## What
 Conduct a UI/UX audit of all screens: client website, mobile app, admin panel, barber panel. Identify usability, consistency, and hierarchy flaws. Create a remediation plan.
 
+
+
+## Implementation plan
+
+- `apps/web/scripts/wcag-audit.mjs` — Conduct a UI/UX audit of all screens: client website, mobile app, admin panel, barber panel.
+- `apps/web/scripts/dark-mode-audit.mjs` — Conduct a UI/UX audit of all screens: client website, mobile app, admin panel, barber panel.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 User interface is the first impression. The audit will find issues before release. The remediation plan is for work distribution.
 

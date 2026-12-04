@@ -51,6 +51,22 @@ interface EventDef {
 - Схема версіонується: `v1`, `v2`... в `event_properties._schema_version`
 - Брейкінг зміни — нова подія з суфіксом `_v2`, стара deprecated
 
+
+
+## Implementation plan
+
+- `packages/contracts/src/analytics/events.ts` — shared Amplitude taxonomy types, naming rules, GA4→Amplitude table, envelope helper.
+- `packages/contracts/src/index.ts` — barrel export so web, mobile and api import the same list.
+- `docs/amplitude-event-taxonomy.md` — the human-readable document and migration table.
+- `packages/contracts/src/analytics/__tests__/events.test.ts` — Proves: Markdown документ docs/amplitude-event-taxonomy.md (файл не створено — створюється на старті задачі) з повним переліком подій.
+
+Checks:
+- `pnpm --filter @fade/contracts exec jest packages/contracts/src/analytics/__tests__/events.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/contracts exec jest packages/contracts/src/analytics/__tests__/events.test.ts` exit 0
+
 ## Why
 
 Без єдиної таксономії: дублікати подій, несумісні властивості, неможливості аналізу в Amplitude, хаос при змінах.
@@ -84,18 +100,6 @@ this task's deliverable is a taxonomy document. No seat owns `docs/` — `fronte
 diff can never satisfy `reviewGaps` (≥3 code lines in an owned product file plus a new `it(`) either.
 The plan is therefore a document review, not an executable check, and the row stays in `review` until
 a seat that owns documentation exists.
-
-## Implementation plan
-
-Paths:
-- `packages/contracts/src/analytics/events.ts` — shared Amplitude taxonomy types, naming rules, GA4→Amplitude table, envelope helper.
-- `packages/contracts/src/analytics/__tests__/events.test.ts` — CI gate: prefixes, snake_case, property ceiling, reserved properties, enum values, versioned names, envelope identity.
-- `packages/contracts/src/index.ts` — barrel export so web, mobile and api import the same list.
-- `docs/amplitude-event-taxonomy.md` — the human-readable document and migration table.
-
-Checks:
-- `pnpm --filter @fade/contracts exec jest packages/contracts/src/analytics/__tests__/events.test.ts`
-- `pnpm --filter @fade/contracts run typecheck`
 
 ## QA
 

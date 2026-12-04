@@ -9,6 +9,20 @@ Second half of the location details page: "Team" section (active location barber
 
 This is the missing "statistics on detail page": T-111 aggregates across the entire network, while the owner wants to see the performance of each location separately (cozy on M6: two locations → comparison). Projections already exist (T-110) — the page merely subscribes to them with a location filter.
 
+## Implementation plan
+
+- `apps/api/src/locations/application/get-location-details.ts` — Team section renders active barbers with direct links.
+- `apps/web/src/lib/api/location-staff.ts` — Services & prices matrix displays correct location-specific pricing.
+- `apps/web/src/lib/api/location-prices.ts` — Statistics widget integrates T-110 projections with day/week/month filter.
+- `apps/api/src/locations/application/get-location-details.spec.ts` — Proves: Team section renders active barbers with direct links.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/locations/application/get-location-details.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/locations/application/get-location-details.spec.ts` exit 0
+
 ## Sources
 
 - `docs/admin-screens.md` §8 (KPI), §2.1 (barber list), §3.3 (price matrix)

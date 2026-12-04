@@ -34,6 +34,22 @@
 4. **Дзвінки vs записи** — `phone_click` vs `booking_confirmed` за тиждень.
 5. **Реалtime-панель для запусків** — швидка перевірка «живе чи ні» під час рекламних спостережень (T-4531).
 
+
+
+## Implementation plan
+
+- `apps/api/src/shop/domain/shop-events.ts` — 4 key events марковано, для кожного — опис бізнес-значення.
+- `apps/api/src/crm/domain/loyalty-events.ts` — Key events лише існують у даних (24 год після старту потоку), інакше маркування не «прилипає».
+- `apps/api/src/billing/domain/payment-events.ts` — booking_confirmed і payment_captured імпортовані в Google Ads як конверсії (явно, не auto-tagged).
+- `apps/api/src/analytics/domain/amplitude-events.spec.ts` — Proves: 4 key events марковано, для кожного — опис бізнес-значення.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/analytics/domain/amplitude-events.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/analytics/domain/amplitude-events.spec.ts` exit 0
+
 ## Why
 
 Замір — це не «дані в GA4», а відповідь на питання «куди перелити гроші». Key events і аудиторії — це те, що робить GA4 керованим: без них Google оптимізує під клік по телефону з лендинга й не знає, що такий клік не конвертується. При цьому надлишок конверсій гірший за їхню відсутність.

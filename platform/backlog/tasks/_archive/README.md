@@ -212,6 +212,167 @@
 | T-4822 · The listing card shows the studio, and the logo stays a mark | [T-4822-location-card-photo.md](2026/11/T-4822-location-card-photo.md) |
 | T-4824 · The location listing uses the night system, not a blue poster | [T-4824-location-listing-monochrome.md](2026/11/T-4824-location-listing-monochrome.md) |
 
+## 2026/12
+
+| Задача | Файл |
+|--------|------|
+| T-001 · Monorepo and Application Scaffolding | [T-001-monorepo-skeleton.md](2026/12/T-001-monorepo-skeleton.md) |
+| T-002 · Infrastructure and CI | [T-002-infra-ci.md](2026/12/T-002-infra-ci.md) |
+| T-004 · Design System: Tokens and Component Core | [T-004-design-system.md](2026/12/T-004-design-system.md) |
+| T-010 · OTP Login: RequestOtp / VerifyOtp | [T-010-otp-request-verify.md](2026/12/T-010-otp-request-verify.md) |
+| T-011 · Sessions: Shared Client Cookie and Isolated Admin Cookie | [T-011-sessions-cookies.md](2026/12/T-011-sessions-cookies.md) |
+| T-012 · Roles and Founder Seed | [T-012-roles-seed.md](2026/12/T-012-roles-seed.md) |
+| T-013 · Admin Login via Username and Password | [T-013-admin-username-password.md](2026/12/T-013-admin-username-password.md) |
+| T-014 · Refresh Tokens: Issuance, Rotation, and Invalidation for Mobile | [T-014-refresh-tokens.md](2026/12/T-014-refresh-tokens.md) |
+| T-020 · Admin Shell and Login admin.fade.com.ua | [T-020-admin-shell-auth.md](2026/12/T-020-admin-shell-auth.md) |
+| T-021 · Locations: CRUD, Chairs, Deactivation | [T-021-locations-crud.md](2026/12/T-021-locations-crud.md) |
+| T-022 · Working Hours Editor | [T-022-working-hours.md](2026/12/T-022-working-hours.md) |
+| T-023 · Staff: Barbers, Assignments, Schedules | [T-023-staff-assignments.md](2026/12/T-023-staff-assignments.md) |
+| T-024 · Catalog: Services, Location Prices, and Price Change Mechanism | [T-024-catalog-prices.md](2026/12/T-024-catalog-prices.md) |
+| T-025 · Service SEO/FAQ Fields | [T-025-seo-faq-fields.md](2026/12/T-025-seo-faq-fields.md) |
+| T-030 · Public Website Pages | [T-030-web-public-pages.md](2026/12/T-030-web-public-pages.md) |
+| T-031 · Blog: CMS in admin + SSR on site | [T-031-blog-content.md](2026/12/T-031-blog-content.md) |
+| T-032 · Cabinet: /login, /account, /account/appointments | [T-032-web-cabinet.md](2026/12/T-032-web-cabinet.md) |
+| T-040 · Availability, слоти, інваріант 2 крісел | [T-040-availability-slots.md](2026/12/T-040-availability-slots.md) |
+| T-040a · Single Barber Slots (2/8) | [T-040a-availability-single-barber.md](2026/12/T-040a-availability-single-barber.md) |
+| T-040b · «Будь-який барбер» агрегат (3/8) | [T-040b-any-barber-aggregate.md](2026/12/T-040b-any-barber-aggregate.md) |
+| T-040c · Інваріант 2 крісел + конкурентність (3/8) | [T-040c-two-chair-invariant.md](2026/12/T-040c-two-chair-invariant.md) |
+| T-041 · Online Booking Flow Implementation | [T-041-booking-flow.md](2026/12/T-041-booking-flow.md) |
+| T-042 · Appointment Lifecycle and Events (outbox) | [T-042-appointment-lifecycle.md](2026/12/T-042-appointment-lifecycle.md) |
+| T-042a · Appointment Lifecycle (Core) (4/10) | [T-042a-appointment-lifecycle-core.md](2026/12/T-042a-appointment-lifecycle-core.md) |
+| T-042b · Full Appointment status cycle (3/10) | [T-042b-appointment-status-cycle.md](2026/12/T-042b-appointment-status-cycle.md) |
+| T-043 · Haircut Reference + Appointment Comment | [T-043-haircut-reference.md](2026/12/T-043-haircut-reference.md) |
+| T-044 · "Father + son" party (sequential/parallel) | [T-044-appointment-party.md](2026/12/T-044-appointment-party.md) |
+| T-045 · Network Calendar in Admin Panel | [T-045-admin-calendar.md](2026/12/T-045-admin-calendar.md) |
+| T-046 · Admin Visit Creation (Phone Booking) | [T-046-admin-phone-booking.md](2026/12/T-046-admin-phone-booking.md) |
+| T-050 · Контекст `haircut-ai`: AiGenerationGateway, черга, статуси | [T-050-haircut-ai-context.md](2026/12/T-050-haircut-ai-context.md) |
+| T-053c · 5-step flow implementation book.fade.com.ua | [T-053c-book-5-step-flow-implementation.md](2026/12/T-053c-book-5-step-flow-implementation.md) |
+| T-053e · Accessibility compliance book.fade.com.ua | [T-053e-book-accessibility-compliance.md](2026/12/T-053e-book-accessibility-compliance.md) |
+| T-053t · Social sharing fade.com.ua/booking | [T-053t-book-social-sharing.md](2026/12/T-053t-book-social-sharing.md) |
+| T-061 · Visit History (Event-Sourced Projection) | [T-061-visit-history.md](2026/12/T-061-visit-history.md) |
+| T-070 · Client Mobile Shell (tabs, login, push tokens) | [T-070-mobile-shell.md](2026/12/T-070-mobile-shell.md) |
+| T-071 · Mobile booking (steps 0–5) | [T-071-mobile-booking.md](2026/12/T-071-mobile-booking.md) |
+| T-072 · «Мої візити» + профіль у mobile | [T-072-mobile-visits.md](2026/12/T-072-mobile-visits.md) |
+| T-080 - `notifications` context: push channel | [T-080-notifications-push.md](2026/12/T-080-notifications-push.md) |
+| T-081 · Client ↔ barber chat | [T-081-messaging-chat.md](2026/12/T-081-messaging-chat.md) |
+| T-090b · DiscountCalculator + AppliedDiscounts (4/12) | [T-090b-discount-calculator.md](2026/12/T-090b-discount-calculator.md) |
+| T-091 · Депозит 30% (ідемпотентно), статуси оплати | [T-091-deposit-flow.md](2026/12/T-091-deposit-flow.md) |
+| T-094 · Refund: triggers, idempotency, expenditure receipt | [T-094-refund-mechanics.md](2026/12/T-094-refund-mechanics.md) |
+| T-141 · Безкоштовний візит: право, FinalPrice 0, без чека | [T-141-loyalty-free-visit.md](2026/12/T-141-loyalty-free-visit.md) |
+| T-150 · FeedbackWindow: subscription, 2-h push | [T-150-feedback-window.md](2026/12/T-150-feedback-window.md) |
+| T-250 · SEO-сторінки послуг /services/{slug} | [T-250-service-seo-pages.md](2026/12/T-250-service-seo-pages.md) |
+| T-270 · Контекст `shop`: Product/Variant/Stock | [T-270-shop-context.md](2026/12/T-270-shop-context.md) |
+| T-271 · Shop-lite: 48-hour 'to cash desk' reserve | [T-271-shop-lite-reserve.md](2026/12/T-271-shop-lite-reserve.md) |
+| T-274 · Магазин: кошик і оформлення | [T-274-shop-cart-checkout.md](2026/12/T-274-shop-cart-checkout.md) |
+| T-275 · Магазин: оплата і гроші | [T-275-shop-payment.md](2026/12/T-275-shop-payment.md) |
+| T-280a · Ядро асистентів (Slice 1/4) | [T-280a-assistants-core.md](2026/12/T-280a-assistants-core.md) |
+| T-280b · Контекст + агрегат + журнал (Slice 2/4) | [T-280b-assistant-context-skeleton.md](2026/12/T-280b-assistant-context-skeleton.md) |
+| T-303 · Staging і прод: деплой, домени, SSL, пошта | [T-303-staging-prod-deploy.md](2026/12/T-303-staging-prod-deploy.md) |
+| T-2100a · Design Tokens and Theme (5/20) | [T-2100a-design-tokens-theme.md](2026/12/T-2100a-design-tokens-theme.md) |
+| T-2100b · Core Components (5 SP) | [T-2100b-core-components.md](2026/12/T-2100b-core-components.md) |
+| T-2100c · Reference screens (5/20) | [T-2100c-reference-screens.md](2026/12/T-2100c-reference-screens.md) |
+| T-2104 · Test Environment Seed Fixtures (12/12) — done 2026-09-27 | [T-2104-db-seed-fixtures.md](2026/12/T-2104-db-seed-fixtures.md) |
+| T-2105 · Comprehensive Testing Strategy (15 SP) | [T-2105-testing-strategy.md](2026/12/T-2105-testing-strategy.md) |
+| T-2300e · Пошук, tags і сторінки стрічки | [T-2300e-blog-discovery.md](2026/12/T-2300e-blog-discovery.md) |
+| T-2300f · Blog in mobile app | [T-2300f-blog-mobile.md](2026/12/T-2300f-blog-mobile.md) |
+| T-2400a · Role Model (5/15) | [T-2400a-admin-roles-model.md](2026/12/T-2400a-admin-roles-model.md) |
+| T-2600a · Technical SEO (6/30) | [T-2600a-technical-seo.md](2026/12/T-2600a-technical-seo.md) |
+| T-3402 · Каталог товарів | [T-3402-product-catalog.md](2026/12/T-3402-product-catalog.md) |
+| T-4207 · Фреймворк idempotency keys | [T-4207-idempotency.md](2026/12/T-4207-idempotency.md) |
+| T-4300 · UUID-migration доменних моделей | [T-4300-uuid-migration.md](2026/12/T-4300-uuid-migration.md) |
+| T-4300b · Prisma-схеми на UUID v7 (6/30) | [T-4300b-uuid-prisma-schemas.md](2026/12/T-4300b-uuid-prisma-schemas.md) |
+| T-4300d · API-контракти і Documentation UUID (4/30) | [T-4300d-uuid-contracts-docs.md](2026/12/T-4300d-uuid-contracts-docs.md) |
+| T-4301 · Mocked SMS-сервіс (SMSPitt) + порт з перемиканням | [T-4301-sms-provider-mock.md](2026/12/T-4301-sms-provider-mock.md) |
+| T-4400 · Production SMS Provider for OTP (TurboSMS/AlphaSMS/Twilio) | [T-4400-production-sms-provider.md](2026/12/T-4400-production-sms-provider.md) |
+| T-4401 · Phone Number Change (ChangePhoneNumber) | [T-4401-change-phone-number.md](2026/12/T-4401-change-phone-number.md) |
+| T-4406 · Location Channels & Gallery Management in Admin | [T-4406-location-channels-gallery-admin.md](2026/12/T-4406-location-channels-gallery-admin.md) |
+| T-4408 · Email Dev Container (Mailpit) | [T-4408-email-dev-container-mailpit.md](2026/12/T-4408-email-dev-container-mailpit.md) |
+| T-4410 · Shared Rate Limiting Layer (Shared Kernel) | [T-4410-rate-limiting-shared-kernel.md](2026/12/T-4410-rate-limiting-shared-kernel.md) |
+| T-4413 · Canonical Slugs for Services and Staff (SEO) | [T-4413-canonical-slugs.md](2026/12/T-4413-canonical-slugs.md) |
+| T-4414 · Special Dates and Temporary Location Closures | [T-4414-workday-exceptions.md](2026/12/T-4414-workday-exceptions.md) |
+| T-4415 · Staff Weekly Schedule Editor | [T-4415-staff-weekly-schedule-editor.md](2026/12/T-4415-staff-weekly-schedule-editor.md) |
+| T-4419 · Гнучка тривалість послуг (short/long) | [T-4419-service-duration-variants.md](2026/12/T-4419-service-duration-variants.md) |
+| T-4422 · Client Devices and Sessions | [T-4422-client-devices-sessions.md](2026/12/T-4422-client-devices-sessions.md) |
+| T-4429 · Offline-кеш розкладу і локацій | [T-4429-offline-cache.md](2026/12/T-4429-offline-cache.md) |
+| T-4477 · Barber Public Portfolio Page | [T-4477-barber-public-portfolio-page.md](2026/12/T-4477-barber-public-portfolio-page.md) |
+| T-4477a · Дані профілю, послуги з цінами, SEO і стани сторінки барбера (5/8) | [T-4477a-barber-profile-data-services-seo.md](2026/12/T-4477a-barber-profile-data-services-seo.md) |
+| T-4507 · Admin Form Primitives: Select, Toggle, AlertBanner, Avatar | [T-4507-form-primitives-admin.md](2026/12/T-4507-form-primitives-admin.md) |
+| T-4508 · Public web shell (header/footer/navigation) | [T-4508-public-web-shell.md](2026/12/T-4508-public-web-shell.md) |
+| T-4509 · Mobile UI-кіт на NativeWind | [T-4509-mobile-ui-kit-nativewind.md](2026/12/T-4509-mobile-ui-kit-nativewind.md) |
+| T-4510b · Focus patterns: focus-visible, focus-trap, skip-link (3/8) | [T-4510b-focus-patterns.md](2026/12/T-4510b-focus-patterns.md) |
+| T-4510c · prefers-reduced-motion + анімація (2/8) | [T-4510c-reduced-motion.md](2026/12/T-4510c-reduced-motion.md) |
+| T-4515 · Mobile: dark-first-тема (`userInterfaceStyle` + статусбар) | [T-4515-mobile-dark-first.md](2026/12/T-4515-mobile-dark-first.md) |
+| T-4520a · Composed Appointment: Domain & Price (3/8) | [T-4520a-composed-appointment-domain.md](2026/12/T-4520a-composed-appointment-domain.md) |
+| T-4522 · Гнучкі слот-політики: крок, буфер, горизонт | [T-4522-slot-policy-config.md](2026/12/T-4522-slot-policy-config.md) |
+| T-4524 · Admin Calendar: Drag & Drop, Bulk Reschedule, Quick Actions | [T-4524-admin-calendar-productivity.md](2026/12/T-4524-admin-calendar-productivity.md) |
+| T-4525a · Location info blocks (5/13) | [T-4525a-location-detail-info.md](2026/12/T-4525a-location-detail-info.md) |
+| T-4526a · Інфо-блоки послуги (4/8) | [T-4526a-service-detail-info.md](2026/12/T-4526a-service-detail-info.md) |
+| T-4533 · Перенос запису зі збереженням зв’язків та історії | [T-4533-appointment-rescheduling.md](2026/12/T-4533-appointment-rescheduling.md) |
+| T-4534 · Appointment status history & audit trail | [T-4534-appointment-status-history.md](2026/12/T-4534-appointment-status-history.md) |
+| T-4536 · Appointment source tracking (creation channel attribution) | [T-4536-appointment-source-tracking.md](2026/12/T-4536-appointment-source-tracking.md) |
+| T-4540 · Calendar sync boundary: ICS export vs OAuth bidirectional (P0) | [T-4540-calendar-sync-boundary.md](2026/12/T-4540-calendar-sync-boundary.md) |
+| T-4542 · Online booking restrictions & protection rules | [T-4542-online-booking-restrictions.md](2026/12/T-4542-online-booking-restrictions.md) |
+| T-4587 · Backend Event Forwarding & User Identity Resolution | [T-4587-backend-event-forwarding.md](2026/12/T-4587-backend-event-forwarding.md) |
+| T-4606 · Список клієнтів в адмінці (пошук, фільтри, сортування, підсумки) | [T-4606-admin-client-list.md](2026/12/T-4606-admin-client-list.md) |
+| T-4608 · Booking confirmation email (first outbox consumer in notifications) | [T-4608-booking-confirmation-email.md](2026/12/T-4608-booking-confirmation-email.md) |
+| T-4609 · Логотип локації: асети бренду, модель, адмін-UI і публічне використання | [T-4609-location-logo.md](2026/12/T-4609-location-logo.md) |
+| T-4610 · Фото барбера: модель, завантаження з погодженням, адмін-UI та публічні картки | [T-4610-barber-photo.md](2026/12/T-4610-barber-photo.md) |
+| T-4610b · Фото барбера в публічних картках з фолбеком на ініціали (3/8) | [T-4610b-barber-photo-public-cards.md](2026/12/T-4610b-barber-photo-public-cards.md) |
+| T-4611a · Email Tokens and Font Rule (3/11) | [T-4611a-email-tokens-fonts.md](2026/12/T-4611a-email-tokens-fonts.md) |
+| T-4611c · migration T-4608 і другий шаблон (3/11) | [T-4611c-migrate-templates.md](2026/12/T-4611c-migrate-templates.md) |
+| T-4612a · `next-intl`: dictionaries, ICU plurals, typed keys, hardcode gate (5/13) | [T-4612a-i18n-package-and-gate.md](2026/12/T-4612a-i18n-package-and-gate.md) |
+| T-4616a · Barber unavailability and conflict resolution per visit | [T-4616a-unavailable-conflicts.md](2026/12/T-4616a-unavailable-conflicts.md) |
+| T-4616b · Екран конфліктів і одне повідомлення клієнту | [T-4616b-unavailable-surfaces.md](2026/12/T-4616b-unavailable-surfaces.md) |
+| T-4618 · Visit length stays fixed after booking | [T-4618-agreed-duration.md](2026/12/T-4618-agreed-duration.md) |
+| T-4620 · The client can change their phone number | [T-4620-change-phone.md](2026/12/T-4620-change-phone.md) |
+| T-4620b · Phone change on the site and in the app | [T-4620b-phone-change-ui.md](2026/12/T-4620b-phone-change-ui.md) |
+| T-4711 · Pinned booking summary | [T-4711-booking-summary-pin.md](2026/12/T-4711-booking-summary-pin.md) |
+| T-4711a · Pin the summary in the booking-flow spec | [T-4711a-booking-summary-spec.md](2026/12/T-4711a-booking-summary-spec.md) |
+| T-4712a · Specify the cabinet visit pin | [T-4712a-cabinet-visit-pin-spec.md](2026/12/T-4712a-cabinet-visit-pin-spec.md) |
+| T-4716 · The cabinet opens on the next visit | [T-4716-cabinet-next-visit.md](2026/12/T-4716-cabinet-next-visit.md) |
+| T-4718 · Sign-in returns to the cabinet page that asked | [T-4718-login-returns.md](2026/12/T-4718-login-returns.md) |
+| T-4718b · Cabinet guard keeps the path | [T-4718b-login-returns-ui.md](2026/12/T-4718b-login-returns-ui.md) |
+| T-4723b · One sign-out in the website cabinet | [T-4723b-profile-sign-out-web.md](2026/12/T-4723b-profile-sign-out-web.md) |
+| T-4727 · Each profile section saves on its own | [T-4727-profile-section-save.md](2026/12/T-4727-profile-section-save.md) |
+| T-4727b · Separate save state on the website profile | [T-4727b-profile-section-save-web.md](2026/12/T-4727b-profile-section-save-web.md) |
+| T-4728b · Remove raw colors from the app profile | [T-4728b-profile-app-theme-ui.md](2026/12/T-4728b-profile-app-theme-ui.md) |
+| T-4729c · The app profile does not copy the empty cards | [T-4729c-profile-placeholders-app.md](2026/12/T-4729c-profile-placeholders-app.md) |
+| T-4732 · The profile opens the account screens that exist | [T-4732-profile-doors.md](2026/12/T-4732-profile-doors.md) |
+| T-4738b · Service field on the phone booking form | [T-4738b-phone-booking-service-ui.md](2026/12/T-4738b-phone-booking-service-ui.md) |
+| T-4802 · Redis Distributed Lock & Slot Race-Condition Resilience | [T-4802-redis-distributed-lock.md](2026/12/T-4802-redis-distributed-lock.md) |
+| T-4806 · Content Security Policy (CSP) & Secure HTTP Headers Hardening | [T-4806-csp-security-headers.md](2026/12/T-4806-csp-security-headers.md) |
+| T-4821 · The listing and the studio page name the studio’s city | [T-4821-location-city.md](2026/12/T-4821-location-city.md) |
+| T-4823 · The listing card opens the studio; booking is a separate control | [T-4823-location-card-link.md](2026/12/T-4823-location-card-link.md) |
+| T-4825 · The listing skeleton matches the card grid | [T-4825-location-listing-skeleton.md](2026/12/T-4825-location-listing-skeleton.md) |
+| T-4826 · The listing shows every studio on one map | [T-4826-location-listing-map.md](2026/12/T-4826-location-listing-map.md) |
+| T-4828a · Slice: find a studio on the website listing | [T-4828a-location-listing-find-web.md](2026/12/T-4828a-location-listing-find-web.md) |
+| T-4828b · Slice: find a studio on the app list | [T-4828b-location-listing-find-app.md](2026/12/T-4828b-location-listing-find-app.md) |
+| T-4829 · One studio fills the listing row | [T-4829-location-listing-single.md](2026/12/T-4829-location-listing-single.md) |
+| T-4830a · Slice: chair line on the website listing and studio page | [T-4830a-location-chair-line-web.md](2026/12/T-4830a-location-chair-line-web.md) |
+| T-4830b · Slice: chair line on the app studio card | [T-4830b-location-chair-line-app.md](2026/12/T-4830b-location-chair-line-app.md) |
+| T-4831 · The studio page is a visit plan | [T-4831-location-visit-plan.md](2026/12/T-4831-location-visit-plan.md) |
+| T-4832a · Slice: today’s hours on the website | [T-4832a-location-hours-today-web.md](2026/12/T-4832a-location-hours-today-web.md) |
+| T-4833a · Slice: one phone and a channel row on the website | [T-4833a-location-contacts-web.md](2026/12/T-4833a-location-contacts-web.md) |
+| T-4836a · Slice: barbers on the website studio page | [T-4836a-location-barbers-web.md](2026/12/T-4836a-location-barbers-web.md) |
+| T-4838 · The studio skeleton, the error, and the inactive page share one width | [T-4838-location-detail-skeleton.md](2026/12/T-4838-location-detail-skeleton.md) |
+| T-4840a · Slice: share the studio on the website | [T-4840a-location-share-web.md](2026/12/T-4840a-location-share-web.md) |
+| T-4841 · The studio link preview uses a photo of the studio | [T-4841-location-og-photo.md](2026/12/T-4841-location-og-photo.md) |
+| T-4842 · The listing and the studio page share one breadcrumb | [T-4842-location-breadcrumb.md](2026/12/T-4842-location-breadcrumb.md) |
+| T-4843 · The app home lists studios as cards that open | [T-4843-app-location-cards.md](2026/12/T-4843-app-location-cards.md) |
+| T-4844 · The app has a studio screen | [T-4844-app-location-screen.md](2026/12/T-4844-app-location-screen.md) |
+| T-4845 · The app home stops claiming one street and one price | [T-4845-app-home-no-hardcoded-studio.md](2026/12/T-4845-app-home-no-hardcoded-studio.md) |
+| T-4848a · Slice: names and focus on the website location pages | [T-4848a-location-names-web.md](2026/12/T-4848a-location-names-web.md) |
+| T-4850 · The app reads the public location the website already reads | [T-4850-app-location-payload.md](2026/12/T-4850-app-location-payload.md) |
+| T-4851 · A barber card states only what that barber record knows | [T-4851-barber-card-facts.md](2026/12/T-4851-barber-card-facts.md) |
+| T-4852b · Slice: the app directory groups barbers by studio | [T-4852b-barber-directory-app.md](2026/12/T-4852b-barber-directory-app.md) |
+| T-4853a · Slice: working specialty chips on the website | [T-4853a-barber-listing-filters-web.md](2026/12/T-4853a-barber-listing-filters-web.md) |
+| T-4862a · Slice: share the barber on the website | [T-4862a-barber-share-web.md](2026/12/T-4862a-barber-share-web.md) |
+| T-4862b · Slice: share the barber from the app | [T-4862b-barber-share-app.md](2026/12/T-4862b-barber-share-app.md) |
+| T-4866 · The app has a barber directory of cards | [T-4866-app-barber-cards.md](2026/12/T-4866-app-barber-cards.md) |
+| --- | [T-5101-client-reminder-system.md](2026/12/T-5101-client-reminder-system.md) |
+| T-6006 · Публічна галерея: текст згоди клієнта та push-повідомлення | [T-6006-public-gallery-consent-copy.md](2026/12/T-6006-public-gallery-consent-copy.md) |
+| --- | [T-6007-client-devices-sessions-defect.md](2026/12/T-6007-client-devices-sessions-defect.md) |
+
 ## Старі скасовані задачі (без підтеки YYYY/MM)
 
 Ці файли лежали в `_archive/` ще до появи структури YYYY/MM (консолідовані/скасовані

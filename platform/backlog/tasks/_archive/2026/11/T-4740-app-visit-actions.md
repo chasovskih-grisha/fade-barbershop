@@ -9,6 +9,19 @@ The website cabinet can reschedule and cancel a visit. The app row can edit a re
 
 An upcoming visit on the app gets «Перенести» and «Скасувати». Reschedule uses the same slot rules as the website reschedule. Cancel uses the consequence words from T-4737: no money sentence unless the visit has a deposit and a stored window. Both call the commands the website already calls. A completed visit gets neither button. «Записатися знову» stays T-4617.
 
+## Implementation plan
+
+- `apps/mobile/src/app/(client)/account/appointments/list-item.tsx` — An upcoming visit can be rescheduled and cancelled from the app.
+- `apps/web/src/app/account/appointments/RescheduleForm.tsx` — A completed visit offers neither.
+- `apps/mobile/src/app/(client)/account/appointments/visit-status.test.tsx` — Proves: An upcoming visit can be rescheduled and cancelled from the app.
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest "apps/mobile/src/app/(client)/account/appointments/visit-status.test.tsx"`
+
+## QA
+
+- `pnpm --filter @fade/mobile exec jest "apps/mobile/src/app/(client)/account/appointments/visit-status.test.tsx"` exit 0
+
 ## Why
 
 A client who booked on the phone cannot change that visit on the phone. The website can.

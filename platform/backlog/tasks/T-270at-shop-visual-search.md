@@ -14,6 +14,19 @@ Visual search for online shop:
 - Visual category detection
 - Accessibility enhancement
 
+## Implementation plan
+
+- `apps/web/playwright.visual.config.ts` — Photo upload works.
+- `apps/web/src/lib/analytics/analytics-shop.ts` — Image recognition works.
+- `apps/web/playwright.visual.config.test.ts` — Proves: Photo upload works.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/playwright.visual.config.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/playwright.visual.config.test.ts` exit 0
+
 ## Sources
 
 - T-050 (AI context)

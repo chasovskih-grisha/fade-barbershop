@@ -17,6 +17,22 @@ Full-fledged membership system — extending T-3901 (service packages) to subscr
 - **Membership sales reporting**: sold memberships, revenue, usage (redeem rate), membership churn
 - **Gift membership**: buying a membership as a gift (certificate for membership)
 
+
+
+## Implementation plan
+
+- `apps/api/src/memberships/membership.module.ts` — Domain: MembershipPlan, MembershipInstance (clientId, planId, startDate, endDate, remainingVisits, status, pauseHistory[]).
+- `apps/api/src/memberships/membership.controller.ts` — Purchase flow: web/mobile/admin → Payment → MembershipInstance created → event MembershipPurchased.
+- `apps/api/src/memberships/domain/membership-events.ts` — Booking integration: selection of membership as payment method, validation of remainingVisits > 0, endDate > now.
+- `apps/api/src/memberships/application/membership.spec.ts` — Proves: Domain: MembershipPlan, MembershipInstance (clientId, planId, startDate, endDate, remainingVisits, status, pauseHistory[]).
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/memberships/application/membership.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/memberships/application/membership.spec.ts` exit 0
+
 ## Why
 
 Repeat sales, prepaid revenue, customer retention. Altegio: abonamenty, karnety, automatyczne przedłużanie.

@@ -7,6 +7,22 @@
 
 Senior core of parent T-090: `DiscountCalculator` (client + slot + service + promo code → `AppliedDiscounts`), VIP + promo code stack with 30% cap (DSC-003), `FinalPrice` ≥ 0 (DSC-004). Monetary math in Decimal.
 
+
+
+## Implementation plan
+
+- `apps/api/src/discounts/domain/discount-calculator.ts` — DiscountCalculator applies discounts at booking → AppliedDiscounts.
+- `apps/api/src/discounts/domain/discount-rules.ts` — VIP + promo code stack with 30% cap (DSC-003) works.
+- `apps/api/src/billing/domain/commission-calculator.ts` — FinalPrice ≥ 0 (DSC-004) in all cases.
+- `apps/api/src/discounts/domain/discount-calculator.spec.ts` — Proves: DiscountCalculator applies discounts at booking → AppliedDiscounts.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/discounts/domain/discount-calculator.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/discounts/domain/discount-calculator.spec.ts` exit 0
+
 ## Why
 
 The only senior core of M2: edge cases (cap, stack, 100% discount, negative prices) — a bug here = direct financial losses.
@@ -31,16 +47,3 @@ The only senior core of M2: edge cases (cap, stack, 100% discount, negative pric
 ## dependencies
 
 - T-090c (promo code field and deposit math)
-
-## Implementation plan
-
-Paths:
-- apps/api/src/discounts/domain/discount-calculator.ts
-- apps/api/src/discounts/domain/discount-calculator.spec.ts
-
-Checks:
-- pnpm --filter @fade/api exec jest --runTestsByPath "$PWD/apps/api/src/discounts/domain/discount-calculator.spec.ts"
-
-## QA
-
-- `pnpm --filter @fade/api exec jest --runTestsByPath "$PWD/apps/api/src/discounts/domain/discount-calculator.spec.ts"` exit 0

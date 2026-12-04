@@ -14,6 +14,20 @@ Waitlist integration for quick-booking:
 - Integration with waitlist context (T-170)
 - Queue status updates
 
+## Implementation plan
+
+- `apps/admin/src/app/hooks/use-waitlist-config.ts` — Empty state works.
+- `apps/admin/src/app/waitlist/waitlist-card-props.ts` — Join button works.
+- `apps/web/src/app/account/appointments/book-again.ts` — Position display works.
+- `apps/web/src/app/account/appointments/__tests__/book-again-button.test.tsx` — Proves: Empty state works.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/appointments/__tests__/book-again-button.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/appointments/__tests__/book-again-button.test.tsx` exit 0
+
 ## Sources
 
 - T-053 (quick-booking context)

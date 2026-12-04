@@ -26,14 +26,14 @@
 
 ## Done
 
-- [x] `booking-confirmation-template.ts` на примітивах; жодного хардкоду кольору/розміру (лінт-тест на `#[0-9a-f]{3,6}` і на `px` поза токенами)
-- [x] `formatWhen`, `confirmationLines`, екранування, ADR 0001 (Europe/Kyiv) — без змін поведінки; існуючі Tests зелені
-- [x] Логотип у шапці листа (з фолбеком); `alt` присутній
-- [x] Другий шаблон (чек або рекомендація) на тих самих примітивах; жодної нової layout-конструкції
-- [x] Обидва листи мають читабельний `text`-варіант
-- [x] Снапшоти HTML оновлені; тест на відсутність `<script>` і зовнішніх ресурсів
-- [x] `notifications/README.md` оновлено: токени, примітиви, правила, межі з T-4523/T-4555
-- [x] `pnpm docs:validate` зелений
+- [ ] `booking-confirmation-template.ts` на примітивах; жодного хардкоду кольору/розміру (лінт-тест на `#[0-9a-f]{3,6}` і на `px` поза токенами)
+- [ ] `formatWhen`, `confirmationLines`, екранування, ADR 0001 (Europe/Kyiv) — без змін поведінки; існуючі Tests зелені
+- [ ] Логотип у шапці листа (з фолбеком); `alt` присутній
+- [ ] Другий шаблон (чек або рекомендація) на тих самих примітивах; жодної нової layout-конструкції
+- [ ] Обидва листи мають читабельний `text`-варіант
+- [ ] Снапшоти HTML оновлені; тест на відсутність `<script>` і зовнішніх ресурсів
+- [ ] `notifications/README.md` оновлено: токени, примітиви, правила, межі з T-4523/T-4555
+- [ ] `pnpm docs:validate` зелений
 
 ## Implementation plan
 
@@ -59,13 +59,3 @@ Checks:
 - [ ] **Захоплення контенту**: не починати редагувати тексти «бо вже тут» — це T-4523
 - [ ] **Другий шаблон нерозгорнутий** (не відправляється) — лишається мертвим кодом; або зелена публікація, або позначити як draft у README
 - [ ] **Логотип додано в HTML, але не в `text`** — лист без зображень втрачає бренд (фолбек у text обов'язковий)
-
-## Re-verified 2026-11-30
-
-The work shipped in `66497aef` (tokens + brand lockup, T-4611b/c) and `ad2ba597`
-(primitive snapshots, T-4611b). `booking-confirmation` renders through
-`layouts/letter.liquid` + `partials/`; `visit-receipt` is the second template on the
-same primitives; both have `body.txt` variants; `emailLogo` has an `alt` and a wordmark
-fallback; `email-template-tokens.spec.ts` forbids hex and `<script>`; the README
-"Токени й примітиви" section documents the boundaries. Scoped jest: 15/15 green.
-Index row was stale at `todo`; reconciled to `done`.

@@ -6,6 +6,22 @@
 ## What
 LTV, retention-когорти (тиждень/місяць), прогноз відтоку (churn prediction за RFM), сегменти frequency/recency/monetary, клієнтський життєвий цикл, трекінг NPS, sentiment відгуків, детекція VIP.
 
+
+
+## Implementation plan
+
+- `apps/api/src/analytics/infrastructure/analytics.module.ts` — LTV, retention-когорти (тиждень/місяць), прогноз відтоку (churn prediction за RFM), сегменти frequency/recency/monetary, клієнтський життєвий цикл, трекінг NPS, sentiment відгуків, детекція VIP.
+- `apps/api/src/scheduling/domain/barber-turnover-analytics.ts` — LTV, retention-когорти (тиждень/місяць), прогноз відтоку (churn prediction за RFM), сегменти frequency/recency/monetary, клієнтський життєвий цикл, трекінг NPS, sentiment відгуків, детекція VIP.
+- `apps/api/src/analytics/application/forward-analytics-events.ts` — LTV, retention-когорти (тиждень/місяць), прогноз відтоку (churn prediction за RFM), сегменти frequency/recency/monetary, клієнтський життєвий цикл, трекінг NPS, sentiment відгуків, детекція VIP.
+- `apps/api/src/analytics/infrastructure/amplitude-http.transport.spec.ts` — Proves: LTV, retention-когорти (тиждень/місяць), прогноз відтоку (churn prediction за RFM), сегменти frequency/recency/monetary, клієнтський життєвий цикл, трекінг….
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/analytics/infrastructure/amplitude-http.transport.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/analytics/infrastructure/amplitude-http.transport.spec.ts` exit 0
+
 ## Why
 Розуміння клієнта = таргетинг і утримання. Когорти виявляють проблеми. Прогноз відтоку — проактивний win-back.
 

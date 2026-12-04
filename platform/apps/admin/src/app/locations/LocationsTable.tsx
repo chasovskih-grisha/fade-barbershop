@@ -4,7 +4,7 @@
 // коду/назві/адресі. `active` у API опційний — відсутність означає активну.
 import { useState } from 'react';
 import Link from 'next/link';
-import { Table, THead, TBody, TR, TH, TD, Badge } from '@fade/ui';
+import { Table, THead, TBody, TR, TH, TD, Badge, Button } from '@fade/ui';
 import { SortableTh } from '../components/SortableTh';
 import { FilterSelect } from '../components/FilterSelect';
 import { useColumnSort, sortRows } from '../components/use-column-sort';
@@ -64,9 +64,30 @@ export function LocationsTable({ locations }: { locations: Location[] }) {
               <TD>{loc.address}</TD>
               <TD>{!isActive(loc) && <Badge tone="neutral">Неактивна</Badge>}</TD>
               <TD>
-                <Link href={`/locations/${loc.id}`} className="underline">
-                  Редагувати
-                </Link>
+                <div className="flex gap-2">
+                  <Link href={`/locations/${loc.id}`} className="underline text-sm">
+                    Редагувати
+                  </Link>
+                  <Button
+                    variant="ghost"
+                    onClick={() => {
+                      if (window.confirm('Обрати локацію?')) {
+                        window.location.href = `/locations/${loc.id}`;
+                      }
+                    }}
+                  >
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      className="shrink-0"
+                    >
+                      <path d="M8 4a4 4 0 0 0-4 4v12a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4V8a4 4 0 0 0-4-4H8z" />
+                      <path d="M2 8h2m0 8h4m-6-8l6 6M14 8l6 6" />
+                    </svg>
+                  </Button>
+                </div>
               </TD>
             </TR>
           ))}

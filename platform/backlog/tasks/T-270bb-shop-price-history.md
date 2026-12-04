@@ -14,6 +14,19 @@ Price history для online shop:
 - Price prediction (optional)
 - Price history API
 
+## Implementation plan
+
+- `apps/web/src/lib/analytics/analytics-shop.ts` — Price tracking працює.
+- `apps/admin/src/app/settings/deposit-policy/deposit-policy-history.tsx` — History display працює.
+- `apps/web/src/lib/analytics/analytics-shop.test.ts` — Proves: Price tracking працює.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/analytics-shop.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/analytics-shop.test.ts` exit 0
+
 ## Sources
 
 - T-024 (catalog prices)

@@ -6,6 +6,20 @@
 ## What
 Barber header: name, photo, location, status (active / planned leave T-4447 / deactivated), role. Planned leave is an `UnavailableDay`, not a presence status (ADR 0056). Schedule block — week editor (T-4415) with current changes and "self-moderation" chip. Services matrix block (T-4521) read mode with transition to editing. Deactivation: reasons and log (MNG-ADM-05 semantics). Active state of the hub in local projections.
 
+
+
+## Implementation plan
+
+- `apps/admin/src/app/barbers/[id]/page.tsx` — Header + schedule (read) + matrix (read) + deactivation with log.
+- `apps/admin/src/app/barbers/[id]/page.test.tsx` — Proves: Header + schedule (read) + matrix (read) + deactivation with log.
+
+Checks:
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/barbers/[id]/page.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/barbers/[id]/page.test.tsx` exit 0
+
 ## Why
 Information half: owner sees and can change barber settings. Without it, stats T-4527b are disconnected from current state (pause/deactivation distorts metrics). Extracted separately because it depends on T-4415/T-4521.
 

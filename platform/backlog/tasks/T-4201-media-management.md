@@ -6,6 +6,22 @@
 ## What
 Media platform: upload (multipart/presigned URL), transformation (resize, crop, WebP/AVIF, blur placeholder), CDN (Cloudflare R2 / AWS S3 + CloudFront), virus scanning (ClamAV), permissions (private/public/signed URLs), client/barber avatars, portfolio (before/after), shop product photos, documents (contracts, receipts), versioning, cleanup orphaned files.
 
+
+
+## Implementation plan
+
+- `apps/api/src/shared/media/media-pipeline.ts` — Media platform: upload (multipart/presigned URL), transformation (resize, crop, WebP/AVIF, blur placeholder), CDN (Cloudflare R2 / AWS S3 + CloudFront), virus scanning (ClamAV), permissions (private/public/signed….
+- `apps/api/src/shared/media/public-media-storage.ts` — Media platform: upload (multipart/presigned URL), transformation (resize, crop, WebP/AVIF, blur placeholder), CDN (Cloudflare R2 / AWS S3 + CloudFront), virus scanning (ClamAV), permissions (private/public/signed….
+- `apps/api/src/shared/media/s3-public-media-storage.ts` — Media platform: upload (multipart/presigned URL), transformation (resize, crop, WebP/AVIF, blur placeholder), CDN (Cloudflare R2 / AWS S3 + CloudFront), virus scanning (ClamAV), permissions (private/public/signed….
+- `apps/api/src/shared/media/media-pipeline.spec.ts` — Proves: Media platform: upload (multipart/presigned URL), transformation (resize, crop, WebP/AVIF, blur placeholder), CDN (Cloudflare R2 / AWS S3 + CloudFront),….
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/shared/media/media-pipeline.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/shared/media/media-pipeline.spec.ts` exit 0
+
 ## Why
 All visual content through a unified pipeline. Optimization = speed. Security = virus check. CDN = global performance.
 

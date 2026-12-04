@@ -14,6 +14,20 @@ Price automation for online shop:
 - Price change notifications
 - Integration with catalog (T-024)
 
+## Implementation plan
+
+- `apps/api/src/shop/domain/shop-events.ts` — Dynamic rules work.
+- `apps/api/src/shop/application/shop.fakes.ts` — Competitor monitoring works.
+- `apps/api/src/shop/application/shop-errors.ts` — Automated adjustments work.
+- `apps/api/src/shop/application/shop-catalog.spec.ts` — Proves: Dynamic rules work.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/application/shop-catalog.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/application/shop-catalog.spec.ts` exit 0
+
 ## Sources
 
 - T-024 (catalog prices)

@@ -9,6 +9,22 @@ The client app keeps the same running trail as the website booking flow: locatio
 
 The app already uses one screen per step and a back gesture. The pin does not replace the gesture. It is how the client sees the trail without stepping all the way back, and how a chosen time stays on screen while the slot list scrolls.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/booking/bookingApi.ts` — On the slot screen the client sees location, service, and barber without scrolling the list.
+- `apps/web/src/app/booking/booking-url.ts` — A chosen time stays visible while the slots scroll, and disappears when the date changes.
+- `apps/web/src/lib/booking-availability.ts` — Back gesture and the pin chips land on the same screen and clear the same later facts.
+- `apps/web/src/app/booking/__tests__/booking-url.test.ts` — Proves: On the slot screen the client sees location, service, and barber without scrolling the list.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/booking-url.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/booking-url.test.ts` exit 0
+
 ## Why
 
 T-4711 stops at the website. A client who books in the app otherwise has to remember the chair and the service on every later screen.

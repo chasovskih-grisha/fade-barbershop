@@ -20,6 +20,22 @@ This is the **only** policy for existing visits. Planned leave (T-4447) is anoth
 
 Barbers do not reschedule other people's visits themselves. They only report that they won't be able to work. The decision regarding people remains with the founder (the same rule as in schedule self-service, phase 22).
 
+
+
+## Implementation plan
+
+- `apps/api/src/scheduling/application/mark-barber-unavailable.use-case.ts` — No visit changes status simply because a barber is marked unavailable.
+- `apps/api/src/payment/application/barber-day-money.use-case.ts` — The client receives no more than one notification per decision.
+- `apps/api/src/payment/infrastructure/prisma-barber-day-money.repository.ts` — Planned leave from T-4447 uses the same mark/conflict/resolve path; no second automatic path exists.
+- `apps/api/src/scheduling/application/barber-schedule.spec.ts` — Proves: No visit changes status simply because a barber is marked unavailable.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/application/barber-schedule.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/application/barber-schedule.spec.ts` exit 0
+
 ## Why
 
 Two chairs and one sick barber means half a day's salon capacity. Without a conflict list, the founder compiles it from the calendar manually, and the client finds out at the door.

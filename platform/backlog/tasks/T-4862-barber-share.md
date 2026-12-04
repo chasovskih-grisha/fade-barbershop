@@ -7,6 +7,20 @@
 
 There is no way to send the profile except copying the address bar. The profile and the app screen get one share control. It shares the canonical profile URL and the barber’s name. It does not share `/booking`. The URL uses the slug T-4477a settles; this task does not invent one. Slices: website (T-4862a), app (T-4862b).
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/barbers/[slug]/BarberDetailContent.tsx` — T-4862a and T-4862b are done.
+- `apps/web/src/app/barbers/[slug]/BarberInactive.test.tsx` — Proves: T-4862a and T-4862b are done.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/barbers/[slug]/BarberInactive.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/barbers/[slug]/BarberInactive.test.tsx` exit 0
+
 ## Why
 
 Choosing a person is often a message to someone else.

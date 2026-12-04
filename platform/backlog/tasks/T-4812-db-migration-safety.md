@@ -10,6 +10,21 @@ Implement automated CI validation checks for Prisma database migrations to ensur
 - CI check validating migration SQL files for unsafe operations (e.g. adding non-null columns without default values).
 - Staging staging-to-production migration dry-run test suite.
 
+
+
+## Implementation plan
+
+- `apps/api/prisma/migrations` — migrations validated for a rollback path before they reach CI.
+- `apps/api/prisma/schema.prisma` — schema drift check run in CI.
+- `apps/api/src/e2e/fresh-bootstrap.e2e.spec.ts` — Proves: CI migration linter script checking Prisma migration SQL files for breaking patterns.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/e2e/fresh-bootstrap.e2e.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/e2e/fresh-bootstrap.e2e.spec.ts` exit 0
+
 ## Why
 
 Prevent catastrophic production outages caused by incompatible database migrations or unhandled schema changes during zero-downtime rolling deployments.
@@ -29,10 +44,3 @@ Prevent catastrophic production outages caused by incompatible database migratio
 
 - [ ] **Prisma limitations**: Handling complex data type alterations that require multi-step migration phases.
 
-## Implementation plan
-
-- `apps/api/prisma/migrations` — migrations validated for a rollback path before they reach CI.
-- `apps/api/prisma/schema.prisma` — schema drift check run in CI.
-
-Checks:
-- `pnpm --filter @fade/api exec jest apps/api/src/e2e/fresh-bootstrap.e2e.spec.ts`

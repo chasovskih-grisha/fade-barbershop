@@ -14,6 +14,20 @@ PWA support for online shop:
 - Push notifications for order updates
 - Add to home screen CTA
 
+## Implementation plan
+
+- `apps/web/src/lib/pwa.ts` — Service Worker registered.
+- `apps/web/src/lib/pwa-install.ts` — Install prompt works.
+- `apps/web/src/lib/analytics/analytics-shop.ts` — Manifest correct.
+- `apps/web/src/lib/__tests__/pwa-install.test.ts` — Proves: Service Worker registered.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/__tests__/pwa-install.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/__tests__/pwa-install.test.ts` exit 0
+
 ## Sources
 
 - T-053k (PWA pattern)

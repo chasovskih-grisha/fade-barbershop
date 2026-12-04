@@ -4,6 +4,8 @@ import { useRouter } from 'expo-router';
 import { styles } from './index.styles';
 import { LocationDto } from '../lib/api/locations';
 import { LocationChairLine } from '../components/LocationChairLine';
+import { openNow, todayHours } from '../lib/location-open-state';
+import { bookingAtStudioHref } from '../lib/routes';
 
 // T-4821b: список локацій у застосунку групується за `addressParts.city`,
 // у порядку відповіді API. Локації без міста — один хвіст без підпису: місто
@@ -62,11 +64,35 @@ export function LocationCityGroups({ locations }: { locations: LocationDto[] }) 
                 <Text style={styles.rowTitle}>{loc.name}</Text>
                 <Text style={styles.cardMuted}>{loc.address}</Text>
                 <LocationChairLine chairs={loc.chairs} />
+                <StudioOpenState hours={loc.hours} code={loc.code} />
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={`Записатися до студії ${loc.name}`}
+                  testID={`location-book-${loc.code}`}
+                  hitSlop={8}
+                  style={styles.cta}
+                  onPress={() => router.push(bookingAtStudioHref(loc.code))}
+                >
+                  <Text style={styles.ctaLabel}>Записатися</Text>
+                </Pressable>
               </View>
             </Pressable>
           ))}
         </View>
       ))}
     </>
+  );
+}
+
+/** Today's interval and the live open state, in the studio's own timezone. */
+function StudioOpenState({ hours, code }: { hours: LocationDto['hours']; code: string }) {
+  const today = todayHours(hours);
+  if (!today) return null;
+  const open = openNow(hours);
+  return (
+    <Text style={styles.cardMuted} testID={`location-open-${code}`}>
+      Сьогодні: {today}
+      {open !== null ? ` · ${open ? 'Відкрито зараз' : 'Зачинено'}` : ''}
+    </Text>
   );
 }

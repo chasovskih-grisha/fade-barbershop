@@ -9,6 +9,18 @@
 властивостей (snake_case, префікс домену), який імпортує код, що шле події, плюс тест, що валить
 складання, коли подія йде поза таксономією або без обов'язкової властивості.
 
+## Implementation plan
+
+- `apps/api/src/analytics/event-taxonomy.ts` — Імена подій і властивості живуть у типізованій мапі, а не в рядках по файлах.
+- `apps/api/src/analytics/domain/amplitude-events.spec.ts` — Proves: Імена подій і властивості живуть у типізованій мапі, а не в рядках по файлах.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/analytics/domain/amplitude-events.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/analytics/domain/amplitude-events.spec.ts` exit 0
+
 ## Why
 
 T-4576 описує таксономію лише в markdown, тому його `## Implementation plan` не міг назвати жодної

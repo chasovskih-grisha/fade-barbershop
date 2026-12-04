@@ -7,6 +7,18 @@
 
 Service categories management: hierarchical or flat categorization of barber services (haircuts, beard trim, treatments, combos) with custom display order, icons/images, description, and visibility toggle. Admin UI for managing categories and assigning services. Public booking widget filtering by category.
 
+## Implementation plan
+
+- `apps/admin/src/app/barbers/barber-matrix-categories.ts` — Category entity and database migration.
+- `apps/admin/src/app/barbers/barber-matrix-categories.test.ts` — Proves: Category entity and database migration.
+
+Checks:
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/barbers/barber-matrix-categories.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/barbers/barber-matrix-categories.test.ts` exit 0
+
 ## Why
 
 As the service catalog grows, categorization is essential for clients to find services easily in the booking flow.

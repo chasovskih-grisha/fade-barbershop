@@ -39,3 +39,8 @@ Inventory synchronization for online shop:
 
 - apps/api/src/catalog
 - apps/api/src/shared
+- `apps/api/src/catalog/catalog.spec.ts` — Proves the behavior in Done.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/catalog/catalog.spec.ts`
+

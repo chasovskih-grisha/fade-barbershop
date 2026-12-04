@@ -11,6 +11,22 @@ One sign-out on each surface. On the site, keep the aside button and remove the 
 
 Both ask "Sign out of this device?" before they do it. Cancel stays on the profile. Confirm ends the local session and opens sign-in. It does not call revoke-all. Other devices stay signed in. That list is T-4724.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/account/page.tsx` — The site profile has one "Sign out", in the aside.
+- `apps/web/src/app/account/components/AccountShell.tsx` — The app "Sign out" does not change the push switch.
+- `apps/mobile/src/app/(client)/account/profile/index.tsx` — Cancel leaves the session as it was.
+- `apps/mobile/src/app/(client)/account/profile/index.test.tsx` — Proves: The site profile has one "Sign out", in the aside.
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest "apps/mobile/src/app/(client)/account/profile/index.test.tsx"`
+
+## QA
+
+- `pnpm --filter @fade/mobile exec jest "apps/mobile/src/app/(client)/account/profile/index.test.tsx"` exit 0
+
 ## Why
 
 Two identical buttons, and a third that also kills notifications, make the client guess what "Sign out" will do.

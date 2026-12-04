@@ -11,6 +11,20 @@
 
 - `PARTY-001…011` + surfaces; **ADR 0011**; `booking-flow.md` screens 1b/2/3/4/5
 
+## Implementation plan
+
+- `apps/api/src/appointment-party/appointment-party.module.ts` — API validates active assigned barbers, their availability windows, and location opening hours.
+- `apps/api/src/appointment-party/domain/appointment-party.entity.ts` — API snapshots the active location price and atomically saves the party plus reservation rows.
+- `apps/api/src/appointment-party/domain/appointment-party.events.ts` — Parallel reservations enforce chair capacity and reject barber booking conflicts.
+- `apps/api/src/appointment-party/domain/appointment-party.entity.spec.ts` — Proves: API validates active assigned barbers, their availability windows, and location opening hours.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/appointment-party/domain/appointment-party.entity.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/appointment-party/domain/appointment-party.entity.spec.ts` exit 0
+
 ## Done
 
 - [x] API validates active assigned barbers, their availability windows, and location opening hours

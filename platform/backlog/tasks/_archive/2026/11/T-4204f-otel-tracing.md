@@ -7,6 +7,19 @@
 
 Розподілене трасування api: OTel NodeSDK з auto-instrumentations (http/express/nestjs/ioredis) → OTLP/HTTP → OTel Collector (профіль `obs`) → Tempo; `traceId`/`spanId` у JSON-логи (кореляція лог ↔ трейс); Grafana datasource Tempo + promtail derived_fields.
 
+## Implementation plan
+
+- `infra/otel-collector/otel.yml` — Трейси api → колектор → Tempo (живий прогін: трейс GET /public/services/active — 10 спанів: http root, nestjs-core контролер, express middleware).
+- `infra/tempo/tempo.yml` — traceId/spanId у JSON-логи; зв'язок лог ↔ трейс у Grafana (promtail derived_fields).
+- `infra/otel-collector/otel.test.mjs` — Proves: Трейси api → колектор → Tempo (живий прогін: трейс GET /public/services/active — 10 спанів: http root, nestjs-core контролер, express middleware).
+
+Checks:
+- `node --test infra/otel-collector/otel.test.mjs`
+
+## QA
+
+- `node --test infra/otel-collector/otel.test.mjs` exit 0
+
 ## Why
 
 Трейси — швидкий дебаг запиту крізь шари (контролер → use case → Prisma/Redis); `traceId` в логах зшиває лог і трейс в одну історію. До слайсу outbox-події були «видимі» лише метрикою лагу — споживаний ланцюг залишався невидимим.

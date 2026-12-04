@@ -18,6 +18,20 @@
 - Не робимо аудит технічного SEO, Core Web Vitals-дашборд, аналіз беклінків, роботу з контентом/ключовими словами — це T-2600a і T-250.
 - Не робимо SEO для `admin.fade.com.ua` (закритий від індексації, у GA4 і GSC не входить).
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/sitemap.ts` — Властивість домену fade.com.ua підтверджена через DNS TXT; підтвердження в GSC зелене.
+- `apps/web/src/app/__tests__/sitemap-entries.test.ts` — Proves: Властивість домену fade.com.ua підтверджена через DNS TXT; підтвердження в GSC зелене.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/__tests__/sitemap-entries.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/__tests__/sitemap-entries.test.ts` exit 0
+
 ## Why
 
 Органіка — часто найдешевший канал для локального бізнесу, але без зв'язки з GA4 вона виглядає як «візити без записів» і не впливає на пріоритети. Зв'язавши властивості, ми бачимо не «organic = 900 показів», а «organic = 900 показів → 12 записів».

@@ -6,6 +6,18 @@
 
 SHOP-020…026 + SHOP-WEB/ACC: product catalog and card (SHOP-WEB-01), shopping cart (SHOP-WEB-02), checkout — OTP login, Nova Poshta address / pickup, card payment via booking acquiring (type `order`; idempotency and 'money not captured' — PAY semantics), stock re-validation on payment (SHOP-020); statuses `new → paid → packing → shipped | ready_pickup → completed`; remote e-commerce PRRO receipt (SHOP-024 — verify before launch); cancellations/returns (SHOP-025); shop discounts — custom logic, not DSC-* (SHOP-026); 'My Orders' and 'Delivery Address' in `/account` (SHOP-ACC-01…03); CTA 'Book Now' after purchase.
 
+## Implementation plan
+
+- `apps/web/src/lib/analytics/analytics-shop.ts` — End-to-end purchase with delivery and fiscal receipt.
+- `apps/web/src/lib/analytics/analytics-shop.test.ts` — Proves: End-to-end purchase with delivery and fiscal receipt.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/analytics-shop.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/analytics-shop.test.ts` exit 0
+
 ## Sources
 
 - `SHOP-020…026`, `SHOP-WEB-01…04`, `SHOP-ACC-01…03`; `docs/online-shop.md` (phase 27, loyalty boundaries)

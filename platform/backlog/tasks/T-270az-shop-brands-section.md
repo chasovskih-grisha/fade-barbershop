@@ -14,6 +14,20 @@ Brands section для online shop:
 - Brand-specific products
 - Brand analytics
 
+## Implementation plan
+
+- `apps/web/src/lib/analytics/analytics-shop.ts` — Brand listing працює.
+- `apps/web/src/app/account/section-save-message.ts` — Brand detail працює.
+- `apps/admin/src/app/bookings/phone/slot-section.tsx` — Logo display працює.
+- `apps/web/src/app/account/section-save-messages.test.tsx` — Proves: Brand listing працює.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/section-save-messages.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/section-save-messages.test.tsx` exit 0
+
 ## Sources
 
 - T-270 (shop context)

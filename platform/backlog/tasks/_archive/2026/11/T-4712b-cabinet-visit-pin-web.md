@@ -14,6 +14,21 @@ Build the pin from slice a on the website cabinet.
 - The pin reads the visit passed into the dialog. It does not fetch a second copy.
 - Tokens only. No hex in the screen. The component stays under the file-size gate.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/account/appointments/RescheduleForm.tsx` — Reschedule shows location, service, barber, and «Зараз» before any edit.
+- `apps/web/src/app/account/appointments/AppointmentReference.tsx` — A valid new start shows «Новий час»; clearing or breaking it removes that line.
+- `apps/web/src/app/account/appointments/cabinet.test.tsx` — Proves: Reschedule shows location, service, barber, and «Зараз» before any edit.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/appointments/cabinet.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/appointments/cabinet.test.tsx` exit 0
+
 ## Why
 
 The sentence above the inputs scrolls away. The pin is what the client checks before pressing «Перенести».
@@ -24,21 +39,6 @@ The sentence above the inputs scrolls away. The pin is what the client checks be
 - `docs/client-screens.md` §4
 - `apps/web/src/app/account/appointments/RescheduleForm.tsx`
 - `apps/web/src/app/account/appointments/AppointmentReference.tsx`
-
-## Implementation plan
-
-Paths:
-
-- `apps/web/src/app/account/appointments/ReferenceEditForm.tsx`
-- `apps/web/src/app/account/appointments/RescheduleForm.tsx`
-- `apps/web/src/app/account/appointments/VisitPin.tsx`
-- `apps/web/src/app/account/appointments/visit-pin.ts`
-- `apps/web/src/app/account/appointments/visit-time.ts`
-- `apps/web/src/app/account/appointments/visit-pin.test.tsx`
-
-Checks:
-
-- pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/account/appointments/visit-pin.test.tsx"
 
 ## Done
 
@@ -54,7 +54,3 @@ Checks:
 
 - [ ] **Stale new time.** The line must be derived from the current inputs, not stored after a failed submit
 - [ ] **List card and pin disagree.** Both read the same visit object. Do not format the booked time a second way
-
-## QA
-
-- `pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/account/appointments/visit-pin.test.tsx"` exit 0

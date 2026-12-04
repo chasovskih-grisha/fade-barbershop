@@ -14,6 +14,19 @@ Loyalty program for online shop:
 - Integration with loyalty context (T-140)
 - Loyalty dashboard
 
+## Implementation plan
+
+- `apps/api/src/loyalty/domain/loyalty-program.entity.ts` — Points earning works.
+- `apps/web/src/lib/analytics/analytics-shop.ts` — Points redemption works.
+- `apps/api/src/loyalty/domain/loyalty-program.entity.spec.ts` — Proves: Points earning works.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/loyalty/domain/loyalty-program.entity.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/loyalty/domain/loyalty-program.entity.spec.ts` exit 0
+
 ## Sources
 
 - T-140 (loyalty counter)

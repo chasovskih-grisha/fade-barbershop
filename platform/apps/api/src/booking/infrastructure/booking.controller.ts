@@ -28,6 +28,27 @@ export class BookingController {
     return this.reader.listLocations();
   }
 
+  // T-4836b follow-up: one request for the whole directory instead of the app
+  // asking `/barbers/:id` once per studio. The roster is read, not composed on
+  // the client, so the phone no longer pays the fan-out.
+  @Get('roster')
+  async listRoster(): Promise<
+    Array<{ id: string; code: string; name: string; city: string | null; barbers: BarberDto[] }>
+  > {
+    const locations = (await this.reader.listLocations()).filter(
+      (location) => location.active !== false
+    );
+    return Promise.all(
+      locations.map(async (location) => ({
+        id: location.id,
+        code: location.code,
+        name: location.name,
+        city: location.addressParts?.city ?? null,
+        barbers: await this.reader.listBarbers(location.id),
+      }))
+    );
+  }
+
   @Get('services/:locationId')
   listServices(@Param('locationId') locationId: string): Promise<ServiceDto[]> {
     return this.reader.listServices(locationId);
@@ -45,7 +66,7 @@ export class BookingController {
   @Post('slots')
   @UsePipes(new ZodValidationPipe(slotRequestZodSchema))
   listSlots(@Body() dto: SlotRequestZodDto): Promise<AvailableSlotDto[]> {
-    return this.slots.handle(dto as unknown as SlotRequestDto);
+    return this.slots.handle(dto as SlotRequestDto);
   }
 
   // ---------- Waitlist endpoints ----------

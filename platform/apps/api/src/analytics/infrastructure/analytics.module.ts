@@ -3,9 +3,6 @@
 // content/realtime), HttpMetrics приходить із MetricsModule (той самий
 // інстанс, що лічить для /metrics).
 import { Logger, Module } from '@nestjs/common';
-import { AdminSessionGuard } from '../../identity/infrastructure/admin-session.guard';
-import { PrismaUserRepository } from '../../identity/infrastructure/prisma-adapters';
-import { PrismaSessionRepository } from '../../identity/infrastructure/prisma-session-repository';
 import { PrismaService } from '../../shared/prisma/prisma.service';
 import { MetricsModule } from '../../shared/metrics/metrics.module';
 import { AdminLaunchDashboardController } from './admin-launch-dashboard.controller';
@@ -73,10 +70,6 @@ const analyticsLogger = new Logger('AnalyticsForwarding');
       useFactory: (stats) => new GetBookingSourceBreakdown(stats),
       inject: [BOOKING_SOURCE_STATS],
     },
-    PrismaSessionRepository,
-    PrismaUserRepository,
-    // AdminSessionGuard реєструється як APP_GUARD для захисту /admin/* маршрутів
-    { provide: AdminSessionGuard, useClass: AdminSessionGuard },
   ],
   exports: [GetLaunchDashboard],
 })

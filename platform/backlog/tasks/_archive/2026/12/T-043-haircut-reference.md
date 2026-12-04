@@ -7,6 +7,23 @@
 
 Flow screen 4: three reference sources (AI — from phase 10, uploaded photo, none), comment ≤ 500 plain text; snapshot on booking. Client edits before barber confirmation (REF-WEB-04); admin sees in calendar (REF-ADM-01…04).
 
+
+
+## Implementation plan
+
+- `apps/web/next.config.js` — Uploaded photo and comment work end-to-end (comment and reference ID — backend done 2026-09-26; photo upload done 2026-09-28: POST /booking/reference-photos → private MinIO/S3 bucket, photoId → Booking snapshot; live….
+- `apps/admin/next.config.js` — Editing blocked after confirmation (client — only while booked; admin — any live status; barber does not edit).
+- `apps/mobile/jest.config.js` — "My Visits" UI: client sees comment and edits reference/comment (REF-WEB-03/04/05) — closed 2026-10-02, see "Current slice (2026-10-02)".
+- `apps/mobile/babel.config.js` — Reference visible on booking confirmation screen (REF-WEB-03) — closed 2026-10-02: GET /booking/reference-photos/:id with short-lived signed URL, ACL in application layer (ADR 0008 §2).
+- `apps/web/next.config.test.ts` — Proves: Uploaded photo and comment work end-to-end (comment and reference ID — backend done 2026-09-26; photo upload done 2026-09-28: POST /booking/reference-photos….
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/next.config.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/next.config.test.ts` exit 0
+
 ## Why
 
 Source of trust and exact client expectations; phase 4 gate.
@@ -140,16 +157,3 @@ still does not exist: `grep -rn reference_changed apps/api/src` finds the event 
 (`scheduling/domain/appointment.events.ts:71`), the use case and the outbox assertions, but no
 subscriber. That is backend work while the row is tagged `frontend`, and it depends on T-041
 (`todo`). Unblocks with a backend row that owns the subscriber.
-
-## Implementation plan
-
-Paths:
-- apps/api/src/crm/domain/visit-reference.ts
-- apps/api/src/crm/domain/visit-reference.spec.ts
-
-Checks:
-- pnpm --filter @fade/api exec jest --runTestsByPath "$PWD/apps/api/src/crm/domain/visit-reference.spec.ts"
-
-## QA
-
-- `pnpm --filter @fade/api exec jest --runTestsByPath "$PWD/apps/api/src/crm/domain/visit-reference.spec.ts"` exit 0

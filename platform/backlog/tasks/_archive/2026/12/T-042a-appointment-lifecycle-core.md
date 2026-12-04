@@ -6,6 +6,22 @@
 ## What
 `Appointment` aggregate and states `booked → confirmed → in_progress → completed` (+ no_show/cancelled). Events `AppointmentBooked/Confirmed/Rescheduled/Cancelled/Completed/NoShowed` via outbox. Rescheduling and cancellation by client/admin (not barber). Statuses do not roll back.
 
+
+
+## Implementation plan
+
+- `apps/api/src/scheduling/application/appointment-lifecycle.fakes.ts` — Aggregate and states implemented.
+- `apps/api/src/scheduling/application/appointment-lifecycle.use-case.ts` — Events via outbox.
+- `apps/api/src/booking/domain/appointment-note.ts` — Events via outbox.
+- `apps/api/src/scheduling/application/appointment-lifecycle.use-case.spec.ts` — Proves: Aggregate and states implemented.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/application/appointment-lifecycle.use-case.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/application/appointment-lifecycle.use-case.spec.ts` exit 0
+
 ## Why
 Outbox — infrastructure for all future subscribers (loyalty, reviews, waitlist, analytics). Most important core for M1.
 

@@ -16,6 +16,22 @@ Data import/export for operational management (extending T-4448):
 - **Scheduled exports**: automatic report export to email/S3 (daily/weekly)
 - **Audit**: import/export is logged in T-4565 (actor, entity, count, file hash)
 
+
+
+## Implementation plan
+
+- `apps/api/src/identity/privacy/domain/data-export.ts` — Import pipeline: ImportJob (entity, mode, fileRef, status, stats, errors[]), chunked processing (1000 rows/batch), transaction per batch.
+- `apps/api/src/scheduling/infrastructure/export.controller.ts` — Validators: Zod schemas for each entity, custom rules (unique phone, valid barberId, etc.).
+- `apps/api/src/scheduling/infrastructure/calendar-export.controller.ts` — Dedupe engine: blocking keys (phone, email, slug), candidate generation, scoring, auto-merge below threshold, review queue above.
+- `apps/api/src/identity/privacy/domain/data-export.spec.ts` — Proves: Import pipeline: ImportJob (entity, mode, fileRef, status, stats, errors[]), chunked processing (1000 rows/batch), transaction per batch.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/identity/privacy/domain/data-export.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/identity/privacy/domain/data-export.spec.ts` exit 0
+
 ## Why
 
 Data migration, bulk updates, integration with external systems, backup, sending to the accountant.

@@ -9,6 +9,21 @@ The studio meta description says the page has the barbers. The page does not. `G
 
 The barbers region lists those people: name, photo when T-4610b has one, initials when it does not, and a link to `/barbers/{slug}`. A studio with no assigned barbers omits the region. Deactivated barbers and barbers assigned only to another studio are absent. Slices: website (T-4836a), app (T-4836b).
 
+
+
+## Implementation plan
+
+- `apps/web/src/lib/api/staff.ts` — T-4836a and T-4836b are done.
+- `apps/web/src/app/locations/[code]/page.tsx` — The region is empty of people who do not work at this studio.
+- `apps/web/src/app/locations/[code]/__tests__/barbers.test.tsx` — Proves: T-4836a and T-4836b are done.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/locations/[code]/__tests__/barbers.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/locations/[code]/__tests__/barbers.test.tsx` exit 0
+
 ## Why
 
 The guest who picked LVI-01 still does not know who cuts hair there.

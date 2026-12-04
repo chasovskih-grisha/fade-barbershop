@@ -48,10 +48,6 @@ Verified by code and tests: `pnpm --filter web exec jest src/app/booking` — 6 
 
 **Why not closed:** three items are not "unfinished business", but discrepancy between plan and actual flow (anonymous booking without OTP) and missing contract layer. Closing requires a decision: either narrow checklist to anonymous flow and fix in T-041, or add contract/retry/validation as a separate step.
 
-## Review (2026-11-29)
-
-`bookingApi.ts` and the confirm/barbers suites are in the tree; restoring the client leaves every check green.
-
 ## Risks
 
 - [x] **API changes**: contract may change unexpectedly

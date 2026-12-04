@@ -14,6 +14,24 @@ Extend T-023 (staff assignments) to HR management:
 - **Performance dashboard (admin)**: utilization, appointments count, revenue, avg check, repeat client rate, no-show rate, cancellation rate, commission earned, tips, client retention
 - **Client retention per barber**: % clients returned to this barber within 90 days
 
+
+
+## Implementation plan
+
+- Prisma: StaffAssignment extension + new models VacationRequest, CommissionRule, PerformanceSnapshot.
+- Admin UI: "Team" tab → barber card with tabs (Profile, Schedule, Commission, Performance, Vacations).
+- Vacation workflow: request → approve/reject → automatic slot blocking.
+- Commission engine: rules configuration, calculation on AppointmentCompleted events.
+- Performance snapshots: daily/monthly KPI calculation, history.
+- API: GET /admin/barbers/{id}/performance, POST /admin/barbers/{id}/vacation-requests.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 Team scaling: schedules, vacations, commissions, KPI — operational necessity for network (M6).

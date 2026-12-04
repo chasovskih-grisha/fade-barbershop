@@ -10,6 +10,21 @@ inside `apps/web`. This slice closes the deployment consequence — no `apps/boo
 no `infra/book.Dockerfile`; the single `infra/web.Dockerfile` builds both stages and both
 compose files run `web` from it.
 
+
+
+## Implementation plan
+
+- `infra/web.Dockerfile` — the web image serves /booking; there is no separate book container.
+- `infra/docker-compose.prod.yml` — prod compose drops the removed book service.
+- `infra/docker-compose-prod.test.mjs` — Proves: No apps/book; booking routes live in apps/web/src/app/booking.
+
+Checks:
+- `node --test infra/docker-compose-prod.test.mjs`
+
+## QA
+
+- `node --test infra/docker-compose-prod.test.mjs` exit 0
+
 ## Why
 
 A second Next image would duplicate the same build and drift from the public site.
@@ -38,10 +53,3 @@ A second Next image would duplicate the same build and drift from the public sit
 - Reconciled 2026-11-25: the slice is already satisfied in the tree. The previous body
   described a separate `book` Dockerfile that ADR 0017 removed.
 
-## Implementation plan
-
-- `infra/web.Dockerfile` — the web image serves /booking; there is no separate book container.
-- `infra/docker-compose.prod.yml` — prod compose drops the removed book service.
-
-Checks:
-- `node --test infra/pitr/restore-drill.test.mjs`

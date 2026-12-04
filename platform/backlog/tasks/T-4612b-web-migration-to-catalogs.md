@@ -20,6 +20,20 @@
 - конкатенація рядків заборонена: плейсхолдери `{name}` і `plural()`;
 - екрани, додані після цієї задачі, беруть текст лише з каталогу — гейт T-4612a це контролює.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app` — Стани й помилки (components/states, components/GeoLocationBanner, RetryAction) — перша порція.
+- `apps/web/src/lib/api/__tests__/catalog.test.ts` — Proves: Стани й помилки (components/states, components/GeoLocationBanner, RetryAction) — перша порція.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/api/__tests__/catalog.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/api/__tests__/catalog.test.ts` exit 0
+
 ## Why
 
 Поки тексти в JSX, «Add мову» означає переписати кожен екран, а SEO-тексти й UI-рядки змішані в одному місці й не відрізняються один від одного. Після міграції кожен рядок інтерфейсу має ключ, а зміна формулювання («Записатися» → «Записати візит») не полює екрани.

@@ -6,6 +6,20 @@
 ## What
 Create seed files for test and dev environments: test users (clients, barbers, admins), bookings, services, locations. Use database seeders. Add scripts for fast data reloading.
 
+
+
+## Implementation plan
+
+- `scripts/seed-dev.mjs` — Seed clients, barbers, bookings, e2e fixtures.
+- `scripts/seed-appointments.mjs` — Fast reloading scripts (seed / seed:dev / seed:e2e / individual).
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 Testing requires stable data. Seeding allows reproducing real scenarios. Dev environment is for development without affecting production.
 

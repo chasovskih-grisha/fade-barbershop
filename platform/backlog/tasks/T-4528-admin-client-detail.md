@@ -7,6 +7,20 @@
 
 Повноцінна сторінка `/admin/clients/{id}` (розвиток картки §6.2): профіль (ім'я, телефон, контакти, VIP), вподобання, нотатки, лояльність (X/7, корекція), відгуки, рефералка — блоки з §6.2; **додатково статистика**: візитів усього, сума витрат (LTV-наближення з billing), середній чек, частота візитів, no-show/скасування кількість, улюблений барбер/послуга, останній візит, середній інтервал. Дії: «Записати», «Add до черги», «Написати», «Історія комунікацій».
 
+
+
+## Implementation plan
+
+- `apps/admin/src/app/services/use-service-detail.ts` — Сторінка /admin/clients/{id} з блоками §6.2.
+- `apps/admin/src/app/services/use-service-detail.test.ts` — Proves: Сторінка /admin/clients/{id} з блоками §6.2.
+
+Checks:
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/services/use-service-detail.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/services/use-service-detail.test.ts` exit 0
+
 ## Why
 
 Картка §6.2 показує історію, але без агрегатів: власник не бачить цінність клієнта (скільки витратив, як часто ходить, чи no-show). Це база для сегментації (T-3201, M6) і для win-back на M4. Статистика береться з наявних проекцій і CRM, нічого нового в домені не вводить.

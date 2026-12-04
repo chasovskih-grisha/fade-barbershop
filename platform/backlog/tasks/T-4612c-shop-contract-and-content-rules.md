@@ -15,6 +15,22 @@
 
 Разом із цим: `docs/roadmap.md` §Поза scope уточнюється — з 2026-09-29 **перемикач мов і друга мова `en` входять у v1** (T-4613, ADR 0053), залишаються поза scope `pl`/`de`/RTL. T-3500 і T-053r переоформлюються з «побудувати i18n» / «Add локаль» на **третю+ мови** поверх спільного фундаменту T-4612a + T-4613.
 
+
+
+## Implementation plan
+
+- `apps/api/src/shop/domain/order-rules.ts` — T-270a оновлено: apps/shop з next-intl, лінтер-гейт діє на shop, доменний каталог shop з uk.
+- `apps/api/src/shop/domain/product-rules.ts` — README з i18n-конфігом: правило «контент із DB не перекладається ключами, а перекладається в таблиці Translation» + приклад (назва послуги, текст статті).
+- `apps/admin/src/app/services/pricing-rules-data.ts` — docs/roadmap.md §Поза scope уточнено: uk/en + перемикач — до v1, pl/de/RTL — за рішенням.
+- `apps/api/src/booking/policy/policy-rules.spec.ts` — Proves: T-270a оновлено: apps/shop з next-intl, лінтер-гейт діє на shop, доменний каталог shop з uk.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/booking/policy/policy-rules.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/booking/policy/policy-rules.spec.ts` exit 0
+
 ## Why
 
 Дві задачі в беклозі (T-3500 у M6 і T-053r у M6) описують i18n як те, що робиться наприкінці. Якщо вони лишаться такими, то колись доведеться обирати між «переписати екрани» і «закрити другий контур назавжди». А шоп не існує — отже, зараз єдиний шанс задати правило без міграції. Окремо: рішення про URL (`uk` без префікса, `en` з `/en/`) мало бути прийняте до другої мови — воно й прийняте, в ADR 0053, саме тому що T-4613 переніс другу мову в v1.

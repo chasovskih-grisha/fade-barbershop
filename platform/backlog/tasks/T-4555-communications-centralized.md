@@ -16,6 +16,24 @@ Centralized communications system (replacement for hardcoded messages in feature
 - **Unsubscribe**: one-click unsubscribe in email/push, landing page for preference management
 - **Notification history**: delivery log (SENT/DELIVERED/FAILED/BOUNCED), viewing in admin and client cabinet
 
+
+
+## Implementation plan
+
+- Domain: NotificationTemplate (key, channel, subject, body, variables[], version), Notification (clientId, templateKey, channel, status, payload, sentAt, deliveredAt, error).
+- Template engine: rendering with safe variable substitution, fallback locale (uk/ru).
+- Channel adapters: SMS, Email, Push (Expo), Telegram/Viber, WhatsApp (new adapter — P0).
+- Delivery service: queue (BullMQ/Redis), retry policy, fallback chain, idempotency key.
+- Preference integration: check CommunicationPreference before sending.
+- Admin UI: Template Manager (CRUD, preview, test send), Delivery Log (search, filter, retry failed).
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 Single place for all messages — easy to change texts, add channels, control delivery, audit.

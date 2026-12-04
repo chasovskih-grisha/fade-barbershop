@@ -14,6 +14,20 @@ Product variants для online shop:
 - Out-of-stock variant handling
 - Default variant selection
 
+## Implementation plan
+
+- `apps/api/src/shop/infrastructure/shop-product-row.ts` — Variant management працює.
+- `apps/api/src/shop/infrastructure/shop-product-write.ts` — Variant pricing працює.
+- `apps/api/src/shop/infrastructure/admin-shop-products.controller.ts` — Variant stock працює.
+- `apps/api/src/shop/application/shop-variants-stock.spec.ts` — Proves: Variant management працює.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/application/shop-variants-stock.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/application/shop-variants-stock.spec.ts` exit 0
+
 ## Sources
 
 - T-270 (shop context)

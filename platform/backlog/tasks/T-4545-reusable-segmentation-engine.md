@@ -24,6 +24,22 @@
 - Анілітика (T-3201)
 - Адмінка: фільтр "Сегмент" в списку клієнтів
 
+
+
+## Implementation plan
+
+- `apps/api/src/automation/domain/workflow-rule-engine.ts` — Домен: Segment (name, definition: JSON logic, version, createdBy, isSystem), SegmentMembership (clientId, segmentId, evaluatedAt).
+- `apps/api/src/retention/domain/win-back-engine.entity.ts` — Engine:-parser JSON logic (примітивні оператори: eq, ne, gt, lt, in, between, exists) + комбінатори and/or/not.
+- `apps/api/src/retention/domain/vip-referral-engine.entity.ts` — Scheduled job: щоденний перерахунок системних сегментів (NEW, RETURNING, VIP, INACTIVE, AT_RISK, BIRTHDAY_MONTH).
+- `apps/api/src/automation/domain/workflow-rule-engine.spec.ts` — Proves: Домен: Segment (name, definition: JSON logic, version, createdBy, isSystem), SegmentMembership (clientId, segmentId, evaluatedAt).
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/automation/domain/workflow-rule-engine.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/automation/domain/workflow-rule-engine.spec.ts` exit 0
+
 ## Why
 
 Маркетинг потребує повторно використовуваних, версійованих сегментів. Поточні tags/filters — ad-hoc, не версіонуються, не комбінуються.

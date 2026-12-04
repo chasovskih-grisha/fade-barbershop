@@ -12,6 +12,22 @@ A `DayOff` for a barber becomes an `UnavailableDay` interval. Inside that interv
 
 Leave is controlled from the barber app and admin panel, shows in the admin calendar, and does not break the weekly schedule (`Availability`). Ending leave restores the weekly schedule but does not silently close unresolved conflicts. Approval and HR vacation tracking remain in T-4547.
 
+
+
+## Implementation plan
+
+- `apps/api/src/identity/domain/barber-photo.ts` — A leave interval creates an UnavailableDay; the barber is absent from slot selection and new bookings inside it are rejected.
+- `apps/api/src/booking/domain/barber-affinity.ts` — Existing visits become one open conflict each; none changes status, time or barber at marking time.
+- `apps/api/src/identity/application/barber-errors.ts` — The founder resolves each conflict through T-4616b: reassignment uses normal slot/chair/service qualification; cancellation uses reason “barber unavailable”.
+- `apps/api/src/identity/domain/barber-photo.spec.ts` — Proves: A leave interval creates an UnavailableDay; the barber is absent from slot selection and new bookings inside it are rejected.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/identity/domain/barber-photo.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/identity/domain/barber-photo.spec.ts` exit 0
+
 ## Why
 
 A master's vacation without a special interval = slots are sold in their absence. Leave is the most frequent manual entry in CLT-01. It must use the same conflict queue as a sick day, otherwise planned leave would silently move clients while an unplanned absence waits for the founder.

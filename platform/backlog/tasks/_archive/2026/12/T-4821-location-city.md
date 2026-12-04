@@ -9,6 +9,23 @@ The public location already carries `addressParts.city` (`LocationDto` in `admin
 
 The city on screen and in the structured data is `addressParts.city`. A null city is not replaced with Kyiv. The listing groups studios by that city. Slices: website (T-4821a), app (T-4821b).
 
+
+
+## Implementation plan
+
+- `apps/web/src/lib/api/locations.ts` — T-4821a and T-4821b are done.
+- `apps/api/src/locations/infrastructure/admin-locations.dto.ts` — No guest surface in this catalog prints Kyiv unless that studio’s addressParts.city is Kyiv.
+- `apps/web/src/app/locations/page.tsx` — No guest surface in this catalog prints Kyiv unless that studio’s addressParts.city is Kyiv.
+- `apps/web/src/app/locations/[code]/page.tsx` — No guest surface in this catalog prints Kyiv unless that studio’s addressParts.city is Kyiv.
+- `apps/web/src/lib/api/__tests__/location-staff.test.ts` — Proves: T-4821a and T-4821b are done.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/api/__tests__/location-staff.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/api/__tests__/location-staff.test.ts` exit 0
+
 ## Why
 
 LVI-01 is a Lviv studio. A page that calls it Kyiv sends the guest to the wrong city.

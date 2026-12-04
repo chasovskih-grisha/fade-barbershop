@@ -6,6 +6,17 @@
 ## What
 Create сід-файл для бронювань: тестові записи у різних статусах (booked, confirmed, completed, cancelled), різні барбери, послуги, слоти. Включно з даними для аналітики і лояльності.
 
+## Implementation plan
+
+- `scripts/seed-appointments.mjs` — Сід-записи створені.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 Тестування життєвого циклу запису, аналітики, лояльності потребує реалістичних даних. Сід забезпечує різноманітні сценарії.
 

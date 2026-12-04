@@ -7,6 +7,19 @@
 
 Bring design system to production: verify all tokens, components, spacing, typography. Update palette by brand name. Add dark theme. Ensure all components support both themes.
 
+
+
+## Implementation plan
+
+- `docs/design-system.md` — Bring design system to production: verify all tokens, components, spacing, typography.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 Unified look everywhere. Dark theme — for admin and mobile. Brand name — FADE approved, but palette may be improved.

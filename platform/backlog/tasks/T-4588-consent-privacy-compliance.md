@@ -7,6 +7,21 @@
 
 Analytics consent implementation (cookie banner T-4402) for Amplitude: lazy initialization of SDK, opt-out mechanism, data deletion requests, PII scrubbing before event transmission.
 
+
+
+## Implementation plan
+
+- Amplitude does not initialize before user consent.
+- Opt-out revokes tracking and clears local storage state.
+- PII scrubbing middleware filters phone numbers and emails.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 Legal compliance (GDPR/local privacy laws) and respecting user privacy choices.

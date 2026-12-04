@@ -14,6 +14,20 @@
 
 **Фолбек один.** Локація без логотипа показує `mark-fa-on-dark.svg`. Не копія `if (!logo)` у кожній точці. `alt` з моделі. Логотип не `aria-hidden`. Темна тема бере `darkUrl`, інакше світлий файл локації, інакше нічний мережевий знак.
 
+## Implementation plan
+
+- `apps/admin/src/app/locations/[id]/use-logo.ts` — logo у GET /locations і GET /locations/{code} (поле присутнє; порожньо, коли логотипа none).
+- `apps/admin/src/app/locations/[id]/logo-fields.ts` — @fade/web залежить від @fade/brand-assets; шапка, футер і логін показують lockup-on-dark.svg, не слово «Fade».
+- `apps/admin/src/app/locations/[id]/logo-uploads.tsx` — Вкладка — favicon.svg; сторінка локації її не підміняє.
+- `apps/admin/src/app/locations/[id]/use-logo.test.ts` — Proves: logo у GET /locations і GET /locations/{code} (поле присутнє; порожньо, коли логотипа none).
+
+Checks:
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/locations/[id]/use-logo.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/locations/[id]/use-logo.test.ts` exit 0
+
 ## Why
 
 Логотип локації зараз видно лише в адмінці. Шапка, футер і логін показують слово «Fade» шрифтом (`SiteHeader.tsx`, `SiteFooter.tsx`, `login/page.tsx`), хоча `design-system.md` §Типографіка це забороняє. Лист без знака лишається в T-4611.

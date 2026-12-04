@@ -64,6 +64,20 @@ Tracking operational features: wait queue (waitlist), gift certificates, walk-in
 - [ ] Walk-in admin: events duplicate barber mobile (T-4581) with `source: admin`
 - [ ] Amplitude: Waitlist conversion dashboard, Gift certificate lifecycle, Walk-in share % (walkin / total appointments)
 
+
+
+## Implementation plan
+
+- `apps/mobile/(client` — Web: waitlist_joined in SlotStep, gift_certificate_purchased in /gift, gift_certificate_balance_viewed in cabinet.
+- `apps/mobile/src/app/(client)/blog/index.test.tsx` — Proves: Web: waitlist_joined in SlotStep, gift_certificate_purchased in /gift, gift_certificate_balance_viewed in cabinet.
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest "apps/mobile/src/app/(client)/blog/index.test.tsx"`
+
+## QA
+
+- `pnpm --filter @fade/mobile exec jest "apps/mobile/src/app/(client)/blog/index.test.tsx"` exit 0
+
 ## Why
 
 Waitlist conversion → revenue recovery (WTL-ADM-04). Gift breakage → pure margin (ANL-010). Walk-in share → operational capacity planning.

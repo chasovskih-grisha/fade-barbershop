@@ -12,6 +12,22 @@
 - **Mobile-friendly**: responsive дизайн, PWA-ready (T-4509), touch-optimized слоти
 - **UTM tracking**: автоматичне збереження utm_source/medium/campaign в `Appointment.sourceData` для аналітики
 
+
+
+## Implementation plan
+
+- `apps/api/src/booking/policy/online-booking-policy.ts` — URL схема з query params для всіх кроків флоу.
+- `apps/api/src/booking/policy/evaluate-online-booking.ts` — Widget mode: прихований header/footer, compact UI, postMessage для повідомлення батьківському вікну про успіх.
+- `apps/api/src/booking/policy/evaluate-online-booking.fakes.ts` — Генерація shareable URL в адмінці/барбер mobile (кнопка "Поділитися записом").
+- `apps/api/src/booking/policy/evaluate-online-booking.spec.ts` — Proves: URL схема з query params для всіх кроків флоу.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/booking/policy/evaluate-online-booking.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/booking/policy/evaluate-online-booking.spec.ts` exit 0
+
 ## Why
 
 Маркетингові кампанії (Google Ads, Meta, email, QR в салоні) потребують прямих посилань на конкретну послугу/барбера/час. Віджет — для партнерських сайтів.

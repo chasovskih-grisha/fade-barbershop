@@ -7,6 +7,18 @@
 
 Final Slice: shared folder `apps/mobile/ui/` (kit), example screen for manual verification of all components, cleanup of duplicate StyleSheet definitions, testing on iOS + Android simulators, vertical flow walkthrough: shell → OTP seed → slot → price. Establish component README in `docs/components/` for mobile primitives.
 
+## Implementation plan
+
+- `apps/mobile/ui` — Final Slice: shared folder apps/mobile/ui/ (kit), example screen for manual verification of all components, cleanup of duplicate StyleSheet definitions, testing on iOS + Android simulators, vertical flow walkthrough:….
+- `apps/mobile/ui/ui.spec.ts` — Proves: Final Slice: shared folder apps/mobile/ui/ (kit), example screen for manual verification of all components, cleanup of duplicate StyleSheet definitions,….
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest apps/mobile/ui/ui.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/mobile exec jest apps/mobile/ui/ui.spec.ts` exit 0
+
 ## Why
 
 Without a shared catalog, UI primitives drift across screens; without a reference showcase screen, layout regressions go unnoticed. This Slice prepares the kit for T-070.

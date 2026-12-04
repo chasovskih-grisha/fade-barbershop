@@ -693,6 +693,9 @@ model ClientProfile {
   // закрили), і профіль мусить це пережити — UI показує «Більше не доступно».
   usualLocationId    String?  @db.Uuid
   usualBarberId      String?  @db.Uuid
+  // Тип і текстура волосся (T-5103): необов'язкові, порожнє — клієнт не вказав.
+  hairType           String?
+  hairTexture        String?
   vipDiscountPercent Int?
   loyaltyVisitsCount Int      @default(0)
   createdAt          DateTime @default(now()) @db.Timestamptz

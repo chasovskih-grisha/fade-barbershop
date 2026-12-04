@@ -7,6 +7,22 @@
 
 Dedicated page `/admin/barbers/{id}`: header (name, photo, location, status, role), profile blocks — schedule (T-4415), service matrix (T-4521), deactivation/reasons; statistics from T-110 projections: chair utilization, revenue over period, average ticket, client no-show rate, visit count, opponent status. Expansion «Visits» (completed list) and «Peak Hours». CTA «Edit», «Schedule», «Service Matrix».
 
+
+
+## Implementation plan
+
+- `apps/web/src/lib/api/barber-onsite.ts` — Route /admin/barbers/{id}; status header.
+- `apps/web/src/lib/api/barber-day-money.ts` — Schedule, service matrix, deactivation.
+- `apps/web/src/lib/api/barber-visibility.ts` — Statistics from T-110 (utilization/revenue/ticket/no-show), period filter.
+- `apps/web/src/lib/api/__tests__/barbers-by-studio.test.ts` — Proves: Route /admin/barbers/{id}; status header.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/api/__tests__/barbers-by-studio.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/api/__tests__/barbers-by-studio.test.ts` exit 0
+
 ## Why
 
 Owners need to evaluate every barber's performance: utilization, revenue, slot no-shows. Currently this is only visible in aggregated KPI (T-111) or not at all. The admin barber page differs from the barber self-dashboard (T-3202, M6) — the latter is reporting for the barber, whereas this is an owner review.

@@ -11,6 +11,21 @@ Put that existing flow on both profile screens. Do not add a second OTP or a sec
 
 Remove the support sentence.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/account/AccountProfileCard.tsx` — Neither profile tells the client to change the number through support.
+- `apps/api/src/identity/infrastructure/change-phone.controller.ts` — A collision does not name the other account.
+- `apps/web/src/app/account/__tests__/profile-doors.test.tsx` — Proves: Neither profile tells the client to change the number through support.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/__tests__/profile-doors.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/__tests__/profile-doors.test.tsx` exit 0
+
 ## Why
 
 A finished command that the profile hides sends the client to support for a change the product already performs.

@@ -7,6 +7,20 @@
 
 When `user.name` is empty, render «Як до вас звертатись?» above the name field on the website profile. Do not render it when a name is stored. Do not put «Клієнт» into the field.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/account/AccountProfileCard.tsx` — Empty name shows the prompt.
+- `apps/web/src/app/account/__tests__/profile-doors.test.tsx` — Proves: Empty name shows the prompt.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/__tests__/profile-doors.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/__tests__/profile-doors.test.tsx` exit 0
+
 ## Why
 
 The field is already on the page. Nothing tells a nameless client that it matters.
@@ -25,25 +39,3 @@ The field is already on the page. Nothing tells a nameless client that it matter
 ## Risks
 
 - [ ] **Blocking the aside.** Visits and devices stay reachable
-
-## Implementation plan
-
-Paths:
-- apps/web/src/app/account/AccountProfileCard.tsx
-- apps/web/src/app/account/page.tsx
-- apps/web/src/app/account/__tests__/profile-doors.test.tsx
-- apps/web/src/app/account/__tests__/profile-placeholders.test.tsx
-- apps/web/src/app/account/__tests__/unsaved-changes.test.tsx
-- apps/web/src/app/account/__tests__/usual-chair-on-profile.test.tsx
-- apps/web/src/app/account/phone-change.test.tsx
-- apps/web/src/app/account/preferences-limit.test.tsx
-- apps/web/src/app/account/saved-note-quote.test.tsx
-- apps/web/src/app/account/this-device.test.tsx
-- apps/web/src/app/account/visit-count.test.tsx
-
-Checks:
-- pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/account/__tests__/profile-doors.test.tsx" "$PWD/apps/web/src/app/account/__tests__/profile-placeholders.test.tsx" "$PWD/apps/web/src/app/account/__tests__/unsaved-changes.test.tsx" "$PWD/apps/web/src/app/account/__tests__/usual-chair-on-profile.test.tsx" "$PWD/apps/web/src/app/account/phone-change.test.tsx" "$PWD/apps/web/src/app/account/preferences-limit.test.tsx" "$PWD/apps/web/src/app/account/saved-note-quote.test.tsx" "$PWD/apps/web/src/app/account/this-device.test.tsx" "$PWD/apps/web/src/app/account/visit-count.test.tsx"
-
-## QA
-
-- `pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/account/__tests__/profile-doors.test.tsx" "$PWD/apps/web/src/app/account/__tests__/profile-placeholders.test.tsx" "$PWD/apps/web/src/app/account/__tests__/unsaved-changes.test.tsx" "$PWD/apps/web/src/app/account/__tests__/usual-chair-on-profile.test.tsx" "$PWD/apps/web/src/app/account/phone-change.test.tsx" "$PWD/apps/web/src/app/account/preferences-limit.test.tsx" "$PWD/apps/web/src/app/account/saved-note-quote.test.tsx" "$PWD/apps/web/src/app/account/this-device.test.tsx" "$PWD/apps/web/src/app/account/visit-count.test.tsx"` exit 0

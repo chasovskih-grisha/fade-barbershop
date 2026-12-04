@@ -9,6 +9,20 @@
 
 The directory loads the barbers of every active location and groups them by studio. A person assigned to two studios appears once, with both studios named. Slices: website (T-4852a), app (T-4852b).
 
+
+
+## Implementation plan
+
+- `apps/web/src/lib/api/staff.ts` — T-4852a and T-4852b are done.
+- `apps/web/src/lib/api/__tests__/location-staff.test.ts` — Proves: T-4852a and T-4852b are done.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/api/__tests__/location-staff.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/api/__tests__/location-staff.test.ts` exit 0
+
 ## Why
 
 The page the guest opened is the network’s people. Showing one studio’s roster answers a different question.

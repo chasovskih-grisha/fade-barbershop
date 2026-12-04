@@ -9,7 +9,7 @@ export default function RetentionClientsTable({
   onCalculate: (client: InactiveClient) => void;
 }) {
   return (
-    <div className="bg-white rounded-card border border-line shadow-sm overflow-hidden">
+    <div className="bg-surface-raised rounded-card border border-line shadow-sm overflow-hidden">
       <div className="px-6 py-4 border-b border-line flex justify-between items-center">
         <div>
           <h3 className="font-display text-h4 font-bold text-fg">

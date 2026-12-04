@@ -6,6 +6,20 @@
 ## What
 Шапка послуги: назва, slug, категорія (T-4412), бейдж статусу, CTA «Редагувати» (§3.2). Блок тривалостей: base/short/long (T-4419) з позначкою, яка використовується у флоу. Блок «Ціни по локаціях» — матриця §3.3 (таблиця локація × ціна/валюта, активність). Блок «Хто виконує» — список барберів з матриці T-4521 (або «усі» за дефолтом), переходи на T-4527.
 
+
+
+## Implementation plan
+
+- `apps/admin/src/app/services/use-service-detail.ts` — Шапка + тривалості + матриця цін + спеціалізація.
+- `apps/admin/src/app/services/use-service-detail.test.ts` — Proves: Шапка + тривалості + матриця цін + спеціалізація.
+
+Checks:
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/services/use-service-detail.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/services/use-service-detail.test.ts` exit 0
+
 ## Why
 Інформаційна половина сторінки: власник бачить як послуга налаштована по точках і хто її робить. Без неї статистика T-4526b не має сенсу. Винесена окремо, бо споживає T-4419/T-4521, які з'являються у ф4.
 
@@ -18,24 +32,3 @@
 - [ ] Шапка + тривалості + матриця цін + спеціалізація
 - [ ] Дефолт `T-4521` «усі» коректно відображається
 - [ ] Переходи на барбера; e2e; `pnpm docs:validate` зелений
-
-## Implementation plan
-
-Paths:
-- apps/admin/src/app/services/ServiceDetail.tsx
-- apps/admin/src/app/services/ServiceDetailBody.tsx
-- apps/admin/src/app/services/ServiceDurations.tsx
-- apps/admin/src/app/services/ServiceInfoCells.tsx
-- apps/admin/src/app/services/ServicePerformersBlock.tsx
-- apps/admin/src/app/services/ServicePriceMatrix.tsx
-- apps/admin/src/app/services/[id]/page.tsx
-- apps/admin/src/app/services/service-performers-api.ts
-- apps/admin/src/app/services/use-service-detail.ts
-- apps/admin/src/app/services/[id]/page.test.tsx
-
-Checks:
-- pnpm --filter @fade/admin exec jest --runTestsByPath "$PWD/apps/admin/src/app/services/[id]/page.test.tsx"
-
-## QA
-
-- `pnpm --filter @fade/admin exec jest --runTestsByPath "$PWD/apps/admin/src/app/services/[id]/page.test.tsx"` exit 0

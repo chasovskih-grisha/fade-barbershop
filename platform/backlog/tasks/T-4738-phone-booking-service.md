@@ -9,6 +9,20 @@
 
 The phone form picks a service from the catalog of the location the operator chose. The duration sent with the slot is that service's duration. The request includes `serviceId`. Submit stays disabled until a service is chosen. Changing the location clears a service that location does not offer. The service list does not fall back to the first location in the directory.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/booking/steps/ServiceStep.tsx` — phone bookings pick a service before the barber step.
+- `apps/web/src/app/booking/__tests__/booking-flow.test.tsx` — Proves: The form cannot submit without a service.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/booking-flow.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/booking-flow.test.tsx` exit 0
+
 ## Why
 
 A half-hour visit with no service cannot be shown in the client's cabinet, and it books the wrong length of chair.
@@ -38,9 +52,3 @@ A half-hour visit with no service cannot be shown in the client's cabinet, and i
 - Walk-in
 - Editing the catalog
 
-## Implementation plan
-
-- `apps/web/src/app/booking/steps/ServiceStep.tsx` — phone bookings pick a service before the barber step.
-
-Checks:
-- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/booking-flow.test.tsx`

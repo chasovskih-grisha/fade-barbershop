@@ -10,6 +10,20 @@
 - Add automated rollback and compensation mechanisms when slot lock acquisition fails due to race conditions.
 - Provide comprehensive benchmark and stress-testing scripts (`benchmark-scheduling.ts` extension) simulating 1,000 concurrent booking requests for the same slot.
 
+
+
+## Implementation plan
+
+- `scripts/benchmark-scheduling.ts` — Redis Redlock client integration configured with proper lease timeouts and jitter.
+- `scripts/benchmark-scheduling.test.ts` — Proves: Redis Redlock client integration configured with proper lease timeouts and jitter.
+
+Checks:
+- `node --test scripts/benchmark-scheduling.test.ts`
+
+## QA
+
+- `node --test scripts/benchmark-scheduling.test.ts` exit 0
+
 ## Why
 
 Peak load traffic in barbershops causes sudden flash-crowds where multiple clients attempt to book the exact same slot simultaneously. Without atomic distributed locking, double-booking and two-chair invariant violations occur, leading to operational friction and manual reconciliation.

@@ -9,6 +9,20 @@ The preference field says the barber will see the text. It does not show the tex
 
 Under the field, both profiles show a read-only quote of the last saved note. Empty saved note: "The barber won't see anything yet". Unsaved typing does not change the quote until save succeeds. The quote is not editable.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/account/AccountPreferencesCard.tsx` — The quote matches the last successful save.
+- `apps/web/src/app/account/__tests__/profile-doors.test.tsx` — Proves: The quote matches the last successful save.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/__tests__/profile-doors.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/__tests__/profile-doors.test.tsx` exit 0
+
 ## Why
 
 Clients write a paragraph and wonder what arrives in the chair. Showing the saved lines answers that without another screen.

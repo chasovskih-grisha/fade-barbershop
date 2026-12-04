@@ -30,6 +30,22 @@
 
 **(4) Хром трьох продуктів.** Сайт (шапка, футер, логін, вкладка), адмінка (сайдбар, логін, вкладка), application (головна, іконка, splash, назва FADE). Жодна з цих точок не набирає слово «Fade» замість знака.
 
+
+
+## Implementation plan
+
+- `apps/api/src/locations/domain/location-logo.ts` — packages/brand-assets/: асети бренду + README з походженням і скрипт синхронізації з checksum; pnpm --filter @fade/brand-assets verify у CI (аудит 2026-11-09; лишився exports — T-4609a).
+- `apps/api/src/locations/application/set-location-logo.ts` — PublicMediaStorage (порт + S3/MinIO-адаптер): публічний бакет location-brand, завантаження, WebP, ключ локації (у коді).
+- `apps/api/src/locations/application/delete-location-logo.ts` — Модель LocationLogo + migration; GET /locations/{code} віддає logo.
+- `apps/api/src/locations/domain/location-logo.spec.ts` — Proves: packages/brand-assets/: асети бренду + README з походженням і скрипт синхронізації з checksum; pnpm --filter @fade/brand-assets verify у CI (аудит….
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/locations/domain/location-logo.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/locations/domain/location-logo.spec.ts` exit 0
+
 ## Why
 
 Три причини, по сутності одна — **бренд не доходить до клієнта нікуди**:
@@ -83,17 +99,3 @@
 2. **T-4609b · Публічне використання на сайті** *(junior, 3 SP)* — шапка, футер, логін, вкладка, картка, hero, Schema.org, фолбек `mark-fa-on-dark`.
 3. **T-4609c · Мережевий знак в адмінці** *(junior, 3 SP)* — сайдбар, логін, вкладка. Прибирає `BrandWordmark` з іконки `check`.
 4. **T-4609d · Мережевий знак у застосунку** *(junior, 3 SP)* — головна, `app.json`, PNG-іконка, splash. Прибирає текстові заглушки в `assets/`.
-
-## Implementation plan
-
-Paths:
-- apps/api/src/locations/application/set-location-logo.ts
-- apps/api/src/locations/application/delete-location-logo.ts
-- apps/api/src/locations/application/location-logo.spec.ts
-
-Checks:
-- pnpm --filter @fade/api exec jest --runTestsByPath "$PWD/apps/api/src/locations/application/location-logo.spec.ts"
-
-## QA
-
-- `pnpm --filter @fade/api exec jest --runTestsByPath "$PWD/apps/api/src/locations/application/location-logo.spec.ts"` exit 0

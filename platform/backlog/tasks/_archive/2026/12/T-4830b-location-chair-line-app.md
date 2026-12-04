@@ -7,6 +7,22 @@
 
 The app card and the studio screen show the same chair count the website shows, from the chairs on the payload T-4850 loads. No pulse, no “open”.
 
+
+
+## Implementation plan
+
+- `apps/web/src/lib/api/location-staff.ts` — The count matches the active chairs on the payload.
+- `apps/web/src/lib/api/location-prices.ts` — Zero active chairs omit the line.
+- `apps/web/src/app/account/usual-chair.ts` — A test covers a named chair and an empty chair list.
+- `apps/web/src/lib/api/__tests__/location-staff.test.ts` — Proves: The count matches the active chairs on the payload.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/api/__tests__/location-staff.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/api/__tests__/location-staff.test.ts` exit 0
+
 ## Why
 
 If the app card omits chairs, the two products describe the studio differently.
@@ -29,16 +45,3 @@ If the app card omits chairs, the two products describe the studio differently.
 ## Out of scope
 
 - The website badges (T-4830a)
-
-## Implementation plan
-
-Paths:
-- apps/mobile/src/components/LocationChairLine.tsx
-- apps/mobile/src/components/LocationChairLine.test.tsx
-
-Checks:
-- pnpm --filter @fade/mobile exec jest --runTestsByPath "$PWD/apps/mobile/src/components/LocationChairLine.test.tsx"
-
-## QA
-
-- `pnpm --filter @fade/mobile exec jest --runTestsByPath "$PWD/apps/mobile/src/components/LocationChairLine.test.tsx"` exit 0

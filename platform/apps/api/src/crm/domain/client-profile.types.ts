@@ -49,6 +49,12 @@ export interface UsualChair {
   barberId: string | null;
 }
 
+/** Тип і текстура волосся клієнта (T-5103); кожне поле незалежне. */
+export interface HairProfile {
+  type: string | null;
+  texture: string | null;
+}
+
 export interface ClientProfileProps {
   id: ClientId;
   userId: string;
@@ -58,6 +64,8 @@ export interface ClientProfileProps {
   birthday?: Birthday | null;
   /** Звична локація і барбер (T-4725); порожня пара — клієнт не обрав. */
   usualChair?: UsualChair | null;
+  /** Тип і текстура волосся (T-5103); порожнє — клієнт не вказав. */
+  hair?: HairProfile | null;
   inviteCode?: string;
   referredBy?: string | null;
   preferences: Preference[];

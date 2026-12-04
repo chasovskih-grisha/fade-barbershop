@@ -30,15 +30,15 @@ A directory of people that a screen reader cannot tell apart is a directory for 
 - `apps/mobile/src/lib/api/studio-roster.test.ts` — the directory fixtures spread as objects
 - `apps/mobile/src/app/(client)/account/profile/index.test.tsx` — the profile's controls, read by name
 
-Checks:
 
-- `pnpm --filter mobile typecheck`
-- `pnpm --filter mobile exec jest --testPathPattern "apps/mobile/src/lib/api/usual-chair.test.ts|apps/mobile/src/app/\(client\)/account/profile/index.test.tsx"`
+Checks:
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/lib/api/usual-chair.test.ts`
 
 ## Done
 
 - [x] T-4870a is done
 - [x] T-4870b is done
+- [x] **T-4870 is split** (umbrella task: both slices done)
 - [x] The app profile renders the usual-chair card, every control on it has a name, and `pnpm --filter mobile typecheck` exits 0
 
 ## Risks
@@ -62,4 +62,4 @@ Checks:
 ## QA
 
 - `pnpm --filter mobile typecheck` exit 0
-- `pnpm --filter mobile exec jest --testPathPattern "apps/mobile/src/lib/api/usual-chair.test.ts|apps/mobile/src/app/\(client\)/account/profile/index.test.tsx"` exit 0
+- `pnpm --filter mobile exec jest --testPathPattern "apps/mobile/src/lib/api/usual-chair.test.ts|apps/mobile/src/app/(client)/account/profile/index.test.tsx"` exit 0

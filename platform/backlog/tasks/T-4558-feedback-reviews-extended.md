@@ -17,6 +17,22 @@
 - **Public reviews display**: на сайті (T-151 phase 25) — schema.org Review/AggregateRating, фільтр по барберу/локації
 - **Feedback analytics**: середній рейтинг, NPS trend, розподіл по категоріях, топ-проблеми, вплив на retention
 
+
+
+## Implementation plan
+
+- `apps/api/scripts/seed/reviews.ts` — Domain: Feedback (clientId, appointmentId, rating, npsScore, text, photos[], isPublic, status: PRIVATE/PENDING_REVIEW/PUBLISHED/REJECTED, escalated: boolean).
+- `apps/api/scripts/seed/data-reviews.ts` — Journey: "Post-visit feedback" (trigger: AppointmentCompleted + delay 2h → send form).
+- `apps/web/src/lib/api/reviews.ts` — NPS calculation: scheduled job, materialized view по барберу/локації/місяцю.
+- `apps/web/src/lib/api/__tests__/reviews.test.ts` — Proves: Domain: Feedback (clientId, appointmentId, rating, npsScore, text, photos[], isPublic, status: PRIVATE/PENDING_REVIEW/PUBLISHED/REJECTED, escalated: boolean).
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/api/__tests__/reviews.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/api/__tests__/reviews.test.ts` exit 0
+
 ## Why
 
 Зворотний зв'язок = покращення сервісу + соціальний доказ (Google reviews) + утримання (ескалація негативу).

@@ -6,6 +6,19 @@
 ## What
 Resource scheduling beyond the barber: chairs, rooms, equipment (Valencia, cabins). Multi-resource bookings (haircut = barber + chair; scalp-ritual = barber + Valencia), conflict detection, location schedule templates.
 
+
+
+## Implementation plan
+
+- `docs/resource-scheduler.md` — Resource scheduling beyond the barber: chairs, rooms, equipment (Valencia, cabins).
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 CLT-01 bottleneck — one Valencia wash basin per two chairs (catalog): slots with washing queue up for the basin. Without resource scheduling, double bookings of the wash basin are inevitable during scaling.
 

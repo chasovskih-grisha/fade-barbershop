@@ -12,6 +12,20 @@ Add the prompt to `docs/web-cabinet-screens.md` §2 and point `docs/client-scree
 - The heading fallback «Клієнт» is display-only and is never saved.
 - The prompt is not a modal. Other profile sections remain usable.
 
+
+
+## Implementation plan
+
+- `docs/web-cabinet-screens.md` — §2 states the prompt, the fallback, and that it is not a gate.
+- `docs/client-screens.md` — §5 points at §2.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 «Клієнт» is a fallback in the shell today. The docs do not say it must not be stored, or that the profile should ask.
@@ -31,10 +45,3 @@ Add the prompt to `docs/web-cabinet-screens.md` §2 and point `docs/client-scree
 
 - [ ] **A required-name change to OTP.** Sign-in stays phone plus code. The ask happens on the profile
 
-## Implementation plan
-
-- `apps/web/src/app/account/AccountProfileCard.tsx` — «Як до вас звертатись?» shown only when the stored name is empty, as a section and not a modal.
-- `apps/web/src/app/account/useAccountName.ts` — the «Клієнт» heading fallback stays display-only and is never saved.
-
-Checks:
-- `pnpm --filter @fade/web exec jest apps/web/src/app/account/useAccountName.test.ts`

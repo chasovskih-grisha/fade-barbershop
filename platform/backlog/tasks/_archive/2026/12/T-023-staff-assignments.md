@@ -7,6 +7,22 @@
 
 Barber = `User` with `barber` role (phone unique, no password — OTP). Form, location assignments (`StaffAssignment`), weekly `Availability` editor (windows within `OpeningHours`, no overlaps, max 2 windows/day, conflicts with booked appointments), deactivation (hidden from website and slots). Flag "manage schedule myself" (used by phase 22).
 
+
+
+## Implementation plan
+
+- `apps/api/src/locations/domain/staff-assignment.ts` — Barbers, assignments, schedules CRUD.
+- `apps/api/src/locations/infrastructure/prisma-staff-assignment.repository.ts` — Deactivated barber disappears from booking (MNG-ADM-05).
+- `apps/api/scripts/seed/prices-staff.ts` — Deactivated barber disappears from booking (MNG-ADM-05).
+- `apps/api/src/locations/application/staff.spec.ts` — Proves: Barbers, assignments, schedules CRUD.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/locations/application/staff.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/locations/application/staff.spec.ts` exit 0
+
 ## Why
 
 `Availability` is the core of slot validation; gate `MNG-ADM-05…09`.

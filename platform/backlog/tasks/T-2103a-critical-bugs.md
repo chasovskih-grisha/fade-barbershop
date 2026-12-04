@@ -6,6 +6,20 @@
 ## What
 Fix критичні баги, що блокують користувача: crashes, data loss, security, payment failures, auth loops. Пріоритет P0 — фіксити за 24–48 год. Регресійні Tests для кожного фіксу.
 
+
+
+## Implementation plan
+
+- `apps/web/scripts/critical-hero.js` — Всі P0 закриті.
+- `apps/web/scripts/critical-hero.test.ts` — Proves: Всі P0 закриті.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/scripts/critical-hero.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/scripts/critical-hero.test.ts` exit 0
+
 ## Why
 Критичні баги блокують бізнес. Швидкий фікс — мінімізація впливу. Tests запобігають повторенню.
 

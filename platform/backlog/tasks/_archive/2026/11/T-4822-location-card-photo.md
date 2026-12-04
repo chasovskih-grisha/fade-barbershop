@@ -7,6 +7,21 @@
 
 A listing card is type and a logo. The first gallery photo (`photos` sorted by `sortOrder`) becomes the card image, with its caption as the accessible name when a caption exists. `LocationLogo` stays the small mark from T-4609b. No photo means a token surface, not a stock image and not a stretched logo.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/locations/page.tsx` — The card image is the lowest sortOrder photo, cover-cropped, with a fixed aspect so the grid does not jump.
+- `apps/web/src/app/components/shell/LocationLogo.tsx` — The logo mark remains, at the card size, and is not used as the photograph.
+- `apps/web/src/app/locations/__tests__/map.test.tsx` — Proves: The card image is the lowest sortOrder photo, cover-cropped, with a fixed aspect so the grid does not jump.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/locations/__tests__/map.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/locations/__tests__/map.test.tsx` exit 0
+
 ## Why
 
 The guest is choosing a room. The logo does not show the room, and the gallery already has the picture.
@@ -17,17 +32,6 @@ The guest is choosing a room. The logo does not show the room, and the gallery a
 - `apps/web/src/app/components/shell/LocationLogo.tsx`
 - T-4406 (gallery data), T-4609b (the mark on the card)
 
-## Implementation plan
-
-Paths:
-
-- `apps/web/src/app/locations/LocationCard.tsx`
-- `apps/web/src/app/locations/page.tsx`
-- `apps/web/src/app/locations/__tests__/LocationCard.test.tsx`
-
-Checks:
-
-- pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/locations/__tests__/LocationCard.test.tsx"
 ## Done
 
 - [x] The card image is the lowest `sortOrder` photo, cover-cropped, with a fixed aspect so the grid does not jump
@@ -44,7 +48,3 @@ Checks:
 - Opening the photo (T-4834)
 - Replacing the logo component (T-4609b is done)
 - Admin upload (T-4406 is done)
-
-## QA
-
-- `pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/locations/__tests__/LocationCard.test.tsx"` exit 0

@@ -1,5 +1,5 @@
-import { fetchBarbers, listedBarbers, type BarberDto } from './barbers';
-import { fetchLocations } from './locations';
+import { apiBase } from './api-base';
+import { listedBarbers, type BarberDto } from './barbers';
 
 /** Один блок довідника — студія та її люди (T-4852b). */
 export interface StudioRoster {
@@ -10,28 +10,39 @@ export interface StudioRoster {
 }
 
 /**
- * GET /booking/barbers/:locationId приймає саме locationId, тож довідник питає
- * кожну активну студію, а не першу. Людина з двома призначеннями — одна
- * картка в першій студії; порожня студія не дає заголовка (T-4852b).
+ * GET /booking/roster — уся мережа одним запитом. До нього довідник робив
+ * `1 + N` запитів (по одному на студію), а профіль — ще один такий самий
+ * fan-out, щоб знайти одну людину.
+ */
+export async function fetchRoster(): Promise<StudioRoster[]> {
+  const res = await fetch(`${apiBase()}/booking/roster`);
+  if (!res.ok) throw new Error('Failed to fetch roster');
+  const json = await res.json();
+  const list = Array.isArray(json) ? json : (json.data ?? []);
+
+  return (list as Array<{ code?: unknown; name?: unknown; city?: unknown; barbers?: unknown }>)
+    .filter((studio) => typeof studio.code === 'string' && typeof studio.name === 'string')
+    .map((studio) => ({
+      code: studio.code as string,
+      name: studio.name as string,
+      city: typeof studio.city === 'string' ? studio.city : null,
+      barbers: (Array.isArray(studio.barbers) ? studio.barbers : []).filter(
+        (barber): barber is BarberDto =>
+          !!barber && typeof barber === 'object' && !(barber as BarberDto).any
+      ),
+    }));
+}
+
+/**
+ * Довідник групує студії так само, як сайт (T-4852a/T-4852b). Людина з двома
+ * призначеннями лишається в кожній студії — це те саме, що показує екран
+ * студії; попередній `seen`-фільтр ховав її з усіх, крім першої.
  */
 export async function fetchBarbersByStudio(): Promise<StudioRoster[]> {
-  const locations = (await fetchLocations()).filter((location) => location.active);
-  // T-4868: порожній список студій — збій конфігурації, а не «майстрів немає».
-  if (locations.length === 0) throw new Error('No active studios');
-  const replies = await Promise.all(locations.map((location) => fetchBarbers(location.id)));
-  const seen = new Set<string>();
-
-  return locations
-    .map((location, index) => ({
-      code: location.code,
-      name: location.name,
-      city: location.addressParts?.city ?? null,
-      barbers: listedBarbers(replies[index] ?? []).filter((barber) => {
-        if (seen.has(barber.id)) return false;
-        seen.add(barber.id);
-        return true;
-      }),
-    }))
+  const rosters = await fetchRoster();
+  if (rosters.length === 0) throw new Error('No active studios');
+  return rosters
+    .map((roster) => ({ ...roster, barbers: listedBarbers(roster.barbers) }))
     .filter((roster) => roster.barbers.length > 0);
 }
 
@@ -41,44 +52,29 @@ export interface BarberWithStudios {
 }
 
 /**
- * Профіль шукає людину по всіх студіях, як сайт: перша локація не має
- * вирішувати, чи існує майстер другої (T-4861b, T-4867). Вимкнений майстер
- * теж знаходиться — екран сам пояснює, чому запис недоступний (T-4865b).
+ * Профіль шукає людину по всіх студіях, як сайт (T-4861b, T-4867). Тепер це
+ * один roster-запит, а не `fetchLocations` + `fetchBarbers` на кожну локацію.
+ * Вимкнений майстер теж знаходиться — екран сам пояснює, чому запис
+ * недоступний (T-4865b).
  */
 export async function fetchBarberAcrossStudios(id: string): Promise<BarberWithStudios | null> {
-  const locations = await fetchLocations();
-  if (locations.length === 0) throw new Error('No active studios');
-  const replies = await Promise.all(
-    locations.map(async (location) => ({
-      location,
-      barbers: await fetchBarbers(location.id),
-    }))
-  );
+  const rosters = await fetchRoster();
   const needle = id.trim().toLowerCase();
-  const found = replies.flatMap((reply) => reply.barbers).find(
+  const studios = rosters.filter((roster) =>
+    roster.barbers.some((barber) => barber.id.toLowerCase() === needle)
+  );
+  const found = studios.flatMap((roster) => roster.barbers).find(
     (barber) => barber.id.toLowerCase() === needle
   );
   if (!found) return null;
 
-  const studios = replies
-    .filter((reply) => reply.barbers.some((barber) => barber.id.toLowerCase() === needle))
-    .map(({ location }) => ({
-      code: location.code,
-      name: location.name,
-      city: location.addressParts?.city ?? null,
-      barbers: [],
-    }));
-
   return {
     barber: found.locationName ? found : { ...found, locationName: studios[0]?.name },
-    studios,
+    studios: studios.map(({ code, name, city }) => ({ code, name, city, barbers: [] })),
   };
 }
 
-/**
- * Студії, де працює майстер (T-4861b): призначення вже знає довідник, тож
- * профіль фільтрує його, а не вигадує другу модель локацій.
- */
+/** Студії, де працює майстер (T-4861b): roster уже знає призначення. */
 export async function fetchStudiosOfBarber(barberId: string): Promise<StudioRoster[]> {
   const rosters = await fetchBarbersByStudio();
   return rosters.filter((roster) => roster.barbers.some((barber) => barber.id === barberId));

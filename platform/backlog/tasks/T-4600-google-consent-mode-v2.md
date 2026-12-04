@@ -26,6 +26,22 @@
 - У GA4 Config увімкнено вимогу додаткової згоди для analytics; у GTM увімкнено шаблон Consent Mode (Consent defaults → Consent update).
 - `ads_data_redaction` **увімкнено** (редагування ad-click ідентифікаторів, `gclid`, зберігаючи модельну атрибуцію); `url_passthrough` **вимкнено** — `page_location` формуємо самі (T-4592).
 
+
+
+## Implementation plan
+
+- `apps/api/src/haircut-ai/application/manage-consent.ts` — consent: 'default' з analytics_storage: 'denied' пушиться до gtm.js (перевірено в порядку Network).
+- `apps/api/src/locations/infrastructure/google-geocoder.ts` — Відмова → у Network none жодного звернення до google-analytics.com / googletagmanager.com.
+- `apps/api/src/portfolio/application/gallery-consent-copy.ts` — Згода → звернення є; повторна зміна рішення не перезавантажує gtm.js.
+- `apps/api/src/haircut-ai/application/manage-consent.spec.ts` — Proves: consent: 'default' з analytics_storage: 'denied' пушиться до gtm.js (перевірено в порядку Network).
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/haircut-ai/application/manage-consent.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/haircut-ai/application/manage-consent.spec.ts` exit 0
+
 ## Why
 
 GA4 за замовчуванням ставить cookie і шле дані до згоди, якщо його просто вставити в тег. T-4402 вимагає прямо протилежного («трекери не завантажуються до згоди»), тому ми поєднуємо дві речі: жорсткий гейт на завантаження (T-4591) **і** Consent Mode v2 як ешелон — якщо порядок пушів колись зламається, дефолт `denied` усе одно не пропустить подію. Свідомий компроміс: без cookieless-трафіку ми втрачаємо модель конверсій Google на відмовлених — для «10 секунд до запису» це прийнятно.

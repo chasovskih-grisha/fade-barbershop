@@ -13,6 +13,19 @@ Dark mode for the online shop:
 - Smooth transitions
 - Product image dark mode variants
 
+## Implementation plan
+
+- `apps/web/scripts/dark-mode-audit.mjs` — System preference works.
+- `apps/web/src/lib/analytics/analytics-shop.ts` — Manual toggle works.
+- `apps/web/src/lib/analytics/analytics-shop.test.ts` — Proves: System preference works.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/analytics-shop.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/analytics/analytics-shop.test.ts` exit 0
+
 ## Sources
 
 - T-4515 (dark-first theme)

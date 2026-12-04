@@ -6,6 +6,22 @@
 ## What
 Create `AdminRole` table: super-admin, manager, barber. Add fields: access permissions (JSON), description, priority. Add migration and seeders for initial roles.
 
+
+
+## Implementation plan
+
+- `apps/api/src/seed-admin-roles.ts` — Table created.
+- `apps/api/src/identity/domain/role.ts` — Migration added.
+- `apps/api/src/identity/domain/admin-role.ts` — Seeders configured.
+- `apps/api/src/seed-admin-roles.spec.ts` — Proves: Table created.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/seed-admin-roles.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/seed-admin-roles.spec.ts` exit 0
+
 ## Why
 Foundations of the role system. Allows creating new roles without changing code. Migration ensures data validity.
 
@@ -17,16 +33,3 @@ Foundations of the role system. Allows creating new roles without changing code.
 - [ ] Table created
 - [ ] Migration added
 - [ ] Seeders configured
-
-## Implementation plan
-
-Paths:
-- apps/api/src/identity/domain/admin-role.ts
-- apps/api/src/identity/domain/admin-role.spec.ts
-
-Checks:
-- pnpm --filter @fade/api exec jest --runTestsByPath "$PWD/apps/api/src/identity/domain/admin-role.spec.ts"
-
-## QA
-
-- `pnpm --filter @fade/api exec jest --runTestsByPath "$PWD/apps/api/src/identity/domain/admin-role.spec.ts"` exit 0

@@ -30,6 +30,24 @@ Responsive/PWA-ready архітектура для всіх ролей (одна
   - Profile: редагування, зв'язані пристрої (T-4422)
 - **PWA features**: service worker (offline cache T-4429), install prompt, push notifications (Web Push API), background sync
 
+
+
+## Implementation plan
+
+- Responsive breakpoints: mobile (<640), tablet (640-1024), desktop (>1024) — дизайн-токени.
+- Touch-first UI: min tap target 48dp, свайп-жести, pull-to-refresh, skeleton loaders.
+- PWA: manifest, service worker (Workbox), offline fallback (кеш останніх даних), push subscription (VAPID).
+- NativeWind: Tailwind для React Native Web + Expo — спільні стилі.
+- Dark-first theme: CSS variables, автоматичне перемикання по system preference.
+- A11y: axe-core в CI, focus-visible, skip-links, ARIA labels.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 Мобільний перш — клієнти і барбери живуть в телефонах. PWA = без сторів, швидкі оновлення.

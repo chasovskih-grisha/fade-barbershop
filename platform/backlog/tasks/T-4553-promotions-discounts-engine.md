@@ -16,6 +16,22 @@ Expanding discounts (T-152/153/4450) into a flexible promotions engine:
 - **Discount history**: usage log (appointmentId, discountId, amount, ruleVersion) for audit (T-4216)
 - **Admin UI**: Promo Code Manager, Automatic Rules Builder (visual), campaign association, revenue impact preview
 
+
+
+## Implementation plan
+
+- `apps/api/src/discounts/application/promotions.service.ts` — Domain: Promotion (type: CODE/RULE, config: JSON logic, validity, limits, stackingPriority, capPercent), PromotionUsage (clientId, promotionId, appointmentId, usedAt).
+- `apps/api/src/discounts-admin/discounts-admin.service.ts` — Engine: evaluation during FinalPrice calculation (billing) — sequence: base price → automatic rules → promo code → VIP → membership → loyalty → cap 30%.
+- `apps/api/src/discounts-admin/discounts-admin.controller.ts` — Promo code validation: real-time in booking flow, admin panel.
+- `apps/api/src/discounts/application/apply-discount.service.spec.ts` — Proves: Domain: Promotion (type: CODE/RULE, config: JSON logic, validity, limits, stackingPriority, capPercent), PromotionUsage (clientId, promotionId,….
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/discounts/application/apply-discount.service.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/discounts/application/apply-discount.service.spec.ts` exit 0
+
 ## Why
 
 Marketing campaigns require flexible, versioned rules with limits. Current DSC is basic.

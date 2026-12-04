@@ -14,6 +14,20 @@ Deep links для quick-booking:
 - Invalid link handling
 - Analytics tracking
 
+## Implementation plan
+
+- `apps/web/src/lib/calendar-links.ts` — Service pre-fill працює.
+- `apps/web/src/app/booking/share/booking-share-links.ts` — Barber pre-fill працює.
+- `apps/web/src/app/account/appointments/book-again.ts` — Time slot pre-fill працює.
+- `apps/web/src/app/booking/share/__tests__/booking-share-links.test.ts` — Proves: Service pre-fill працює.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/share/__tests__/booking-share-links.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/share/__tests__/booking-share-links.test.ts` exit 0
+
 ## Sources
 
 - T-053 (quick-booking context)

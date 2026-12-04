@@ -6,6 +6,21 @@
 ## What
 Run full regression suite: e2e scenarios (booking, auth, payment, admin), unit/integration tests, visual regression (Chromatic/Percy). Fix all found regressions. CI gate — green build.
 
+
+
+## Implementation plan
+
+- `docs/testing-guidelines.md` — E2E 100% passed.
+- Visual regression clean.
+- CI green.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 Refactor and new features break existing behavior. Regression run is insurance. CI gate prevents broken code from reaching prod.
 

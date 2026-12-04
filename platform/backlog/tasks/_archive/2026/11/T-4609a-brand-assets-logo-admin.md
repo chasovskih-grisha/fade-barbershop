@@ -18,6 +18,20 @@
 
 **Адмін-UI.** Секція «Логотип» на сторінці локації поруч із контактами/галереєю (T-4406): `PhotoUpload` із `packages/ui` (вже є, T-004), preview одразу на темному і на молочному полі, вибір варіанта mark/lockup, обов'язковий `alt`, видалення. Стани: loading, помилка завантаження, невибраний варіант — не віддавати на публічну сторінку.
 
+## Implementation plan
+
+- `packages/brand-assets/scripts/sync.mjs` — packages/brand-assets: асети + README з provenance + sync/verify; розходження checksum → ненульовий exit; крок у CI.
+- `apps/web/src/lib/asset-url.ts` — PublicMediaStorage: порт + адаптер, публічний бакет location-brand, WebP, delete, публічний URL.
+- `apps/admin/src/app/locations/[id]/use-logo.ts` — LocationLogo + migration; variant, lightUrl, darkUrl, alt (not null).
+- `packages/brand-assets/scripts/sync.test.mjs` — Proves: packages/brand-assets: асети + README з provenance + sync/verify; розходження checksum → ненульовий exit; крок у CI.
+
+Checks:
+- `node --test packages/brand-assets/scripts/sync.test.mjs`
+
+## QA
+
+- `node --test packages/brand-assets/scripts/sync.test.mjs` exit 0
+
 ## Why
 
 `Location` (`schema.prisma:125`) не має поля логотипу, `LocationPhoto` (`:189`) — галерея, а публічного медіа-конвеєра в платформі не існує взагалі: `LocationPhoto.url` у сіді — зовнішній unsplash-URL (`seed-dev.mjs:44`). Аудит 2026-09-29: жодного асету бренду в `apps/*` none (`public/` відсутній), `SiteHeader.tsx:9` малює логотип шрифтом усупереч `design-system.md` §Типографіка.

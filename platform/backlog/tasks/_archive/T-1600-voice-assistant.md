@@ -16,3 +16,15 @@
 ## Залежності
 - T-1600a (STT)
 - T-1600b (TTS)
+
+## Implementation plan
+
+- Carry out the work this task describes.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+

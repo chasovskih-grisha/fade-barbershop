@@ -3,8 +3,7 @@
 
 import { REMINDER_DUE_EVENT_TYPE, type ReminderDuePayload } from './appointment-reminder-ports';
 import type { HandleOutcome, NotificationEvent } from './send-booking-confirmation';
-import type { EmailSender } from '../../shared/email/ports';
-import type { SmsSender } from './booking-confirmation-sms';
+import type { EmailSender, SmsSender } from '../shared/email/ports';
 import type { ClientContacts, LocationContacts, ServiceCatalog } from './booking-confirmation-ports';
 import type { NotificationJournal } from './booking-confirmation-ports';
 import type { AppointmentReminderSettingsPort } from '../domain/appointment-reminder-settings';

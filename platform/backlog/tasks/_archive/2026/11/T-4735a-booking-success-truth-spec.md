@@ -13,6 +13,20 @@ Add a short «Після підтвердження» note to `docs/booking-flow
 - No preference chips, no rating, no reminder toggle, no support bot.
 - No calendar button on this screen until T-4446 supplies a link that includes the start and the end.
 
+## Implementation plan
+
+- `docs/booking-flow.md` — The note lists the four facts and the one link.
+- It names what the screen does not contain.
+- The screen always shows location, service, barber, and the chosen time.
+- A photo and a comment appear when the visit has them. Their absence does not hide the four facts.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 The flow doc ends at payment. The screen that shipped after it is not described, so the fake controls have nothing to be checked against.

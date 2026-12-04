@@ -6,7 +6,7 @@ export default function SentimentAlertsCard({
   alerts: ReputationAnalytics['sentimentAlerts'];
 }) {
   return (
-    <div className="bg-white rounded-card border border-line shadow-sm p-6 space-y-4">
+    <div className="bg-surface-raised rounded-card border border-line shadow-sm p-6 space-y-4">
       <div className="flex justify-between items-center">
         <h2 className="text-h4 font-bold text-fg">⚡ Sentiment Alert Rules</h2>
         <span className="text-xs font-bold bg-semantic-warning/15 text-semantic-warning px-2 py-0.5 rounded">

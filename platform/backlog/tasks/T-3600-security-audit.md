@@ -7,6 +7,22 @@
 
 Comprehensive security audit of the platform: API authentication/authorization checks (JWT, RBAC), OWASP Top 10 vulnerabilities, dependency vulnerability scanning (pnpm audit, Snyk), rate limiting, SQL injection prevention, XSS/CSRF protections, secrets management review.
 
+
+
+## Implementation plan
+
+- `apps/api/src/shared/security/security-headers.ts` — Security audit completed and report generated.
+- `apps/api/src/identity/application/list-login-audit.ts` — Critical and high vulnerabilities resolved.
+- `apps/api/src/identity/privacy/domain/privacy-audit.ts` — Rate limiting and security headers verified.
+- `apps/api/src/shared/security/security-headers.spec.ts` — Proves: Security audit completed and report generated.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/shared/security/security-headers.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/shared/security/security-headers.spec.ts` exit 0
+
 ## Why
 
 Ensuring robust security before public release and protecting sensitive client and staff data (PII, payment info).

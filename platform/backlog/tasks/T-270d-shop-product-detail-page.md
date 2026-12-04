@@ -15,6 +15,20 @@ Product detail page for online shop:
 - Reviews section (future)
 - Product specifications
 
+## Implementation plan
+
+- `apps/api/src/shop/domain/product-details.ts` — Image gallery works.
+- `apps/api/src/shop/infrastructure/shop-product-row.ts` — Description is displayed.
+- `apps/api/src/shop/infrastructure/shop-product-write.ts` — Variants work.
+- `apps/api/src/shop/domain/product-details.spec.ts` — Proves: Image gallery works.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/domain/product-details.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/domain/product-details.spec.ts` exit 0
+
 ## Sources
 
 - T-270 (shop context)

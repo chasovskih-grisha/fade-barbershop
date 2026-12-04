@@ -18,23 +18,19 @@ export function StepIndicator({
   'aria-label': ariaLabel = 'Кроки запису',
 }: StepIndicatorProps) {
   return (
-    <ol aria-label={ariaLabel} className={cn('flex items-center gap-1.5', className)}>
+    <ol aria-label={ariaLabel} className={cn('flex w-full items-center gap-1.5', className)}>
       {steps.map((step, index) => {
         const done = index < current;
         const active = index === current;
         return (
-          <li key={step} className="flex items-center">
+          <li key={step} className="flex flex-1 items-center">
             <span
               aria-current={active ? 'step' : undefined}
               role={active ? 'status' : undefined}
               aria-label={`${index + 1} з ${steps.length}: ${step}${done ? ' (виконано)' : active ? ' (поточний)' : ''}`}
               className={cn(
-                'block h-1.5 rounded-full transition-all duration-200',
-                active
-                  ? 'w-8 bg-amber-500 shadow-sm'
-                  : done
-                    ? 'w-4 bg-zinc-400'
-                    : 'w-4 bg-zinc-200 dark:bg-zinc-800'
+                'block h-1.5 w-full rounded-pill transition-all duration-normal',
+                active ? 'bg-fg' : done ? 'bg-fg-muted' : 'bg-line'
               )}
             >
               <span className="sr-only">{step}</span>

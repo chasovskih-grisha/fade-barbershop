@@ -21,6 +21,22 @@ Extend referral program (T-062/220) to full system:
   - Admin review of suspicious patterns (many referrals per day, one IP)
 - **Referral analytics**: total, converted, revenue from referrals, referral clients LTV, CAC
 
+
+
+## Implementation plan
+
+- `apps/api/src/referrals/referrals.module.ts` — Domain: ReferralCode (clientId, code, createdAt), Referral (referrerId, referredId, code, status: PENDING/QUALIFIED/REWARDED/REVOKED, qualifiedAt, rewardIssuedAt).
+- `apps/api/src/referrals/domain/referral-state.ts` — Registration flow: accept ref param → save ReferredBy in ClientProfile (immutable).
+- `apps/api/src/referrals/domain/referral-events.ts` — Qualification: event handler on AppointmentCompleted → check Referral status → issue rewards (loyalty T-4551 + promo T-4553).
+- `apps/api/src/referrals/referral.spec.ts` — Proves: Domain: ReferralCode (clientId, code, createdAt), Referral (referrerId, referredId, code, status: PENDING/QUALIFIED/REWARDED/REVOKED, qualifiedAt,….
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/referrals/referral.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/referrals/referral.spec.ts` exit 0
+
 ## Why
 
 Viral growth, low CAC. Altegio: programy poleceń, linki, śledzenie, nagrody, antyfraud.

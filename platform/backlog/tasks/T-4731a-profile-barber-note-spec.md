@@ -12,6 +12,20 @@ Add the quote to `docs/web-cabinet-screens.md` §2 under preferences, and point 
 - Empty: «Майстер ще нічого не побачить».
 - Unsaved edits do not change it.
 
+
+
+## Implementation plan
+
+- `docs/web-cabinet-screens.md` — §2 describes the quote and the empty sentence.
+- `docs/client-screens.md` — §5 points at §2.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 The hint promises the barber will see the text. The spec never shows which text.
@@ -31,10 +45,3 @@ The hint promises the barber will see the text. The spec never shows which text.
 
 - [ ] **A preview of the draft.** The spec says saved lines only
 
-## Implementation plan
-
-- `apps/web/src/app/account/AccountPreferencesCard.tsx` — the saved-note quote «Цей текст побачить ваш майстер перед візитом» on both surfaces.
-- `apps/web/src/app/account/preferences.ts` — the note limit the quote sits under: 20 lines, 100 characters.
-
-Checks:
-- `pnpm --filter @fade/web exec jest apps/web/src/app/account/saved-note-quote.test.tsx`

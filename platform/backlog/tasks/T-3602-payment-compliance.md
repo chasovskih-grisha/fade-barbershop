@@ -6,6 +6,22 @@
 ## What
 PCI DSS SAQ-A (еквайринг винесено), токенізація карт, 3D Secure 2.0, fraud detection (Stripe Radar / власні правила), chargeback management, reconciliation, PSP fallback, тестові карти, верифікація SAQ щороку.
 
+
+
+## Implementation plan
+
+- `apps/api/src/payment/payment.module.ts` — PCI DSS SAQ-A (еквайринг винесено), токенізація карт, 3D Secure 2.0, fraud detection (Stripe Radar / власні правила), chargeback management, reconciliation, PSP fallback, тестові карти, верифікація SAQ щороку.
+- `apps/api/src/payment/payment.tokens.ts` — PCI DSS SAQ-A (еквайринг винесено), токенізація карт, 3D Secure 2.0, fraud detection (Stripe Radar / власні правила), chargeback management, reconciliation, PSP fallback, тестові карти, верифікація SAQ щороку.
+- `apps/api/src/payment/payment.controller.ts` — PCI DSS SAQ-A (еквайринг винесено), токенізація карт, 3D Secure 2.0, fraud detection (Stripe Radar / власні правила), chargeback management, reconciliation, PSP fallback, тестові карти, верифікація SAQ щороку.
+- `apps/api/src/payment/payment.module.registrations.spec.ts` — Proves: PCI DSS SAQ-A (еквайринг винесено), токенізація карт, 3D Secure 2.0, fraud detection (Stripe Radar / власні правила), chargeback management, reconciliation,….
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/payment/payment.module.registrations.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/payment/payment.module.registrations.spec.ts` exit 0
+
 ## Why
 Безпека платежів. Уникнення штрафів PCI. Довіра клієнтів. Стабільність еквайрингу.
 

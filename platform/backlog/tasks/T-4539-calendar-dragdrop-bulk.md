@@ -20,6 +20,22 @@
 - **Search**: по імені клієнта, телефону, послузі в межах видимого періоду
 - **Keyboard navigation**: стрілки між слотами, Enter — дії, Escape — відміна виділення
 
+
+
+## Implementation plan
+
+- `apps/web/src/lib/calendar-links.ts` — React-компонент AdminCalendar з перемикачем views (Day/Week/Month/Barber/Team).
+- `apps/admin/src/app/calendar/CalendarToolbar.tsx` — Drag&drop з dnd-kit або нативний HTML DnD, валідація через Availability API.
+- `apps/admin/src/app/calendar/useAdminCalendar.ts` — Bulk toolbar з групами дій, клавіатурні скорочення.
+- `apps/web/src/lib/__tests__/calendar-links.test.ts` — Proves: React-компонент AdminCalendar з перемикачем views (Day/Week/Month/Barber/Team).
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/__tests__/calendar-links.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/__tests__/calendar-links.test.ts` exit 0
+
 ## Why
 
 Оператор на рецепції щодня управляє десятками записів. Drag&drop + bulk — критично для продуктивності.

@@ -6,6 +6,22 @@
 ## What
 Onboarding: чек-лист, documents, доступи, тренінг, бадді, перші 30/60/90 днів. Offboarding: звільнення, передача клієнтів, відкликання доступів, exit interview, остаточний розрахунок. Договори ГПХ/ТД, НДА, політики.
 
+
+
+## Implementation plan
+
+- `apps/api/src/automation/domain/workflow-conditions.ts` — Onboarding: чек-лист, documents, доступи, тренінг, бадді, перші 30/60/90 днів.
+- `apps/api/src/automation/domain/workflow-rule-engine.ts` — Onboarding: чек-лист, documents, доступи, тренінг, бадді, перші 30/60/90 днів.
+- `apps/api/src/automation/domain/workflow-rule-conditions.ts` — Onboarding: чек-лист, documents, доступи, тренінг, бадді, перші 30/60/90 днів.
+- `apps/api/src/automation/domain/workflow-rule-engine.spec.ts` — Proves: Onboarding: чек-лист, documents, доступи, тренінг, бадді, перші 30/60/90 днів.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/automation/domain/workflow-rule-engine.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/automation/domain/workflow-rule-engine.spec.ts` exit 0
+
 ## Why
 Структурований вхід/вихід. Комплаєнс. Збереження клієнтів при виході барбера.
 

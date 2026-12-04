@@ -10,6 +10,20 @@ Referral program settings (RFR-ADM-01 from `docs/admin-screens.md` §13.1):
 - Validation: discount 0–100%, reward 0–100% or fixed amount, terms 1–90 days, attribution 1–30 days.
 - Settings change updates policy for new referrals without affecting existing ones.
 
+
+
+## Implementation plan
+
+- `docs/admin-screens.md` — Referral discount (%), referrer reward (%/amount), reward validity period (90 days), attribution window (30 days), "program enabled" toggle.
+- `docs/referrals.md` — Validation: discount 0–100%, reward 0–100% or fixed amount, terms 1–90 days, attribution 1–30 days.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 Unified referral program settings for the entire network with enable/disable capability.

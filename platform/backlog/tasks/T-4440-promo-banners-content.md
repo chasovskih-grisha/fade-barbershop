@@ -7,6 +7,22 @@
 
 Банерний блок через content (T-030/31): редакційні банери з CTL — дія, кнопка, видимість (сторінка/локація), показ для всіх або сегмента (сіди T-4424), A/B відображення (T-4489 пізніше), статистика показів/кліків. Окремо прив'язка до кампаній (T-152) депозиту/старту.
 
+
+
+## Implementation plan
+
+- `apps/api/src/discounts/domain/promo-code.ts` — Банер: набір полів, превью в адмінці, паблік-рендер.
+- `apps/api/src/content/application/content.fakes.ts` — Метрики показів/кліків у банера (analytics read-модель).
+- `apps/api/src/content/application/content-errors.ts` — Видимість по сторінці/локації/сегменту (без «всюди»).
+- `apps/api/src/content/application/content.spec.ts` — Proves: Банер: набір полів, превью в адмінці, паблік-рендер.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/content/application/content.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/content/application/content.spec.ts` exit 0
+
 ## Why
 
 «Зимова акція», «новий барбер», «перший візит −20%» — на вітрині потрібні змінні родники без нових релізів; контент — природний канал (не «Add кодом»).

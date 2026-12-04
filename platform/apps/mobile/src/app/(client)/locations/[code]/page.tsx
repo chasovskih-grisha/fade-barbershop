@@ -10,11 +10,11 @@ import { LocationPrices } from '../../../../components/LocationPrices';
 import { LocationInactive } from '../../../../components/LocationInactive';
 import { LocationLoading, LocationNotFound } from './location-screen-states';
 import { ShareStudioButton } from './ShareStudioButton';
-import { barberHref } from '../../../../lib/routes';
+import { barberHref, barbersHref } from '../../../../lib/routes';
 import { styles } from '../../../index.styles';
 
 export default function LocationScreen() {
-  const { code } = useLocalSearchParams<{ code: string }>();
+  const { code, from } = useLocalSearchParams<{ code: string; from?: string }>();
   const router = useRouter();
   const [location, setLocation] = useState<LocationDto | null>(null);
   const [loading, setLoading] = useState(true);
@@ -60,12 +60,20 @@ export default function LocationScreen() {
     <ScrollView contentContainerStyle={styles.content}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`Назад до списку студій, ${location.name}`}
+        accessibilityLabel={
+          from === 'barbers'
+            ? `Назад до майстрів студії ${location.name}`
+            : `Назад до списку студій, ${location.name}`
+        }
         testID="studio-back"
         style={{ marginBottom: 16 }}
-        onPress={() => router.push('/')}
+        onPress={() =>
+          router.push(from === 'barbers' ? barbersHref({ studio: location.code }) : '/')
+        }
       >
-        <Text style={styles.cardMuted}>← Назад до списку</Text>
+        <Text style={styles.cardMuted}>
+          {from === 'barbers' ? '← До майстрів' : '← Назад до списку'}
+        </Text>
       </Pressable>
 
       <Text style={styles.hero} testID="studio-name">

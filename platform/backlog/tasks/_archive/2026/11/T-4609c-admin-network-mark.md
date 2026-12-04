@@ -15,6 +15,18 @@
 
 Секція завантаження логотипа локації (T-4609a) не змінюється. Це знак мережі в хромі, не файл конкретної локації.
 
+## Implementation plan
+
+- `apps/admin/src/app/components/BrandWordmark.tsx` — @fade/admin залежить від @fade/brand-assets.
+- `apps/admin/src/app/components/BrandWordmark.test.tsx` — Proves: @fade/admin залежить від @fade/brand-assets.
+
+Checks:
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/components/BrandWordmark.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/components/BrandWordmark.test.tsx` exit 0
+
 ## Why
 
 `BrandWordmark.tsx` підписує іконку галочки як логотип Fade. Логін (`login/page.tsx`) набирає «Fade · Admin» шрифтом display. `design-system.md` §Типографіка і `brand/logo/system/README.md` це забороняють. Пакет із нічним lockup уже лежить поруч і ніким не імпортується.

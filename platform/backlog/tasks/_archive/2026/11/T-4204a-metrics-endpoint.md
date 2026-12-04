@@ -6,6 +6,20 @@
 ## What
 `GET /metrics` (text/plain; version=0.0.4): процесні метрики (uptime, версія Node, RSS), лічильники геокодера (ті самі, що /health) і датчики лагу outbox (`fade_outbox_pending_messages`, `fade_outbox_oldest_pending_seconds` — з OutboxLagProbe через ModuleRef, як у /health). MetricsModule імпортує HealthModule — GeocoderMetrics спільний інстанс з /health. У мінімальній збірці outbox-рядки відсутні.
 
+## Implementation plan
+
+- `apps/api/src/shared/metrics/http-metrics.ts` — GET /metrics (text/plain; version=0.0.4): процесні метрики (uptime, версія Node, RSS), лічильники геокодера (ті самі, що /health) і датчики лагу outbox (fade_outbox_pending_messages,….
+- `apps/api/src/shared/metrics/metrics.module.ts` — GET /metrics (text/plain; version=0.0.4): процесні метрики (uptime, версія Node, RSS), лічильники геокодера (ті самі, що /health) і датчики лагу outbox (fade_outbox_pending_messages,….
+- `apps/api/src/shared/rum/web-vitals-metrics.ts` — GET /metrics (text/plain; version=0.0.4): процесні метрики (uptime, версія Node, RSS), лічильники геокодера (ті самі, що /health) і датчики лагу outbox (fade_outbox_pending_messages,….
+- `apps/api/src/shared/metrics/http-metrics.spec.ts` — Proves: GET /metrics (text/plain; version=0.0.4): процесні метрики (uptime, версія Node, RSS), лічильники геокодера (ті самі, що /health) і датчики лагу outbox….
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/shared/metrics/http-metrics.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/shared/metrics/http-metrics.spec.ts` exit 0
+
 ## Why
 Промішеус-формат — інтеграційна точка для всього observability-стеку T-4204 (дашборди, алерти). Лічильники in-process агрегуються Prometheus по інстансах сам.
 

@@ -14,6 +14,20 @@ Catalog UI for online shop:
 - Product detail page
 - Breadcrumb navigation
 
+## Implementation plan
+
+- `apps/web/src/lib/api/catalog.ts` — Product grid works.
+- `apps/api/src/shop/domain/catalog-kinds.ts` — Product cards work.
+- `apps/admin/src/app/services/use-catalog.ts` — Category filters work.
+- `apps/api/src/shop/domain/catalog-kinds.spec.ts` — Proves: Product grid works.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/domain/catalog-kinds.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/domain/catalog-kinds.spec.ts` exit 0
+
 ## Sources
 
 - T-270 (shop context)

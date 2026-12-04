@@ -13,6 +13,20 @@ Order tracking для online shop:
 - Notification integration (T-080)
 - Order history in cabinet
 
+## Implementation plan
+
+- `apps/api/src/shop/infrastructure/prisma-shop-order.repository.ts` — Status page працює.
+- `apps/api/src/shop/infrastructure/shop-ordering-rows.ts` — Real-time updates працюють.
+- `apps/api/src/shop/infrastructure/shop-orders.controller.ts` — Tracking number показується.
+- `apps/api/src/billing/application/shop-order-payment.spec.ts` — Proves: Status page працює.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/billing/application/shop-order-payment.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/billing/application/shop-order-payment.spec.ts` exit 0
+
 ## Sources
 
 - T-276 (delivery integration)

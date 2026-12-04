@@ -4,6 +4,25 @@ All notable changes to this project will be documented in this file.
 
 ## Recent Commits
 
+- 94bb38ae qa: T-4533
+- bb369355 qa: T-275
+- b33c4ec9 qa: T-092
+- 7921e58c qa: T-091
+- cd7a0b9c qa: T-053c
+- 0a8acb66 sitemap: use updatedAt for lastModified in sitemap entries (T-2300c)
+- e2201c66 T-4812: Fix ESLint warnings - remove non-null assertions and console.error
+- 736dfda6 T-240: Add consent gating for public review publication
+- fec2a43b feat(mobile): name the app location card and studio controls (T-4848b)
+- 5ebdfd8a feat(booking): gate risky online bookings on confirmed deposit (T-4623)
+- 21e3d68f docs(backlog): refresh the status summary after closing T-3402
+- 83f52f44 done: T-3402
+- a84d53d7 qa: T-3402
+- e65f2bb5 review: T-3402
+- 6e3c82fb docs(backlog): keep the README status summary in step with the claim (T-3402)
+- 098e7985 feat(shop): pass barcode and cost through the variant update (T-3402)
+- 5ebcb6a6 claim: T-3402
+- 35cf2669 fix(platform): clear the repo gates and repair the client-activity DI
+- c8333855 feat(mobile): share the studio from the app (T-4840b)
 - 91578405 chore(backlog): close T-4857 with the barber directory name search shipped
 - c4dc64e3 done: T-4853a
 - 4f12b2e7 qa: T-4853a
@@ -35,22 +54,3 @@ All notable changes to this project will be documented in this file.
 - 7ade9879 done: T-4844
 - e6bb9488 qa: T-4844
 - 34ff5242 review: T-4844
-- 6c115659 chore(backlog): mark T-4836 split behind its website and app slices
-- c18918a1 feat(mobile): link the studio name on a barber card to its studio screen (T-4852b)
-- 7f3b5f56 docs(analytics): add GTM container runbook for export and rollback (T-4590)
-- 9f1aebc4 Archive T-4431 after the delivery-channel slice ships
-- 848d08f7 done: T-4431
-- 44da5c47 Record T-4431 delivery behavior and its remaining linking step
-- 80c70fed qa: T-4431
-- 09caf67f review: T-4431
-- 0196e38d claim: T-4431
-- ff2ffd95 docs(memory): record T-4425 run notes
-- c977cf1b feat(crm): add last-activity block to the client card
-- 707e22f7 Web: shareable directory views, linked studios, live open state, nearby studios
-- 062dbc48 Give the burn queue a reason code, a plan queue and a triage report
-- 06d782b5 Fix the plan gate: resolve ownership, enforce it in next
-- 51fd37bf claim: T-270a
-- 0d3dcd72 Implement planProblems check in claimBlock for next --seat
-- d4707b8c claim: T-4402
-- b409b4c8 claim: T-4714
-- 303414fa docs(backlog): move T-4713 to review — admin phone pin already shipped

@@ -7,6 +7,20 @@
 
 In `docs/web-cabinet-screens.md` §2, state that reviews, loyalty, and certificates are absent from the profile until their own tasks ship. Referrals on the profile are a link to `/account/referrals`, not an empty card. `docs/client-screens.md` §5 keeps those sections as specified for when they have data, and says the current app profile does not render an empty copy of them.
 
+
+
+## Implementation plan
+
+- `docs/web-cabinet-screens.md` — §2 names the link and the three hidden sections.
+- `docs/client-screens.md` — §5 says the app does not render empty copies.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 
 §2 lists the sections as if they are on the page. §5 says to hide a section with no data. The placeholders follow neither.
@@ -27,10 +41,3 @@ In `docs/web-cabinet-screens.md` §2, state that reviews, loyalty, and certifica
 
 - [ ] **Deleting the future sections from the spec.** They stay described. They are hidden until they have data
 
-## Implementation plan
-
-- `apps/web/src/app/account/MyReviewsSection.tsx` — absent until its own task ships; no empty copy on the profile.
-- `apps/web/src/app/account/page.tsx` — referrals is a link to `/account/referrals`, not an empty card.
-
-Checks:
-- `pnpm --filter @fade/web exec jest apps/web/src/app/account/__tests__/profile-doors.test.tsx`

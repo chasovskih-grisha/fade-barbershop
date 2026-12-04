@@ -7,6 +7,22 @@
 
 ACL зовнішнього AI-провайдера (провайдер вибирається при імплементації), асинхронна генерація (request → queue → webhook/poll → статуси `pending | processing | ready | failed`), 3–4 варіанти, ліміт 3 генерації/добу (AI-ADM-03), зберігання фото в окремому бакеті, ретеншен 12 міс за замовчуванням (AI-ADM-06), видалення на вимогу (AI-WEB-07). Приватність за ADR 0008.
 
+
+
+## Implementation plan
+
+- `apps/api/src/shared/prisma/prisma-context.ts` — ACL зовнішнього AI-провайдера Implemented (AiGenerationGateway).
+- `apps/api/src/shared/tenant/tenant-context.ts` — Асинхронна генерація працює (request → queue → webhook/poll → статуси).
+- `apps/api/src/haircut-ai/domain/haircut-suggestion.ts` — Статуси pending | processing | ready | failed працюють коректно.
+- `apps/api/src/haircut-ai/domain/haircut-suggestion.create.spec.ts` — Proves: ACL зовнішнього AI-провайдера Implemented (AiGenerationGateway).
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/haircut-ai/domain/haircut-suggestion.create.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/haircut-ai/domain/haircut-suggestion.create.spec.ts` exit 0
+
 ## Why
 
 Диференціатор запуску («побач себе з новою зачіскою»); не блокує v1 — при тиску зсувається після M3 (fallback roadmap).

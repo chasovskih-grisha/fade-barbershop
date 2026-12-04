@@ -9,6 +9,20 @@
 
 The listing hero and cards use `surface`, `line`, and `fg` tokens. The internal label «CLT-01» is not a guest eyebrow. Decorative blur, gradient, pulse, and arbitrary type sizes leave this route.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/locations/page.tsx` — The listing route has no gradient, no blur orb, no accent-blue fill, and no animate-pulse.
+- `apps/web/src/app/locations/__tests__/city-listing.test.tsx` — Proves: The listing route has no gradient, no blur orb, no accent-blue fill, and no animate-pulse.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/locations/__tests__/city-listing.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/locations/__tests__/city-listing.test.tsx` exit 0
+
 ## Why
 
 The listing is the first public directory. It currently breaks the system the other public pages are held to.
@@ -19,16 +33,6 @@ The listing is the first public directory. It currently breaks the system the ot
 - `apps/web/src/app/locations/page.tsx`
 - T-053w (phantom classes on booking screens — a different route)
 
-## Implementation plan
-
-Paths:
-
-- `apps/web/src/app/locations/page.tsx`
-- `apps/web/src/app/locations/__tests__/night-system.test.ts`
-
-Checks:
-
-- pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/locations/__tests__/night-system.test.ts"
 ## Done
 
 - [ ] The listing route has no gradient, no blur orb, no `accent-blue` fill, and no `animate-pulse`
@@ -45,7 +49,3 @@ Checks:
 - Retheming the whole product (T-2100)
 - Booking-screen phantom classes (T-053w)
 - The facts on the card (T-4820) and the photo (T-4822)
-
-## QA
-
-- `pnpm --filter @fade/web exec jest --runTestsByPath "$PWD/apps/web/src/app/locations/__tests__/night-system.test.ts"` exit 0

@@ -22,6 +22,19 @@ Checkout process for online shop:
 - T-011 (shared session)
 - online-shop.md
 
+## Implementation plan
+
+- `apps/api/src/shop/application/checkout.ts` — Login step works.
+- `apps/web/src/lib/analytics/analytics-shop.ts` — Address form works.
+- `apps/api/src/shop/application/cart-checkout.spec.ts` — Proves: Login step works.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/application/cart-checkout.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/shop/application/cart-checkout.spec.ts` exit 0
+
 ## Done
 
 - [ ] Login step works

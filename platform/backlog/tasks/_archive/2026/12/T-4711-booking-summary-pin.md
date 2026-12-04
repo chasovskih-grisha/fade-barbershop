@@ -9,6 +9,22 @@ While a client is still choosing, the decisions already made stay pinned at the 
 
 The slot grid is long. Today the only record of "where, what, and who" is the screens the client has left. This epic keeps that record on screen.
 
+
+
+## Implementation plan
+
+- `apps/web/src/app/booking/booking-summary-facts.ts` — On the slot step the client sees location, service, and barber without scrolling, and the chosen time stays visible while the grid scrolls.
+- `apps/web/src/app/booking/BookingSummary.tsx` — Changing one earlier fact uses the same step change as Back. The pin does not keep a fact the flow has cleared.
+- `apps/web/src/app/booking/bookingApi.ts` — Changing one earlier fact uses the same step change as Back. The pin does not keep a fact the flow has cleared.
+- `apps/web/src/app/booking/__tests__/booking-summary.test.tsx` — Proves: On the slot step the client sees location, service, and barber without scrolling, and the chosen time stays visible while the grid scrolls.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/booking-summary.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/booking/__tests__/booking-summary.test.tsx` exit 0
+
 ## Why
 
 A client who is picking a time should not have to remember the location, the service, or the barber, and should not have to walk the whole flow backwards to change one of them. Screen 5 already repeats the visit as a receipt. The gap is the steps before that.
@@ -21,13 +37,9 @@ A client who is picking a time should not have to remember the location, the ser
 
 ## Done
 
-- [x] Slices a and b are `done`
-- [x] On the slot step the client sees location, service, and barber without scrolling, and the chosen time stays visible while the grid scrolls
-- [x] Changing one earlier fact uses the same step change as Back. The pin does not keep a fact the flow has cleared
-
-Closed 2026-11-29: `BookingSummary` renders in the booking shell and reads `useBookingFlow`
-(`apps/web/src/app/booking/BookingSummary.tsx`); `booking-summary.test.tsx` covers the fact rules,
-the any-barber label, the edit jump, the hidden states, and the single time announcement (7/7 green).
+- [ ] Slices a and b are `done`
+- [ ] On the slot step the client sees location, service, and barber without scrolling, and the chosen time stays visible while the grid scrolls
+- [ ] Changing one earlier fact uses the same step change as Back. The pin does not keep a fact the flow has cleared
 
 ## Risks
 

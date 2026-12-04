@@ -7,6 +7,21 @@
 
 Universal Links (iOS) / App Links (Android) на `fade.com.ua` (зокрема `/booking`): `fade://` схема для глибокого переходу в екрани (запис, послуга, локація, блок керування записом T-4418). Конфіг AASA/`assetlinks.json`, людино-readable fallback через веб-сторінку.
 
+
+
+## Implementation plan
+
+- `apps/web/src/lib/calendar-links.ts` — fade:// та Universal/App Links маршрутизуються в екрани.
+- `apps/web/src/app/booking/share/booking-share-links.ts` — Флоу з посилання запису відкриває потрібну дію без додаткових кроків.
+- `apps/web/src/lib/__tests__/calendar-links.test.ts` — Proves: fade:// та Universal/App Links маршрутизуються в екрани.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/__tests__/calendar-links.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/__tests__/calendar-links.test.ts` exit 0
+
 ## Why
 
 Посилання з SMS/вітрини повинні відкривати запис у додатку, а не кидати на «встановіть додаток»; без deep links все маркетплейс-трафік втрачає контекст.

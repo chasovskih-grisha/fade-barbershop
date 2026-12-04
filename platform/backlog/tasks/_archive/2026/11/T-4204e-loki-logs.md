@@ -6,6 +6,17 @@
 ## What
 Services `loki` (single-binary, filesystem, port 19095) and `promtail` in `obs` profile. The api container writes the same daily JSON files (`DailyFileLogger`, observability.md §2 contract) to the shared volume `api_logs`; promtail tails `/var/log/fade/*/*/*/api.log`, pipeline: timestamp from `ts`, label `level`, push to Loki. Grafana: Loki datasource (uid `loki-fade`) + logs panel on "Fade — Overview" (`{app="api", job="fade-api"} | json | ...`).
 
+## Implementation plan
+
+- `docs/observability.md` — Services loki (single-binary, filesystem, port 19095) and promtail in obs profile.
+
+Checks:
+- `pnpm docs:validate`
+
+## QA
+
+- `pnpm docs:validate` exit 0
+
 ## Why
 The log contract §2 ("do not change without T-4204") got a consumer: JSON lines are searchable (level — label, ctx/src/msg — via `| json`), without changing the logger. Volume — zero changes in the application.
 

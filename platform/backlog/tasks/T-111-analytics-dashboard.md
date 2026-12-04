@@ -11,6 +11,22 @@ Comprehensive analytics dashboard for founders and location managers in the admi
 - Charts and breakdowns: hourly revenue heatmap, popular services, barber performance comparison.
 - Export to CSV/Excel for financial reporting.
 
+
+
+## Implementation plan
+
+- `apps/admin/src/app/analytics/analytics-types.ts` — Backend aggregation queries and API endpoints for analytics metrics.
+- `apps/admin/src/app/analytics/AnalyticsExport.tsx` — Admin dashboard UI with charts (revenue, occupancy, services, barbers).
+- `apps/admin/src/app/analytics/AnalyticsStates.tsx` — Location and date range filters.
+- `apps/admin/src/app/analytics/page.test.tsx` — Proves: Backend aggregation queries and API endpoints for analytics metrics.
+
+Checks:
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/analytics/page.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/admin exec jest apps/admin/src/app/analytics/page.test.tsx` exit 0
+
 ## Why
 
 Data-driven decision making for capacity planning, pricing, and staff performance evaluation.

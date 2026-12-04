@@ -14,6 +14,18 @@ A/B testing for quick-booking:
 - Statistical significance analysis
 - Result dashboard
 
+## Implementation plan
+
+- `apps/web/src/app/account/appointments/book-again.ts` — Framework Implemented.
+- `apps/web/src/app/account/appointments/__tests__/book-again-button.test.tsx` — Proves: Framework Implemented.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/appointments/__tests__/book-again-button.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/app/account/appointments/__tests__/book-again-button.test.tsx` exit 0
+
 ## Sources
 
 - T-110 (analytics context)

@@ -26,10 +26,6 @@ On a database where only admin exists: log in, see empty locations, barbers, and
 - [ ] First location is created without any seed rows. After it, the first barber and first service are created
 - [ ] Run on a clean database after T-4614b, not on top of `seed:dev`
 
-## Review (2026-11-29)
-
-Empty states for locations (`page.tsx`), services (`ServicesManager.tsx`) and barbers (`BarbersTable.tsx`) are in the tree with tests. The row's last criterion — a run on a clean database — needs a database this pass cannot touch.
-
 ## Risks
 
 - [ ] **Barber without location**: creation form should not require a location that does not exist yet; assignment to location happens after the location appears

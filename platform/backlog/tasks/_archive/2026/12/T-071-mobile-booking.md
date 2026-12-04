@@ -7,6 +7,20 @@
 
 Same flow, mobile differences `booking-flow.md`: separate screens with progress, back-gesture, tap-selection of cards, camera as source for AI photos (AI-MOB-02), offline — "no connection", photo is not lost (AI-MOB-03).
 
+## Implementation plan
+
+- `apps/api/src/booking/booking.module.ts` — Flow pass on iOS/Android.
+- `apps/web/src/app/booking/bookingApi.ts` — GWT flow scenarios executed on mobile branches.
+- `apps/web/src/app/booking/booking-url.ts` — GWT flow scenarios executed on mobile branches.
+- `apps/api/src/booking/booking.module.spec.ts` — Proves: Flow pass on iOS/Android.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/booking/booking.module.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/booking/booking.module.spec.ts` exit 0
+
 ## Sources
 
 - `booking-flow.md` (Mobile differences); `client-screens.md` §1–3; AI-MOB-*

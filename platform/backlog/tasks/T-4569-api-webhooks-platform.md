@@ -18,6 +18,22 @@
 - **Developer Portal**: Documentation (OpenAPI/Swagger), API Explorer, ключі управління, webhooks тестування (ngrok-like tunnel)
 - **SDKs**: TypeScript (npm `@fade/api-client`), Python (опціонально) — автогенерація з OpenAPI
 
+
+
+## Implementation plan
+
+- `apps/api/src/payment/infrastructure/stripe-webhook-request.ts` — API Gateway: Kong / NestJS Gateway / AWS API Gateway — auth, rate limit, logging, routing.
+- `apps/api/src/payment/infrastructure/stripe-webhook.controller.ts` — Auth: API Key generation (prefix fk_live_/fk_test_), OAuth 2.0 server (Hydra/Keycloak або custom), JWT validation.
+- `apps/api/src/billing/application/process-stripe-webhook.use-case.ts` — Rate limiter: Redis-based sliding window, distributed, configurable tiers.
+- `apps/api/src/payment/infrastructure/stripe-webhook.controller.spec.ts` — Proves: API Gateway: Kong / NestJS Gateway / AWS API Gateway — auth, rate limit, logging, routing.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/payment/infrastructure/stripe-webhook.controller.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/payment/infrastructure/stripe-webhook.controller.spec.ts` exit 0
+
 ## Why
 
 Екосистема партнерів, кастомні інтеграції клієнтів, маркетплейс додатків. FADE = platform.

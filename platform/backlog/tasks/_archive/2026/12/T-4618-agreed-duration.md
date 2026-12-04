@@ -11,6 +11,20 @@ A booked visit keeps the length it was given at booking. Editing the service dur
 
 This epic stores the booked length and makes slot generation trust the stored end, not the live catalog duration.
 
+
+
+## Implementation plan
+
+- `apps/api/src/scheduling/domain/agreed-duration.ts` — agreed duration snapshot used at booking, ADR 0006 for time; catalog duration is only a fallback.
+- `apps/api/src/scheduling/application/agreed-duration.spec.ts` — Proves: Changing a service duration does not move the end of any existing visit.
+
+Checks:
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/application/agreed-duration.spec.ts`
+
+## QA
+
+- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/application/agreed-duration.spec.ts` exit 0
+
 ## Why
 
 The next client is already promised a chair. A catalog edit must not move that promise.
@@ -38,13 +52,6 @@ The next client is already promised a chair. A catalog edit must not move that p
 - Price edits and the admin price warning — **T-024**
 - Composite services — **T-4520**
 - Reschedule, which picks a new slot and a new end — **T-4533**
-
-## Implementation plan
-
-- `apps/api/src/scheduling/domain/agreed-duration.ts` — agreed duration snapshot used at booking, ADR 0006 for time; catalog duration is only a fallback.
-
-Checks:
-- `pnpm --filter @fade/api exec jest apps/api/src/scheduling/application/agreed-duration.spec.ts`
 
 ## QA
 

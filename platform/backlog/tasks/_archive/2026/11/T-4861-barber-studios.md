@@ -9,6 +9,18 @@ The profile never says which studio the person cuts in. The directory in T-4852 
 
 The studios region lists those locations by name and city, each linking to `/locations/{code}`. A barber with no assignment omits the region. Slices: website (T-4861a), app (T-4861b).
 
+## Implementation plan
+
+- `apps/web/src/lib/api/staff.ts` — T-4861a and T-4861b are done.
+- `apps/web/src/lib/api/__tests__/location-staff.test.ts` — Proves: T-4861a and T-4861b are done.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/api/__tests__/location-staff.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/api/__tests__/location-staff.test.ts` exit 0
+
 ## Why
 
 A name without a place does not tell the guest where to go.

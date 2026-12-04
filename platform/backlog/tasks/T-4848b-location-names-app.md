@@ -7,6 +7,21 @@
 
 The home card’s accessible name is the studio name plus the city when the city is shown. The studio screen’s back control, book control, and share control each have a name that includes the studio name when the screen has more than one action.
 
+
+
+## Implementation plan
+
+- `apps/mobile/src/app/(client)/locations/[code]/page.tsx` — back, book and share controls carry the studio name when there is more than one action.
+- `apps/mobile/src/app/index-home.tsx` — home card name is studio name plus city when the city is shown.
+- `apps/mobile/src/app/(client)/locations/[code]/studio-control-names.test.tsx` — Proves: The card name includes the studio name.
+
+Checks:
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/app/(client)/locations/[code]/studio-control-names.test.tsx`
+
+## QA
+
+- `pnpm --filter @fade/mobile exec jest apps/mobile/src/app/(client)/locations/[code]/studio-control-names.test.tsx` exit 0
+
 ## Why
 
 A row of identical «Записатися» buttons in the tree does not say which studio.
@@ -31,10 +46,3 @@ A row of identical «Записатися» buttons in the tree does not say whi
 
 - The website names (T-4848a)
 
-## Implementation plan
-
-- `apps/mobile/src/app/(client)/locations/[code]/page.tsx` — back, book and share controls carry the studio name when there is more than one action.
-- `apps/mobile/src/app/index-home.tsx` — home card name is studio name plus city when the city is shown.
-
-Checks:
-- `pnpm --filter @fade/mobile exec jest apps/mobile/src/app/(client)/locations/[code]/studio-control-names.test.tsx`

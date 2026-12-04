@@ -3,6 +3,8 @@
 // disabled (barbers: []), не схований (екран 3). Збірка — booking-controller.fakes.ts.
 import { Booking } from '../../scheduling/domain/booking';
 import { SLOT_REQUEST, makeBookingController } from './booking-controller.fakes';
+import { BookingController } from './booking.controller';
+import type { BookingReader } from './booking.reader';
 
 describe('BookingController availability', () => {
   it('shows only active barbers assigned to this location (MNG-ADM-05/06)', async () => {
@@ -59,5 +61,27 @@ describe('BookingController availability', () => {
 
     expect(slots.length).toBeGreaterThan(0);
     expect(slots.every((slot) => slot.barbers.length === 0)).toBe(true);
+  });
+});
+
+describe('BookingController roster', () => {
+  it('returns every active studio with its barbers in one response', async () => {
+    const reader = {
+      listLocations: async () => [
+        { id: 'loc-1', code: 'CLT-01', name: 'Fade Central', address: 'Тепла, 5', active: true, addressParts: { city: 'Київ' } },
+        { id: 'loc-2', code: 'LVIV-01', name: 'Fade Lviv', address: 'Ринок, 1', active: true, addressParts: null },
+        { id: 'loc-3', code: 'OLD-01', name: 'Closed', address: '—', active: false, addressParts: null },
+      ],
+      listBarbers: async (locationId: string) =>
+        locationId === 'loc-1' ? [{ id: 'b1', name: 'Тарас' }] : [{ id: 'b2', name: 'Іван' }],
+    } as unknown as BookingReader;
+    const controller = new BookingController(reader, {} as never);
+
+    const roster = await controller.listRoster();
+
+    expect(roster).toEqual([
+      { id: 'loc-1', code: 'CLT-01', name: 'Fade Central', city: 'Київ', barbers: [{ id: 'b1', name: 'Тарас' }] },
+      { id: 'loc-2', code: 'LVIV-01', name: 'Fade Lviv', city: null, barbers: [{ id: 'b2', name: 'Іван' }] },
+    ]);
   });
 });

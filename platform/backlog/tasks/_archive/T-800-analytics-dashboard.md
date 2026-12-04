@@ -17,3 +17,18 @@
 ## Залежності
 - T-800a (метрики)
 - T-800b (візуалізація)
+
+## Implementation plan
+
+- `apps/web/src/lib/analytics.ts` — Carry out the work this task describes.
+- `scripts/check-analytics-pii.mjs` — Carry out the work this task describes.
+- `apps/mobile/src/lib/analytics.ts` — Carry out the work this task describes.
+- `apps/web/src/lib/__tests__/analytics-acquisition.test.ts` — Proves: Carry out the work this task describes.
+
+Checks:
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/__tests__/analytics-acquisition.test.ts`
+
+## QA
+
+- `pnpm --filter @fade/web exec jest apps/web/src/lib/__tests__/analytics-acquisition.test.ts` exit 0
+
