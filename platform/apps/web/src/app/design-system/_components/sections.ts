@@ -1,0 +1,17 @@
+export const SECTIONS = [
+  { id: 'brand', title: 'Бренд та ідентичність' },
+  { id: 'colors', title: 'Кольори та семантика' },
+  { id: 'typography', title: 'Типографіка' },
+  { id: 'layout', title: 'Сітка, проміжки, breakpoints' },
+  { id: 'buttons', title: 'Кнопки та стани' },
+  { id: 'forms', title: 'Форми та валідація' },
+  { id: 'cards', title: 'Картки, бейджі та піли' },
+  { id: 'navigation', title: 'Навігація, шапка, футер' },
+  { id: 'overlays', title: 'Модальні, дропдауни, поповери' },
+  { id: 'tables', title: 'Таблиці та списки' },
+  { id: 'icons', title: 'Іконки' },
+  { id: 'effects', title: 'Межі, радіуси, тіні, ефекти' },
+  { id: 'motion', title: 'Анімації та переходи' },
+  { id: 'states', title: 'Стан-патерни: loading / empty / error' },
+  { id: 'inventory', title: 'Реєстр компонентів' },
+];
