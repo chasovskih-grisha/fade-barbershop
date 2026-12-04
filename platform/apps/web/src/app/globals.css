@@ -7,30 +7,25 @@
 }
 
 /* Світла тема (data-theme='light') генерується з tokens.color.lightTheme у
-   @fade/design-tokens/css — тут жодних значень, щоб тема не розходилась з
+   @fade/design-tokens/css — тут жодних значень, щоб тема не розходилася з
    токенами. Перемикання — useThemePreference / theme-boot. */
 
 /* Font display: swap prevents FOUC on hero render; optical-sizing improves
    readability at small sizes. Applied globally so zero-state text and hero
-   typography are never invisible during webfont load. */
-@font-face {
-  font-family: 'System Swap';
-  src: local(Arial), local(Sans-serif);
-  font-display: swap;
-  font-optical-sizing: auto;
-}
-
+   typography are never invisible during webfont load.
+   Font vars come from next/font/local (fonts.ts): --font-fixel-display, --font-fixel-text. */
 body {
   background-color: var(--color-surface-base);
   color: var(--color-text-primary);
-  font-family: var(--font-text);
+  font-family: var(--font-fixel-text);
   overflow-x: hidden;
   transition:
     background-color var(--motion-duration-normal, 200ms) var(--motion-easing-standard, ease),
     color var(--motion-duration-normal, 200ms) var(--motion-easing-standard, ease);
+
+  /* Reduced-motion: same as before — stop transitions for vestibular issues */
 }
 
-/* Reduced-motion: same as before — stop transitions for vestibular issues */
 @media (prefers-reduced-motion: reduce) {
   body {
     transition: none;
@@ -96,7 +91,6 @@ body {
   background: color-mix(in srgb, var(--color-accent-blue) 28%, transparent);
   color: var(--color-text-primary);
 }
-
 a,
 button,
 input,

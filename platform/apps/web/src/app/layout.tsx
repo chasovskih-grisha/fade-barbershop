@@ -1,4 +1,4 @@
-import '@fade/design-tokens/fonts';
+import './fonts';
 import { tokensCss } from '@fade/design-tokens/css-text';
 import './globals.css';
 import type { Metadata, Viewport } from 'next';
@@ -25,7 +25,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 // повна типографіка/утиліти приходять звичайним stylesheet-ом.
 const CRITICAL_CSS = [
   'html{background-color:var(--color-surface-base);color:var(--color-text-primary)}',
-  'body{margin:0;background-color:var(--color-surface-base);color:var(--color-text-primary);font-family:var(--font-text)}',
+  'body{margin:0;background-color:var(--color-surface-base);color:var(--color-text-primary);font-family:var(--font-fixel-text)}',
 ].join('');
 
 export const metadata: Metadata = {

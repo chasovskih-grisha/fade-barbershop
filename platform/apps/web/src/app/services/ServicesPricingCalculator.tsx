@@ -1,43 +1,43 @@
-'use client';
+'use client'
 
-import { useState } from 'react';
+import { useState } from 'react'
 import {
   BEARD_ADDON,
   RITUAL_ADDON,
   calculateBundleTotals,
   catalogAddon,
   type ServiceItem,
-} from './service-pricing-calculations';
-import { ServiceOptionButton } from './ServiceOptionButton';
-import { PricingSummary } from './PricingSummary';
+} from './service-pricing-calculations'
+import { ServiceOptionButton } from './ServiceOptionButton'
+import { PricingSummary } from './PricingSummary'
 
 interface ServicesPricingCalculatorProps {
-  services: ServiceItem[];
+  services: ServiceItem[]
 }
 
 export function ServicesPricingCalculator({ services }: ServicesPricingCalculatorProps) {
-  const [selectedIds, setSelectedIds] = useState<string[]>([]);
-  const [includeBeardCare, setIncludeBeardCare] = useState(false);
-  const [includeShampoo, setIncludeShampoo] = useState(false);
-  const beardAddon = catalogAddon(services, BEARD_ADDON);
-  const ritualAddon = catalogAddon(services, RITUAL_ADDON);
-  const addonIds = new Set([beardAddon?.id, ritualAddon?.id].filter((id): id is string => Boolean(id)));
-  const mainServices = services.filter((service) => !addonIds.has(service.id)).slice(0, 4);
+  const [selectedIds, setSelectedIds] = useState<string[]>([])
+  const [includeBeardCare, setIncludeBeardCare] = useState(false)
+  const [includeShampoo, setIncludeShampoo] = useState(false)
+  const beardAddon = catalogAddon(services, BEARD_ADDON)
+  const ritualAddon = catalogAddon(services, RITUAL_ADDON)
+  const addonIds = new Set([beardAddon?.id, ritualAddon?.id].filter((id): id is string => Boolean(id)))
+  const mainServices = services.filter((service) => !addonIds.has(service.id)).slice(0, 4)
 
   const toggleService = (id: string) => {
     if (selectedIds.includes(id)) {
-      setSelectedIds(selectedIds.filter((sId) => sId !== id));
+      setSelectedIds(selectedIds.filter((sId) => sId !== id))
     } else {
-      setSelectedIds([...selectedIds, id]);
+      setSelectedIds([...selectedIds, id])
     }
-  };
+  }
 
   const totals = calculateBundleTotals({
     services,
     selectedIds,
     includeBeardCare,
     includeShampoo,
-  });
+  })
 
   return (
     <section className="rounded-[var(--radius-card)] border border-line bg-surface-sunken p-6 md:p-10 shadow-lg relative overflow-hidden">
@@ -47,7 +47,7 @@ export function ServicesPricingCalculator({ services }: ServicesPricingCalculato
         <div className="inline-flex items-center gap-2 rounded-pill bg-accent/10 border border-accent/30 px-3.5 py-1.5 text-caption font-semibold text-accent w-fit">
           ✨ Інтерактивний конструктор комплексу та калькулятор знижок
         </div>
-        <h2 className="font-display text-2xl md:text-3xl font-bold text-fg">
+        <h2 className="font-display text-h2 font-bold text-fg">
           Скомбінуйте свій ідеальний догляд з вигодою до 12%
         </h2>
         <p className="text-body text-fg-secondary max-w-2xl">
@@ -102,5 +102,5 @@ export function ServicesPricingCalculator({ services }: ServicesPricingCalculato
         <PricingSummary totals={totals} />
       </div>
     </section>
-  );
+  )
 }

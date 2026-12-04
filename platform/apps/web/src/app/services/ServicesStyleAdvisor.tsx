@@ -1,29 +1,29 @@
-'use client';
+'use client'
 
-import { useState } from 'react';
-import type { Service } from '@/lib/api/catalog';
+import { useState } from 'react'
+import type { Service } from '@/lib/api/catalog'
 import {
   calculateSetTotals,
   type HairType,
   type Urgency,
-} from './style-advisor-calculations';
-import { StyleAdvisorControls } from './StyleAdvisorControls';
-import { StyleAdvisorSummary } from './StyleAdvisorSummary';
+} from './style-advisor-calculations'
+import { StyleAdvisorControls } from './StyleAdvisorControls'
+import { StyleAdvisorSummary } from './StyleAdvisorSummary'
 
 interface ServicesStyleAdvisorProps {
-  services: Service[];
+  services: Service[]
 }
 
 export function ServicesStyleAdvisor({ services }: ServicesStyleAdvisorProps) {
-  const [hairType, setHairType] = useState<HairType>('fade');
-  const [urgency, setUrgency] = useState<Urgency>('standard');
-  const [includeBeard, setIncludeBeard] = useState<boolean>(true);
+  const [hairType, setHairType] = useState<HairType>('fade')
+  const [urgency, setUrgency] = useState<Urgency>('standard')
+  const [includeBeard, setIncludeBeard] = useState<boolean>(true)
 
   const { lines, totalPrice, totalDuration } = calculateSetTotals(
     services,
     includeBeard,
     hairType
-  );
+  )
 
   return (
     <section className="my-8 rounded-[var(--radius-card)] bg-surface-sunken border border-accent-blue/30 p-6 md:p-10 shadow-2xl relative overflow-hidden backdrop-blur-xl">
@@ -34,7 +34,7 @@ export function ServicesStyleAdvisor({ services }: ServicesStyleAdvisorProps) {
         <div className="inline-flex items-center gap-2 rounded-pill bg-accent-blue/15 border border-accent-blue/30 px-3.5 py-1.5 text-caption font-semibold uppercase text-accent-blue tracking-wider w-fit">
           ✨ Інтерактивний підбір образів та комбо-пакетів FADE
         </div>
-        <h2 className="font-display text-2xl md:text-3xl font-bold text-fg">
+        <h2 className="font-display text-h2 font-bold text-fg">
           Знайдіть свій ідеальний стиль за 30 секунд
         </h2>
         <p className="text-body text-fg-secondary max-w-2xl">
@@ -59,5 +59,5 @@ export function ServicesStyleAdvisor({ services }: ServicesStyleAdvisorProps) {
         />
       </div>
     </section>
-  );
+  )
 }

@@ -21,11 +21,11 @@ export function BlogHeader() {
       >
         ✦ Журнал про чоловічий стиль, догляд та естетику
       </div>
-      <h1 className="font-display text-2xl md:text-3xl font-bold text-fg leading-none relative z-10">
+      <h1 className="font-display text-h1 font-bold text-fg leading-none relative z-10">
         Блог та експертні матеріали
       </h1>
       <p className="max-w-3xl text-bodyLg text-fg-secondary relative z-10">
-        Історії, техніки стрижок, поради професійних барберів Fade та гайди з догляду за
+        Історії, техніки стрижок, поради професійських барберів Fade та гайди з догляду за
         бородою і волоссям. Знання, що допомагають виглядати неперевершено щодня.
       </p>
 
@@ -61,5 +61,5 @@ export function BlogHeader() {
         </ActionLink>
       </div>
     </header>
-  );
+  )
 }

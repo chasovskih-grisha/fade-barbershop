@@ -22,4 +22,7 @@ credentials/
 .expo/
 dist/
 coverage/
+/platform/packages/design-tokens/dist/
+/platform/backlog/tasks/
+CHANGELOG.md
 /tmp/

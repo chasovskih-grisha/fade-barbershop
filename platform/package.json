@@ -16,7 +16,8 @@
   },
   "scripts": {
     "dev": "pnpm --filter \"./apps/**\" --parallel run dev",
-    "build": "pnpm --filter @fade/design-tokens build && pnpm --filter @fade/domain-shared build && pnpm --filter @fade/contracts build && pnpm --filter @fade/ui build && pnpm --filter @fade/test-utils build && pnpm --filter api build && pnpm --filter admin build && pnpm --filter web build",
+    "build:tokens": "pnpm --filter @fade/design-tokens build",
+    "build": "pnpm build:tokens && pnpm --filter @fade/domain-shared build && pnpm --filter @fade/contracts build && pnpm --filter @fade/ui build && pnpm --filter @fade/test-utils build && pnpm --filter api build && pnpm --filter admin build && pnpm --filter web build",
     "lint": "pnpm --filter \"./apps/**\" lint && pnpm --filter \"./packages/**\" lint",
     "test": "pnpm --filter \"./apps/**\" test && pnpm --filter \"./packages/**\" test",
     "e2e": "pnpm --filter web exec playwright test",
