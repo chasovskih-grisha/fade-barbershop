@@ -16,6 +16,8 @@ const cssVarColors = {
   line: {
     DEFAULT: mix('--color-border-default'),
     strong: mix('--color-border-strong'),
+    // Декоративний контур контейнерів (див. tokens-change-changelog).
+    hairline: mix('--color-border-hairline'),
   },
   fg: {
     DEFAULT: mix('--color-text-primary'),

@@ -64,6 +64,9 @@ export const buildThemeJson = (tokens) => {
       line: {
         DEFAULT: color('border', 'default'),
         strong: color('border', 'strong'),
+        // Декоративні контури контейнерів: свідомо нижче 3:1, тому окремий
+        // токен, а не послаблення border.default (він лишається для контролів).
+        hairline: color('border', 'hairline'),
       },
       fg: {
         DEFAULT: color('text', 'primary'),

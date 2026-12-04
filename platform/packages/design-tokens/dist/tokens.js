@@ -30,6 +30,10 @@ module.exports.tokens = {
         "value": "#7A7E85",
         "comment": "Акцентна межа (hover/піли); тримає ієрархію сильніша за default"
       },
+      "hairline": {
+        "value": "#3A3D42",
+        "comment": "Декоративні 1px-контури карток/списків (~1.6:1): не межа контрола, тож поза 3:1-гейтом; для полів і фокус-контролів — border.default"
+      },
       "input": {
         "value": "#63666C",
         "comment": "Поля вводу — border-default (3.35:1)"
@@ -384,8 +388,6 @@ module.exports.tokens = {
     }
   },
   "radius": {
-    "value": 8,
-    "comment": "= radius.input; у листах лише прямий px",
     "input": {
       "value": 8,
       "comment": "Поля, тайли часу, чипи, OTP-комірки"

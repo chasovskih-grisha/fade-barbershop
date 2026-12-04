@@ -69,6 +69,7 @@ export default function LocationStep({ onSelect }: Props) {
             <Card
               key={loc.id}
               interactive={true}
+              border="hairline"
               role="button"
               tabIndex={0}
               data-testid={`location-card-${loc.id}`}

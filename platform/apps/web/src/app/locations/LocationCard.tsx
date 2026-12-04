@@ -46,7 +46,8 @@ export function LocationCard({
     <Card
       id={`studio-card-${location.code}`}
       tabIndex={-1}
-      className={`group relative flex w-full flex-col justify-between overflow-hidden p-0 border-line bg-surface shadow-md transition-all hover:border-accent hover:shadow-xl ${
+      border="hairline"
+      className={`group relative flex w-full flex-col justify-between overflow-hidden p-0 bg-surface shadow-md transition-all hover:border-accent hover:shadow-xl ${
         selected ? 'ring-2 ring-accent' : ''
       }`}
     >

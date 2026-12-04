@@ -16,7 +16,8 @@ module.exports = { theme: { extend: {
     },
     "line": {
       "DEFAULT": "color-mix(in srgb, var(--color-border-default) calc(<alpha-value> * 100%), transparent)",
-      "strong": "color-mix(in srgb, var(--color-border-strong) calc(<alpha-value> * 100%), transparent)"
+      "strong": "color-mix(in srgb, var(--color-border-strong) calc(<alpha-value> * 100%), transparent)",
+      "hairline": "color-mix(in srgb, var(--color-border-hairline) calc(<alpha-value> * 100%), transparent)"
     },
     "fg": {
       "DEFAULT": "color-mix(in srgb, var(--color-text-primary) calc(<alpha-value> * 100%), transparent)",

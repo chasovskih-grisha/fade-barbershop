@@ -16,7 +16,8 @@ const theme = { extend: {
     },
     "line": {
       "DEFAULT": "#63666C",
-      "strong": "#7A7E85"
+      "strong": "#7A7E85",
+      "hairline": "#3A3D42"
     },
     "fg": {
       "DEFAULT": "#F4F4F6",

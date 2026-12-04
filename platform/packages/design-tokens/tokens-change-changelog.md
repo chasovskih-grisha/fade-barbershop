@@ -31,6 +31,14 @@
   ламався рендер мобільного застосунку та генерація `dist/`.
 
 ### Added
+- `color.border.hairline` `#3A3D42` (~1.6:1 на `surface.raised`) — декоративний
+  контур контейнерів, утиліта `border-line-hairline`. Свідомо поза 3:1-гейтом:
+  це не межа контрола, тож замінює `border.default` лише в повторюваних
+  карткових списках (крок локацій у записі, список локацій), де 3:1-обриси
+  12 однакових карток читалися як вайрфрейм. `border.default` лишається
+  єдиною межею полів і фокус-контролів; при ховері `hairline` піднімається до
+  `border.default`, а не до `strong`, щоб не стрибати через два рівні.
+- `Card` отримав проп `border: 'default' | 'hairline'` (типово `default`).
 - `color.lightTheme` розширено до повної палітри (surface, border, text,
   accent, interactive, semantic). `dist/tokens.css` генерує з неї блок
   `html[data-theme='light']`; `globals.css` більше не тримає жодного hex

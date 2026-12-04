@@ -9,6 +9,7 @@
   --color-surface-sunken: #0A0A0C; /* Вкладені зони, поля вводу */
   --color-border-default: #63666C; /* 1px-межі; 3.35:1 на surface.base і 3.14:1 на surface.raised — WCAG 2.2 1.4.11 для меж полів/контролів */
   --color-border-strong: #7A7E85; /* Акцентна межа (hover/піли); тримає ієрархію сильніша за default */
+  --color-border-hairline: #3A3D42; /* Декоративні 1px-контури карток/списків (~1.6:1): не межа контрола, тож поза 3:1-гейтом; для полів і фокус-контролів — border.default */
   --color-border-input: #63666C; /* Поля вводу — border-default (3.35:1) */
   --color-border-card: #63666C; /* Межі карток — border-default (3.35:1) */
   --color-border-pill: #7A7E85; /* Межі бейдж/пілів — border-strong */
@@ -53,7 +54,6 @@
   --color-lightTheme-semantic-warning: #b54708;
   --color-lightTheme-semantic-danger: #b42318;
   --color-lightTheme-semantic-info: #175cd3;
-  --radius-value: undefinedpx;
   --radius-input: 8px; /* Поля, тайли часу, чипи, OTP-комірки */
   --radius-card: 12px; /* Картки вибору, шіти, модальні, слот QR-таблички */
   --radius-pill: 999px; /* Бейджі, статуси, прогрес-сегменти — капсули будь-якої висоти */
