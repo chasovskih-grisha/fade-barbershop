@@ -71,7 +71,7 @@ export function ConversionDiagnosticWidget({
           <div className="flex items-center gap-3">
             <button
               onClick={handleRunAudit}
-              className="inline-flex h-11 items-center justify-center rounded-input bg-accent px-6 text-body font-semibold text-onSolid hover:opacity-95 transition-all shadow-md active:scale-[0.98]"
+              className="inline-flex h-11 items-center justify-center rounded-input bg-accent px-6 text-body font-semibold text-accent-fg hover:opacity-95 transition-all shadow-md active:scale-[0.98]"
             >
               Запустити повний аудит конверсій
             </button>

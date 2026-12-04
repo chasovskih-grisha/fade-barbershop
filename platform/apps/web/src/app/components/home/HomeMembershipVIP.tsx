@@ -43,7 +43,7 @@ export function HomeMembershipVIP() {
         <div className="flex flex-col sm:flex-row lg:flex-col items-center gap-4 shrink-0 w-full lg:w-auto">
           <Link
             href="/account"
-            className="inline-flex h-12 w-full sm:w-auto lg:w-64 items-center justify-center rounded-input bg-accent px-7 text-body font-semibold text-onSolid hover:opacity-90 transition-all shadow-md text-center"
+            className="inline-flex h-12 w-full sm:w-auto lg:w-64 items-center justify-center rounded-input bg-accent px-7 text-body font-semibold text-accent-fg hover:opacity-90 transition-all shadow-md text-center"
           >
             Оформити VIP-статус &rarr;
           </Link>

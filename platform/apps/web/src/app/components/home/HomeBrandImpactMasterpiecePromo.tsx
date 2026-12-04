@@ -43,7 +43,7 @@ export function HomeBrandImpactMasterpiecePromo() {
         <div className="flex flex-col sm:flex-row lg:flex-col items-center gap-4 shrink-0 w-full lg:w-auto">
           <Link
             href="/booking"
-            className="inline-flex h-13 w-full sm:w-auto lg:w-64 items-center justify-center rounded-input bg-accent px-8 text-body font-semibold text-onSolid hover:opacity-95 transition-all duration-300 shadow-md hover:scale-[1.02] active:scale-[0.98] text-center"
+            className="inline-flex h-13 w-full sm:w-auto lg:w-64 items-center justify-center rounded-input bg-accent px-8 text-body font-semibold text-accent-fg hover:opacity-95 transition-all duration-300 shadow-md hover:scale-[1.02] active:scale-[0.98] text-center"
           >
             <span>Забронювати досвід</span>
             <span className="ml-2 inline-block transition-transform duration-300 group-hover:translate-x-1">

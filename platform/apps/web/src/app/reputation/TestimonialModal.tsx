@@ -98,7 +98,7 @@ export function TestimonialModal({ onClose }: TestimonialModalProps) {
             </div>
             <button
               type="submit"
-              className="mt-2 h-13 rounded-input bg-accent text-onSolid font-semibold text-body shadow-lg hover:opacity-95 transition-all"
+              className="mt-2 h-13 rounded-input bg-accent text-accent-fg font-semibold text-body shadow-lg hover:opacity-95 transition-all"
             >
               Опублікувати відгук &rarr;
             </button>

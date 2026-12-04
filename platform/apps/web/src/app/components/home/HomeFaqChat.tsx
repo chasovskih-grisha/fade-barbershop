@@ -70,7 +70,7 @@ export function HomeFaqChat() {
                 <div
                   className={`p-3 rounded-card text-sm ${
                     msg.sender === 'user'
-                      ? 'bg-accent text-onSolid rounded-br-none'
+                      ? 'bg-accent text-accent-fg rounded-br-none'
                       : 'bg-surface-sunken border border-line text-fg rounded-bl-none'
                   }`}
                 >

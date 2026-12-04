@@ -73,7 +73,7 @@ export function HomeExecutiveAuraElitePromo() {
             <Link
               href="/booking"
               onClick={() => setClaimed(true)}
-              className="inline-flex h-12 w-full lg:w-auto items-center justify-center rounded-input bg-accent px-8 text-body font-bold text-onSolid hover:opacity-95 transition-all shadow-md hover:scale-[1.02]"
+              className="inline-flex h-12 w-full lg:w-auto items-center justify-center rounded-input bg-accent px-8 text-body font-bold text-accent-fg hover:opacity-95 transition-all shadow-md hover:scale-[1.02]"
             >
               {claimed ? 'Access Granted ✓' : 'Claim Elite Pass →'}
             </Link>

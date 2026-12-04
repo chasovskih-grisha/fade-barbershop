@@ -27,7 +27,7 @@ export function HomePrecisionGuaranteePromo() {
         <div className="flex flex-col sm:flex-row items-center gap-4 shrink-0 w-full md:w-auto">
           <Link
             href="/booking"
-            className="inline-flex h-12 w-full sm:w-auto items-center justify-center rounded-input bg-accent px-7 text-body font-semibold text-onSolid hover:opacity-90 transition-all shadow-md"
+            className="inline-flex h-12 w-full sm:w-auto items-center justify-center rounded-input bg-accent px-7 text-body font-semibold text-accent-fg hover:opacity-90 transition-all shadow-md"
           >
             Записатися без ризику &rarr;
           </Link>

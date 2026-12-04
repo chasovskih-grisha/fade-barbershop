@@ -30,7 +30,7 @@ export function HomeHero() {
         <div className="flex flex-wrap items-center gap-4 pt-4">
           <Link
             href="/booking"
-            className="inline-flex h-14 items-center justify-center rounded-input bg-accent px-10 text-body font-semibold text-onSolid hover:opacity-95 transition-all duration-300 shadow-2xl hover:scale-[1.02] active:scale-[0.98] ring-offset-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 group/btn"
+            className="inline-flex h-14 items-center justify-center rounded-input bg-accent px-10 text-body font-semibold text-accent-fg hover:opacity-95 transition-all duration-300 shadow-2xl hover:scale-[1.02] active:scale-[0.98] ring-offset-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 group/btn"
             aria-label="Записатися онлайн до барбершопу"
           >
             <span>Записатися онлайн</span>

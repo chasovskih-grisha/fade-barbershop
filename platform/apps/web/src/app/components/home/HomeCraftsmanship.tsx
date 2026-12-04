@@ -34,7 +34,7 @@ export function HomeCraftsmanship() {
           <div className="pt-4 flex flex-wrap items-center gap-4">
             <Link
               href="/booking"
-              className="inline-flex h-12 items-center justify-center rounded-input bg-accent px-7 text-body font-semibold text-onSolid hover:opacity-95 transition-all shadow-md"
+              className="inline-flex h-12 items-center justify-center rounded-input bg-accent px-7 text-body font-semibold text-accent-fg hover:opacity-95 transition-all shadow-md"
             >
               Забронювати сеанс &rarr;
             </Link>
