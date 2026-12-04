@@ -17,16 +17,12 @@
       "types": "./dist/tokens-css.d.ts",
       "default": "./dist/tokens-css.js"
     },
-    "./fonts": "./dist/fonts.css",
-    "./tokens.js": "./dist/tokens.js",
-    "./tailwind-preset.cjs": "./dist/tailwind-preset.cjs",
-    "./nativewind-theme": "./dist/nativewind-theme.js",
-    "./tokens.json": "./tokens.json"
+    "./fonts": "./dist/fonts.css"
   },
   "scripts": {
     "build": "node build.mjs",
     "contrast": "node contrast.mjs",
-    "verify": "node build.mjs --check && node contrast.mjs"
+    "verify": "node build.mjs --check --strict && node contrast.mjs"
   },
   "files": [
     "dist",
