@@ -70,7 +70,7 @@ export function ColorSection() {
             <p className="mb-3 text-caption font-medium text-fg">{group.label}</p>
             <div className={`grid gap-3 ${group.columns}`}>
               {group.items.map(([token, value, usage, chip]) => (
-                <Swatch key={token} token={token} value={value} usage={usage} chip={chip} />
+                <Swatch key={token ?? ''} token={token ?? ''} value={value ?? ''} usage={usage ?? ''} chip={chip ?? ''} />
               ))}
             </div>
           </div>

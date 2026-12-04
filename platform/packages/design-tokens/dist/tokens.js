@@ -97,6 +97,10 @@ module.exports.tokens = {
       "blue": {
         "value": "#5C7CFA",
         "comment": "steel blue, 5.6:1 на base. ЛИШЕ: AI-флоу і focus-visible, малі площі. Фінальний тон — контраст-тест T-004"
+      },
+      "gold": {
+        "value": "#C8A96A",
+        "comment": "Преміум-акцент для дрібних деталей/виділень. Не для focus-visible (там accent.blue) і не для великих заливок."
       }
     },
     "interactive": {
@@ -188,6 +192,10 @@ module.exports.tokens = {
         "blue": {
           "value": "#3b5bdb",
           "comment": "Лише AI-флоу і focus-visible, малі площі"
+        },
+        "gold": {
+          "value": "#9A7740",
+          "comment": "Світла тема: теплий преміум-акцент для дрібних деталей."
         }
       },
       "interactive": {

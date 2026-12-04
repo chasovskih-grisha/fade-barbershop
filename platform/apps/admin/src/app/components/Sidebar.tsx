@@ -57,23 +57,19 @@ export default function Sidebar(props: {
         data-testid="sidebar"
         className={
           narrow
-            ? 'flex flex-col items-start gap-1 border-r border-line bg-surface-raised p-2'
-            : 'flex flex-col items-start gap-1 border-r border-line bg-surface-raised p-2 lg:w-52 lg:items-stretch lg:px-3'
+            ? 'flex flex-col items-start gap-1 border-r border-line/80 bg-surface-raised/95 p-2'
+            : 'flex flex-col items-start gap-1 border-r border-line/80 bg-surface-raised/95 p-3 lg:w-60 lg:items-stretch'
         }
         aria-label="Адмін-навігація"
       >
-        <div className="flex items-center border-r border-line">
-          <span className="shrink-0 border-r border-line bg-interactive/40 px-2 py-1">
-            <Icon name="check" size={16} aria-hidden="true" />
-          </span>
-          <Wordmark
-            className={
-              narrow
-                ? 'sr-only lg:inline-flex lg:items-center lg:gap-2 lg:px-2 lg:py-1'
-                : 'inline-flex items-center gap-2 px-2 py-1 lg:px-3 lg:py-2'
-            }
-            title="Fade · Admin"
-          />
+        <div className="mb-2 flex w-full items-center gap-2 px-2 py-2">
+          <div className="flex h-9 w-9 items-center justify-center rounded-input border border-line/80 bg-interactive/40 text-fg">
+            <Icon name="scissors" size={16} aria-hidden="true" />
+          </div>
+          <div className={narrow ? 'sr-only lg:block' : ''}>
+            <Wordmark className="inline-flex items-center gap-2" title="Fade · Admin" />
+            <p className="mt-0.5 text-[11px] uppercase tracking-[0.16em] text-fg-muted">Operations</p>
+          </div>
         </div>
         <nav aria-label="Адмін-панель" className="flex flex-col gap-1 w-full">
           {NAV.map((item) => (
@@ -82,7 +78,7 @@ export default function Sidebar(props: {
               href={item.path}
               aria-current={isActivePath(pathname, item.path) ? 'page' : undefined}
               title={item.label}
-              className={`flex items-center gap-2 rounded-input min-w-0 overflow-hidden px-2.5 py-2 text-body text-fg-secondary hover:bg-interactive hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue aria-[current=page]:bg-interactive aria-[current=page]:font-semibold aria-[current=page]:text-fg${narrow ? '' : ' lg:px-3'}`}
+              className={`flex min-h-11 items-center gap-3 rounded-input min-w-0 overflow-hidden px-3 py-2 text-sm text-fg-secondary transition-colors hover:bg-interactive hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue aria-[current=page]:bg-interactive aria-[current=page]:font-medium aria-[current=page]:text-fg aria-[current=page]:shadow-sm${narrow ? '' : ' lg:px-3'}`}
             >
               <Icon name={item.icon} size={16} className="shrink-0" />
               <span className="truncate text-body text-fg hidden whitespace-nowrap sm:block lg:inline">
@@ -91,16 +87,17 @@ export default function Sidebar(props: {
             </Link>
           ))}
         </nav>
-        <div className="mt-auto flex flex-col items-stretch gap-2 px-1 py-2 lg:px-3">
-          <Badge tone="accent" className="mx-auto w-fit hidden sm:block">
-            AI
-          </Badge>
+        <div className="mt-auto flex w-full flex-col items-stretch gap-3 border-t border-line/70 px-1 pt-4 lg:px-2">
+          <div className="hidden items-center justify-between px-2 sm:flex">
+            <span className="text-[11px] uppercase tracking-[0.16em] text-fg-muted">Швидка дія</span>
+            <Badge tone="accent" className="w-fit">AI</Badge>
+          </div>
           <Button
-            variant="secondary"
+            variant="primary"
             size="md"
             aria-label="Новий запис"
             onClick={() => router.push('/bookings/phone')}
-            className="w-full lg:w-auto lg:gap-2"
+            className="w-full justify-center"
           >
             <Icon name="phone" size={16} className="shrink-0" />
             <span className="hidden sm:inline">Новий запис</span>

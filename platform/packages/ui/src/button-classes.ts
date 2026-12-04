@@ -4,8 +4,10 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'destructive';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'bg-accent text-accent-fg hover:bg-fg-secondary active:bg-fg-muted',
-  secondary: 'bg-interactive text-fg hover:bg-interactive-hover active:bg-interactive-active',
+  primary:
+    'bg-accent text-accent-fg shadow-[0_8px_24px_rgba(0,0,0,0.18)] hover:-translate-y-px hover:bg-fg-secondary active:translate-y-0 active:bg-fg-muted',
+  secondary:
+    'border border-line-strong bg-interactive/80 text-fg shadow-sm hover:-translate-y-px hover:bg-interactive-hover active:translate-y-0 active:bg-interactive-active',
   ghost: 'bg-transparent text-fg hover:bg-interactive active:bg-interactive-hover',
   destructive: 'bg-semantic-danger text-accent-fg hover:opacity-90',
 };

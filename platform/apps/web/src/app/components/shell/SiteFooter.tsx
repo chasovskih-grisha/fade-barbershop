@@ -4,24 +4,23 @@ import { NAV_ITEMS } from './nav-items';
 import { siteContacts, siteSocials } from '@/lib/site-config';
 import { BrandLockup } from './BrandLockup';
 
-// Футер (web-screens §0): контакти, канали, навігація, політика. Секції без даних
-// (контакти/соцмережі ще не задані в env) не рендериться — пусток на сайті не показуємо.
-
-const columnTitle = 'font-display text-h4 text-fg';
+const columnTitle = 'text-caption font-semibold uppercase tracking-[0.18em] text-fg-muted';
 
 export function SiteFooter() {
   const contacts = siteContacts();
   const socials = siteSocials();
+  const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-16 border-t border-line-strong/80 bg-surface-base relative overflow-hidden">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-32 bg-accent-blue/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="mx-auto grid max-w-container gap-8 px-4 py-12 md:grid-cols-3">
-        <div className="flex flex-col gap-3">
-          <Link href="/" className="flex items-center">
+    <footer className="mt-20 border-t border-line/80 bg-surface-base">
+      <div className="mx-auto grid max-w-container gap-10 px-4 py-14 md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)_minmax(0,0.8fr)]">
+        <div className="flex flex-col gap-5">
+          <Link href="/" className="flex items-center rounded-input focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue">
             <BrandLockup />
           </Link>
-          <p className="text-body text-fg-secondary">Мережа барбершопів. Запис — за 10 секунд.</p>
+          <p className="max-w-sm text-body text-fg-secondary">
+            Приватні барбершопи Fade у Києві. Два крісла, точна геометрія стрижки й спокійний сервіс без конвеєра.
+          </p>
           {socials.length > 0 && (
             <ul className="flex items-center gap-2" aria-label="Соціальні мережі">
               {socials.map((social) => (
@@ -31,9 +30,9 @@ export function SiteFooter() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={social.label}
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-input text-fg-secondary transition-colors hover:bg-interactive hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-input border border-line/70 text-fg-secondary transition-colors hover:border-line-strong hover:bg-interactive hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue"
                   >
-                    <Icon name={social.icon} size={24} />
+                    <Icon name={social.icon} size={16} />
                   </a>
                 </li>
               ))}
@@ -41,35 +40,9 @@ export function SiteFooter() {
           )}
         </div>
 
-        {contacts.length > 0 && (
-          <div className="flex flex-col gap-3">
-            <h2 className={columnTitle}>Контакти</h2>
-            <ul className="flex flex-col gap-2">
-              {contacts.map((contact) => (
-                <li
-                  key={contact.label}
-                  className="flex items-start gap-2 text-body text-fg-secondary"
-                >
-                  <Icon name={contact.icon} size={24} className="mt-0.5 text-fg-muted" />
-                  {contact.href ? (
-                    <a
-                      href={contact.href}
-                      className="underline decoration-fg-muted underline-offset-4 transition-colors hover:text-fg"
-                    >
-                      {contact.value}
-                    </a>
-                  ) : (
-                    <span>{contact.value}</span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        <nav aria-label="Навігація у футері" className="flex flex-col gap-3">
-          <h2 className={columnTitle}>Сторінки</h2>
-          <ul className="flex flex-col gap-2">
+        <nav aria-label="Навігація у футері" className="flex flex-col gap-4">
+          <h2 className={columnTitle}>Навігація</h2>
+          <ul className="flex flex-col gap-3">
             {NAV_ITEMS.map((item) => (
               <li key={item.href}>
                 <Link
@@ -82,6 +55,37 @@ export function SiteFooter() {
             ))}
           </ul>
         </nav>
+
+        <div className="flex flex-col gap-4">
+          <h2 className={columnTitle}>Контакти</h2>
+          {contacts.length > 0 ? (
+            <ul className="flex flex-col gap-3">
+              {contacts.map((contact) => (
+                <li key={contact.label} className="flex items-start gap-3 text-body text-fg-secondary">
+                  <Icon name={contact.icon} size={16} className="mt-0.5 shrink-0 text-fg-muted" />
+                  {contact.href ? (
+                    <a
+                      href={contact.href}
+                      className="transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue"
+                    >
+                      {contact.value}
+                    </a>
+                  ) : (
+                    <span>{contact.value}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-body text-fg-secondary">Деталі першої студії зʼявляться перед відкриттям.</p>
+          )}
+        </div>
+      </div>
+      <div className="border-t border-line/70">
+        <div className="mx-auto flex max-w-container flex-col gap-2 px-4 py-5 text-caption text-fg-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>© {year} Fade. Усі права захищено.</p>
+          <p>Київ, Україна</p>
+        </div>
       </div>
     </footer>
   );

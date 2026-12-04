@@ -25,3 +25,23 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* Shared premium baseline */
+::selection {
+  background: color-mix(in srgb, var(--color-accent-blue) 28%, transparent);
+  color: var(--color-text-primary);
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-blue);
+  outline-offset: 2px;
+}

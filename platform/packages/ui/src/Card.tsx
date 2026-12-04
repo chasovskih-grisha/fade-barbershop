@@ -48,11 +48,11 @@ export function Card({
       role={interactive ? 'button' : undefined}
       tabIndex={interactive ? 0 : undefined}
       className={cn(
-        'rounded-card border bg-surface-raised text-fg',
+        'rounded-card border bg-surface-raised text-fg shadow-[0_1px_2px_rgba(0,0,0,0.16),0_12px_28px_rgba(0,0,0,0.12)]',
         BORDERS[border],
         PADDINGS[padding],
         interactive &&
-          'cursor-pointer transition-colors hover:bg-surface-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue',
+          'cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:bg-surface-base hover:shadow-[0_8px_24px_rgba(0,0,0,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue',
         interactive && INTERACTIVE_BORDERS[border],
         className
       )}

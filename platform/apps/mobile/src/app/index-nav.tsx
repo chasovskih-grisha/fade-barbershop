@@ -1,6 +1,7 @@
-import React from 'react';
-import { View, Text, Pressable } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { styles } from './index.styles';
+
+type Tab = 'home' | 'login';
 
 export function IndexNav({
   activeTab,
@@ -11,33 +12,24 @@ export function IndexNav({
   onAccount,
   onVisits,
 }: {
-  activeTab: 'home' | 'login';
+  activeTab: Tab;
   signedIn: boolean;
-  sessionName: string | undefined;
+  sessionName?: string | null | undefined;
   onHome: () => void;
   onLogin: () => void;
   onAccount: () => void;
   onVisits: () => void;
 }) {
-  const itemStyle = (active: boolean) => (active ? styles.navItemActive : styles.navItem);
   return (
     <View style={styles.navBar}>
       <Pressable onPress={onHome} accessibilityRole="button">
-        <Text style={itemStyle(activeTab === 'home')}>Головна</Text>
+        <Text style={activeTab === 'home' ? styles.navItemActive : styles.navItem}>Головна</Text>
       </Pressable>
-      {signedIn ? (
-        <Pressable
-          onPress={onAccount}
-          accessibilityRole="button"
-          accessibilityLabel={sessionName ? `Кабінет, ${sessionName}` : 'Кабінет'}
-        >
-          <Text style={styles.navItem}>Кабінет</Text>
-        </Pressable>
-      ) : (
-        <Pressable onPress={onLogin} accessibilityRole="button">
-          <Text style={itemStyle(activeTab === 'login')}>Вхід</Text>
-        </Pressable>
-      )}
+      <Pressable onPress={signedIn ? onAccount : onLogin} accessibilityRole="button" testID="account-entry">
+        <Text style={activeTab === 'login' ? styles.navItemActive : styles.navItem}>
+          {signedIn ? sessionName || 'Кабінет' : 'Вхід'}
+        </Text>
+      </Pressable>
       <Pressable onPress={onVisits} accessibilityRole="button">
         <Text style={styles.navItem}>Мої візити</Text>
       </Pressable>

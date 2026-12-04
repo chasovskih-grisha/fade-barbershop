@@ -1,5 +1,5 @@
 import { Link } from '@/routing';
-import { buttonClass, Icon } from '@fade/ui';
+import { buttonClass, cn, Icon } from '@fade/ui';
 import { BOOKING_HREF, NAV_ITEMS } from './nav-items';
 import { HeaderAccountLink } from './HeaderAccountLink';
 import { MobileNav } from './MobileNav';
@@ -7,20 +7,16 @@ import { siteContacts } from '@/lib/site-config';
 import { BrandLockup } from './BrandLockup';
 import { ThemeToggle } from '@/app/components/ThemeToggle';
 
-// Шапка публічного сайту (web-screens §0): wordmark, навігація, кабінет, CTA.
-// Серверний компонент: без клієнтського JS на десктопі; мобільне меню — MobileNav.
-// Логотип — кастомний lockup з @fade/brand-assets (згідно з design-system.md §Типографіка).
-
 const linkClass =
-  'rounded-input px-2 py-1 text-body text-fg-secondary transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue';
+  'rounded-input px-3 py-2 text-sm font-medium text-fg-secondary transition-colors hover:text-fg hover:bg-interactive/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue';
 
 export function SiteHeader({ bookingOpen = true }: { bookingOpen?: boolean }) {
   const [phone] = siteContacts();
 
   return (
-    <header className="sticky top-0 z-20 border-b border-line-strong/80 bg-surface-base/90 backdrop-blur-xl shadow-sm">
-      <div className="relative mx-auto flex h-16 max-w-container items-center justify-between gap-4 px-4">
-        <Link href="/" className="flex items-center">
+    <header className="sticky top-0 z-30 border-b border-line/80 bg-surface-base/88 backdrop-blur-xl">
+      <div className="mx-auto flex h-[72px] max-w-container items-center justify-between gap-4 px-4">
+        <Link href="/" className="flex items-center rounded-input focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue">
           <BrandLockup />
         </Link>
 
@@ -36,16 +32,16 @@ export function SiteHeader({ bookingOpen = true }: { bookingOpen?: boolean }) {
           {phone && (
             <a
               href={phone.href}
-              className="inline-flex items-center gap-1.5 rounded-input px-2 py-1 text-body text-fg-secondary transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue"
+              className={cn(linkClass, 'inline-flex items-center gap-2 text-fg-muted')}
             >
               <Icon name="phone" size={16} />
-              {phone.value}
+              <span className="hidden lg:inline">{phone.value}</span>
             </a>
           )}
           <HeaderAccountLink />
           <ThemeToggle />
           {bookingOpen && (
-            <Link href={BOOKING_HREF} className={buttonClass()}>
+            <Link href={BOOKING_HREF} className={buttonClass({ size: 'md', className: 'ml-1' })}>
               Записатися
             </Link>
           )}

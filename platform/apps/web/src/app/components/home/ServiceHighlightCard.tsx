@@ -2,45 +2,37 @@ import { Link } from '@/routing';
 import { Card } from '@fade/ui';
 import type { ServiceHighlight } from './home-services-data';
 
-const REGULAR_CARD =
-  'flex flex-col justify-between p-7 fade-card-gradient border border-line shadow-md hover:border-accent-blue/60 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 group';
-const FEATURED_CARD =
-  'flex flex-col justify-between p-7 fade-card-gradient border-2 border-accent-blue/60 shadow-xl relative hover:border-accent-blue hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 group';
-const REGULAR_CTA =
-  'mt-8 inline-flex h-12 items-center justify-center rounded-input border border-line bg-interactive px-5 text-body font-semibold text-fg hover:bg-accent hover:text-accent-fg hover:border-accent transition-all shadow-sm';
-const FEATURED_CTA =
-  'mt-8 inline-flex h-12 items-center justify-center rounded-input bg-accent px-5 text-body font-bold text-accent-fg hover:opacity-95 transition-all shadow-lg hover:scale-[1.01] active:scale-[0.99]';
-
 export function ServiceHighlightCard({ service }: { service: ServiceHighlight }) {
   const featured = Boolean(service.featured);
   return (
-    <Card className={featured ? FEATURED_CARD : REGULAR_CARD}>
+    <Card
+      className={
+        featured
+          ? 'relative flex flex-col justify-between border-accent-blue/40 bg-surface-raised p-7 shadow-[0_16px_40px_rgba(0,0,0,0.22)]'
+          : 'flex flex-col justify-between border-line/70 bg-surface-raised/90 p-7'
+      }
+    >
       {featured && (
-        <div className="absolute top-0 right-0 bg-accent-blue text-accent-fg text-[11px] font-bold uppercase px-3.5 py-1.5 rounded-bl-xl shadow-md">
-          ✦ Хіт сезону
+        <div className="absolute right-5 top-5 rounded-pill border border-accent-blue/30 bg-accent-blue/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-fg">
+          Популярно
         </div>
       )}
-      <div className="flex flex-col gap-4">
-        <div className={`flex items-start justify-between${featured ? ' pr-8' : ''}`}>
-          <div>
-            <span
-              className={`text-caption font-bold uppercase ${featured ? 'text-accent-blue' : 'text-fg-muted'}`}
-            >
-              {service.duration}
-            </span>
-            <h3 className="text-bodyLg font-display font-bold text-fg mt-1.5 group-hover:text-accent-blue transition-colors">
-              {service.title}
-            </h3>
-          </div>
-          <span
-            className={`text-h4 font-display font-extrabold ${featured ? 'text-accent-blue' : 'text-fg'}`}
-          >
-            {service.price}
-          </span>
+      <div className="flex flex-col gap-5">
+        <div className={featured ? 'pr-24' : ''}>
+          <p className="text-caption font-semibold uppercase tracking-[0.16em] text-fg-muted">{service.duration}</p>
+          <h3 className="mt-3 font-display text-h4 font-semibold text-fg">{service.title}</h3>
         </div>
-        <p className="text-body text-fg-secondary">{service.description}</p>
+        <p className="text-body leading-7 text-fg-secondary">{service.description}</p>
+        <p className="font-display text-[2rem] font-semibold tracking-[-0.02em] text-fg">{service.price}</p>
       </div>
-      <Link href="/booking" className={featured ? FEATURED_CTA : REGULAR_CTA}>
+      <Link
+        href="/booking"
+        className={
+          featured
+            ? 'mt-8 inline-flex h-12 items-center justify-center rounded-input bg-accent px-5 text-body font-semibold text-accent-fg transition-all hover:-translate-y-px hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue'
+            : 'mt-8 inline-flex h-12 items-center justify-center rounded-input border border-line-strong bg-interactive/50 px-5 text-body font-medium text-fg transition-colors hover:bg-interactive-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue'
+        }
+      >
         {service.cta}
       </Link>
     </Card>
