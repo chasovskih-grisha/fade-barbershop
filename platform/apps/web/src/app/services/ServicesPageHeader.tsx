@@ -13,13 +13,11 @@ export function ServicesPageHeader() {
       <div className="inline-flex items-center gap-2 rounded-pill bg-accent-blue/15 border border-accent-blue/30 px-4.5 py-2 text-caption font-semibold uppercase text-accent-blue tracking-wider w-fit shadow-subtle relative z-10">
         ✦ Архітектурне меню та ритуали FADE
       </div>
-      <h1 className="font-display text-[2.75rem] md:text-[3.5rem] font-bold text-fg leading-none relative z-10">
+      <h1 className="font-display text-h1 font-bold text-fg leading-none relative z-10">
         Послуги та фіксований прайс
       </h1>
       <p className="max-w-3xl text-bodyLg text-fg-secondary relative z-10">
-        Прозорий прайс без прихованих доплат і поспіху. У кожну класичну стрижку входять детальне
-        консультування, миття голови професійною косметикою, стайлінг та фірмовий ритуал гарячого
-        рушника.
+        Прозорий прайс без прихованих доплат і поспіху. У кожну класичну стрижку входять детальне консультування, миття голови професійною косметикою, стайлінг та фірмовий ритуал гарячого рушника.
       </p>
 
       <div className="flex flex-wrap items-center gap-2.5 pt-2 relative z-10">
@@ -27,11 +25,13 @@ export function ServicesPageHeader() {
           (category, index) => (
             <span
               key={category}
-              className={`inline-flex items-center rounded-pill px-4 py-2 text-caption font-semibold shadow-subtle ${
-                index === 0
-                  ? 'bg-accent text-accent-fg'
-                  : 'bg-surface-sunken border border-line text-fg-secondary hover:text-fg transition-colors cursor-pointer font-medium'
-              }`}
+              className={`
+                inline-flex items-center rounded-pill px-4 py-2 text-caption font-semibold shadow-subtle ${
+                  index === 0
+                    ? 'bg-accent text-accent-fg'
+                    : 'bg-surface-sunken border border-line text-fg-secondary hover:text-fg transition-colors cursor-pointer font-medium'
+                }
+              `}
             >
               {category}
             </span>
@@ -56,5 +56,5 @@ export function ServicesPageHeader() {
         </Link>
       </div>
     </header>
-  );
+  )
 }

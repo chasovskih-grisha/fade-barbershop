@@ -34,7 +34,7 @@ export function ReputationHeader() {
       <div className="inline-flex items-center gap-2 rounded-pill bg-surface-sunken/15 border border-line/30 py-2 text-caption font-semibold uppercase text-fg shadow-sm relative z-10">
         ✦ Бренд-репутація та ринковий лідерство у Києві
       </div>
-      <h1 className="font-display text-[2.25rem] md:text-[3.5rem] font-bold text-fg leading-none relative z-10">
+      <h1 className="font-display text-h1 font-bold text-fg leading-none relative z-10">
         Репутаційний індекс & Конкурентна розвідка
       </h1>
       <p className="max-w-3xl text-bodyLg text-fg-secondary relative z-10">
@@ -62,5 +62,5 @@ export function ReputationHeader() {
         ))}
       </div>
     </header>
-  );
+  )
 }
