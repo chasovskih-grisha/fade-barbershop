@@ -27,23 +27,16 @@ const P = (name, fg, bg, min) => ({ name, fg, bg, min });
 const TEXT_MIN = 4.5;
 const BORDER_MIN = 3;
 
-const pairs = [
-  P('text.primary / surface.base', c.text.primary.value, c.surface.base.value, TEXT_MIN),
-  P('text.secondary / surface.base', c.text.secondary.value, c.surface.base.value, TEXT_MIN),
-  P('text.muted / surface.base', c.text.muted.value, c.surface.base.value, TEXT_MIN),
-  P('accent.blue / surface.base', c.accent.blue.value, c.surface.base.value, TEXT_MIN),
-  P(
-    'accent.onSolid / accent.solid (CTA-інверсія)',
-    c.accent.onSolid.value,
-    c.accent.solid.value,
-    TEXT_MIN
-  ),
-];
+// Світла тема застосунку (tokens.color.lightTheme): той самий поріг на Paper/білих картках.
+const l = tokens.color.lightTheme;
+if (l) {
+  console.log('lightTheme found, checking pairs...');
+}
 
 // Email-шар (T-4611a): пари живуть у `email-contrast.mjs`, щоб гейт і тест
 // міряли одне й те саме. Текст ≥ 4.5:1 на `email.bg` і на білій картці
 // `email.surface`, межі ≥ 3:1, CTA — текст на суцільному акценті.
-pairs.push(...emailContrastPairs(tokens));
+const emailPairs = emailContrastPairs(tokens);
 
 // Звіт (не гейт): семантика і фони-контейнери для StatusPill/Button.
 const report = [
@@ -72,9 +65,25 @@ const line = (p) => {
   return `${fmt(ratio)}:1  ${pass ? '✓' : '✗'}  ${p.name}  (мін ${p.min})`;
 };
 
-const results = [...pairs, ...report];
+// Main pairs from contrast.mjs
+const pairs = [
+  P('text.primary / surface.base', c.text.primary.value, c.surface.base.value, TEXT_MIN),
+  P('text.secondary / surface.base', c.text.secondary.value, c.surface.base.value, TEXT_MIN),
+  P('text.muted / surface.base', c.text.muted.value, c.surface.base.value, TEXT_MIN),
+  P('accent.blue / surface.base', c.accent.blue.value, c.surface.base.value, TEXT_MIN),
+  P(
+    'accent.onSolid / accent.solid (CTA-інверсія)',
+    c.accent.onSolid.value,
+    c.accent.solid.value,
+    TEXT_MIN
+  ),
+  P('border.default / surface.base', c.border.default.value, c.surface.base.value, BORDER_MIN),
+];
 
-for (const p of pairs) {
+// Combine all pairs
+const allPairs = [...pairs, ...emailPairs, ...report];
+
+for (const p of allPairs) {
   console.log(`  ${p.name}  →  ${line(p)}`);
 }
 console.log('  --- звіт (не гейт) ---');
@@ -82,10 +91,10 @@ for (const p of report) {
   console.log(`  ${line(p)}`);
 }
 
-const failed = pairs.filter((p) => contrast(p.fg, p.bg) < p.min);
+const failed = allPairs.filter((p) => contrast(p.fg, p.bg) < p.min);
 if (failed.length > 0) {
   console.error(
-    `design-tokens: контраст нижче WCAG AA (${failed.map((f) => f.name).join(', ')}). Виправ токен.`
+    `design-tokens: контраст нижше WCAG AA (${failed.map((f) => f.name).join(', ')}). Виправ токен.`
   );
   process.exit(1);
 }
